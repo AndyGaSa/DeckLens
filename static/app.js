@@ -1,4 +1,4 @@
-import { tr, locale, initLanguage } from "./language.js?v=live-reviews";
+import { tr, locale, initLanguage } from "./language.js?v=idle-metrics";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -308,6 +308,56 @@ function tournaments() {
   root.querySelector(".filters").oninput = filter;
   filter();
 }
+const visitEvents = new Set();
+function visitStage(event) {
+  if (event === "attempts" && !visitEvents.has("opens")) visitStage("opens");
+  if (visitEvents.has(event)) return;
+  visitEvents.add(event);
+  let source;
+  if (event === "opens") {
+    try {
+      const host = new URL(document.referrer).hostname;
+      source = ["x.com", "www.x.com", "twitter.com", "www.twitter.com", "t.co"].includes(host) ? "x"
+        : host === "github.com" ? "github" : host === location.hostname ? "direct" : "other";
+    } catch { source = "direct"; }
+  }
+  fetch("/api/activity/event", { method:"POST", keepalive:true,
+    headers:{"Content-Type":"application/json"}, body:JSON.stringify({event,source}) }).catch(() => {});
+}
+function activityView() {
+  root.innerHTML = `<div class="title"><h1>${tr("Estadísticas")}</h1>
+    <p class="gray">${tr("Uso de DeckLens por día. Las aperturas no son personas únicas.")}</p></div>
+    <div id="activityReport" class="panel" role="status">${tr("Cargando estadísticas…")}</div>`;
+  const panel = $("#activityReport");
+  const fields = [
+    ["opens", "Aperturas de la web"], ["attempts", "Empezaron un escaneo"],
+    ["results", "Obtuvieron un resultado"], ["exports", "Copiaron o descargaron TXT"],
+  ];
+  api("activity").then((data) => {
+    if (!panel.isConnected) return;
+    const available = data.days.filter((d) => !data.started || d.day >= data.started);
+    const total = (key, n) => available.slice(-n).reduce((sum, d) => sum + d[key], 0);
+    const num = (n) => n.toLocaleString(locale());
+    const date = (d) => new Date(d + "T12:00:00Z").toLocaleDateString(locale(), { weekday:"short", month:"short", day:"numeric", timeZone:"UTC" });
+    const percentage = (n, denominator) => denominator ? `${Math.round(n * 100 / denominator)}%` : "—";
+    const signals = [["partial","Resultado incompleto"],["empty","Sin cartas detectadas"],
+      ["error_import","Problema al importar X"],["error_file","Archivo no válido"],
+      ["error_busy","Servidor ocupado"],["error_other","Otro error"]];
+    const sources = [["from_x","X"],["from_github","GitHub"],["from_direct","Directo o sin origen"],["from_other","Otros"]];
+    panel.innerHTML = `
+      <div class="activity-grid">${fields.map(([key,label],i) => `<section><b>${num(total(key,7))}</b><span>${tr(label)}</span><small>${i ? percentage(total(key,7),total(fields[i-1][0],7)) + " · " + tr("del paso anterior") : tr("Últimos 7 días")} · ${tr("Hoy")}: ${num(total(key,1))}</small></section>`).join("")}</div>
+      <p class="small">${data.started ? tr("Datos desde") + " " + esc(date(data.started)) : tr("El registro empieza ahora.")} · UTC. ${tr("El trabajo automático no cuenta como uso.")}</p>
+      <div class="activity-grid activity-breakdown">
+        <section><h2>${tr("Dónde se atascan")}</h2><ul>${signals.map(([k,label]) => `<li>${tr(label)}: <strong>${num(total(k,7))}</strong></li>`).join("")}</ul></section>
+        <section><h2>${tr("De dónde llegan")}</h2><ul>${sources.map(([k,label]) => `<li>${tr(label)}: <strong>${num(total(k,7))}</strong></li>`).join("")}</ul><p class="small">${tr("Nuevos mazos compartidos")}: ${num(total("shared",7))} · ${tr("Correcciones aportadas")}: ${num(total("labels",7))}</p></section>
+      </div>
+      <div class="activity-table"><table><caption>${tr("Actividad de los últimos 14 días")}</caption><thead><tr><th scope="col">${tr("Día")}</th>${fields.map(([,label]) => `<th scope="col">${tr(label)}</th>`).join("")}</tr></thead><tbody>${available.slice().reverse().map(d => `<tr><th scope="row">${esc(date(d.day))}</th>${fields.map(([k]) => `<td>${num(d[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    if (data.worker) {
+      const w = data.worker;
+      panel.insertAdjacentHTML("beforeend", `<section class="panel activity-worker"><h2>${tr("Aprendizaje en segundo plano")}</h2><p>${tr("Fuentes verificadas")}: ${num(w.verified)} · ${tr("Enlaces pendientes")}: ${num(w.pending)}</p><p>${tr("Ejemplos utilizables")}: ${num(w.samples)} · ${tr("Ajuste validado")}: ${tr(w.promoted ? "Sí" : "Todavía no")}</p><p class="small">${w.enabled ? tr("Activado en ratos libres") : tr("Desactivado")}${w.last_run ? " · " + tr("Último ciclo") + ": " + esc(new Date(w.last_run * 1000).toLocaleString(locale())) : ""}${w.source_available === false ? " · " + tr("X no respondió en la última comprobación") : ""}</p></section>`);
+    }
+  }).catch((e) => { if (panel.isConnected) panel.textContent = e.message; });
+}
 function route() {
   seq++;
   window.scrollTo(0, 0);
@@ -325,7 +375,8 @@ function route() {
     toast(tr("Este ejemplo no está en la galería local."));
     return tournaments();
   }
-  if (h === "#torneos") tournaments();
+  if (h === "#estadisticas") activityView();
+  else if (h === "#torneos") tournaments();
   else if (h === "#guardados")
     root.innerHTML =
       `<h1>${tr("Guardados")}</h1><p class="gray" style="margin:12px 0 24px">${tr("Tus listas se guardan en este navegador.")}</p>` +
@@ -429,6 +480,7 @@ function showProgress(url) {
 }
 async function analyze(file, url, mode = "auto", sharePublic = false) {
   const id = ++seq;
+  visitStage("attempts");
   showProgress(url);
   window.scrollTo(0, 0);
   try {
@@ -441,6 +493,11 @@ async function analyze(file, url, mode = "auto", sharePublic = false) {
     } else data = await api("read", { url, share_public: sharePublic });
     if (seq !== id) return;
     const { post: p, alternatives = [], shared, ...primary } = data;
+    const readings = [primary, ...alternatives];
+    if (readings.some((r) => r.items.some((c) => !c.excluded))) {
+      visitStage("results");
+      if (!readings.some((r) => complete(counts(r.items)))) visitStage("partial");
+    } else visitStage("empty");
     mergePublic(shared);
     if (shared?.status === "added") toast(tr("Enlace añadido a Torneos."));
     if (shared?.status === "ineligible" || shared?.status === "unavailable")
@@ -487,6 +544,8 @@ async function analyze(file, url, mode = "auto", sharePublic = false) {
     );
   } catch (e) {
     if (id === seq) {
+      visitStage(e.status === 429 ? "error_busy" : url ? "error_import"
+        : [413, 422].includes(e.status) ? "error_file" : "error_other");
       route();
       toast(e.message);
     }
@@ -1065,6 +1124,7 @@ function edit(i, initial) {
 async function clip(obj) {
   try {
     await navigator.clipboard.writeText(txt(obj));
+    if (visitEvents.has("results")) visitStage("exports");
     toast(
       tr("Lista copiada · ") +
         total(obj) +
@@ -1279,6 +1339,7 @@ root.onclick = async (e) => {
       new Blob([txt(obj) + "\n"], { type: "text/plain" }),
     );
     link.click();
+    if (visitEvents.has("results")) visitStage("exports");
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     return;
   }
@@ -1325,10 +1386,13 @@ initLanguage(() => {
   }
   window.scrollTo(0, scroll);
 });
+if (location.hash !== "#estadisticas") visitStage("opens");
 try {
   [cards, feed] = await Promise.all([api("catalog"), api("feed")]);
   window.onhashchange = route;
   route();
 } catch (e) {
-  root.textContent = e.message;
+  if (visitEvents.has("opens")) visitStage("error_other");
+  if (location.hash === "#estadisticas") activityView();
+  else root.textContent = e.message;
 }

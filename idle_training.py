@@ -1,0 +1,344 @@
+"""One bounded background job. Never self-label from scanner predictions."""
+
+import fcntl
+import hashlib
+import logging
+import os
+import re
+import shutil
+import signal
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from collections import Counter
+from contextlib import closing, contextmanager
+from pathlib import Path
+
+import quantity
+from right_stacks import allowed_copies
+
+ROOT = Path("cache")
+DB = ROOT / "idle-training-v1.sqlite3"
+INTERVAL = 1800
+IDLE_FOR = 180
+MAX_RUNTIME = 95
+LIFETIME = 90 * 86400
+log = logging.getLogger(__name__)
+foreground = 0.0
+
+
+def note_activity():
+    global foreground
+    foreground = time.monotonic()
+
+
+def enabled():
+    return os.getenv("DECKLENS_IDLE_WORKER", "1" if os.getenv("HOST") == "0.0.0.0" else "0") == "1"
+
+
+@contextmanager
+def database():
+    with closing(sqlite3.connect(DB, timeout=.5)) as db, db:
+        db.execute("""CREATE TABLE IF NOT EXISTS queue
+            (id TEXT PRIMARY KEY, url TEXT, state TEXT NOT NULL, time INTEGER NOT NULL)""")
+        db.execute("""CREATE TABLE IF NOT EXISTS labels
+            (id TEXT NOT NULL, author BLOB NOT NULL, photo BLOB NOT NULL,
+             code TEXT NOT NULL, guessed INTEGER NOT NULL, truth INTEGER NOT NULL,
+             features BLOB NOT NULL, time INTEGER NOT NULL, PRIMARY KEY (id,code))""")
+        db.execute("""CREATE TABLE IF NOT EXISTS state
+            (key TEXT PRIMARY KEY, val INTEGER NOT NULL)""")
+        yield db
+
+
+def remember(db, key, value):
+    db.execute("INSERT INTO state VALUES(?,?) ON CONFLICT(key) DO UPDATE SET val=excluded.val",
+               (key, value))
+
+
+def previous(db, key, default=0):
+    row = db.execute("SELECT val FROM state WHERE key=?", (key,)).fetchone()
+    return row[0] if row else default
+
+
+def cases():
+    if not DB.exists():
+        return []
+    try:
+        with database() as db:
+            rows = db.execute("""SELECT author,photo,code,guessed,truth,features FROM labels
+                WHERE time >= ? ORDER BY time DESC,id,code LIMIT 192""",
+                (time.time() - LIFETIME,)).fetchall()
+        return [quantity.Case(*row) for row in rows]
+    except (sqlite3.Error, OSError):
+        return []
+
+
+def summary():
+    out = {"enabled": enabled(), "verified": 0, "pending": 0, "samples": 0,
+           "last_run": None, "promoted": False, "checked": 0, "source_available": None}
+    if not DB.exists():
+        return out
+    try:
+        with database() as db:
+            tally = dict(db.execute("SELECT state, COUNT(*) FROM queue GROUP BY state"))
+            source = db.execute("SELECT val FROM state WHERE key='discovery_success'").fetchone()
+            out.update(verified=tally.get("verified", 0), pending=tally.get("pending", 0),
+                       checked=tally.get("checked", 0), source_available=bool(source[0]) if source else None,
+                       samples=db.execute("SELECT COUNT(*) FROM labels").fetchone()[0],
+                       last_run=previous(db, "last_run") or None,
+                       promoted=bool(previous(db, "promoted")))
+    except (sqlite3.Error, OSError):
+        pass
+    return out
+
+
+def explicit_deck(text, catalog):
+    """Only explicit one-line counts and codes, never an OCR/photo guess."""
+    deck = {}
+    for line in text.splitlines():
+        match = re.fullmatch(r"\s*(\d{1,2})\s*[x×]\s*([A-Z0-9]{1,8}-\d{3})\s*", line, re.I)
+        if not match:
+            continue
+        qty, code = int(match[1]), match[2].upper()
+        if code in deck or code not in catalog or not 1 <= qty <= allowed_copies(code):
+            return None
+        deck[code] = qty
+    leaders = [code for code in deck if catalog[code]["kind"] == "Leader"]
+    if len(leaders) != 1 or deck[leaders[0]] != 1 or sum(deck.values()) != 51:
+        return None
+    return deck
+
+
+def labels_for(scan, truth, catalog, *, seed=False):
+    if scan["mode"] != "photo":
+        return []
+    leader = next((code for code in truth if catalog.get(code, {}).get("kind") == "Leader"), None)
+    rows = [c for c in scan["items"] if not c["excluded"]]
+    leaders = {c["id"] for c in rows if catalog.get(c["id"], {}).get("kind") == "Leader"}
+    if not leader or (leaders != {leader} and (not seed or leaders)):
+        return []
+    extras = Counter(c["id"] for c in rows)
+    # A full text list and photo from the same post can still represent
+    # different variants. Require strong agreement on distinct card IDs.
+    overlap = set(extras) & set(truth)
+    if len(overlap - {leader}) < 7 or len(overlap) / max(len(extras), len(truth)) < (.57 if seed else .78):
+        return []
+    samples = []
+    for c in rows:
+        code = c["id"]
+        qty = truth.get(code, 0)
+        features = c.get("_features")
+        if (code != leader and extras[code] == 1 and c.get("matches", 0) >= 6
+                and 1 <= qty <= 4 and 1 <= c["qty"] <= 4 and features and features[3]):
+            samples.append((features[0], code, c["qty"], qty, features[3]))
+    return samples
+
+
+def enqueue(db, urls, now):
+    from sources import parse_url
+    for url in urls:
+        try:
+            handle, pid = parse_url(url)
+        except (ValueError, TypeError):
+            continue
+        db.execute("INSERT OR IGNORE INTO queue VALUES(?,?,?,?)",
+                   (pid, f"https://x.com/{handle}/status/{pid}", "pending", now))
+
+
+def discover(db, now):
+    from sources import EXAMPLES, timeline
+    if now - previous(db, "last_discovery") < 6*3600:
+        return False
+    handles = sorted(set(s.split("/", 1)[0] for s in EXAMPLES))
+    i = previous(db, "profile") % len(handles)
+    remember(db, "profile", i+1)
+    remember(db, "last_discovery", now)
+    db.commit()  # a timeout or interrupted job does not retry the same profile repeatedly
+    try:
+        enqueue(db, timeline(handles[i]), now)
+        remember(db, "discovery_success", 1)
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+        remember(db, "discovery_success", 0)
+        log.info("Configured public X profile is unavailable; no retry this cycle")
+    return True
+
+
+def analyze_photo(path):
+    import cv2 as cv
+    import learning
+    import vision
+    cv.setNumThreads(1)
+    im = cv.imread(str(path))
+    if im is None or im.shape[0] * im.shape[1] > 26000000:
+        return None
+    return learning.describe(im, vision.analyze(im, "auto"))
+
+
+def try_seed(db, now, get_catalog):
+    from examples import examples
+    for example in examples():
+        pid = example["id"]
+        key = "seed:" + example["scan_key"]
+        if db.execute("SELECT 1 FROM queue WHERE id=?", (key,)).fetchone():
+            continue
+        photo = ROOT / "posts" / f"{pid}-{example['index']}.jpg"
+        if not photo.is_file():
+            continue
+        scan = analyze_photo(photo)
+        out = labels_for(scan, example["deck"], get_catalog(), seed=True) if scan else []
+        store(db, key, example["author"], out, now, url=example["url"])
+        return True
+    return False
+
+
+def try_public(db, now, get_catalog):
+    from sources import parse_url
+    import sources
+    entry = db.execute("SELECT id,url FROM queue WHERE state='pending' ORDER BY time,id LIMIT 1").fetchone()
+    if not entry:
+        return False
+    pid, url = entry
+    owner, _ = parse_url(url)
+    samples = []
+    # Public discovery never adds a gallery post or leaves downloaded images
+    # in the production upload cache. Only revocable derived labels remain.
+    with tempfile.TemporaryDirectory(prefix="idle-x-", dir=ROOT) as folder:
+        sources.POSTS = Path(folder)
+        try:
+            p = sources.post(url)
+            catalog = get_catalog()
+            deck = explicit_deck(p["text"], catalog)
+            if deck and not p.get("protected"):
+                candidates = []
+                for photo in p["photos"][:2]:
+                    if not re.fullmatch(rf"{pid}-[0-3]\.jpg", photo["file"]):
+                        continue
+                    scan = analyze_photo(sources.POSTS / photo["file"])
+                    result = labels_for(scan, deck, catalog) if scan else []
+                    if result:
+                        candidates.append(result)
+                if len(candidates) == 1:
+                    samples = candidates[0]
+        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+            log.info("Public example unavailable")
+    store(db, pid, owner, samples, now, url=url)
+    return True
+
+
+def store(db, key, handle, samples, now, url):
+    owner = hashlib.sha256(("public-deck:" + handle.lower()).encode()).digest()[:16]
+    db.executemany("INSERT OR REPLACE INTO labels VALUES(?,?,?,?,?,?,?,?)",
+                   [(key, owner, *row, now) for row in samples])
+    db.execute("INSERT OR REPLACE INTO queue VALUES(?,?,?,?)",
+               (key, url, "verified" if samples else "checked", now))
+    db.execute("""DELETE FROM labels WHERE rowid IN
+        (SELECT rowid FROM labels ORDER BY time DESC,rowid DESC LIMIT -1 OFFSET 384)""")
+    db.execute("""DELETE FROM queue WHERE rowid IN
+        (SELECT rowid FROM queue ORDER BY time DESC,rowid DESC LIMIT -1 OFFSET 192)""")
+
+
+def one_job():
+    from vision import catalog
+    now = int(time.time())
+    with database() as db:
+        remember(db, "last_run", now)
+        db.execute("DELETE FROM labels WHERE time<?", (now - LIFETIME,))
+        db.execute("DELETE FROM queue WHERE time<?", (now - LIFETIME,))
+        db.commit()
+        from community import feed
+        # Public links people already chose to share may be checked, but
+        # their private data and any community edits are not used as labels.
+        enqueue(db, (d.get("url") for d in feed() if d.get("community")), now)
+        discover(db, now)
+        if not try_public(db, now, catalog):
+            try_seed(db, now, catalog)
+    # This makes the validation run in the background too, not just on a
+    # later user request. The scanner uses the same held-out model gate.
+    import learning
+    with learning.database() as db:
+        promoted = learning.stack_model(db) is not None
+    with database() as db:
+        remember(db, "promoted", int(promoted))
+
+
+def stop_process(proc):
+    try:
+        os.killpg(proc.pid, signal.SIGTERM)
+    except ProcessLookupError:
+        pass
+    try:
+        proc.wait(timeout=2)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        proc.wait(timeout=2)
+
+
+def can_start(now, last_run):
+    if now - foreground < IDLE_FOR or time.time() - last_run < INTERVAL:
+        return False
+    if shutil.disk_usage(ROOT).free < 1_000_000_000:
+        return False
+    if os.getloadavg()[0] >= max(1.0, (os.cpu_count() or 2) * .5):
+        return False
+    try:
+        used = int(Path("/sys/fs/cgroup/memory.current").read_text())
+        limit = int(Path("/sys/fs/cgroup/memory.max").read_text())
+        if used > limit * .6:
+            return False
+    except (ValueError, OSError):
+        pass
+    return True
+
+
+def run(stop):
+    if stop.wait(25):
+        return
+    while not stop.is_set():
+        try:
+            with open(ROOT / ".idle-training.lock", "a") as lease:
+                try:
+                    fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    if stop.wait(30):
+                        return
+                    continue
+                info = summary()
+                if can_start(time.monotonic(), info["last_run"] or 0):
+                    env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", OMP_THREAD_LIMIT="1")
+                    # Recover temporary downloads left by an interrupted prior run.
+                    for folder in ROOT.glob("idle-x-*"):
+                        if folder.is_dir() and not folder.is_symlink():
+                            shutil.rmtree(folder, ignore_errors=True)
+                    with subprocess.Popen([sys.executable, "-m", "idle_training", "--one"],
+                                          env=env, start_new_session=True) as proc:
+                        deadline = time.monotonic() + MAX_RUNTIME
+                        while proc.poll() is None:
+                            if stop.wait(.7) or time.monotonic() - foreground < IDLE_FOR or time.monotonic() >= deadline:
+                                stop_process(proc)
+                                break
+                    for folder in ROOT.glob("idle-x-*"):
+                        if folder.is_dir() and not folder.is_symlink():
+                            shutil.rmtree(folder, ignore_errors=True)
+        except (sqlite3.Error, OSError, subprocess.SubprocessError):
+            log.warning("Background learning postponed")
+        if stop.wait(30):
+            return
+
+
+def start():
+    stop = threading.Event()
+    runner = threading.Thread(target=run, args=(stop,), name="decklens-idle-learning", daemon=True)
+    if enabled():
+        runner.start()
+    return stop, runner
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["--one"]:
+    os.nice(12)
+    one_job()

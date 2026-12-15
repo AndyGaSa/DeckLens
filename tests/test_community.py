@@ -35,6 +35,7 @@ class CommunityTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.enterContext(patch.object(community, "DB", Path(tmp.name) / "gallery.sqlite"))
+        self.enterContext(patch.object(app.metrics, "DB", Path(tmp.name) / "usage.sqlite"))
 
     def test_persists_only_sanitized_public_snapshot(self):
         result = community.publish(build(), CARDS)

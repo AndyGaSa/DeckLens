@@ -27,6 +27,7 @@ with tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
     Image.new("RGB",(300,420),"navy").save(root / (PID + "-0.jpg"))
     for target, name, value in [
         (community,"DB",root/"public.sqlite"), (app.learning,"DB",root/"learning.sqlite"),
+        (app.metrics,"DB",root/"activity.sqlite"), (app.idle_training,"DB",root/"idle.sqlite"),
         (app.src,"POSTS",root), (app.v,"catalog",lambda:catalog),
         (app.v,"library",lambda:(None, [])),
         (app,"post",lambda link:scan["post"]),
@@ -48,6 +49,14 @@ with tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
             page.get_by_role("button", name="Solo analizar").click()
             page.wait_for_selector("#list .line")
             assert not page.request.get(BASE+"/api/feed").json()["posts"]
+            with page.expect_download():
+                page.click('[data-a="download"]')
+            page.wait_for_function("document.querySelector('#toast').innerText.length > 0")
+            page.goto(BASE+"/#estadisticas")
+            page.get_by_role("heading",name="Dónde se atascan").wait_for()
+            day = page.request.get(BASE+"/api/activity").json()["days"][-1]
+            assert all(day[k] >= 1 for k in ("opens","attempts","results","exports","partial"))
+            assert day["scans"] == 1 and day["shared"] == 0
             other = browser.new_page()
             other.goto(BASE)
             other.click('[data-a="link"]')

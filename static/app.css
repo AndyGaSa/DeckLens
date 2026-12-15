@@ -1325,3 +1325,23 @@ dialog:has(.cardViewer) .between {
   padding: 8px 0;
 }
 .share-public input { width: auto; margin: 4px 0 0; }
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 12px;
+}
+.activity-grid section {
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 12px;
+}
+.activity-grid b, .activity-grid span, .activity-grid small { display: block; }
+.activity-grid b { font-size: 24px; }
+.activity-table { overflow-x: auto; margin-block: 12px; }
+.activity-table table { width: 100%; text-align: left; border-collapse: collapse; }
+.activity-table th, .activity-table td { border-bottom: 1px solid var(--line); padding: 8px; }
+.activity-table caption { text-align: left; font-weight: 700; }
+.activity-worker { margin-top: 16px; }
+.activity-breakdown { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-block: 12px; }
+.activity-breakdown ul { margin-block: 8px; padding-left: 20px; }

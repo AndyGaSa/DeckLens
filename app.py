@@ -4,7 +4,7 @@ import io
 import json
 import re
 import subprocess
-from contextlib import contextmanager
+from contextlib import asynccontextmanager, contextmanager
 from copy import deepcopy
 from functools import lru_cache
 from pathlib import Path
@@ -13,19 +13,32 @@ from typing import Annotated, Literal
 
 import cv2 as cv
 import numpy as np
-from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, UploadFile
+from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, Field
 
+import activity_metrics as metrics
 import community
+import idle_training
 import learning
 import sources as src
 import vision as v
 from examples import examples
 
-app = FastAPI(title="DeckLens")
+@asynccontextmanager
+async def lifespan(_app):
+    stop, runner = idle_training.start()
+    try:
+        yield
+    finally:
+        stop.set()
+        if runner.is_alive():
+            runner.join(timeout=3)
+
+
+app = FastAPI(title="DeckLens", lifespan=lifespan)
 workers = Semaphore(1)
 capacity = Semaphore(3)
 app.mount("/static", StaticFiles(directory="static"), name="static")
@@ -179,6 +192,29 @@ def stats():
     return learning.stats()
 
 
+@app.get("/api/activity")
+def activity():
+    return dict(metrics.report(), worker=idle_training.summary())
+
+
+class ActivityEvent(BaseModel):
+    event: Literal["opens", "attempts", "results", "exports", "partial", "empty",
+                   "error_import", "error_file", "error_busy", "error_other"]
+    source: Literal["x", "github", "other", "direct"] | None = None
+
+
+@app.post("/api/activity/event", status_code=204)
+def record_activity(body: ActivityEvent, request: Request):
+    # Prevent ordinary cross-site browser requests, and don't store IPs,
+    # user agents, identifiers, full referrers, or a request/event log.
+    if request.headers.get("sec-fetch-site") not in (None, "same-origin", "none"):
+        raise HTTPException(403)
+    metrics.record(body.event)
+    if body.event == "opens" and body.source:
+        metrics.record("from_" + body.source)
+    return Response(status_code=204)
+
+
 @app.get("/api/feed")
 def feed(tasks: BackgroundTasks):
     recent = Path("cache/recent.json")
@@ -237,6 +273,7 @@ def profile(handle: str):
 @contextmanager
 def scan_slot():
     """Limit decoded images to one per process, with two waiting requests."""
+    idle_training.note_activity()
     busy = "Hay otro análisis en curso."
     if not capacity.acquire(blocking=False):
         raise HTTPException(429, busy)
@@ -272,7 +309,9 @@ LearningKey = Annotated[str | None, Header(alias="X-DeckLens-Key")]
 
 @app.post("/api/learning")
 def teach(body: learning.Submission, key: LearningKey = None):
-    return learning.contribute(body, key)
+    result = learning.contribute(body, key)
+    metrics.record("labels", result["accepted"])
+    return result
 
 
 @app.post("/api/learning/forget")
@@ -289,6 +328,8 @@ def scan(
     with scan_slot():
         result = _scan_upload(file, mode)
     learning.record_scan(result)
+    if any(not c["excluded"] for c in result["items"]):
+        metrics.record("scans")
     return learning.offer(result, key)
 
 
@@ -325,6 +366,7 @@ def save_public_review(body: community.Review, publisher: PublisherKey = None):
 
 @app.post("/api/read")
 def import_post(link: ImportLink, key: LearningKey = None, publisher: PublisherKey = None):
+    idle_training.note_activity()
     return read(link, interactive=True, key=key, share_public=link.share_public, publisher=publisher)
 
 
@@ -338,11 +380,17 @@ def read(link: Link, *, interactive=False, key=None, share_public=False, publish
     if interactive:
         if share_public:
             best["shared"] = community.publish(best, v.catalog(), publisher)
+            if best["shared"]["status"] == "added":
+                metrics.record("shared")
         else:
             published = community.lookup(data["id"], publisher)
             if published:
                 best["shared"] = published
-    for scan in [best, *best["alternatives"]]:
+    builds = [best, *best["alternatives"]]
+    if interactive and any(not c["excluded"] for b in builds for c in b["items"]):
+        metrics.record("scans")
+        metrics.record("x_imports")
+    for scan in builds:
         if interactive:
             learning.record_scan(scan)
             learning.offer(scan, key)

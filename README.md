@@ -168,3 +168,32 @@ stored on the server. Keep `X-DeckLens-Publisher` out of logs. Old unclaimed
 entries get an owner on their first explicit re-share. Clearing browser
 data loses editing permission. There is one public revision per build,
 with version checks so an old tab cannot overwrite a newer revision.
+
+### Minimal analytics and idle training
+
+Open `/#estadisticas` for the anonymous 7-day funnel and 14-day breakdown:
+openings → scan started → result → TXT copied/downloaded. Each outcome is
+counted at most once per loaded page, not once per person. Only a coarse
+referrer category is collected. The unlisted dashboard shows only aggregate
+counts and is not an access-controlled admin page. The analytics tables store daily counts,
+not identifiers, full referrers, photos, or event history. Retention for
+daily counts is 90 days. Errors and incomplete scans are signals, not
+mutually exclusive funnel steps. Older aggregate counters are separate.
+Background scans do not count as user activity.
+
+In Docker the idle worker is on unless `DECKLENS_IDLE_WORKER=0`. It waits
+for three minutes without scan activity, then can take one low-priority
+job every 30 minutes. Foreground scans interrupt it, and jobs have a 95
+second cutoff and a free disk/memory guard. The worker checks one public X
+profile at most every six hours and does not retry around provider limits.
+It uses only manual curated references or an explicit public list of one
+leader and 50 cards from the same post, with strong evidence that the photo
+matches the list. Other links may be checked but never become labels. Raw
+discovered photos are temporary and no worker entry is published to
+Tournaments. No credentials, uploads, private revisions or browser keys
+are used. Existing MobileNet weights are not retrained. The verified
+count samples participate in the same held-out gate as community
+contributions; the base scanner remains if no candidate passes.
+
+`cache/idle-training-v1.sqlite3` holds bounded queue state and derived
+numeric labels. Check worker status through `GET /api/activity`.

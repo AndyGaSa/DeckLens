@@ -184,7 +184,10 @@ def stack_model(db):
                    ORDER BY created DESC,rowid DESC LIMIT 256""",
                 (now - LIFETIME,),
             ).fetchall()
-            model = quantity.train([quantity.Case(*r[:-1]) for r in rows])
+            from idle_training import cases
+
+            manual = [quantity.Case(*r[:-1]) for r in rows]
+            model = quantity.train(manual + cases())
             expires = min((r[-1] + LIFETIME for r in rows), default=now + 60)
             model_cache = (scope, min(now + 60, expires), model)
         return model_cache[2]
