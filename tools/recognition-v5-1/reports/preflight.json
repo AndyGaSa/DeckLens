@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "plan_head": "6b19d70fd7d4da46e32172c3114c50f11884e03d",
+  "parent_v5": "e7d3a0de5c3493d1ef66f142fdb913d1c84c0ec7",
+  "manifest_sha256": "4294e7c60f7900458fa911766e137d7dc021c1499b60484d238ad7bb8604a848",
+  "photo_count": 37,
+  "photo_lock_match": true,
+  "reserved_read": 0,
+  "architecture": "x86_64",
+  "variants": {
+    "V4": {
+      "lock_sha256": "e0f4a6fb31a8d7e0ed933a6bdfc3480e994d12c8f1a6459c5f10bcc3768a8fae",
+      "assets": {
+        "catalog.json": "cce7fb8e70533faafe19c42438dca81fa4851c66cc781eff8dbd9a335eb2ed21",
+        "index.npz": "a94d396d4bdca3aea290ba283c375062f1e99a70a62ce113e665260f1dd86196",
+        "local.ivf": "b9a41899706df2003d3a215b61c6e378617ea0f47b0e2f28bb392fc3420c58e5",
+        "points.npz": "4a672988ac0b48c7097563a371b06c267963a76632391714312d5610646d9354",
+        "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f"
+      }
+    },
+    "V5-corrected": {
+      "lock_sha256": "3ebcc6696970fb0ab0c6cf31b76519b0d40f5b7a4b99cb37ce2f0fc37786919b",
+      "assets": {
+        "catalog.json": "fd806e2af8ffa19996f5f95ea195b0682ae91d0e1e8f6d73f108a05832ec5654",
+        "index.npz": "56e5e17abd11c2688ec5ef9918da0086bb9bc6a84147d83f1aa865e1de95aa57",
+        "local.ivf": "feaf07658c7691bff97552cb8813e3c6eab35ae48b6748097aead30201130356",
+        "points.npz": "2336ea82e7cc0d5d25209a32805b485a07ed8b02af14ef748ce326f72abcabd0",
+        "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f"
+      }
+    }
+  }
+}
