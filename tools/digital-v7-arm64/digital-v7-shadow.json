@@ -1,0 +1,47 @@
+{
+  "code": "ca267a55be8e93aa1cd03b6cd3f4629b10cc31bb",
+  "assets": {
+    "catalog.json": "cce7fb8e70533faafe19c42438dca81fa4851c66cc781eff8dbd9a335eb2ed21",
+    "index.npz": "fd42cc88d6cab0f2bd015d907277f823e19199139e59c2cc7803ba77f34eb188",
+    "points.npz": "7b1b6ed698d931ca3ab3cb8aec1f090f3ee0b7538abab228e2d0160b88782078",
+    "local.ivf": "4bf329ddd45d143e90aa65ca07ebc4f3f68653305bfdf91a69e8f3f6ff3eb27d",
+    "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f"
+  },
+  "manifest_sha256": "9c2b028c56944ef2a6394cc340fe4da89513d23f83d798c5d2c382a895b937ee",
+  "arch": "aarch64",
+  "python": "3.12.16",
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "rss_kib": 1517832,
+  "validated_projection_parity": false,
+  "base_p50_ms": 12248.896,
+  "base_p95_ms": 15181.583,
+  "shadow_p50_ms": 12132.923,
+  "shadow_p95_ms": 14734.907,
+  "cases": [
+    {
+      "domain": "digital",
+      "detected_mode": "digital",
+      "base_ms": 15507.437,
+      "shadow_ms": 15024.016,
+      "reader_proposals": 14,
+      "base_exact": null
+    },
+    {
+      "domain": "digital",
+      "detected_mode": "digital",
+      "base_ms": 5182.481,
+      "shadow_ms": 5198.407,
+      "reader_proposals": 0,
+      "base_exact": null
+    },
+    {
+      "domain": "photo",
+      "detected_mode": "photo",
+      "base_ms": 12248.896,
+      "shadow_ms": 12132.923,
+      "reader_proposals": 0,
+      "base_exact": null
+    }
+  ]
+}
