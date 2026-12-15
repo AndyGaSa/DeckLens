@@ -186,6 +186,9 @@ for three minutes without scan activity, then can take one low-priority
 job every 30 minutes. Foreground scans interrupt it, and jobs have a 95
 second cutoff and a free disk/memory guard. The worker checks one public X
 profile at most every six hours and does not retry around provider limits.
+The round-robin starts with DogXwisdom and SStorm, followed by the other
+reference players, to preserve diversity. Previously curated photos for
+those two are also prioritized without requiring a profile request.
 It uses only manual curated references or an explicit public list of one
 leader and 50 cards from the same post, with strong evidence that the photo
 matches the list. Other links may be checked but never become labels. Raw

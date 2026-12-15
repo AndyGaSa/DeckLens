@@ -88,3 +88,8 @@ class IdleAndActivityTests(unittest.TestCase):
             self.assertEqual(out["samples"],1)
             self.assertFalse(out["promoted"])
             self.assertIsNone(m.report()["started"])
+
+    def test_competitive_profiles_go_first_without_dropping_other_players(self):
+        self.assertEqual(w.profile_order(["foo/status/1", "DogXwisdom/status/2",
+                         "sson/status/3", "sstorm_tcg/status/4", "dogxwisdom/status/5"]),
+                         ["dogxwisdom", "sstorm_tcg", "foo", "sson"])

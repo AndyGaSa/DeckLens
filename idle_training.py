@@ -26,6 +26,7 @@ INTERVAL = 1800
 IDLE_FOR = 180
 MAX_RUNTIME = 95
 LIFETIME = 90 * 86400
+PRIORITY_PROFILES = ("dogxwisdom", "sstorm_tcg")
 log = logging.getLogger(__name__)
 foreground = 0.0
 
@@ -78,7 +79,8 @@ def cases():
 
 def summary():
     out = {"enabled": enabled(), "verified": 0, "pending": 0, "samples": 0,
-           "last_run": None, "promoted": False, "checked": 0, "source_available": None}
+           "last_run": None, "promoted": False, "checked": 0, "source_available": None,
+           "priority_profiles": list(PRIORITY_PROFILES)}
     if not DB.exists():
         return out
     try:
@@ -148,13 +150,18 @@ def enqueue(db, urls, now):
                    (pid, f"https://x.com/{handle}/status/{pid}", "pending", now))
 
 
+def profile_order(examples):
+    handles = {url.split("/", 1)[0].lower() for url in examples}
+    return [h for h in PRIORITY_PROFILES if h in handles] + sorted(handles - set(PRIORITY_PROFILES))
+
+
 def discover(db, now):
     from sources import EXAMPLES, timeline
     if now - previous(db, "last_discovery") < 6*3600:
         return False
-    handles = sorted(set(s.split("/", 1)[0] for s in EXAMPLES))
-    i = previous(db, "profile") % len(handles)
-    remember(db, "profile", i+1)
+    handles = profile_order(EXAMPLES)
+    i = previous(db, "competitive_profile") % len(handles)
+    remember(db, "competitive_profile", i+1)
     remember(db, "last_discovery", now)
     db.commit()  # a timeout or interrupted job does not retry the same profile repeatedly
     try:
@@ -179,7 +186,9 @@ def analyze_photo(path):
 
 def try_seed(db, now, get_catalog):
     from examples import examples
-    for example in examples():
+    priority = {handle: index for index, handle in enumerate(PRIORITY_PROFILES)}
+    ordered = sorted(examples(), key=lambda e: priority.get(e["author"].lower(), len(priority)))
+    for example in ordered:
         pid = example["id"]
         key = "seed:" + example["scan_key"]
         if db.execute("SELECT 1 FROM queue WHERE id=?", (key,)).fetchone():
