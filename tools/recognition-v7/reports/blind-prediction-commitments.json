@@ -1,0 +1,9 @@
+{
+  "scope": "Prediction bundles sealed before label scoring, one run per arm.",
+  "previously_published_gate_commit": "751c51a2d4885793deb644a7ff1dd895acef6129",
+  "image_manifest_sha256": "0d58f0ebbfe7de87bce27ab264c0f198ca88ea992808d080b5347f756d5f5c7e",
+  "predictions_sha256": {
+    "v6": "1ada2e8b5edb837b84dd2b7ad562e8085c797a205fe34d1ee9f9c5d56e0363ce",
+    "v7": "5c9db38d923449e04e183286afc2e02cda174fbfa17dfc8c7709fef95591b9f7"
+  }
+}
