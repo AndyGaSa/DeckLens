@@ -1,0 +1,9 @@
+{
+  "scope": "untrained zero-tensor ONNX plumbing only; not accuracy or model",
+  "torch": "2.6.0+cpu",
+  "torchvision": "0.21.0+cpu",
+  "onnx": "1.23.2",
+  "max_cpu_abs_difference": 0.0,
+  "temporary_bytes": 6070669,
+  "artifact_deleted": true
+}

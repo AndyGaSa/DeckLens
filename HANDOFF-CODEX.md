@@ -30,3 +30,11 @@ verificación visual, revocación y separación por foto, jugador y evento.
 Meta 125 por cantidad 1–4, con 100+25 para desarrollo/evaluación si existen
 grupos independientes suficientes. >4 explícitos van a un banco aparte.
 No se activa recopilación ni se publican fotos o identidades.
+
+**Fase 4:** [comparador físico y exportación ONNX](tools/recognition-v8/phase4/README.md).
+Sin 500 pilas reales autorizadas no se entrenó, no se midió precisión
+de modelos reales y no se activó nada. Se dejó la comparación del
+contador actual, ordinal ligero y MobileNetV3-Small con control de
+consentimiento, separación por grupos, confusión, abstención, mazos
+completos, CPU y RAM. Una prueba de exportación/paridad ONNX con
+MobileNet **sin entrenar** pasó en CPU local. No se subieron pesos.
