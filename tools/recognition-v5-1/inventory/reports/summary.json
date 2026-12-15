@@ -1,0 +1,41 @@
+{
+  "input_hashes": {
+    "base": {
+      "catalog.json": "cce7fb8e70533faafe19c42438dca81fa4851c66cc781eff8dbd9a335eb2ed21",
+      "index.npz": "a94d396d4bdca3aea290ba283c375062f1e99a70a62ce113e665260f1dd86196"
+    },
+    "corrected": {
+      "catalog.json": "fd806e2af8ffa19996f5f95ea195b0682ae91d0e1e8f6d73f108a05832ec5654",
+      "index.npz": "56e5e17abd11c2688ec5ef9918da0086bb9bc6a84147d83f1aa865e1de95aa57"
+    }
+  },
+  "plan_sha256": "812de3f40a5fc8e133e165d17ec18d839cc6162fab2d980c92850ca446aba15d",
+  "code_scope": "OP01–18, EB01–05, ST01–36, PRB01–02, numbered promos from frozen sources",
+  "counts": {
+    "observed_codes": 2979,
+    "codes_with_index": 2974,
+    "base_indexed_keys": 5476,
+    "corrected_indexed_keys": 5480,
+    "indexed_by_language": {
+      "unknown": 5473,
+      "en": 4,
+      "ja": 3
+    },
+    "indexed_by_art_class": {
+      "unknown": 5476,
+      "alternate": 2,
+      "promo_print": 2
+    },
+    "print_states": {
+      "reference_indexed": 5480,
+      "verified_snapshot_key_gap": 92
+    }
+  },
+  "op18": {
+    "observed_codes": 119,
+    "indexed_codes": 119,
+    "indexed_prints": 153
+  },
+  "exact_byte_dedup_not_art_equivalence": true,
+  "worldwide_denominator": null
+}
