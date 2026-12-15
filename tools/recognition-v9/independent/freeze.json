@@ -1,0 +1,90 @@
+{
+  "arms": {
+    "v8-base": {
+      "commit": "ef17e8a2ea4a676e46f2d5932b8aea058d1ac527",
+      "cpus": [
+        0,
+        1
+      ],
+      "flags": {
+        "DECKLENS_DIGITAL_PROMO_V8": "shadow",
+        "DECKLENS_DIGITAL_QUANTITY_V7": "candidate",
+        "DECKLENS_DIGITAL_QUANTITY_V8": "shadow",
+        "DECKLENS_STABLE_SPAN_RETRY_V51": "1"
+      },
+      "implementation": "V8 published reader; actual counts, not shadow proposal",
+      "tree": "4cbebbbf817b091053d64f6621de0269dbf2f024"
+    },
+    "v8-digital": {
+      "commit": "5861fa31fe164704586a4b3dece3a9bc14e74acd",
+      "cpus": [
+        2,
+        3
+      ],
+      "flags": {
+        "DECKLENS_DIGITAL_QUANTITY_V7": "candidate",
+        "DECKLENS_DIGITAL_QUANTITY_V8": "candidate",
+        "DECKLENS_STABLE_SPAN_RETRY_V51": "1"
+      },
+      "implementation": "V8 quantity logic activated via V9 adapter; actual counts, same configuration as V9 40/53 digital arm",
+      "tree": "17dd7b5b30d746182f87f6c3a3e44bcc0bfbdc6d"
+    },
+    "v9-combined": {
+      "commit": "5861fa31fe164704586a4b3dece3a9bc14e74acd",
+      "cpus": [
+        4,
+        5
+      ],
+      "flags": {
+        "DECKLENS_DIGITAL_QUANTITY_V7": "candidate",
+        "DECKLENS_DIGITAL_QUANTITY_V8": "candidate",
+        "DECKLENS_LOCAL_OMISSION_V9": "candidate",
+        "DECKLENS_PHYSICAL_V9": "candidate",
+        "DECKLENS_ROLE_V9": "candidate",
+        "DECKLENS_STABLE_SPAN_RETRY_V51": "1"
+      },
+      "implementation": "all V9 mechanisms as published; actual counts",
+      "tree": "17dd7b5b30d746182f87f6c3a3e44bcc0bfbdc6d"
+    }
+  },
+  "dependency_inventory_sha256": "aa47863574b20505a15ca070d8647ab2f107b62fecffbac4860dfd682d5eecff",
+  "execution": {
+    "blas_threads": 1,
+    "cpus_per_arm": 2,
+    "omp_threads": 2,
+    "opencv_rng_seed": 20261215,
+    "schedule": "three concurrent processes on disjoint CPU pairs, sequential images per arm; peak RSS includes loading the index; image latency excludes index load"
+  },
+  "index_lock_entries": 5554,
+  "index_lock_sha256": "311e2fab3fe9f670f8d35fde28b1203961ac92d58ee68d763615fabab6837bb5",
+  "libc": [
+    "glibc",
+    "2.41"
+  ],
+  "machine": "x86_64",
+  "major_asset_hashes": {
+    "catalog.json": "bf72ba759bb5d9ba96153fae616781e6aa3d1396d0f3172839c88b97c20d8096",
+    "index.npz": "9b296c73807f46fb1a745c0606c9fe308c358e4e3043cdeffad46ec3854b7f38",
+    "local.ivf": "1cdbb149587059b2e05c0d420122ddf08220876f9d79b59dd9e914409a5c796f",
+    "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f",
+    "points.npz": "144dedce29b43b9a9a613a3b2a2bd3fd1a2501fe409a15a7ecd0ac96d916cbc6"
+  },
+  "numpy": "2.2.6",
+  "opencv": "4.12.0",
+  "opencv_binary_sha256": "992ae98dec8d23f1ccf8352d1e8ce60d5ee49526ef2dded1fd8c071aca7cffd7",
+  "protocol": "V9 independent v1; freeze before reading the reserved manifest, image contents or labels; independently sealed outputs before scoring; no tuning",
+  "python": "3.12.16",
+  "python_binary_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+  "runner": "tools/recognition-v8/phase5/benchmark.py",
+  "runner_sha256": "8415697b59f9f89b8a5f4e568309d396f28af90031274a24982e30edc9cdc59d",
+  "system": "Linux",
+  "v8_intake": {
+    "by_domain": {
+      "digital": 2,
+      "photo": 42
+    },
+    "cases": 44,
+    "image_manifest_sha256": "6dafa6a6ae6f2d8e5227f3bbba933a20218531d492bf1d7dd6c2005994695e2a",
+    "label_commitment_sha256": "58bcbd0c406ea978f23a70bb22ef7f730798d33632909bf8201f2c9c67aa2c60"
+  }
+}
