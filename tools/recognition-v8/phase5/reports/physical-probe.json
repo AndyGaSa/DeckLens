@@ -1,0 +1,48 @@
+{
+  "scope": "Existing V4 rule variants replayed on the 25 historical development photos only. Offline copy of rows; no activation, no training or reserved images.",
+  "cases": 25,
+  "results": {
+    "base": {
+      "total": 25,
+      "exact": 16,
+      "errors": 0,
+      "missing": 3,
+      "extras": 1,
+      "wrong_qty": 14,
+      "changed": 0,
+      "worse": 0
+    },
+    "ABC_E": {
+      "total": 25,
+      "exact": 16,
+      "errors": 0,
+      "missing": 3,
+      "extras": 1,
+      "wrong_qty": 14,
+      "changed": 0,
+      "worse": 0
+    },
+    "ABD_E": {
+      "total": 25,
+      "exact": 16,
+      "errors": 0,
+      "missing": 3,
+      "extras": 1,
+      "wrong_qty": 14,
+      "changed": 0,
+      "worse": 0
+    },
+    "ABCD_E": {
+      "total": 25,
+      "exact": 16,
+      "errors": 0,
+      "missing": 3,
+      "extras": 1,
+      "wrong_qty": 14,
+      "changed": 0,
+      "worse": 0
+    }
+  },
+  "manifest_sha256": "36b91e60319460364094e2545e3ce0e412a7b49ca19202fec5d21449d0b31961",
+  "trace_sha256": "4fd7fe6603ea537cd6794165bd4b0ee1b30185c9ff2aadbae8010622d80ca3ff"
+}

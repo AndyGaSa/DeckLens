@@ -1,0 +1,128 @@
+{
+  "commit": "ef17e8a2ea4a676e46f2d5932b8aea058d1ac527",
+  "manifest_sha256": "73f7fd1bd0f54edff7aea55bd32991f766d77d79ce9163cae0e94ff86f06dfda",
+  "index_lock_sha256": "311e2fab3fe9f670f8d35fde28b1203961ac92d58ee68d763615fabab6837bb5",
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "cpu_affinity": 2,
+  "peak_rss_kib": 1358408,
+  "flags": {
+    "DECKLENS_STABLE_SPAN_RETRY_V51": "1",
+    "DECKLENS_DIGITAL_QUANTITY_V7": "candidate",
+    "DECKLENS_DIGITAL_QUANTITY_V8": "shadow",
+    "DECKLENS_DIGITAL_PROMO_V8": "shadow"
+  },
+  "summary": {
+    "all": {
+      "scanned": {
+        "total": 8,
+        "exact": 5,
+        "errors": 0,
+        "missing": 1,
+        "extras": 0,
+        "wrong_qty": 4,
+        "changed": 0,
+        "worse": 0
+      },
+      "quantity_projection": {
+        "total": 8,
+        "exact": 5,
+        "errors": 0,
+        "missing": 1,
+        "extras": 0,
+        "wrong_qty": 4,
+        "changed": 0,
+        "worse": 0
+      },
+      "poster_projection": {
+        "total": 8,
+        "exact": 5,
+        "errors": 0,
+        "missing": 1,
+        "extras": 0,
+        "wrong_qty": 4,
+        "changed": 0,
+        "worse": 0
+      }
+    },
+    "new_development_photo": {
+      "scanned": {
+        "total": 4,
+        "exact": 1,
+        "errors": 0,
+        "missing": 1,
+        "extras": 0,
+        "wrong_qty": 4,
+        "changed": 0,
+        "worse": 0
+      },
+      "quantity_projection": {
+        "total": 4,
+        "exact": 1,
+        "errors": 0,
+        "missing": 1,
+        "extras": 0,
+        "wrong_qty": 4,
+        "changed": 0,
+        "worse": 0
+      },
+      "poster_projection": {
+        "total": 4,
+        "exact": 1,
+        "errors": 0,
+        "missing": 1,
+        "extras": 0,
+        "wrong_qty": 4,
+        "changed": 0,
+        "worse": 0
+      }
+    },
+    "new_development_digital": {
+      "scanned": {
+        "total": 4,
+        "exact": 4,
+        "errors": 0,
+        "missing": 0,
+        "extras": 0,
+        "wrong_qty": 0,
+        "changed": 0,
+        "worse": 0
+      },
+      "quantity_projection": {
+        "total": 4,
+        "exact": 4,
+        "errors": 0,
+        "missing": 0,
+        "extras": 0,
+        "wrong_qty": 0,
+        "changed": 0,
+        "worse": 0
+      },
+      "poster_projection": {
+        "total": 4,
+        "exact": 4,
+        "errors": 0,
+        "missing": 0,
+        "extras": 0,
+        "wrong_qty": 0,
+        "changed": 0,
+        "worse": 0
+      }
+    }
+  },
+  "labels_sha256": "cd1ed6cec5752a8f12a1e52895159ef0cb1280d9cfceca4a0ad05ab4e4e4e6ec",
+  "predictions_sha256": "1137fe68f283c9c37728bb0cf2678f24d4018b983074e70d4f7f8c7029738ce8",
+  "timing": {
+    "median_seconds": 9.919,
+    "p95_nearest_rank_seconds": 17.189,
+    "single_run_with_other_shards_running": true
+  },
+  "poster_states": {
+    "unmatched_layout": 4,
+    "projected": 4
+  },
+  "layout_states": {
+    "none": 7,
+    "black_disc": 1
+  }
+}

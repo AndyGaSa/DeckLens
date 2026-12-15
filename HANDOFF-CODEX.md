@@ -38,3 +38,22 @@ contador actual, ordinal ligero y MobileNetV3-Small con control de
 consentimiento, separación por grupos, confusión, abstención, mazos
 completos, CPU y RAM. Una prueba de exportación/paridad ONNX con
 MobileNet **sin entrenar** pasó en CPU local. No se subieron pesos.
+
+**Fase 5:** [banco, resultados y reproducibilidad](tools/recognition-v8/phase5/README.md).
+**105 mazos reales verificados**: 53 anteriores + 46 fotos con registro
+independiente + 6 gráficos digitales oficiales. **44 nuevos reservados y
+sin escanear** (42 físicos y 2 digitales). Los cinco antiguos son
+regresión únicamente y permanecieron 5/5 exactos.
+
+En los 53, salida real **39/53 (73,6 %)** idéntica a V7. La proyección V8
+de cantidades da **40/53 (75,5 %)**, sin regresiones: 25→19 cantidades
+erróneas; siguen 10 omisiones y 2 extras. **No se alcanzó el 80 %** (43/53).
+Los cuatro pósteres de Alicante ya eran exactos en base, y las tres
+variantes V4 de conteo físico no cambiaron ninguna de las 25 fotos de
+desarrollo. No promover esos experimentos.
+
+**Decisión:** entregar el release dorado para comprobación opcional
+de Muse en modo sombra, no activarlo. V8 queda en sombra/desactivado y no
+hay modelos físicos entrenados. Próximo mayor rendimiento: corrección de
+omisiones físicas y más capturas independientes de interfaces distintas.
+Sin merge, despliegue, Oracle ni APIs de pago.

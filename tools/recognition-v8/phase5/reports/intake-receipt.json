@@ -1,0 +1,35 @@
+{
+  "incumbent_cases": 53,
+  "new": 52,
+  "total": 105,
+  "new_components": 26,
+  "count_scope": "Genuine public originals plus independently verified public registrations; all QA-only, no invented renders.",
+  "source_groups": {
+    "kyoto_v7_verified": 4,
+    "japan_new_photos": 42,
+    "official_en_posters": 6
+  },
+  "rejected": {},
+  "slices": {
+    "new_development": {
+      "cases": 8,
+      "image_manifest_sha256": "73f7fd1bd0f54edff7aea55bd32991f766d77d79ce9163cae0e94ff86f06dfda",
+      "label_commitment_sha256": "cd1ed6cec5752a8f12a1e52895159ef0cb1280d9cfceca4a0ad05ab4e4e4e6ec",
+      "by_domain": {
+        "photo": 4,
+        "digital": 4
+      }
+    },
+    "new_independent_reserved": {
+      "cases": 44,
+      "image_manifest_sha256": "6dafa6a6ae6f2d8e5227f3bbba933a20218531d492bf1d7dd6c2005994695e2a",
+      "label_commitment_sha256": "58bcbd0c406ea978f23a70bb22ef7f730798d33632909bf8201f2c9c67aa2c60",
+      "by_domain": {
+        "photo": 42,
+        "digital": 2
+      }
+    }
+  },
+  "no_scans_executed": true,
+  "training_allowed": false
+}

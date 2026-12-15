@@ -1,0 +1,342 @@
+{
+  "commit": "ef17e8a2ea4a676e46f2d5932b8aea058d1ac527",
+  "index_lock_sha256": "311e2fab3fe9f670f8d35fde28b1203961ac92d58ee68d763615fabab6837bb5",
+  "flags": {
+    "DECKLENS_STABLE_SPAN_RETRY_V51": "1",
+    "DECKLENS_DIGITAL_QUANTITY_V7": "candidate",
+    "DECKLENS_DIGITAL_QUANTITY_V8": "shadow",
+    "DECKLENS_DIGITAL_PROMO_V8": "shadow"
+  },
+  "numpy": "2.2.6",
+  "opencv": "4.12.0",
+  "cpu_affinity": 2,
+  "manifest_sha256": "36b91e60319460364094e2545e3ce0e412a7b49ca19202fec5d21449d0b31961",
+  "peak_rss_kib": 2113960,
+  "shards": [
+    {
+      "image_subset_sha256": "ba845d652f730bc4b719cd708b49be2168dd12c78880903f195930ae3d57c674",
+      "prediction_sha256": "4e679123ebe35c92827b153d72b9355d182a13fbfa376ae30c71ce4035442307",
+      "cases": 17
+    },
+    {
+      "image_subset_sha256": "a7e9defaa654ade3256174f6f8a73dfcc27ce2862e3e9574c4eecac7c695c47a",
+      "prediction_sha256": "bee5750a233fd78d5747fa3dbb2f76bd82c2d8617eeee03e0a56d8ef906ee0d3",
+      "cases": 17
+    },
+    {
+      "image_subset_sha256": "0eaf75b91dfa3d1ea4cca5e962c473b673428121a555a18cffd8bc704ed07bf2",
+      "prediction_sha256": "ab3b83f460a2493443388f6e23f29b2170e7ead6509935bb838b925bd100dd05",
+      "cases": 19
+    }
+  ],
+  "summary": {
+    "all": {
+      "scanned": {
+        "total": 53,
+        "exact": 39,
+        "errors": 0,
+        "missing": 10,
+        "extras": 2,
+        "wrong_qty": 25,
+        "changed": 0,
+        "worse": 0
+      },
+      "quantity_projection": {
+        "total": 53,
+        "exact": 40,
+        "errors": 0,
+        "missing": 10,
+        "extras": 2,
+        "wrong_qty": 19,
+        "changed": 2,
+        "worse": 0
+      },
+      "poster_projection": {
+        "total": 53,
+        "exact": 39,
+        "errors": 0,
+        "missing": 10,
+        "extras": 2,
+        "wrong_qty": 25,
+        "changed": 0,
+        "worse": 0
+      },
+      "v7": {
+        "total": 53,
+        "exact": 39,
+        "errors": 0,
+        "missing": 10,
+        "extras": 2,
+        "wrong_qty": 25,
+        "changed": 0,
+        "worse": 0
+      }
+    },
+    "historical34_development": {
+      "scanned": {
+        "total": 31,
+        "exact": 22,
+        "errors": 0,
+        "missing": 3,
+        "extras": 1,
+        "wrong_qty": 14,
+        "changed": 0,
+        "worse": 0
+      },
+      "quantity_projection": {
+        "total": 31,
+        "exact": 22,
+        "errors": 0,
+        "missing": 3,
+        "extras": 1,
+        "wrong_qty": 14,
+        "changed": 0,
+        "worse": 0
+      },
+      "poster_projection": {
+        "total": 31,
+        "exact": 22,
+        "errors": 0,
+        "missing": 3,
+        "extras": 1,
+        "wrong_qty": 14,
+        "changed": 0,
+        "worse": 0
+      },
+      "v7": {
+        "total": 31,
+        "exact": 22,
+        "errors": 0,
+        "missing": 3,
+        "extras": 1,
+        "wrong_qty": 14,
+        "changed": 0,
+        "worse": 0
+      }
+    },
+    "historical34_test": {
+      "scanned": {
+        "total": 2,
+        "exact": 0,
+        "errors": 0,
+        "missing": 5,
+        "extras": 1,
+        "wrong_qty": 4,
+        "changed": 0,
+        "worse": 0
+      },
+      "quantity_projection": {
+        "total": 2,
+        "exact": 0,
+        "errors": 0,
+        "missing": 5,
+        "extras": 1,
+        "wrong_qty": 4,
+        "changed": 0,
+        "worse": 0
+      },
+      "poster_projection": {
+        "total": 2,
+        "exact": 0,
+        "errors": 0,
+        "missing": 5,
+        "extras": 1,
+        "wrong_qty": 4,
+        "changed": 0,
+        "worse": 0
+      },
+      "v7": {
+        "total": 2,
+        "exact": 0,
+        "errors": 0,
+        "missing": 5,
+        "extras": 1,
+        "wrong_qty": 4,
+        "changed": 0,
+        "worse": 0
+      }
+    },
+    "historical34_validation": {
+      "scanned": {
+        "total": 1,
+        "exact": 0,
+        "errors": 0,
+        "missing": 0,
+        "extras": 0,
+        "wrong_qty": 5,
+        "changed": 0,
+        "worse": 0
+      },
+      "quantity_projection": {
+        "total": 1,
+        "exact": 1,
+        "errors": 0,
+        "missing": 0,
+        "extras": 0,
+        "wrong_qty": 0,
+        "changed": 1,
+        "worse": 0
+      },
+      "poster_projection": {
+        "total": 1,
+        "exact": 0,
+        "errors": 0,
+        "missing": 0,
+        "extras": 0,
+        "wrong_qty": 5,
+        "changed": 0,
+        "worse": 0
+      },
+      "v7": {
+        "total": 1,
+        "exact": 0,
+        "errors": 0,
+        "missing": 0,
+        "extras": 0,
+        "wrong_qty": 5,
+        "changed": 0,
+        "worse": 0
+      }
+    },
+    "development_digital": {
+      "scanned": {
+        "total": 12,
+        "exact": 11,
+        "errors": 0,
+        "missing": 1,
+        "extras": 0,
+        "wrong_qty": 1,
+        "changed": 0,
+        "worse": 0
+      },
+      "quantity_projection": {
+        "total": 12,
+        "exact": 11,
+        "errors": 0,
+        "missing": 1,
+        "extras": 0,
+        "wrong_qty": 0,
+        "changed": 1,
+        "worse": 0
+      },
+      "poster_projection": {
+        "total": 12,
+        "exact": 11,
+        "errors": 0,
+        "missing": 1,
+        "extras": 0,
+        "wrong_qty": 1,
+        "changed": 0,
+        "worse": 0
+      },
+      "v7": {
+        "total": 12,
+        "exact": 11,
+        "errors": 0,
+        "missing": 1,
+        "extras": 0,
+        "wrong_qty": 1,
+        "changed": 0,
+        "worse": 0
+      }
+    },
+    "development_photo": {
+      "scanned": {
+        "total": 2,
+        "exact": 1,
+        "errors": 0,
+        "missing": 1,
+        "extras": 0,
+        "wrong_qty": 1,
+        "changed": 0,
+        "worse": 0
+      },
+      "quantity_projection": {
+        "total": 2,
+        "exact": 1,
+        "errors": 0,
+        "missing": 1,
+        "extras": 0,
+        "wrong_qty": 1,
+        "changed": 0,
+        "worse": 0
+      },
+      "poster_projection": {
+        "total": 2,
+        "exact": 1,
+        "errors": 0,
+        "missing": 1,
+        "extras": 0,
+        "wrong_qty": 1,
+        "changed": 0,
+        "worse": 0
+      },
+      "v7": {
+        "total": 2,
+        "exact": 1,
+        "errors": 0,
+        "missing": 1,
+        "extras": 0,
+        "wrong_qty": 1,
+        "changed": 0,
+        "worse": 0
+      }
+    },
+    "retired_blind_digital": {
+      "scanned": {
+        "total": 5,
+        "exact": 5,
+        "errors": 0,
+        "missing": 0,
+        "extras": 0,
+        "wrong_qty": 0,
+        "changed": 0,
+        "worse": 0
+      },
+      "quantity_projection": {
+        "total": 5,
+        "exact": 5,
+        "errors": 0,
+        "missing": 0,
+        "extras": 0,
+        "wrong_qty": 0,
+        "changed": 0,
+        "worse": 0
+      },
+      "poster_projection": {
+        "total": 5,
+        "exact": 5,
+        "errors": 0,
+        "missing": 0,
+        "extras": 0,
+        "wrong_qty": 0,
+        "changed": 0,
+        "worse": 0
+      },
+      "v7": {
+        "total": 5,
+        "exact": 5,
+        "errors": 0,
+        "missing": 0,
+        "extras": 0,
+        "wrong_qty": 0,
+        "changed": 0,
+        "worse": 0
+      }
+    }
+  },
+  "labels_sha256": "90f8a0e84e1e267e9edc4f0242a8fed91708b99f9b51957f4c5b73f81b132936",
+  "predictions_sha256": "ae1075b00a067fe0d5ecc19f7393cee00bcd24383f84f20735d34bf19e605f42",
+  "timing": {
+    "median_seconds": 7.341,
+    "p95_nearest_rank_seconds": 15.113,
+    "single_run_with_other_shards_running": true
+  },
+  "poster_states": {
+    "unmatched_layout": 53
+  },
+  "layout_states": {
+    "none": 49,
+    "black_disc": 4
+  }
+}
