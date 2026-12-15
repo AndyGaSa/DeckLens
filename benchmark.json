@@ -1,0 +1,112 @@
+[
+  {
+    "author": "silveroptcg",
+    "photo": 1,
+    "mode": "digital",
+    "rotation": 0,
+    "identified": 17,
+    "expected": 17,
+    "total": 51,
+    "differences": {}
+  },
+  {
+    "author": "dogxwisdom",
+    "photo": 0,
+    "mode": "digital",
+    "rotation": 0,
+    "identified": 16,
+    "expected": 16,
+    "total": 51,
+    "differences": {}
+  },
+  {
+    "author": "mint_wnw",
+    "photo": 2,
+    "mode": "photo",
+    "rotation": 1,
+    "identified": 17,
+    "expected": 17,
+    "total": 51,
+    "differences": {}
+  },
+  {
+    "author": "speedroop99",
+    "photo": 1,
+    "mode": "photo",
+    "rotation": 0,
+    "identified": 17,
+    "expected": 17,
+    "total": 51,
+    "differences": {}
+  },
+  {
+    "author": "bangla__boi",
+    "photo": 0,
+    "mode": "digital",
+    "rotation": 0,
+    "identified": 15,
+    "expected": 15,
+    "total": 51,
+    "differences": {}
+  },
+  {
+    "author": "giorgioking98",
+    "photo": 0,
+    "mode": "photo",
+    "rotation": 0,
+    "identified": 17,
+    "expected": 17,
+    "total": 51,
+    "differences": {}
+  },
+  {
+    "author": "davidmelee98",
+    "photo": 0,
+    "mode": "photo",
+    "rotation": 0,
+    "identified": 15,
+    "expected": 15,
+    "total": 51,
+    "differences": {}
+  },
+  {
+    "author": "jinbeenjoyernr1",
+    "photo": 2,
+    "mode": "photo",
+    "rotation": 0,
+    "identified": 17,
+    "expected": 17,
+    "total": 51,
+    "differences": {}
+  },
+  {
+    "author": "sstorm_tcg",
+    "photo": 0,
+    "mode": "photo",
+    "rotation": 0,
+    "identified": 15,
+    "expected": 15,
+    "total": 51,
+    "differences": {}
+  },
+  {
+    "author": "sstorm_tcg",
+    "photo": 1,
+    "mode": "photo",
+    "rotation": 0,
+    "identified": 16,
+    "expected": 16,
+    "total": 51,
+    "differences": {}
+  },
+  {
+    "author": "ittyan_onepiece",
+    "photo": 0,
+    "mode": "digital",
+    "rotation": 0,
+    "identified": 15,
+    "expected": 15,
+    "total": 51,
+    "differences": {}
+  }
+]

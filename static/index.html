@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DeckLens · One Piece TCG</title>
+    <link rel="icon" href="/static/mark.svg" />
+    <link rel="stylesheet" href="/static/app.css" />
+    <script type="module" src="/static/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="#inicio" class="brand"
+          ><img alt="" src="/static/mark.svg" />DeckLens</a
+        >
+        <div id="navlinks">
+          <a href="#inicio" data-icon="scan">Escáner</a
+          ><a href="#torneos" data-icon="cup">Torneos</a
+          ><a href="#guardados" data-icon="bookmark">Guardados</a>
+        </div>
+        <button class="subtle help" id="help" data-icon="help">
+          Cómo funciona
+        </button>
+      </nav>
+    </header>
+    <main id="root" aria-live="polite">
+      <div class="loading">Cargando catálogo…</div>
+    </main>
+    <footer>
+      <span>DeckLens · Proyecto independiente de One Piece TCG</span
+      ><button class="subtle" id="about">Datos y privacidad</button>
+    </footer>
+    <input
+      hidden
+      id="image"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+    />
+    <dialog id="dialog"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

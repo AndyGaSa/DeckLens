@@ -1,0 +1,7 @@
+cache/
+.deps/
+.venv/
+.ruff_cache/
+__pycache__/
+*.zip
+.DS_Store

@@ -1,0 +1,127 @@
+{
+  "edge": 1280,
+  "quality": 72,
+  "results": [
+    {
+      "author": "silveroptcg",
+      "photo": 1,
+      "identified": 17,
+      "expected": 17,
+      "total": 51,
+      "wrong_codes": 0,
+      "missing_codes": 0,
+      "wrong_counts": 0,
+      "differences": {}
+    },
+    {
+      "author": "dogxwisdom",
+      "photo": 0,
+      "identified": 16,
+      "expected": 16,
+      "total": 51,
+      "wrong_codes": 0,
+      "missing_codes": 0,
+      "wrong_counts": 0,
+      "differences": {}
+    },
+    {
+      "author": "mint_wnw",
+      "photo": 2,
+      "identified": 17,
+      "expected": 17,
+      "total": 51,
+      "wrong_codes": 0,
+      "missing_codes": 0,
+      "wrong_counts": 0,
+      "differences": {}
+    },
+    {
+      "author": "speedroop99",
+      "photo": 1,
+      "identified": 17,
+      "expected": 17,
+      "total": 51,
+      "wrong_codes": 0,
+      "missing_codes": 0,
+      "wrong_counts": 0,
+      "differences": {}
+    },
+    {
+      "author": "bangla__boi",
+      "photo": 0,
+      "identified": 15,
+      "expected": 15,
+      "total": 51,
+      "wrong_codes": 0,
+      "missing_codes": 0,
+      "wrong_counts": 0,
+      "differences": {}
+    },
+    {
+      "author": "giorgioking98",
+      "photo": 0,
+      "identified": 17,
+      "expected": 17,
+      "total": 51,
+      "wrong_codes": 0,
+      "missing_codes": 0,
+      "wrong_counts": 0,
+      "differences": {}
+    },
+    {
+      "author": "davidmelee98",
+      "photo": 0,
+      "identified": 15,
+      "expected": 15,
+      "total": 51,
+      "wrong_codes": 0,
+      "missing_codes": 0,
+      "wrong_counts": 0,
+      "differences": {}
+    },
+    {
+      "author": "jinbeenjoyernr1",
+      "photo": 2,
+      "identified": 17,
+      "expected": 17,
+      "total": 51,
+      "wrong_codes": 0,
+      "missing_codes": 0,
+      "wrong_counts": 0,
+      "differences": {}
+    },
+    {
+      "author": "sstorm_tcg",
+      "photo": 0,
+      "identified": 15,
+      "expected": 15,
+      "total": 51,
+      "wrong_codes": 0,
+      "missing_codes": 0,
+      "wrong_counts": 0,
+      "differences": {}
+    },
+    {
+      "author": "sstorm_tcg",
+      "photo": 1,
+      "identified": 16,
+      "expected": 16,
+      "total": 51,
+      "wrong_codes": 0,
+      "missing_codes": 0,
+      "wrong_counts": 0,
+      "differences": {}
+    },
+    {
+      "author": "ittyan_onepiece",
+      "photo": 0,
+      "identified": 15,
+      "expected": 15,
+      "total": 51,
+      "wrong_codes": 0,
+      "missing_codes": 0,
+      "wrong_counts": 0,
+      "differences": {}
+    }
+  ]
+}
