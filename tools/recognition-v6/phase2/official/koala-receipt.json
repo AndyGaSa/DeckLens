@@ -1,0 +1,39 @@
+{
+  "repo": "https://github.com/hotavocado/koala-kollect-data",
+  "pin": "619965ec198047de519dc6eb098c7a56aed9bd58",
+  "generated_at": "2026-10-22T04:46:19Z",
+  "inputs": {
+    "data/printings/en.jsonl": {
+      "sha256": "ab47616462472113113a791c92eec9800ee8727f1383e9552af706c14c14799d",
+      "rows": 4843
+    },
+    "data/printing_locators/en.jsonl": {
+      "sha256": "bfb3589b29a64dfdfed5d45aa1c3afc27051f8ab2bc79158f8b9a83f929d0fb9",
+      "rows": 4843
+    },
+    "data/printing_products/en.jsonl": {
+      "sha256": "d11c42a7aea4ec357af8f32775bc996aaecdd531d4d9b3a34c4e5a87e776f99e",
+      "rows": 5020
+    },
+    "data/products/en.jsonl": {
+      "sha256": "99c6985445dee20e0b9148b521730b7c522edcf8114a14d35f30952177d849ea",
+      "rows": 99
+    },
+    "data/printings/jp.jsonl": {
+      "sha256": "f8ae68cd9fd060f318405da48e4e23cabed904611583461ff2e59fb47766ddd0",
+      "rows": 4997
+    },
+    "data/printing_locators/jp.jsonl": {
+      "sha256": "4716b94672032314bca6b21f56bcb0522757a955a43e4c8cd79ea8612bec7068",
+      "rows": 4997
+    },
+    "data/printing_products/jp.jsonl": {
+      "sha256": "d787f4d239a60de8e7d50e7f3356483d1bacc12f7dcfef405c705e9d7cd31af5",
+      "rows": 5200
+    },
+    "data/products/jp.jsonl": {
+      "sha256": "0b4d292c0e50f722eb15b56a8855aa318ed0915ed997a438da17b3b2701ede78",
+      "rows": 92
+    }
+  }
+}

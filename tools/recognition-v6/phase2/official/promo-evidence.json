@@ -1,0 +1,74 @@
+{
+  "registry": [
+    {
+      "id": "P-138",
+      "rarity": "Promo",
+      "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/P-138.png",
+      "pack_id": "550801",
+      "language_scope": "japanese",
+      "status": "Bandai-derived registry metadata; not proof of downloaded photo",
+      "source": "https://raw.githubusercontent.com/buhbbl/punk-records/92884fbc843d63cdb8a811600c55b4e0ce524afa/japanese/data/550801.json",
+      "source_sha256": "4dcacd97af64c6a27888463fb670845709fccbad57af5757c0ec524b379456ba"
+    },
+    {
+      "id": "P-142",
+      "rarity": "Promo",
+      "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/P-142.png",
+      "pack_id": "550801",
+      "language_scope": "japanese",
+      "status": "Bandai-derived registry metadata; not proof of downloaded photo",
+      "source": "https://raw.githubusercontent.com/buhbbl/punk-records/92884fbc843d63cdb8a811600c55b4e0ce524afa/japanese/data/550801.json",
+      "source_sha256": "4dcacd97af64c6a27888463fb670845709fccbad57af5757c0ec524b379456ba"
+    },
+    {
+      "id": "P-080",
+      "rarity": "Promo",
+      "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/P-080.png",
+      "pack_id": "550901",
+      "language_scope": "japanese",
+      "status": "Bandai-derived registry metadata; not proof of downloaded photo",
+      "source": "https://raw.githubusercontent.com/buhbbl/punk-records/92884fbc843d63cdb8a811600c55b4e0ce524afa/japanese/data/550901.json",
+      "source_sha256": "92ba5d9e0b53945dae3629cc80dbf9834cee483de5a09bee3374f7f959a03335"
+    },
+    {
+      "id": "P-080_p1",
+      "rarity": "Promo",
+      "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/P-080_p1.png",
+      "pack_id": "550901",
+      "language_scope": "japanese",
+      "status": "Bandai-derived registry metadata; not proof of downloaded photo",
+      "source": "https://raw.githubusercontent.com/buhbbl/punk-records/92884fbc843d63cdb8a811600c55b4e0ce524afa/japanese/data/550901.json",
+      "source_sha256": "92ba5d9e0b53945dae3629cc80dbf9834cee483de5a09bee3374f7f959a03335"
+    },
+    {
+      "id": "P-114",
+      "rarity": "Promo",
+      "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/P-114.png",
+      "pack_id": "550901",
+      "language_scope": "japanese",
+      "status": "Bandai-derived registry metadata; not proof of downloaded photo",
+      "source": "https://raw.githubusercontent.com/buhbbl/punk-records/92884fbc843d63cdb8a811600c55b4e0ce524afa/japanese/data/550901.json",
+      "source_sha256": "92ba5d9e0b53945dae3629cc80dbf9834cee483de5a09bee3374f7f959a03335"
+    }
+  ],
+  "official_assets": [
+    {
+      "key": "P-114_v6jp",
+      "code": "P-114",
+      "url": "https://files.bandai-tcg-plus.com/card_image/OP-JA/P/P-114_sample.png",
+      "sha256": "b1cd6f3d61d67fc0323e4fa5ae9adccd3f56278ac2558fd313ee0b83efba0998",
+      "evidence": "official_exact_print",
+      "language": "ja",
+      "printed_code_verified": true,
+      "specific_release": "unknown",
+      "reference_kind": "Bandai TCG+ sample"
+    }
+  ],
+  "no_official_asset_here": [
+    "P-080",
+    "P-138",
+    "P-142",
+    "P-700"
+  ],
+  "p700_standard_legality": "unknown"
+}

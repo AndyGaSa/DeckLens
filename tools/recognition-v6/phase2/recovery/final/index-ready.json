@@ -1,0 +1,1199 @@
+[
+  {
+    "key": "EB01-003_pr4",
+    "code": "EB01-003",
+    "file": "edition/normalized/EB01-003_pr4.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/646720_200w.jpg",
+    "sha256": "3a0dc96102fbe11037aa2d3d582d8a79003f3f243a0b70d8bd99d872cc114e58",
+    "source_sha256": "052b562506718d67ac300f62390a2a40bea959c5064a5a593dbf4581a586582e",
+    "evidence": "verified_equivalent_print",
+    "product_id": 646720,
+    "product_url": "https://www.tcgplayer.com/product/646720/one-piece-card-game-one-piece-promotion-cards-kid-and-killer-offline-regional-champion-card-set-2025-vol2",
+    "frozen_print_titles": [
+      "Kid & Killer (Offline Regional Champion Card Set 2025 Vol.2)"
+    ],
+    "retrieved_edition_title": "Kid & Killer (Offline Regional Champion Card Set 2025 Vol.2)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "EB01-023_pr1",
+    "code": "EB01-023",
+    "file": "edition/normalized/EB01-023_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/648086_200w.jpg",
+    "sha256": "b4de4ed46301c87edf839ac6d32e6216c0138042a98aaedc6fde42cfe4fb6fa8",
+    "source_sha256": "adc9d94590879cc5b94d0797fcd2bdeadea2b0cb89aeff0729fde5c5a20587c3",
+    "evidence": "verified_equivalent_print",
+    "product_id": 648086,
+    "product_url": "https://www.tcgplayer.com/product/648086/one-piece-card-game-one-piece-promotion-cards-edward-weevil-seven-warlords-of-the-sea-binder-set",
+    "frozen_print_titles": [
+      "Edward Weevil (Seven Warlords of the Sea Binder Set)"
+    ],
+    "retrieved_edition_title": "Edward Weevil (Seven Warlords of the Sea Binder Set)",
+    "source_dimensions": [
+      200,
+      280
+    ]
+  },
+  {
+    "key": "EB01-043_pr4",
+    "code": "EB01-043",
+    "file": "edition/normalized/EB01-043_pr4.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/619195_200w.jpg",
+    "sha256": "521f025a81d1098ecccb5f162c7cc7a86ad36d2be402c3b7b01041825050d43a",
+    "source_sha256": "0363df1e0f11e25b917ce3fb1ed86554dc18f30f18326c5f620f4e8f55389290",
+    "evidence": "verified_equivalent_print",
+    "product_id": 619195,
+    "product_url": "https://www.tcgplayer.com/product/619195/one-piece-card-game-one-piece-promotion-cards-spandine-offline-regional-participation-pack-2025-vol1",
+    "frozen_print_titles": [
+      "Spandine (Offline Regional Participation Pack 2025 Vol.1)"
+    ],
+    "retrieved_edition_title": "Spandine (Offline Regional Participation Pack 2025 Vol.1)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "OP02-022_pr1",
+    "code": "OP02-022",
+    "file": "edition/normalized/OP02-022_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/588168_200w.jpg",
+    "sha256": "6e745e130db9d8287026e1fc66b1d15a580f7e2313a52c71ea8958b9aec7d7fd",
+    "source_sha256": "4bbbccd8a39bfca17eb037e3373feb2d722dedd0c7c9cecf231878bc6cf9ae45",
+    "evidence": "verified_equivalent_print",
+    "product_id": 588168,
+    "product_url": "https://www.tcgplayer.com/product/588168/one-piece-card-game-one-piece-promotion-cards-whitebeard-pirates-st15-st20-release-event-pack",
+    "frozen_print_titles": [
+      "Whitebeard Pirates (ST15 - ST20 Release Event Pack)"
+    ],
+    "retrieved_edition_title": "Whitebeard Pirates (ST15 - ST20 Release Event Pack)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "OP02-034_pr1",
+    "code": "OP02-034",
+    "file": "edition/normalized/OP02-034_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/588172_200w.jpg",
+    "sha256": "adcfc66747a7158510b21f7aa327c3a031990898dc790b66ce3025cfd8e54f55",
+    "source_sha256": "f0a014dc5d11a060d11fa1834a5b0aba7c681d594c43075fe04507394d87b4a7",
+    "evidence": "verified_equivalent_print",
+    "product_id": 588172,
+    "product_url": "https://www.tcgplayer.com/product/588172/one-piece-card-game-one-piece-promotion-cards-tony-tonychopper-st15-st20-release-event-pack",
+    "frozen_print_titles": [
+      "Tony Tony.Chopper (ST15 - ST20 Release Event Pack)"
+    ],
+    "retrieved_edition_title": "Tony Tony.Chopper (ST15 - ST20 Release Event Pack)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "OP03-088_pr3",
+    "code": "OP03-088",
+    "file": "follow/normalized/OP03-088_pr3.jpg",
+    "url": "https://product-images.tcgplayer.com/fit-in/400x400/537445.jpg",
+    "sha256": "596618d88d438eef7db6aaea8e53d8037ff4a0a09205cb5c0e861e2bad9a146c",
+    "source_sha256": "7058f127a990a1e8aaa5f21c4beee614b3b3e48760e685ef5011dff23f599123",
+    "evidence": "verified_equivalent_print",
+    "product_id": 537445,
+    "product_url": "https://www.tcgplayer.com/product/537445/one-piece-card-game-one-piece-promotion-cards-fukurou-winner-pack-vol-6",
+    "frozen_print_titles": [
+      "Fukurou (Winner Pack Vol. 6)"
+    ],
+    "retrieved_edition_title": "Fukurou (Winner Pack Vol. 6)",
+    "source_dimensions": [
+      286,
+      400
+    ]
+  },
+  {
+    "key": "OP03-112_pr2",
+    "code": "OP03-112",
+    "file": "edition/normalized/OP03-112_pr2.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/649634_200w.jpg",
+    "sha256": "628af092626c571e9c1d860d61f967153349400a93d31b4de256fbad9f43c8a3",
+    "source_sha256": "4dbb5f67b3d3bf82919fe5c85e48400a2ffd8c71cc0dc22aaff9676cfe311020",
+    "evidence": "verified_equivalent_print",
+    "product_id": 649634,
+    "product_url": "https://www.tcgplayer.com/product/649634/one-piece-card-game-one-piece-promotion-cards-charlotte-pudding-112-cs-25-26-celebration-pack",
+    "frozen_print_titles": [
+      "Charlotte Pudding (112) (CS 25-26 Celebration Pack)"
+    ],
+    "retrieved_edition_title": "Charlotte Pudding (112) (CS 25-26 Celebration Pack)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "OP03-112_pr3",
+    "code": "OP03-112",
+    "file": "edition/normalized/OP03-112_pr3.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/583735_200w.jpg",
+    "sha256": "bcad989349f8966b9890fd1685d9db9c7e0b988270008f4105f7f2857fefcaab",
+    "source_sha256": "a265576b24308be754213d9c1cffe9464e3f4bf724c2496a00ae18e60b399fc8",
+    "evidence": "verified_equivalent_print",
+    "product_id": 583735,
+    "product_url": "https://www.tcgplayer.com/product/583735/one-piece-card-game-one-piece-promotion-cards-charlotte-pudding-tournament-pack-2024-oct-dec",
+    "frozen_print_titles": [
+      "Charlotte Pudding (Tournament Pack 2024 Oct.-Dec.)"
+    ],
+    "retrieved_edition_title": "Charlotte Pudding (Tournament Pack 2024 Oct.-Dec.)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "OP05-036_pr1",
+    "code": "OP05-036",
+    "file": "edition/normalized/OP05-036_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/539174_200w.jpg",
+    "sha256": "5bd8d9dd75bac35be4a38914ec78e4da6d3498bf9042d7b66af5b7f21d38fa84",
+    "source_sha256": "0ef5ff16f84860234d444097bca3541067e1b7e025149ba71b52c6ec4f319f66",
+    "evidence": "verified_equivalent_print",
+    "product_id": 539174,
+    "product_url": "https://www.tcgplayer.com/product/539174/one-piece-card-game-one-piece-promotion-cards-monet-event-pack-vol-3",
+    "frozen_print_titles": [
+      "Monet (Event Pack Vol. 3)"
+    ],
+    "retrieved_edition_title": "Monet (Event Pack Vol. 3)",
+    "source_dimensions": [
+      200,
+      280
+    ]
+  },
+  {
+    "key": "OP05-037_pr1",
+    "code": "OP05-037",
+    "file": "edition/normalized/OP05-037_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/655965_200w.jpg",
+    "sha256": "a306eb2301982f928b15aaa1fba2de781954d2c7fde5bdcbf2e294f02f5afe4f",
+    "source_sha256": "fb4a853435658cd59d0de448c9a7d62795be09d623da17fbecf2b926e0fa3622",
+    "evidence": "verified_equivalent_print",
+    "product_id": 655965,
+    "product_url": "https://www.tcgplayer.com/product/655965/one-piece-card-game-one-piece-promotion-cards-because-the-side-of-justice-will-be-whichever-side-wins-tournament-pack-2025-vol-4",
+    "frozen_print_titles": [
+      "Because the Side of Justice Will Be Whichever Side Wins!! (Tournament Pack 2025 Vol. 4)"
+    ],
+    "retrieved_edition_title": "Because the Side of Justice Will Be Whichever Side Wins!! (Tournament Pack 2025 Vol. 4)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "OP05-106_pr2",
+    "code": "OP05-106",
+    "file": "follow/normalized/OP05-106_pr2.jpg",
+    "url": "https://product-images.tcgplayer.com/fit-in/400x400/548434.jpg",
+    "sha256": "698e5f3ffb5024da518a288d2b735bb2e0d06c1c118d6484145e223b159ef9a1",
+    "source_sha256": "32f754d19809c9b8a386c1be14884dc79131a8b771be162849fa89bf655c8523",
+    "evidence": "verified_equivalent_print",
+    "product_id": 548434,
+    "product_url": "https://www.tcgplayer.com/product/548434/one-piece-card-game-one-piece-promotion-cards-shura-tournament-pack-vol-7",
+    "frozen_print_titles": [
+      "Shura (Tournament Pack Vol. 7)"
+    ],
+    "retrieved_edition_title": "Shura (Tournament Pack Vol. 7)",
+    "source_dimensions": [
+      286,
+      400
+    ]
+  },
+  {
+    "key": "OP06-076_pr1",
+    "code": "OP06-076",
+    "file": "follow/normalized/OP06-076_pr1.jpg",
+    "url": "https://product-images.tcgplayer.com/fit-in/400x400/607978.jpg",
+    "sha256": "62a0a437ad91f91bbdcf73d71bb29b0f782d7a000d89b2f50035b96d59e80fc7",
+    "source_sha256": "bf714092c7a6debd3416c1ed04f6ce05277cf897ad5cbf296ad42418553e310c",
+    "evidence": "verified_equivalent_print",
+    "product_id": 607978,
+    "product_url": "https://www.tcgplayer.com/product/607978/one-piece-card-game-one-piece-promotion-cards-hitokiri-kamazo-tournament-pack-2025-vol-1",
+    "frozen_print_titles": [
+      "Hitokiri Kamazo (Tournament Pack 2025 Vol. 1)"
+    ],
+    "retrieved_edition_title": "Hitokiri Kamazo (Tournament Pack 2025 Vol. 1)",
+    "source_dimensions": [
+      286,
+      400
+    ]
+  },
+  {
+    "key": "OP06-093_pr1",
+    "code": "OP06-093",
+    "file": "follow/normalized/OP06-093_pr1.jpg",
+    "url": "https://product-images.tcgplayer.com/fit-in/400x400/565271.jpg",
+    "sha256": "596162c2fed9e1e592736baca35680caea25717001b98d522856e970a4781202",
+    "source_sha256": "21b67121582de631b791d74b27af7312c3dbb64fc260dbde6231c1d32ba5ddc7",
+    "evidence": "verified_equivalent_print",
+    "product_id": 565271,
+    "product_url": "https://www.tcgplayer.com/product/565271/one-piece-card-game-one-piece-promotion-cards-perona-store-treasure-cup-2024",
+    "frozen_print_titles": [
+      "Perona (Store Treasure Cup 2024)"
+    ],
+    "retrieved_edition_title": "Perona (Store Treasure Cup 2024)",
+    "source_dimensions": [
+      287,
+      400
+    ]
+  },
+  {
+    "key": "OP07-040_pr3",
+    "code": "OP07-040",
+    "file": "follow/normalized/OP07-040_pr3.jpg",
+    "url": "https://product-images.tcgplayer.com/fit-in/400x400/648089.jpg",
+    "sha256": "8236697f25b9ed6de6bdef94aff20c09d3b50076ed4bab94a2439f6823f04742",
+    "source_sha256": "7882b34a1bb9f51a80f656c80e4936837d10cd9acc075fa45226611ee99ef839",
+    "evidence": "verified_equivalent_print",
+    "product_id": 648089,
+    "product_url": "https://www.tcgplayer.com/product/648089/one-piece-card-game-one-piece-promotion-cards-crocodile-seven-warlords-of-the-sea-binder-set",
+    "frozen_print_titles": [
+      "Crocodile (Seven Warlords of the Sea Binder Set)"
+    ],
+    "retrieved_edition_title": "Crocodile (Seven Warlords of the Sea Binder Set)",
+    "source_dimensions": [
+      286,
+      400
+    ]
+  },
+  {
+    "key": "OP07-047_pr7",
+    "code": "OP07-047",
+    "file": "edition/normalized/OP07-047_pr7.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/646725_200w.jpg",
+    "sha256": "890faa2322162818580ddd2f7c8fcf158e72e4853a313b9fb208d3df55d4c87b",
+    "source_sha256": "2c3d5d74b7ecbc589911a5c0ada5fbfe2c89fed09663f4b72803a22a01cb2f8e",
+    "evidence": "verified_equivalent_print",
+    "product_id": 646725,
+    "product_url": "https://www.tcgplayer.com/product/646725/one-piece-card-game-one-piece-promotion-cards-trafalgar-law-offline-regional-participation-pack-2025-vol2",
+    "frozen_print_titles": [
+      "Trafalgar Law (Offline Regional Participation Pack 2025 Vol.2)"
+    ],
+    "retrieved_edition_title": "Trafalgar Law (Offline Regional Participation Pack 2025 Vol.2)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "OP07-080_pr1",
+    "code": "OP07-080",
+    "file": "edition/normalized/OP07-080_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/607979_200w.jpg",
+    "sha256": "4c26f89e2612c3c2720b080d6b820ee14a61f2db7ba7a2181db37fc93701ad65",
+    "source_sha256": "b12b53951a18cb37498ba454442ec627df3bc95200f971235b7d3dd91715a639",
+    "evidence": "verified_equivalent_print",
+    "product_id": 607979,
+    "product_url": "https://www.tcgplayer.com/product/607979/one-piece-card-game-one-piece-promotion-cards-kaku-tournament-pack-2025-vol-1",
+    "frozen_print_titles": [
+      "Kaku (Tournament Pack 2025 Vol. 1)"
+    ],
+    "retrieved_edition_title": "Kaku (Tournament Pack 2025 Vol. 1)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "OP07-080_pr2",
+    "code": "OP07-080",
+    "file": "edition/normalized/OP07-080_pr2.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/607975_200w.jpg",
+    "sha256": "12e818b126aa4d9b7f0a9898e33e522603ab422c1d099b8faaac5f56475da469",
+    "source_sha256": "4723c6b8da2d212607b0f1d05aa3d51f3ad6102990a0179c6e4c459692c0b62b",
+    "evidence": "verified_equivalent_print",
+    "product_id": 607975,
+    "product_url": "https://www.tcgplayer.com/product/607975/one-piece-card-game-one-piece-promotion-cards-kaku-winner-pack-2025-vol-1",
+    "frozen_print_titles": [
+      "Kaku (Winner Pack 2025 Vol. 1)"
+    ],
+    "retrieved_edition_title": "Kaku (Winner Pack 2025 Vol. 1)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "OP07-109_pr4",
+    "code": "OP07-109",
+    "file": "edition/normalized/OP07-109_pr4.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/619591_200w.jpg",
+    "sha256": "56d694dba0b67156c6eb12cdd5a9491e190f2e1db694504bd8375153e772fc0b",
+    "source_sha256": "7eff170e7a3940f9bb3d2536d9c14319e24b6e67169eb47798f7c9901c36144a",
+    "evidence": "verified_equivalent_print",
+    "product_id": 619591,
+    "product_url": "https://www.tcgplayer.com/product/619591/one-piece-card-game-one-piece-promotion-cards-monkeydluffy-championship-2024-world-final-2nd-place",
+    "frozen_print_titles": [
+      "Monkey.D.Luffy (Championship 2024 World Final 2nd Place)"
+    ],
+    "retrieved_edition_title": "Monkey.D.Luffy (Championship 2024 World Final 2nd Place)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "OP09-002_pr2",
+    "code": "OP09-002",
+    "file": "edition/normalized/OP09-002_pr2.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/636543_200w.jpg",
+    "sha256": "60ce1f9d43b5e72b3d67944272b45a908318305e81c5f790a1b363933a05dff7",
+    "source_sha256": "76ce38da0e6a9d371ce498a50859c7f4ea2e784a5aa1740844bfe52bfc8553d1",
+    "evidence": "verified_equivalent_print",
+    "product_id": 636543,
+    "product_url": "https://www.tcgplayer.com/product/636543/one-piece-card-game-one-piece-promotion-cards-uta-beginners-deck-party-st-23-st-28-winner-pack",
+    "frozen_print_titles": [
+      "Uta (Beginners Deck Party [ST-23] - [ST-28] Winner Pack)"
+    ],
+    "retrieved_edition_title": "Uta (Beginners Deck Party [ST-23] - [ST-28] Winner Pack)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "OP09-011_pr2",
+    "code": "OP09-011",
+    "file": "edition/normalized/OP09-011_pr2.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/622594_200w.jpg",
+    "sha256": "39fef15e9463b917bf9e3223a179fc368aaffeedb8bb7134577f92c8b38f11e5",
+    "source_sha256": "214472dc1b0fa8adf957c3b958f8848cdc41899996f08f92c8ca734e698317c6",
+    "evidence": "verified_equivalent_print",
+    "product_id": 622594,
+    "product_url": "https://www.tcgplayer.com/product/622594/one-piece-card-game-one-piece-promotion-cards-hongo-tournament-pack-2025-vol-2",
+    "frozen_print_titles": [
+      "Hongo (Tournament Pack 2025 Vol. 2)"
+    ],
+    "retrieved_edition_title": "Hongo (Tournament Pack 2025 Vol. 2)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "OP12-028_pr1",
+    "code": "OP12-028",
+    "file": "edition/normalized/OP12-028_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/668186_200w.jpg",
+    "sha256": "d1644d4596695d794a39b0d90ac8e0fdbff94e04b8042e1db29cf9dfae43600c",
+    "source_sha256": "b5ab1ef83e372e4457dd1fed6a4e25b142467f9af254c8717b7026daab18635b",
+    "evidence": "verified_equivalent_print",
+    "product_id": 668186,
+    "product_url": "https://www.tcgplayer.com/product/668186/one-piece-card-game-one-piece-promotion-cards-kouzuki-hiyori-winner-pack-2026-vol-1",
+    "frozen_print_titles": [
+      "Kouzuki Hiyori (Winner Pack 2026 Vol. 1)"
+    ],
+    "retrieved_edition_title": "Kouzuki Hiyori (Winner Pack 2026 Vol. 1)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "OP12-093_pr1",
+    "code": "OP12-093",
+    "file": "edition/normalized/OP12-093_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/668188_200w.jpg",
+    "sha256": "280ec9ff26cd4079eeb37d4b290a365aaf9d8a5afca524567b366111cb66df3a",
+    "source_sha256": "fce16c54f5d160928bf3ce0e8bf85d9b48fb267bd64fddb81ffa47488f03b12e",
+    "evidence": "verified_equivalent_print",
+    "product_id": 668188,
+    "product_url": "https://www.tcgplayer.com/product/668188/one-piece-card-game-one-piece-promotion-cards-morley-winner-pack-2026-vol-1",
+    "frozen_print_titles": [
+      "Morley (Winner Pack 2026 Vol. 1)"
+    ],
+    "retrieved_edition_title": "Morley (Winner Pack 2026 Vol. 1)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "OP12-112_pr1",
+    "code": "OP12-112",
+    "file": "edition/normalized/OP12-112_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/668189_200w.jpg",
+    "sha256": "4c010114373b89389f0d99fcd7fdc1fb160f4b5ea41100c3f38808c648bb3d6a",
+    "source_sha256": "4186131af2cbb80f6f75c328bf0da5f9d0923581d947bca42989e3c8fa6214f2",
+    "evidence": "verified_equivalent_print",
+    "product_id": 668189,
+    "product_url": "https://www.tcgplayer.com/product/668189/one-piece-card-game-one-piece-promotion-cards-baby-5-winner-pack-2026-vol-1",
+    "frozen_print_titles": [
+      "Baby 5 (Winner Pack 2026 Vol. 1)"
+    ],
+    "retrieved_edition_title": "Baby 5 (Winner Pack 2026 Vol. 1)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "OP12-112_pr2",
+    "code": "OP12-112",
+    "file": "edition/normalized/OP12-112_pr2.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/668168_200w.jpg",
+    "sha256": "a6249535277047ffeeec3bab88206a069dea21c11f9697de9b0c2df47f18ad38",
+    "source_sha256": "4dc48a1ba605fa3e1f39374ce0e3f20afd172b91fda8262231d8a07852f8e825",
+    "evidence": "verified_equivalent_print",
+    "product_id": 668168,
+    "product_url": "https://www.tcgplayer.com/product/668168/one-piece-card-game-one-piece-promotion-cards-baby-5-tournament-pack-2026-vol-1",
+    "frozen_print_titles": [
+      "Baby 5 (Tournament Pack 2026 Vol. 1)"
+    ],
+    "retrieved_edition_title": "Baby 5 (Tournament Pack 2026 Vol. 1)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "P-003_pr2",
+    "code": "P-003",
+    "file": "follow/normalized/P-003_pr2.jpg",
+    "url": "https://product-images.tcgplayer.com/fit-in/400x400/544778.jpg",
+    "sha256": "3d1c6c33ce805bf55319e925b644a3da91279c0a2ceb8cdb14dabb97255c6c4a",
+    "source_sha256": "ab17fa830e441048560933f59120d711f0ee7c3d6346a01f344faaf98bd4dee6",
+    "evidence": "verified_equivalent_print",
+    "product_id": 544778,
+    "product_url": "https://www.tcgplayer.com/product/544778/one-piece-card-game-one-piece-promotion-cards-eustasscaptainkid-offline-regional-2024-vol-2-finalist",
+    "frozen_print_titles": [
+      "Eustass\"Captain\"Kid (Offline Regional 2024 Vol. 2) [Finalist]"
+    ],
+    "retrieved_edition_title": "Eustass\"Captain\"Kid (Offline Regional 2024 Vol. 2) [Finalist]",
+    "source_dimensions": [
+      286,
+      400
+    ]
+  },
+  {
+    "key": "P-011_pr1",
+    "code": "P-011",
+    "file": "follow/normalized/P-011_pr1.jpg",
+    "url": "https://product-images.tcgplayer.com/fit-in/400x400/457025.jpg",
+    "sha256": "f77c7d2fea27d8e5b9f993863e47a4e1e4f9d0e25c2aa93f42dbc3b6e5e5fee6",
+    "source_sha256": "638e34172b9fa9e1891b8060f1aac646a4fd06fe9a993b3df6ec31572f8834fc",
+    "evidence": "verified_equivalent_print",
+    "product_id": 457025,
+    "product_url": "https://www.tcgplayer.com/product/457025/one-piece-card-game-one-piece-promotion-cards-uta-one-piece-film-red",
+    "frozen_print_titles": [
+      "Uta (One Piece Film Red)"
+    ],
+    "retrieved_edition_title": "Uta (One Piece Film Red)",
+    "source_dimensions": [
+      286,
+      400
+    ]
+  },
+  {
+    "key": "P-027_pr2",
+    "code": "P-027",
+    "file": "edition/normalized/P-027_pr2.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/509462_200w.jpg",
+    "sha256": "e261118bc3a3dec6450e7c715c36ad71cebdc5651af48e24bc024daf086c3f2d",
+    "source_sha256": "b6f6af533b5c4000c957c6eac9dc01a8c79299372a3c35c1930700441482aef4",
+    "evidence": "verified_equivalent_print",
+    "product_id": 509462,
+    "product_url": "https://www.tcgplayer.com/product/509462/one-piece-card-game-one-piece-promotion-cards-general-franky-event-pack-vol-2",
+    "frozen_print_titles": [
+      "General Franky (Event Pack Vol. 2)"
+    ],
+    "retrieved_edition_title": "General Franky (Event Pack Vol. 2)",
+    "source_dimensions": [
+      200,
+      280
+    ]
+  },
+  {
+    "key": "P-029_pr2",
+    "code": "P-029",
+    "file": "edition/normalized/P-029_pr2.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/455820_200w.jpg",
+    "sha256": "2d26ca4b0f3553972bedec51a8336539e487ff4c01d1ad2dfa88a2f342edcf94",
+    "source_sha256": "5a3c83ef4ae559f841b141f3939fc4c878f049eaa18a19a39e7e6bcb6e410cf9",
+    "evidence": "verified_equivalent_print",
+    "product_id": 455820,
+    "product_url": "https://www.tcgplayer.com/product/455820/one-piece-card-game-one-piece-promotion-cards-bartolomeo-event-pack-vol-1",
+    "frozen_print_titles": [
+      "Bartolomeo (Event Pack Vol. 1)"
+    ],
+    "retrieved_edition_title": "Bartolomeo (Event Pack Vol. 1)",
+    "source_dimensions": [
+      200,
+      280
+    ]
+  },
+  {
+    "key": "P-030_pr1",
+    "code": "P-030",
+    "file": "edition/normalized/P-030_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/648103_200w.jpg",
+    "sha256": "0c3711f4f8d94a2c8aeb560a590f2057b26a5a71badc3f738d0df3dacaf742c4",
+    "source_sha256": "f233af4661ccbe0b49c8810419b747fa4eea887b16ee4c47c7cf26f55cdd41b4",
+    "evidence": "verified_equivalent_print",
+    "product_id": 648103,
+    "product_url": "https://www.tcgplayer.com/product/648103/one-piece-card-game-one-piece-promotion-cards-jinbe-seven-warlords-of-the-sea-binder-set",
+    "frozen_print_titles": [
+      "Jinbe (Seven Warlords of the Sea Binder Set)"
+    ],
+    "retrieved_edition_title": "Jinbe (Seven Warlords of the Sea Binder Set)",
+    "source_dimensions": [
+      200,
+      280
+    ]
+  },
+  {
+    "key": "P-030_pr2",
+    "code": "P-030",
+    "file": "edition/normalized/P-030_pr2.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/455823_200w.jpg",
+    "sha256": "09beb4f781961f8247b336356fe738e3684b1b52b788435937889e144b922ce2",
+    "source_sha256": "a53c50321d000062a898e13de520a76103fc3192b2fb6563e09e954e5916fec6",
+    "evidence": "verified_equivalent_print",
+    "product_id": 455823,
+    "product_url": "https://www.tcgplayer.com/product/455823/one-piece-card-game-one-piece-promotion-cards-jinbe-event-pack-vol-1",
+    "frozen_print_titles": [
+      "Jinbe (Event Pack Vol. 1)"
+    ],
+    "retrieved_edition_title": "Jinbe (Event Pack Vol. 1)",
+    "source_dimensions": [
+      200,
+      280
+    ]
+  },
+  {
+    "key": "P-031_pr1",
+    "code": "P-031",
+    "file": "edition/normalized/P-031_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/455824_200w.jpg",
+    "sha256": "7f8e21f28671a95358ce0cff2927c8ce9b4d722bd560d047a63bf4b4adc06493",
+    "source_sha256": "bd35bfb7e80435ff67934f42d17e2e4f9caa2054455aaea7de92cc61d1940d4e",
+    "evidence": "verified_equivalent_print",
+    "product_id": 455824,
+    "product_url": "https://www.tcgplayer.com/product/455824/one-piece-card-game-one-piece-promotion-cards-uta-event-pack-vol-1",
+    "frozen_print_titles": [
+      "Uta (Event Pack Vol. 1)"
+    ],
+    "retrieved_edition_title": "Uta (Event Pack Vol. 1)",
+    "source_dimensions": [
+      200,
+      280
+    ]
+  },
+  {
+    "key": "P-033_pr2",
+    "code": "P-033",
+    "file": "edition/normalized/P-033_pr2.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/509463_200w.jpg",
+    "sha256": "bc64344e322191b391efaf0096cafb8bde1c8f6230e1b1d8a1e429eb32dfe1aa",
+    "source_sha256": "89f7c9ac12903ea133a895767466aaa69dff2be4fd59f8b71b173a9ae4343f8c",
+    "evidence": "verified_equivalent_print",
+    "product_id": 509463,
+    "product_url": "https://www.tcgplayer.com/product/509463/one-piece-card-game-one-piece-promotion-cards-monkeydluffy-event-pack-vol-2",
+    "frozen_print_titles": [
+      "Monkey.D.Luffy (Event Pack Vol. 2)"
+    ],
+    "retrieved_edition_title": "Monkey.D.Luffy (Event Pack Vol. 2)",
+    "source_dimensions": [
+      200,
+      280
+    ]
+  },
+  {
+    "key": "P-036_pr1",
+    "code": "P-036",
+    "file": "edition/normalized/P-036_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/515361_200w.jpg",
+    "sha256": "817589c3043fe1570a20929543a1875b7a25dac6cc34d57af0f6cb95f55c21d0",
+    "source_sha256": "109f437efaf730ff48af11e57fa7bad6389e667296961872fdce7e581c74d92d",
+    "evidence": "verified_equivalent_print",
+    "product_id": 515361,
+    "product_url": "https://www.tcgplayer.com/product/515361/one-piece-card-game-one-piece-promotion-cards-monkeydluffy-pre-release-tournament",
+    "frozen_print_titles": [
+      "Monkey.D.Luffy (Pre-Release Tournament)"
+    ],
+    "retrieved_edition_title": "Monkey.D.Luffy (Pre-Release Tournament)",
+    "source_dimensions": [
+      200,
+      280
+    ]
+  },
+  {
+    "key": "P-038_pr2",
+    "code": "P-038",
+    "file": "edition/normalized/P-038_pr2.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/579984_200w.jpg",
+    "sha256": "3f4ef527a5729f785cf74e10b9e1a04adc336cb42e622d05cd33b4f4dbcd59fc",
+    "source_sha256": "59da7c316dc7678c45099719167b7330f4c33929176bef2607f0911bb6509ffe",
+    "evidence": "verified_equivalent_print",
+    "product_id": 579984,
+    "product_url": "https://www.tcgplayer.com/product/579984/one-piece-card-game-one-piece-promotion-cards-trafalgar-law-p-038-cs-2024-event-pack",
+    "frozen_print_titles": [
+      "Trafalgar Law - P-038 (CS 2024 Event Pack)"
+    ],
+    "retrieved_edition_title": "Trafalgar Law - P-038 (CS 2024 Event Pack)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "P-041_pr8",
+    "code": "P-041",
+    "file": "edition/normalized/P-041_pr8.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/520773_200w.jpg",
+    "sha256": "4b7249b8429614008deefa2ce2cd2330cd42513fde8c6ee8762242d67a47e5ca",
+    "source_sha256": "824b5baadf13adcab32464f337c43ead4f4e956cbc8fdfbfff0b59864a5a5aa8",
+    "evidence": "verified_equivalent_print",
+    "product_id": 520773,
+    "product_url": "https://www.tcgplayer.com/product/520773/one-piece-card-game-one-piece-promotion-cards-monkeydluffy-041-1st-anniversary-tournament",
+    "frozen_print_titles": [
+      "Monkey.D.Luffy (041) (1st Anniversary Tournament)"
+    ],
+    "retrieved_edition_title": "Monkey.D.Luffy (041) (1st Anniversary Tournament)",
+    "source_dimensions": [
+      200,
+      280
+    ]
+  },
+  {
+    "key": "P-042_pr1",
+    "code": "P-042",
+    "file": "edition/normalized/P-042_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/579985_200w.jpg",
+    "sha256": "7ebb7b4558ae70d8818bb727bf2be930c2de184f06f5a5e4f0d029c5e2d878af",
+    "source_sha256": "90ade13d0d74d6947b2017f01585bb1c792ab70509c52db97147178d12f3b350",
+    "evidence": "verified_equivalent_print",
+    "product_id": 579985,
+    "product_url": "https://www.tcgplayer.com/product/579985/one-piece-card-game-one-piece-promotion-cards-roronoa-zoro-cs-2024-event-pack",
+    "frozen_print_titles": [
+      "Roronoa Zoro (CS 2024 Event Pack)"
+    ],
+    "retrieved_edition_title": "Roronoa Zoro (CS 2024 Event Pack)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "P-046_pr2",
+    "code": "P-046",
+    "file": "follow/normalized/P-046_pr2.jpg",
+    "url": "https://product-images.tcgplayer.com/fit-in/400x400/579987.jpg",
+    "sha256": "403496f09432bfaec54ebee384c73adf08f5e05704416583244b0014db2d3f04",
+    "source_sha256": "e58a42ec8ea67423092323a853deba35f22a4331f40a4515f1d7778571f7a807",
+    "evidence": "verified_equivalent_print",
+    "product_id": 579987,
+    "product_url": "https://www.tcgplayer.com/product/579987/one-piece-card-game-one-piece-promotion-cards-yamato-cs-2024-event-pack",
+    "frozen_print_titles": [
+      "Yamato (CS 2024 Event Pack)"
+    ],
+    "retrieved_edition_title": "Yamato (CS 2024 Event Pack)",
+    "source_dimensions": [
+      286,
+      400
+    ]
+  },
+  {
+    "key": "P-052_pr1",
+    "code": "P-052",
+    "file": "follow/normalized/P-052_pr1.jpg",
+    "url": "https://product-images.tcgplayer.com/fit-in/400x400/546713.jpg",
+    "sha256": "c97dc19c6c3fe006be084983f7ebc5b55c44c06fbf0d2e2ed8ccae323472a8db",
+    "source_sha256": "d7d355aadc6f294a0408af20ac3fa275af918f8e448455edf8d2936fff9cb188",
+    "evidence": "verified_equivalent_print",
+    "product_id": 546713,
+    "product_url": "https://www.tcgplayer.com/product/546713/one-piece-card-game-one-piece-promotion-cards-dracule-mihawk-premium-card-collection-live-action-edition",
+    "frozen_print_titles": [
+      "Dracule Mihawk (Premium Card Collection -Live Action Edition-)"
+    ],
+    "retrieved_edition_title": "Dracule Mihawk (Premium Card Collection -Live Action Edition-)",
+    "source_dimensions": [
+      286,
+      400
+    ]
+  },
+  {
+    "key": "P-065_pr1",
+    "code": "P-065",
+    "file": "follow/normalized/P-065_pr1.jpg",
+    "url": "https://product-images.tcgplayer.com/fit-in/400x400/583766.jpg",
+    "sha256": "e797f2ab46117d5b98b4ec0be5ef6ef768905adfe5f6c017dbbcfa4e1b11f998",
+    "source_sha256": "eefa0df7482c0603cd54e260596bb3869726c5e4219979d3ca6da6b5221e8683",
+    "evidence": "verified_equivalent_print",
+    "product_id": 583766,
+    "product_url": "https://www.tcgplayer.com/product/583766/one-piece-card-game-one-piece-promotion-cards-tony-tonychopper-event-pack-vol-5",
+    "frozen_print_titles": [
+      "Tony Tony.Chopper (Event Pack Vol. 5)"
+    ],
+    "retrieved_edition_title": "Tony Tony.Chopper (Event Pack Vol. 5)",
+    "source_dimensions": [
+      286,
+      400
+    ]
+  },
+  {
+    "key": "P-067",
+    "code": "P-067",
+    "file": "edition/normalized/P-067.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/552051_200w.jpg",
+    "sha256": "5ef23b783addb487169f51c7a06f2a86ae03e20ff45ca8330891f824db1833c5",
+    "source_sha256": "f6e6132e8a4bc892311e59f4932784812122c74d73f44581f034d783bd2574d7",
+    "evidence": "verified_equivalent_print",
+    "product_id": 552051,
+    "product_url": "https://www.tcgplayer.com/product/552051/one-piece-card-game-one-piece-promotion-cards-eustasscaptainkid-op-07-pre-release-tournament-winner",
+    "frozen_print_titles": [
+      "Eustass\"Captain\"Kid (OP-07 Pre-Release Tournament) [Winner]"
+    ],
+    "retrieved_edition_title": "Eustass\"Captain\"Kid (OP-07 Pre-Release Tournament) [Winner]",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "P-069_pr3",
+    "code": "P-069",
+    "file": "edition/normalized/P-069_pr3.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/583768_200w.jpg",
+    "sha256": "e7c9a0b27aaeab3e3a353dcb9a8332ab2b96a6893d79ad91fa7c312dd19726c0",
+    "source_sha256": "19a5df1074a4033a7b57be44a8089094ec82e0fc4cf654220daf6cbf3ddaec19",
+    "evidence": "verified_equivalent_print",
+    "product_id": 583768,
+    "product_url": "https://www.tcgplayer.com/product/583768/one-piece-card-game-one-piece-promotion-cards-koala-event-pack-vol-5",
+    "frozen_print_titles": [
+      "Koala (Event Pack Vol. 5)"
+    ],
+    "retrieved_edition_title": "Koala (Event Pack Vol. 5)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "P-071_pr1",
+    "code": "P-071",
+    "file": "edition/normalized/P-071_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/577143_200w.jpg",
+    "sha256": "d888a9bbfb79d4f7a36cb22e69d599113abc9e01043bcbeb19840beec49e6faa",
+    "source_sha256": "dfe6b9871f7080eaff039cbc5f9858263f3da0c679aec75720acd18e4b89174a",
+    "evidence": "verified_equivalent_print",
+    "product_id": 577143,
+    "product_url": "https://www.tcgplayer.com/product/577143/one-piece-card-game-one-piece-promotion-cards-marco-two-legends-pre-release-winner",
+    "frozen_print_titles": [
+      "Marco (Two Legends Pre-Release Winner)"
+    ],
+    "retrieved_edition_title": "Marco (Two Legends Pre-Release Winner)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "P-080",
+    "code": "P-080",
+    "file": "edition/normalized/P-080.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/580056_200w.jpg",
+    "sha256": "65f0aea4ccf9d762c91aad8e1f1e1547c56c46a0fe35ae07165d7518277f22e9",
+    "source_sha256": "199a81eb09da8da91b2b475aabbea28285c4eaedb3ff642dbc81d458869603c3",
+    "evidence": "verified_equivalent_print",
+    "product_id": 580056,
+    "product_url": "https://www.tcgplayer.com/product/580056/one-piece-card-game-one-piece-promotion-cards-monkeydluffy-bandai-card-games-fest-24-25",
+    "frozen_print_titles": [
+      "Monkey.D.Luffy (Bandai Card Games Fest 24-25)"
+    ],
+    "retrieved_edition_title": "Monkey.D.Luffy (Bandai Card Games Fest 24-25)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "P-082_pr1",
+    "code": "P-082",
+    "file": "edition/normalized/P-082_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/630420_200w.jpg",
+    "sha256": "ed8a3966e71f3c201db7e8342e7e8128063b57083db34d2a5842ddbc9cdef929",
+    "source_sha256": "de74aefeee303180d61c76694f49341f35047e41132528034eeb1f72b83a38bb",
+    "evidence": "verified_equivalent_print",
+    "product_id": 630420,
+    "product_url": "https://www.tcgplayer.com/product/630420/one-piece-card-game-one-piece-promotion-cards-crocodile-store-2-on-2-battle-2025",
+    "frozen_print_titles": [
+      "Crocodile (Store 2-on-2 Battle 2025)"
+    ],
+    "retrieved_edition_title": "Crocodile (Store 2-on-2 Battle 2025)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "P-083_pr1",
+    "code": "P-083",
+    "file": "edition/normalized/P-083_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/649625_200w.jpg",
+    "sha256": "185ab89c22f6f2b84e11da06539b34228e2b0a5804c80a5b1865f8915098c48c",
+    "source_sha256": "0bbbb8b6e2c99a666b716e93fa52c81fbaa9028a842b442a6cda7d1130a353c9",
+    "evidence": "verified_equivalent_print",
+    "product_id": 649625,
+    "product_url": "https://www.tcgplayer.com/product/649625/one-piece-card-game-one-piece-promotion-cards-shanks-cs-25-26-event-pack",
+    "frozen_print_titles": [
+      "Shanks (CS 25-26 Event Pack)"
+    ],
+    "retrieved_edition_title": "Shanks (CS 25-26 Event Pack)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "P-083_pr2",
+    "code": "P-083",
+    "file": "edition/normalized/P-083_pr2.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/619202_200w.jpg",
+    "sha256": "ab7b89eb20c2929ed13c9e60864caa5cce67bad6dd235caf042740673472e710",
+    "source_sha256": "a03da5339091a465a2b57fe2b6e8adaa54e4072960a96f5170772c039e0a46e5",
+    "evidence": "verified_equivalent_print",
+    "product_id": 619202,
+    "product_url": "https://www.tcgplayer.com/product/619202/one-piece-card-game-one-piece-promotion-cards-shanks-event-pack-vol-6",
+    "frozen_print_titles": [
+      "Shanks (Event Pack Vol. 6)"
+    ],
+    "retrieved_edition_title": "Shanks (Event Pack Vol. 6)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "P-085_pr5",
+    "code": "P-085",
+    "file": "edition/normalized/P-085_pr5.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/646729_200w.jpg",
+    "sha256": "a7256c8ef46c719740b7fb1823699b8d02ca1f902c65341f15fe6906606ccd8e",
+    "source_sha256": "ab53974ca18e9239f59ec56fd2b0b0291288a0fb48faa602b732389022a13c86",
+    "evidence": "verified_equivalent_print",
+    "product_id": 646729,
+    "product_url": "https://www.tcgplayer.com/product/646729/one-piece-card-game-one-piece-promotion-cards-jewelry-bonney-offline-regional-finalist-card-set-2025-vol2",
+    "frozen_print_titles": [
+      "Jewelry Bonney (Offline Regional Finalist Card Set 2025 Vol.2)"
+    ],
+    "retrieved_edition_title": "Jewelry Bonney (Offline Regional Finalist Card Set 2025 Vol.2)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "P-092_pr1",
+    "code": "P-092",
+    "file": "edition/normalized/P-092_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/649246_200w.jpg",
+    "sha256": "273954d147fbce92149609580f2b91a13b2d8e7dd1e12e9c54cc88c1cc1f3cdf",
+    "source_sha256": "f897bbdf65e3ca09c63c6a6fa3753bb145f64feca6f3f896cb5b4809a895034a",
+    "evidence": "verified_equivalent_print",
+    "product_id": 649246,
+    "product_url": "https://www.tcgplayer.com/product/649246/one-piece-card-game-one-piece-promotion-cards-koby-op12-release-event",
+    "frozen_print_titles": [
+      "Koby (OP12 Release Event)"
+    ],
+    "retrieved_edition_title": "Koby (OP12 Release Event)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "P-104_pr2",
+    "code": "P-104",
+    "file": "edition/normalized/P-104_pr2.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/668177_200w.jpg",
+    "sha256": "e3fa749f7081fdd56ecfc9ead575e606d1cb2f79d5194b870a06265ad7db4a3c",
+    "source_sha256": "10ea2d1162cc8a1e976cd44f5e3088169c8f4bd5acfae120467a0696e90dba80",
+    "evidence": "verified_equivalent_print",
+    "product_id": 668177,
+    "product_url": "https://www.tcgplayer.com/product/668177/one-piece-card-game-one-piece-promotion-cards-shanks-store-tournament-2025-vol-4",
+    "frozen_print_titles": [
+      "Shanks (Store Tournament 2025 Vol. 4)"
+    ],
+    "retrieved_edition_title": "Shanks (Store Tournament 2025 Vol. 4)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "P-138",
+    "code": "P-138",
+    "file": "follow/normalized/P-138.jpg",
+    "url": "https://product-images.tcgplayer.com/fit-in/400x400/690674.jpg",
+    "sha256": "432c3ffbfd7c229561e2f6b41e1857ed086ee8fd08588789c8d21d111e0a63e2",
+    "source_sha256": "13c907f8bef447f02b773f1bb3a674bf2b2db75c492603b72989f9672598a4c9",
+    "evidence": "verified_equivalent_print",
+    "product_id": 690674,
+    "product_url": "https://www.tcgplayer.com/product/690674/one-piece-card-game-one-piece-promotion-cards-tony-tonychopper-p-138-premium-card-collection-live-action-edition-vol2-straw-hat-crew",
+    "frozen_print_titles": [
+      "Tony Tony.Chopper - P-138 (Premium Card Collection -Live Action Edition Vol.2 Straw Hat Crew-)"
+    ],
+    "retrieved_edition_title": "Tony Tony.Chopper - P-138 (Premium Card Collection -Live Action Edition Vol.2 Straw Hat Crew-)",
+    "source_dimensions": [
+      286,
+      400
+    ]
+  },
+  {
+    "key": "P-142",
+    "code": "P-142",
+    "file": "follow/normalized/P-142.jpg",
+    "url": "https://product-images.tcgplayer.com/fit-in/400x400/690675.jpg",
+    "sha256": "723481b0d74d0406808ec52f9c29c5b49faab1691e9bfc6f08c5e700fc7fa1c3",
+    "source_sha256": "2f45f30d82607a3cab9c4f8413784de748569743db8f71f2915b5dd4cb960d86",
+    "evidence": "verified_equivalent_print",
+    "product_id": 690675,
+    "product_url": "https://www.tcgplayer.com/product/690675/one-piece-card-game-one-piece-promotion-cards-merry-go-p-142-premium-card-collection-live-action-edition-vol2-straw-hat-crew",
+    "frozen_print_titles": [
+      "Merry Go - P-142 (Premium Card Collection -Live Action Edition Vol.2 Straw Hat Crew-)"
+    ],
+    "retrieved_edition_title": "Merry Go - P-142 (Premium Card Collection -Live Action Edition Vol.2 Straw Hat Crew-)",
+    "source_dimensions": [
+      286,
+      400
+    ]
+  },
+  {
+    "key": "ST01-007_pr2",
+    "code": "ST01-007",
+    "file": "follow/normalized/ST01-007_pr2.jpg",
+    "url": "https://product-images.tcgplayer.com/fit-in/400x400/497000.jpg",
+    "sha256": "f6fbcb3d00ccf3e7bc72e80472af81eb5b56a0204fbeba9ecc69badc5990fda6",
+    "source_sha256": "1133d1cead6e671e131e3191c061e27a20da8b5fc0a06bdd8d8eb4d65f646bd8",
+    "evidence": "verified_equivalent_print",
+    "product_id": 497000,
+    "product_url": "https://www.tcgplayer.com/product/497000/one-piece-card-game-one-piece-promotion-cards-nami-tournament-pack-vol-3-winner",
+    "frozen_print_titles": [
+      "Nami (Tournament Pack Vol. 3) [Winner]"
+    ],
+    "retrieved_edition_title": "Nami (Tournament Pack Vol. 3) [Winner]",
+    "source_dimensions": [
+      286,
+      400
+    ]
+  },
+  {
+    "key": "ST01-007_pr4",
+    "code": "ST01-007",
+    "file": "edition/normalized/ST01-007_pr4.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/610801_200w.jpg",
+    "sha256": "61611bf2927b270e4c368e9d77c1fb75cec2fc601657894dc653757592e2dde2",
+    "source_sha256": "efcc46ef44d2041f7dda21f37eda62d24c4f49c2c40c98b9556ac3087a854088",
+    "evidence": "verified_equivalent_print",
+    "product_id": 610801,
+    "product_url": "https://www.tcgplayer.com/product/610801/one-piece-card-game-one-piece-promotion-cards-nami-2025-new-year-event",
+    "frozen_print_titles": [
+      "Nami (2025 New Year Event)"
+    ],
+    "retrieved_edition_title": "Nami (2025 New Year Event)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "ST01-010_pr1",
+    "code": "ST01-010",
+    "file": "edition/normalized/ST01-010_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/485268_200w.jpg",
+    "sha256": "bee4e279bbbdaa7c0475cb4923a35cc317a61973d8e168e43fc92dce614c0e9a",
+    "source_sha256": "598a3097af000e329e7873813811d9ace4b867f9559c0ca970841b5e298ab4ad",
+    "evidence": "verified_equivalent_print",
+    "product_id": 485268,
+    "product_url": "https://www.tcgplayer.com/product/485268/one-piece-card-game-one-piece-promotion-cards-franky-st01-010-alternate-art",
+    "frozen_print_titles": [
+      "Franky - ST01-010 (Alternate Art)"
+    ],
+    "retrieved_edition_title": "Franky - ST01-010 (Alternate Art)",
+    "source_dimensions": [
+      200,
+      280
+    ]
+  },
+  {
+    "key": "ST01-011_pr5",
+    "code": "ST01-011",
+    "file": "follow/normalized/ST01-011_pr5.jpg",
+    "url": "https://product-images.tcgplayer.com/fit-in/400x400/503244.jpg",
+    "sha256": "86ffd625065fcc0d528c19df318d561d268c31d77efef15ffd024a57a1ce9218",
+    "source_sha256": "0f929bade715a4810bddd498ecf99261504c78466936871d5b0e08bfb746e752",
+    "evidence": "verified_equivalent_print",
+    "product_id": 503244,
+    "product_url": "https://www.tcgplayer.com/product/503244/one-piece-card-game-one-piece-promotion-cards-brook-tournament-pack-vol-4",
+    "frozen_print_titles": [
+      "Brook (Tournament Pack Vol. 4)"
+    ],
+    "retrieved_edition_title": "Brook (Tournament Pack Vol. 4)",
+    "source_dimensions": [
+      286,
+      400
+    ]
+  },
+  {
+    "key": "ST01-012_pr1",
+    "code": "ST01-012",
+    "file": "follow/normalized/ST01-012_pr1.jpg",
+    "url": "https://product-images.tcgplayer.com/fit-in/400x400/580050.jpg",
+    "sha256": "ba9838cba9065436b30ed2ce0417f3a1cb908096553197646eff05ccc11e38b5",
+    "source_sha256": "9c3c88766d69b379ee937b06a98dcabe2b4bd49b6f716d51437608a9d54558e0",
+    "evidence": "verified_equivalent_print",
+    "product_id": 580050,
+    "product_url": "https://www.tcgplayer.com/product/580050/one-piece-card-game-one-piece-promotion-cards-monkeydluffy-cs-2024-celebration-pack",
+    "frozen_print_titles": [
+      "Monkey.D.Luffy (CS 2024 Celebration Pack)"
+    ],
+    "retrieved_edition_title": "Monkey.D.Luffy (CS 2024 Celebration Pack)",
+    "source_dimensions": [
+      286,
+      400
+    ]
+  },
+  {
+    "key": "ST02-008_pr1",
+    "code": "ST02-008",
+    "file": "edition/normalized/ST02-008_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/539200_200w.jpg",
+    "sha256": "1cb471490ecc05b9df1177cee4280c0a2ec52593d56eed69c497bf58bead7523",
+    "source_sha256": "2e5b3be32e9f300f765bf9b099e5f0f3011b7d8f48fa690be6f2c543c6226ef6",
+    "evidence": "verified_equivalent_print",
+    "product_id": 539200,
+    "product_url": "https://www.tcgplayer.com/product/539200/one-piece-card-game-one-piece-promotion-cards-scratchmen-apoo-online-regional-2024-winner",
+    "frozen_print_titles": [
+      "Scratchmen Apoo (Online Regional 2024) [Winner]"
+    ],
+    "retrieved_edition_title": "Scratchmen Apoo (Online Regional 2024) [Winner]",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "ST02-008_pr3",
+    "code": "ST02-008",
+    "file": "edition/normalized/ST02-008_pr3.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/539199_200w.jpg",
+    "sha256": "4a1f859a5d350b6085faa54c6ef86e5702b6333335c68eee97eaddc5e350de74",
+    "source_sha256": "fdaa5c9be863d874cef6566241f52efd8dffdcede42fc61163ce50aaed0139d1",
+    "evidence": "verified_equivalent_print",
+    "product_id": 539199,
+    "product_url": "https://www.tcgplayer.com/product/539199/one-piece-card-game-one-piece-promotion-cards-scratchmen-apoo-online-regional-2024-finalist",
+    "frozen_print_titles": [
+      "Scratchmen Apoo (Online Regional 2024) [Finalist]"
+    ],
+    "retrieved_edition_title": "Scratchmen Apoo (Online Regional 2024) [Finalist]",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "ST02-013_pr2",
+    "code": "ST02-013",
+    "file": "edition/normalized/ST02-013_pr2.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/519816_200w.jpg",
+    "sha256": "4ae5881791bb5b30b737a1f79f89c4dc1b35c10152c723bf30d98dc5f7e5c377",
+    "source_sha256": "fa9030f39e73999974f1f0b7919c306b7351962af3dc2cfd9aead049a382aee4",
+    "evidence": "verified_equivalent_print",
+    "product_id": 519816,
+    "product_url": "https://www.tcgplayer.com/product/519816/one-piece-card-game-one-piece-promotion-cards-eustasscaptainkid-tournament-pack-vol-5",
+    "frozen_print_titles": [
+      "Eustass\"Captain\"Kid (Tournament Pack Vol. 5)"
+    ],
+    "retrieved_edition_title": "Eustass\"Captain\"Kid (Tournament Pack Vol. 5)",
+    "source_dimensions": [
+      200,
+      280
+    ]
+  },
+  {
+    "key": "ST03-014_pr5",
+    "code": "ST03-014",
+    "file": "edition/normalized/ST03-014_pr5.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/483185_200w.jpg",
+    "sha256": "6617fab6a0a42a1d43090b4a394e9073dc82cf0b766a9e2322678fcd4e3c3bae",
+    "source_sha256": "62387e13f236b7d435c267741518b7254ef815091d5927ba52dad15eb239bf24",
+    "evidence": "verified_equivalent_print",
+    "product_id": 483185,
+    "product_url": "https://www.tcgplayer.com/product/483185/one-piece-card-game-one-piece-promotion-cards-marshalldteach-offline-regional-2023-participant",
+    "frozen_print_titles": [
+      "Marshall.D.Teach (Offline Regional 2023) [Participant]"
+    ],
+    "retrieved_edition_title": "Marshall.D.Teach (Offline Regional 2023) [Participant]",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "ST04-010_pr1",
+    "code": "ST04-010",
+    "file": "edition/normalized/ST04-010_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/525332_200w.jpg",
+    "sha256": "c3cefdc56a482d41c4ef49ad7ef4ba3c47334e3dc24403720c5623591c8eff00",
+    "source_sha256": "e8017f314cf03c0c3cd6231d03e5839513d4b0df88abd3a368a7976caa93a5d8",
+    "evidence": "verified_equivalent_print",
+    "product_id": 525332,
+    "product_url": "https://www.tcgplayer.com/product/525332/one-piece-card-game-one-piece-promotion-cards-whoswho-cs-2023-celebration-pack",
+    "frozen_print_titles": [
+      "Who's.Who (CS 2023 Celebration Pack)"
+    ],
+    "retrieved_edition_title": "Who's.Who (CS 2023 Celebration Pack)",
+    "source_dimensions": [
+      200,
+      280
+    ]
+  },
+  {
+    "key": "ST13-002_pr1",
+    "code": "ST13-002",
+    "file": "edition/normalized/ST13-002_pr1.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/566953_200w.jpg",
+    "sha256": "d7e0ca2dae3c2bd02756a4d635a0c554e08462a5a932d34d8c4dadd7af71d88f",
+    "source_sha256": "54aa8cd35a1c930cc06ae657ae691fd904df840f183c61f09105c9698bfccdd5",
+    "evidence": "verified_equivalent_print",
+    "product_id": 566953,
+    "product_url": "https://www.tcgplayer.com/product/566953/one-piece-card-game-one-piece-promotion-cards-portgasdace-premium-card-collection-leader-collection",
+    "frozen_print_titles": [
+      "Portgas.D.Ace (Premium Card Collection -Leader Collection-)"
+    ],
+    "retrieved_edition_title": "Portgas.D.Ace (Premium Card Collection -Leader Collection-)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  },
+  {
+    "key": "ST15-005_pr3",
+    "code": "ST15-005",
+    "file": "edition/normalized/ST15-005_pr3.jpg",
+    "url": "https://tcgplayer-cdn.tcgplayer.com/product/649676_200w.jpg",
+    "sha256": "e042fff5d82eee72e0707c5c26d2731e6947ba01903a1f8ab43e152771c53cc1",
+    "source_sha256": "0cd284a96eea1f3743f03ec41c517fbb10173dbf60b4bd79f46e2348185d93fa",
+    "evidence": "verified_equivalent_print",
+    "product_id": 649676,
+    "product_url": "https://www.tcgplayer.com/product/649676/one-piece-card-game-one-piece-promotion-cards-portgasdace-cs-25-26-top-player-pack",
+    "frozen_print_titles": [
+      "Portgas.D.Ace (CS 25-26 Top Player Pack)"
+    ],
+    "retrieved_edition_title": "Portgas.D.Ace (CS 25-26 Top Player Pack)",
+    "source_dimensions": [
+      200,
+      279
+    ]
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "scope": "92 frozen V5.1 print keys; no scanner evaluated by this audit",
+  "decisions": {
+    "index_ready": 63,
+    "not_retrieved": 29
+  },
+  "routes": {
+    "first": {
+      "http_failure:404": 63,
+      "not_valid_card_image:200": 5,
+      "http_failure:000": 24
+    },
+    "edition": {
+      "mapped_image:200": 48,
+      "no_unique_exact_edition": 15,
+      "http_failure:403": 5,
+      "http_failure:000": 24
+    },
+    "follow": {
+      "http_failure:404": 6,
+      "http_failure:000": 8,
+      "mapped_image:200": 15
+    }
+  },
+  "catalog_source_receipts": {
+    "allSetCards.json": {
+      "sha256": "870f04dfdb774a0a01c6e101f8a7634045a6280525909015eb1dd6c3240663c1"
+    },
+    "allSTCards.json": {
+      "sha256": "f372107e3c9e6a96e746e40d84670b77aa51d0b9864e1fdd2d23cdb394e7b762"
+    },
+    "allPromos.json": {
+      "sha256": "d64615c676ce5a66178ff81ef51ec13ec059c943e69f74c1b84d0c09941ec73b"
+    },
+    "tcg-groups.json": {
+      "sha256": "feee2c9ca840824a03afcc52b08d4486f40cdf952c0178b91914da0e50c6658d"
+    },
+    "tcg-promos.json": {
+      "sha256": "9fecb5cabb498d446e51e3aa72735106c27fa3f03704274d8525762e71630036"
+    }
+  },
+  "language": "not inferred when metadata or print evidence insufficient",
+  "quarantine_notes": {
+    "ST13-016_pr1": "A storefront title says Vol.1 but asset uses product 623071, whose exact TCGplayer metadata says Vol.2 Textured. Not indexed from this evidence.",
+    "P-072_pr1": "Only matched title includes Oda Stamped Signature; exact equivalence to shorter frozen title not established.",
+    "regional": "Twelve titles omit online/offline and cannot be inferred by suffix.",
+    "P-114": "Official TCG+ recheck is separate evidence, not counted as a retrieval in this run."
+  }
+}

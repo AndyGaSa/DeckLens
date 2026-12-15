@@ -1,0 +1,35 @@
+{
+  "frozen_catalog_sha256": "fd806e2af8ffa19996f5f95ea195b0682ae91d0e1e8f6d73f108a05832ec5654",
+  "frozen_index_sha256": "56e5e17abd11c2688ec5ef9918da0086bb9bc6a84147d83f1aa865e1de95aa57",
+  "source_generated_utc": {
+    "buhbbl/punk-records:english": "2026-12-11T12:13:01+00:00",
+    "buhbbl/punk-records:japanese": "2026-12-11T12:23:09+00:00",
+    "Kuroro1990/OPTCG:english": "2026-03-08T19:08:45+00:00",
+    "Kuroro1990/OPTCG:japanese": "2026-03-08T19:42:24+00:00"
+  },
+  "direct_official_anchor_confirmed": 35,
+  "direct_official_anchor_total": 36,
+  "derived_pack_reads": 65,
+  "derived_pack_expected": 72,
+  "local_totals": {
+    "local_catalog_keys": 3899,
+    "local_indexed_keys": 3862,
+    "local_indexed_codes": 2152,
+    "local_exact_key_gaps": 37,
+    "local_indexed_normal_key": 2152,
+    "local_indexed_aa_parallel_claim": 140,
+    "local_indexed_manga_claim": 35,
+    "local_indexed_promo_claim": 3,
+    "local_indexed_sp_claim": 84,
+    "local_indexed_reprint_claim": 188,
+    "local_indexed_unknown": 1265
+  },
+  "caveats": [
+    "Code prefix is not product of reissue.",
+    "Mirrors have same vendored lineage, not independent attestations.",
+    "Raw ID agreement is not image alignment nor exact art coverage.",
+    "Classes allow overlap; catalog metadata is not evidence that a specific print existed.",
+    "normal_key describes an unsuffixed catalog key only. Initial layout versus reprint remains unverified.",
+    "No corpus cases and no holdouts read."
+  ]
+}

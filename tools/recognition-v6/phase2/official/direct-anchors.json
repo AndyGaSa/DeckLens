@@ -1,0 +1,254 @@
+[
+  {
+    "set": "OP01",
+    "lang": "en",
+    "url": "https://en.onepiece-cardgame.com/cardlist/?series=569101",
+    "needle": "OP01-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP01",
+    "lang": "ja",
+    "url": "https://www.onepiece-cardgame.com/cardlist/?series=550101",
+    "needle": "OP01-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP02",
+    "lang": "en",
+    "url": "https://en.onepiece-cardgame.com/cardlist/?series=569102",
+    "needle": "OP02-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP02",
+    "lang": "ja",
+    "url": "https://www.onepiece-cardgame.com/cardlist/?series=550102",
+    "needle": "OP02-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP03",
+    "lang": "en",
+    "url": "https://en.onepiece-cardgame.com/cardlist/?series=569103",
+    "needle": "OP03-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP03",
+    "lang": "ja",
+    "url": "https://www.onepiece-cardgame.com/cardlist/?series=550103",
+    "needle": "OP03-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP04",
+    "lang": "en",
+    "url": "https://en.onepiece-cardgame.com/cardlist/?series=569104",
+    "needle": "OP04-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP04",
+    "lang": "ja",
+    "url": "https://www.onepiece-cardgame.com/cardlist/?series=550104",
+    "needle": "OP04-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP05",
+    "lang": "en",
+    "url": "https://en.onepiece-cardgame.com/cardlist/?series=569105",
+    "needle": "OP05-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP05",
+    "lang": "ja",
+    "url": "https://www.onepiece-cardgame.com/cardlist/?series=550105",
+    "needle": "OP05-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP06",
+    "lang": "en",
+    "url": "https://en.onepiece-cardgame.com/cardlist/?series=569106",
+    "needle": "OP06-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP06",
+    "lang": "ja",
+    "url": "https://www.onepiece-cardgame.com/cardlist/?series=550106",
+    "needle": "OP06-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP07",
+    "lang": "en",
+    "url": "https://en.onepiece-cardgame.com/cardlist/?series=569107",
+    "needle": "OP07-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP07",
+    "lang": "ja",
+    "url": "https://www.onepiece-cardgame.com/cardlist/?series=550107",
+    "needle": "OP07-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP08",
+    "lang": "en",
+    "url": "https://en.onepiece-cardgame.com/cardlist/?series=569108",
+    "needle": "OP08-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP08",
+    "lang": "ja",
+    "url": "https://www.onepiece-cardgame.com/cardlist/?series=550108",
+    "needle": "OP08-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP09",
+    "lang": "en",
+    "url": "https://en.onepiece-cardgame.com/cardlist/?series=569109",
+    "needle": "OP09-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP09",
+    "lang": "ja",
+    "url": "https://www.onepiece-cardgame.com/cardlist/?series=550109",
+    "needle": "OP09-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP10",
+    "lang": "en",
+    "url": "https://en.onepiece-cardgame.com/cardlist/?series=569110",
+    "needle": "OP10-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP10",
+    "lang": "ja",
+    "url": "https://www.onepiece-cardgame.com/cardlist/?series=550110",
+    "needle": "OP10-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP11",
+    "lang": "en",
+    "url": "https://en.onepiece-cardgame.com/cardlist/?series=569111",
+    "needle": "OP11-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP11",
+    "lang": "ja",
+    "url": "https://www.onepiece-cardgame.com/cardlist/?series=550111",
+    "needle": "OP11-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP12",
+    "lang": "en",
+    "url": "https://en.onepiece-cardgame.com/cardlist/?series=569112",
+    "needle": "OP12-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP12",
+    "lang": "ja",
+    "url": "https://www.onepiece-cardgame.com/cardlist/?series=550112",
+    "needle": "OP12-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP13",
+    "lang": "en",
+    "url": "https://en.onepiece-cardgame.com/cardlist/?series=569113",
+    "needle": "OP13-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP13",
+    "lang": "ja",
+    "url": "https://www.onepiece-cardgame.com/cardlist/?series=550113",
+    "needle": "OP13-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP14",
+    "lang": "en",
+    "url": "https://en.onepiece-cardgame.com/cardlist/?series=569114",
+    "needle": "OP14-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP14",
+    "lang": "ja",
+    "url": "https://www.onepiece-cardgame.com/cardlist/?series=550114",
+    "needle": "OP14-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP15",
+    "lang": "en",
+    "url": "https://en.onepiece-cardgame.com/cardlist/?series=569115",
+    "needle": "OP15-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP15",
+    "lang": "ja",
+    "url": "https://www.onepiece-cardgame.com/cardlist/?series=550115",
+    "needle": "OP15-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP16",
+    "lang": "en",
+    "url": "https://en.onepiece-cardgame.com/cardlist/?series=569116",
+    "needle": "OP16-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP16",
+    "lang": "ja",
+    "url": "https://www.onepiece-cardgame.com/cardlist/?series=550116",
+    "needle": "OP16-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP17",
+    "lang": "en",
+    "url": "https://en.onepiece-cardgame.com/cardlist/?series=569117",
+    "needle": "OP17-001",
+    "status": "source_unavailable"
+  },
+  {
+    "set": "OP17",
+    "lang": "ja",
+    "url": "https://www.onepiece-cardgame.com/cardlist/?series=550117",
+    "needle": "OP17-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP18",
+    "lang": "en",
+    "url": "https://en.onepiece-cardgame.com/cardlist/?series=569118",
+    "needle": "OP18-001",
+    "status": "verified_example"
+  },
+  {
+    "set": "OP18",
+    "lang": "ja",
+    "url": "https://www.onepiece-cardgame.com/cardlist/?series=550118",
+    "needle": "OP18-001",
+    "status": "verified_example"
+  }
+]
