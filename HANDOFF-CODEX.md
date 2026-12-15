@@ -6,6 +6,7 @@ despliegue, activación de OCR ni acceso a los dos mazos reservados.
 - [Protocolo y verificación de entradas](tools/recognition-v5/README.md)
 - [Detector completo y reproducción de las 100 filas de V4](tools/recognition-v5/V4-BASELINE.md)
 - [OCR circular: 4 correcciones con recuadros manuales; 0 con escáner de extremo a extremo](tools/recognition-v5/CIRCULAR-OCR.md)
+- [Artes: recuperación controlada en desarrollo](tools/recognition-v5/reports/ART-DEV.md)
 - [Diagnóstico físico: 28 grupos, dos fotos de desarrollo](tools/recognition-v5/physical/README.md)
 - [Hashes del experimento](tools/recognition-v5/reports/freeze.json)
 - [Handoff V4 inmutable](https://github.com/AndyGaSa/DeckLens/blob/dbbfe49342182d30c1cd1948d01bd0189be34fa4/HANDOFF-CODEX.md)
@@ -25,8 +26,10 @@ y recursos regionales), y los hashes del código. No abrió los reservados.
    11 abstenciones; 14 abstenciones en el negativo. Resultado estable tras
    recompresión. Con el escáner completo, quedan 4 y 14 errores y no
    se corrige ninguno: la cuadrícula del positivo se rechaza antes del OCR.
-3. Verificar artes oficiales en recortes y separar sus efectos de los
-   cambios del índice con altas de control y distinto orden.
+3. El candidato inicial recuperó tres códigos en desarrollo frente a la
+   base y al control, también en orden inverso. La ilustración correcta
+   de Katakuri recuperó un cuarto código en una prueba dev separada.
+   Índice corregido en evaluación sobre los 34 históricos.
 4. Pilas físicas: 3–4 aciertos aceptados, 0 errores aceptados y 24–25
    abstenciones sobre 28 grupos ya anotados. La discrepancia fue demasiado
    frecuente para recomendar mostrar todas las alertas. Sin cambio activo.

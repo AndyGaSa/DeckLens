@@ -1,0 +1,161 @@
+{
+  "scope": "separate after discovering the reference, one development photo; historical four-print candidate unchanged",
+  "source": "https://img.bountypedia.com/cards/optcg/premium-card-collection/op17-103-p1/front-390.webp?v=7c193300",
+  "official_product": "https://en.onepiece-cardgame.com/products/card_collection_007.html",
+  "official_asset_claim": "Public official product identifies the art; bytes evaluated are mirror, not official by hash",
+  "crop": {
+    "id": "dev-diagnostic",
+    "code": "OP17-103",
+    "sha256": "91e9b6c60409250effcc43c8357caa80ae3cb8bceb0f04c1cadc6d611a9243cf",
+    "rectangle": [
+      986,
+      158,
+      1200,
+      389
+    ],
+    "results": [
+      {
+        "asset": "pcc-OP17-103-p1.webp",
+
+        "sha256": "7c193300fb3cf015ab660617b36ac48c689c7fbdae724fd5d4f9d5db343e75f7",
+        "inliers": 141,
+        "source_span": [
+          0.831,
+          0.923
+        ],
+        "quad": [
+          [
+            165.25,
+            62.93000030517578
+          ],
+          [
+            310.4100036621094,
+            62.790000915527344
+          ],
+          [
+            306.9700012207031,
+            274.6499938964844
+          ],
+          [
+            160.86000061035156,
+            275.42999267578125
+          ]
+        ]
+      },
+      {
+        "asset": "jp-OP17-103.png",
+
+        "sha256": "b1c041f63560252c5af3bc2f893c2deea70fa8b49a5a98086a80dd622a8bc6e0",
+        "inliers": 9,
+        "source_span": [
+          0.569,
+          0.826
+        ],
+        "quad": [
+          [
+            123.43000030517578,
+            50.970001220703125
+          ],
+          [
+            261.1099853515625,
+            132.9499969482422
+          ],
+          [
+            294.1000061035156,
+            268.67999267578125
+          ],
+          [
+            138.94000244140625,
+            285.4700012207031
+          ]
+        ]
+      },
+      {
+        "asset": "fr-OP17-103-p1.webp",
+
+        "sha256": "242a2128bf0620a5acf133588b2b58f6d74127654bcee417fcccfcd8d2aa3846",
+        "inliers": 4,
+        "source_span": [
+          0.882,
+          0.386
+        ],
+        "quad": [
+          [
+            78.02999877929688,
+            29.200000762939453
+          ],
+          [
+            -55.41999816894531,
+            371.9100036621094
+          ],
+          [
+            126.0999984741211,
+            202.11000061035156
+          ],
+          [
+            165.4199981689453,
+            115.05999755859375
+          ]
+        ]
+      },
+      {
+        "asset": "OP17-103.jpg",
+
+        "sha256": "5f75fddd76808391570a11e1e0cd6785aa02444909898b6a64e8b7fb4546c1b9",
+        "inliers": 0
+      }
+    ]
+  },
+  "full_photo": {
+    "index_hashes": {
+      "catalog.json": "c074dca5a261cc3c00f296039fa6a0a77c00836bf36797ebee92f0761ec24bed",
+      "index.npz": "58e862f845229e213cba0782aedb43e968a97f1fc4acc9baa32b7c94834b86d9",
+      "points.npz": "124c78e24eb158698fd4d4e35a7f389d95eb4b696ae2fc56e9dfaf3eb0a731c0",
+      "local.ivf": "fc7faf3b1db1c82f2dd4610be388ae73cf484573abc90f29bdb0985e80e9c1cd",
+      "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f"
+    },
+    "additions": [
+      {
+        "key": "OP17-103_v5pcc",
+        "code": "OP17-103",
+        "source_sha256": "7c193300fb3cf015ab660617b36ac48c689c7fbdae724fd5d4f9d5db343e75f7"
+      }
+    ],
+    "list_exact_before": false,
+    "list_exact_after": true,
+    "all_code_changes": {
+      "OP17-103": [
+        0,
+        4
+      ]
+    },
+    "matches": [
+      {
+        "id": "OP17-103",
+        "key": "OP17-103_v5pcc",
+        "qty": 4,
+        "matches": 7,
+        "quad": [
+          [
+            0.91323,
+            0.34097
+          ],
+          [
+            0.9945,
+            0.34178
+          ],
+          [
+            0.99229,
+            0.58508
+          ],
+          [
+            0.91102,
+            0.58427
+          ]
+        ],
+        "excluded": false,
+        "reason": null
+      }
+    ]
+  }
+}
