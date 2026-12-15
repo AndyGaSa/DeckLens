@@ -339,7 +339,11 @@ def scan(
 
 
 def _scan_upload(file, mode):
-    raw = file.file.read(21000001)
+    im = decode_upload(file.file.read(21000001))
+    return learning.describe(im, v.analyze(im, mode))
+
+
+def decode_upload(raw):
     if len(raw) > 21000000:
         raise HTTPException(413, "El archivo supera 21 MB.")
     try:
@@ -354,7 +358,7 @@ def _scan_upload(file, mode):
             422,
             "Usa una imagen JPG, PNG o WebP de entre 75 px por lado y 26 megapíxeles.",
         )
-    return learning.describe(im, v.analyze(im, mode))
+    return im
 
 
 class ImportLink(Link):

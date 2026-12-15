@@ -1,0 +1,19 @@
+{
+  "scope": "disposable loopback test, synthetic art fixture, main scanner",
+  "main_base": "743fffe45eea95a78176c25b9c96233667c23ff0",
+  "verified": {
+    "python_tests_passed": 79,
+    "python_tests_skipped": 0,
+    "actual_uvicorn_http_scanner": true,
+    "node_browser_txt_helper": true,
+    "graphical_browser_test": false,
+    "graphical_blocker": "Chromium executable unavailable in runner",
+    "qa_export_filters_authors_and_pixels": true,
+    "training_rows": 0
+  },
+  "catalog_sha256": "fd806e2af8ffa19996f5f95ea195b0682ae91d0e1e8f6d73f108a05832ec5654",
+  "index_sha256": "56e5e17abd11c2688ec5ef9918da0086bb9bc6a84147d83f1aa865e1de95aa57",
+  "default_collection_enabled": false,
+  "cpu_affinity": 2,
+  "production_or_oracle_touched": false
+}

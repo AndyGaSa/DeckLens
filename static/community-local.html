@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeckLens · QA local</title>
+<h1>Revisar el mazo ficticio</h1>
+<p>Este laboratorio solo acepta la imagen sintética autorizada. El recorte es opcional, se borra al retirar el consentimiento y nunca se emplea para entrenar.</p>
+<label>Imagen <input type="file" id="photo" accept="image/png,image/jpeg,image/webp"></label>
+<button id="scan">Escanear</button>
+<output id="message" aria-live="polite"></output>
+<p><img id="preview" alt="Vista previa del mazo ficticio" width="300" hidden></p>
+<div id="items"></div>
+<button id="export" disabled>Descargar TXT corregido</button>
+<button id="forget">Borrar mis aportaciones</button>
+<script src="/local.js" defer></script>
+</html>
