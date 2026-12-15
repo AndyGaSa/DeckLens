@@ -42,3 +42,5 @@ cd "$V4_REPO"
   --cache "$CACHE" --photos "$PHOTOS" --out "$OUT/replay" --jobs 2
 cmp tools/recognition-v4/reports/changes.csv "$OUT/replay/changes.csv"
 ```
+
+Fresh local execution at the pinned V4 SHA compared 34 scanner outputs to the archived run: 0 changed. The new scan measured median 6.75 s, p95 14.83 s and peak RSS 2060 MiB on x86_64 / Python 3.12.16 / FAISS 1.13.2. These are isolated benchmark values, not production metrics.

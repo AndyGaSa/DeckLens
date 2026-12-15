@@ -66,11 +66,32 @@ def published(k, matrix):
                 raise ValueError(f"published metric mismatch: {r['split']} {label}")
 
 
+def replay_parity(published_matrix, replay_dir):
+    def recipes(path):
+        with path.open(newline="") as src:
+            return {(r["media"], r["split"], r["variant"]):
+                    {k:v for k,v in r.items() if not k.endswith("_incremental")}
+                    for r in csv.DictReader(src)}
+    a,b=recipes(published_matrix),recipes(replay_dir/"matrix.csv")
+    if a.keys()!=b.keys():
+        raise ValueError("quantity replay matrix coverage differs")
+    archived_changes=published_matrix.with_name("changes.csv").read_bytes()
+    replay_changes=(replay_dir/"changes.csv").read_bytes()
+    summary=json.loads((replay_dir/"summary.json").read_text())
+    return dict(scope="Rerun all V4 quantity arms over archived detector trace",
+                published_matrix_rows=len(a), matching_rows_excluding_timings=sum(a[k]==b[k] for k in a),
+                per_code_change_csv_match=archived_changes==replay_changes,
+                per_code_change_csv_sha256=hashlib.sha256(replay_changes).hexdigest(),
+                peak_worker_rss_kib=summary["peak_worker_rss_kib"],
+                variant_wall_seconds=summary["wall_seconds_variants"])
+
+
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--archive",required=True,type=Path)
     cli.add_argument("--matrix",required=True,type=Path)
     cli.add_argument("--rerun",type=Path)
+    cli.add_argument("--replay-dir",type=Path)
     a=cli.parse_args()
     original,h=read(a.archive)
     result={"scope":"Archived V4 Dot 34-deck full detector trace (not Oracle D or new sealed holdout)",
@@ -83,6 +104,8 @@ def main():
     if a.rerun:
         rerun,h=read(a.rerun)
         result["fresh_rerun"]={**recount(rerun),**compare(original,rerun),"trace_sha256":h}
+    if a.replay_dir:
+        result["quantity_replay"]=replay_parity(a.matrix,a.replay_dir)
     print(json.dumps(result,indent=2))
 
 

@@ -25,4 +25,22 @@ Requiere Python, OpenCV, NumPy y el checkout que contiene el código congelado. 
 
 [Informe JSON](reports/circular_replay.json) con datos por publicación, variante y código; tiempos puntuales del OCR solamente.
 
+## Control adicional: detector automático, recuadros reales
+
+Se repitieron los dos originales con el índice ampliado congelado V4, la versión Dot `6e46b49`, selección automática de modo y flags limpios. No se suministró ningún polígono o código al detector. Se proyectó la sugerencia circular sobre una copia de la salida sin mutar el escaneo ni cambiar umbrales. El cotejo usa códigos y, por separado, asignación uno a uno por IoU ≥ 0,45 en las coordenadas originales; ignora el líder en ambos brazos.
+
+| Publicación | Códigos ausentes / extra | Teselas ausentes / identidad incorrecta | Cantidades erróneas antes → después | Exacta antes → después |
+|---|---:|---:|---:|---|
+| Bandai | 0 / 0 | 0 / 0 | 4 → 4 | No → No |
+| BountyLog | 0 / 0 | 0 / 0 | 14 → 14 | No → No |
+
+Bandai: se localizaron correctamente las 15 teselas, pero quedó una detección adicional con el mismo código `OP15-077`. El OCR recibió 16 candidatos y rechazó la cuadrícula antes de leer discos. Esto no demuestra por sí solo que baste con retirar esa detección. BountyLog: la cuadrícula pasó; se examinaron 14 regiones circulares candidatas sin emitir sugerencias. **Cero cambios** en ambos mazos. No utilizar el resultado con geometría manual para prometer mejoras de extremo a extremo. La prioridad para desarrollar este formato es comprobar la robustez de la cuadrícula en otras publicaciones, no habilitar el OCR.
+
+En una pasada x86_64 con un hilo OpenCV: detector ~8,44 s / 6,90 s; diagnóstico circular instrumentado ~1,62 ms / 15,10 ms; pico combinado 1.676.348 KiB. No se extrapola p95 a partir de dos casos. El informe guarda las huellas individuales del índice y su inventario completo.
+
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python tools/recognition-v5/circular_end_to_end.py --cache /ruta/cache-v4-ampliado --media /ruta/privada/jpeg --manifest tools/recognition-v5/circular_manifest.json --output /ruta/privada/e2e.json --csv /ruta/privada/e2e.csv
+    python -m unittest discover -s tools/recognition-v5 -p 'test_circular*.py' -v
+
+[Informe JSON](reports/circular_end_to_end.json) · [Matriz CSV](reports/circular_end_to_end.csv).
+
 [CSV por variante](reports/circular-matrix.csv) · [CSV de cambios de cantidad](reports/circular-code-changes.csv).

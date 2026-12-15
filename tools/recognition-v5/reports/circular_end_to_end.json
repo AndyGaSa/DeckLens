@@ -1,0 +1,224 @@
+{
+  "engine_commit": "6e46b49b961cb474759608c1235013aa79ea2f35",
+  "vision_sha256": "85a3b0e16352a2ca8d06b0c569e113e8b5100895b44a1fc5ce982943f21032f6",
+  "primary_assets": {
+    "catalog.json": "cce7fb8e70533faafe19c42438dca81fa4851c66cc781eff8dbd9a335eb2ed21",
+    "index.npz": "a94d396d4bdca3aea290ba283c375062f1e99a70a62ce113e665260f1dd86196",
+    "local.ivf": "b9a41899706df2003d3a215b61c6e378617ea0f47b0e2f28bb392fc3420c58e5",
+    "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f",
+    "points.npz": "4a672988ac0b48c7097563a371b06c267963a76632391714312d5610646d9354"
+  },
+  "complete_index_inventory_sha256": "4fb3fbb7a91d075ba9df79fc3a1c83867d33c0dccbe43c06a977022109fa8bcb",
+  "flag_policy": "all DECKLENS_* unset; frozen circular shadow replay only",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "peak_rss_kib": 1676348,
+  "scope": "originals only; recognition auto; compare main quantities only, unknown leaders omitted; IoU 0.45",
+  "posts": [
+    {
+      "post": "bandai-official-utrecht-2026-09-04-coliseum-second-place",
+      "image_sha256": "f7767ac214bd9b4fc132491e6b8846f12e5972cd526e18c7f3b5e7a99e4dc25c",
+      "mode": "digital",
+      "detector_ms": 8444.1,
+      "shadow_ms": 1.62,
+      "baseline": {
+        "exact": false,
+        "omitted": [],
+        "extras": [],
+        "quantity_errors": [
+          "OP12-071",
+          "OP15-067",
+          "OP15-077",
+          "OP15-078"
+        ]
+      },
+      "projection": {
+        "exact": false,
+        "omitted": [],
+        "extras": [],
+        "quantity_errors": [
+          "OP12-071",
+          "OP15-067",
+          "OP15-077",
+          "OP15-078"
+        ]
+      },
+      "baseline_map": {
+        "OP05-077": 3,
+        "OP07-064": 3,
+        "OP09-077": 1,
+        "OP10-067": 4,
+        "OP12-071": 1,
+        "OP15-061": 4,
+        "OP15-066": 2,
+        "OP15-067": 1,
+        "OP15-071": 3,
+        "OP15-074": 3,
+        "OP15-075": 4,
+        "OP15-076": 4,
+        "OP15-077": 2,
+        "OP15-078": 1,
+        "ST10-010": 3
+      },
+      "shadow_map": {
+        "OP05-077": 3,
+        "OP07-064": 3,
+        "OP09-077": 1,
+        "OP10-067": 4,
+        "OP12-071": 1,
+        "OP15-061": 4,
+        "OP15-066": 2,
+        "OP15-067": 1,
+        "OP15-071": 3,
+        "OP15-074": 3,
+        "OP15-075": 4,
+        "OP15-076": 4,
+        "OP15-077": 2,
+        "OP15-078": 1,
+        "ST10-010": 3
+      },
+      "expected_main": {
+        "OP07-064": 3,
+        "OP10-067": 4,
+        "ST10-010": 3,
+        "OP15-071": 3,
+        "OP05-077": 3,
+        "OP09-077": 1,
+        "OP15-061": 4,
+        "OP15-066": 2,
+        "OP12-071": 4,
+        "OP15-067": 4,
+        "OP15-074": 3,
+        "OP15-075": 4,
+        "OP15-076": 4,
+        "OP15-077": 4,
+        "OP15-078": 4
+      },
+      "geometry": {
+        "unmatched_tiles": [],
+        "wrong_identity": [],
+        "detections_off_annotated_tiles": [
+          "OP15-077"
+        ]
+      },
+      "evidence": [],
+      "changes": [],
+      "circular_gate": {
+        "candidate_boxes": 16,
+        "accepted": false,
+        "disk_rois_checked": 0
+      }
+    },
+    {
+      "post": "reddit-1wbn1t7",
+      "image_sha256": "56c53055a8a63fa1603da525399784be1869a7213076edbd2c3d36fa8094fb85",
+      "mode": "digital",
+      "detector_ms": 6898.42,
+      "shadow_ms": 15.1,
+      "baseline": {
+        "exact": false,
+        "omitted": [],
+        "extras": [],
+        "quantity_errors": [
+          "OP15-088",
+          "OP17-080",
+          "OP17-081",
+          "OP17-082",
+          "OP17-086",
+          "OP17-087",
+          "OP17-089",
+          "OP17-091",
+          "OP17-093",
+          "OP17-094",
+          "OP17-095",
+          "OP17-098",
+          "OP17-119",
+          "ST14-017"
+        ]
+      },
+      "projection": {
+        "exact": false,
+        "omitted": [],
+        "extras": [],
+        "quantity_errors": [
+          "OP15-088",
+          "OP17-080",
+          "OP17-081",
+          "OP17-082",
+          "OP17-086",
+          "OP17-087",
+          "OP17-089",
+          "OP17-091",
+          "OP17-093",
+          "OP17-094",
+          "OP17-095",
+          "OP17-098",
+          "OP17-119",
+          "ST14-017"
+        ]
+      },
+      "baseline_map": {
+        "OP15-088": 1,
+        "OP17-080": 1,
+        "OP17-081": 1,
+        "OP17-082": 1,
+        "OP17-086": 1,
+        "OP17-087": 1,
+        "OP17-089": 1,
+        "OP17-091": 1,
+        "OP17-093": 1,
+        "OP17-094": 1,
+        "OP17-095": 1,
+        "OP17-098": 1,
+        "OP17-119": 1,
+        "ST14-017": 1
+      },
+      "shadow_map": {
+        "OP15-088": 1,
+        "OP17-080": 1,
+        "OP17-081": 1,
+        "OP17-082": 1,
+        "OP17-086": 1,
+        "OP17-087": 1,
+        "OP17-089": 1,
+        "OP17-091": 1,
+        "OP17-093": 1,
+        "OP17-094": 1,
+        "OP17-095": 1,
+        "OP17-098": 1,
+        "OP17-119": 1,
+        "ST14-017": 1
+      },
+      "expected_main": {
+        "OP17-086": 4,
+        "OP17-094": 4,
+        "OP17-080": 4,
+        "OP17-081": 4,
+        "OP17-082": 4,
+        "OP17-087": 4,
+        "OP17-091": 2,
+        "OP17-095": 4,
+        "OP17-089": 4,
+        "OP15-088": 4,
+        "OP17-119": 4,
+        "OP17-093": 3,
+        "OP17-098": 2,
+        "ST14-017": 3
+      },
+      "geometry": {
+        "unmatched_tiles": [],
+        "wrong_identity": [],
+        "detections_off_annotated_tiles": []
+      },
+      "evidence": [],
+      "changes": [],
+      "circular_gate": {
+        "candidate_boxes": 14,
+        "accepted": true,
+        "disk_rois_checked": 14
+      }
+    }
+  ]
+}

@@ -62,6 +62,60 @@
     "numpy": "2.2.6"
   },
   "published_counts_match": true,
+  "fresh_rerun": {
+    "by_split": {
+      "all": {
+        "cases": 34,
+        "exact": 19,
+        "scan_errors": 0,
+        "omissions": 12,
+        "extras": 2,
+        "qty_errors": 26
+      },
+      "development": {
+        "cases": 31,
+        "exact": 19,
+        "scan_errors": 0,
+        "omissions": 7,
+        "extras": 1,
+        "qty_errors": 17
+      },
+      "test": {
+        "cases": 2,
+        "exact": 0,
+        "scan_errors": 0,
+        "omissions": 5,
+        "extras": 1,
+        "qty_errors": 4
+      },
+      "validation": {
+        "cases": 1,
+        "exact": 0,
+        "scan_errors": 0,
+        "omissions": 0,
+        "extras": 0,
+        "qty_errors": 5
+      }
+    },
+    "median_seconds": 6.747953553000002,
+    "p95_seconds_nearest_rank": 14.82689906600001,
+    "measurements": {
+      "process_user_seconds": 293.704048,
+      "process_system_seconds": 23.878246,
+      "process_peak_rss_kib": 2109808,
+      "child_peak_rss_kib": 2109808,
+      "child_user_seconds": 3.879127,
+      "child_system_seconds": 0.663798,
+      "wall_seconds_including_diagnostics": 281.268964283,
+      "frozen_asset_bytes": 713527700,
+      "frozen_photo_bytes": 54568117
+    },
+    "opencv": "4.12.0",
+    "numpy": "2.2.6",
+    "cases_compared": 34,
+    "cases_with_changed_scan_output": 0,
+    "trace_sha256": "18d77593d4abf849ae0260621a2852628e3df02cb59ff7bd824b91cfd7d6ee44"
+  },
   "quantity_replay": {
     "scope": "Rerun all V4 quantity arms over archived detector trace",
     "published_matrix_rows": 100,
