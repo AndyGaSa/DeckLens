@@ -1,0 +1,17 @@
+group,setting,code,expected,baseline,shadow
+capture-1,original,OP15-061,4,1,4
+capture-1,original,OP15-075,4,1,4
+capture-1,original,OP15-076,4,1,4
+capture-1,original,OP15-078,4,1,4
+capture-1,jpeg85,OP15-061,4,1,4
+capture-1,jpeg85,OP15-075,4,1,4
+capture-1,jpeg85,OP15-076,4,1,4
+capture-1,jpeg85,OP15-078,4,1,4
+capture-1,jpeg65,OP15-061,4,1,4
+capture-1,jpeg65,OP12-071,4,1,4
+capture-1,jpeg65,OP15-075,4,1,4
+capture-1,jpeg65,OP15-076,4,1,4
+capture-1,jpeg45,OP15-061,4,1,4
+capture-1,jpeg45,OP12-071,4,1,4
+capture-1,jpeg45,OP15-075,4,1,4
+capture-1,jpeg45,OP15-076,4,1,4

@@ -5,6 +5,7 @@ despliegue, activación de OCR ni acceso a los dos mazos reservados.
 
 - [Protocolo y verificación de entradas](tools/recognition-v5/README.md)
 - [Reproducción de las 100 filas de V4](tools/recognition-v5/V4-BASELINE.md)
+- [OCR circular independiente: 4 correcciones, 0 regresiones, 11 abstenciones en el positivo](tools/recognition-v5/CIRCULAR-OCR.md)
 - [Hashes del experimento](tools/recognition-v5/reports/freeze.json)
 - [Handoff V4 inmutable](https://github.com/AndyGaSa/DeckLens/blob/dbbfe49342182d30c1cd1948d01bd0189be34fa4/HANDOFF-CODEX.md)
 
@@ -18,8 +19,9 @@ y recursos regionales), y los hashes del código. No abrió los reservados.
 ## Pendientes de esta iteración
 
 1. El replay local reconcilió las 100 filas de V4. Falta finalizar la corrida del detector en frío.
-2. Mantener congelado el OCR circular y medirlo sólo en sombra, agrupado
-   por publicaciones nuevas, con negativos y recompresión.
+2. OCR circular congelado: 4 correcciones en una captura positiva nueva,
+   11 abstenciones; 14 abstenciones en el negativo. Resultado estable tras
+   recompresión. Es replay de geometría anotada; no activar en runtime.
 3. Verificar artes oficiales en recortes y separar sus efectos de los
    cambios del índice con altas de control y distinto orden.
 4. Anotar pilas físicas de desarrollo y probar estabilidad. No cambiar

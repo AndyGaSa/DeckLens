@@ -1,0 +1,1084 @@
+{
+  "scope": "known boxes; main quantities only, not the end-to-end DeckLens scanner",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "opencv": "4.12.0",
+    "arch": "x86_64"
+  },
+  "frozen_files": {
+    "digital_corner_v4.py": "c1053c47c5e875fe743fa90cc4b65551993d8f82f7c64bede7cb9744f03b3a6f",
+    "digital_multiplier_v4.py": "7218a1e685ae8a44820482a29d015f7e9e291a5cdf59f5b7be008b4b06cef308",
+    "tools/recognition-v4/compare_quantities.py": "588be419dcfac070c0af7169c7de7ec8a4ebc39ad961ea5fd87c6fa473340177"
+  },
+  "posts": [
+    {
+      "post": "bandai-official-utrecht-2026-09-04-coliseum-second-place",
+      "image_sha256": "f7767ac214bd9b4fc132491e6b8846f12e5972cd526e18c7f3b5e7a99e4dc25c",
+      "source": "https://pbs.twimg.com/media/HRZv9QwW8AI08wF?format=jpg&name=orig",
+      "baseline_assumption": "all boxes present, no badge OCR, quantity 1 per card",
+      "jpeg_replays": [
+        {
+          "jpeg_quality": null,
+          "timings_ms": 25.535,
+          "exact_baseline_in_annotated_main": false,
+          "exact_shadow_in_annotated_main": false,
+          "corrections": 4,
+          "regressions": 0,
+          "abstentions": 11,
+          "true_circle_reads": 4,
+          "wrong_digits": 0,
+          "non_circle_reads": 0,
+          "details": [
+            {
+              "code": "OP07-064",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP10-067",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "ST10-010",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-071",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP05-077",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP09-077",
+              "expected": 1,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-061",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 4,
+              "evidence": {
+                "quantity": 4,
+                "score": 0.9056546182525335,
+                "center": [
+                  227.5,
+                  50.5
+                ],
+                "eligible": true
+              }
+            },
+            {
+              "code": "OP15-066",
+              "expected": 2,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP12-071",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-067",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-074",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-075",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 4,
+              "evidence": {
+                "quantity": 4,
+                "score": 0.895231266766389,
+                "center": [
+                  227.0,
+                  49.5
+                ],
+                "eligible": true
+              }
+            },
+            {
+              "code": "OP15-076",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 4,
+              "evidence": {
+                "quantity": 4,
+                "score": 0.8763423778775001,
+                "center": [
+                  227.0,
+                  50.0
+                ],
+                "eligible": true
+              }
+            },
+            {
+              "code": "OP15-077",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-078",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 4,
+              "evidence": {
+                "quantity": 4,
+                "score": 0.8977463962885925,
+                "center": [
+                  224.5,
+                  49.5
+                ],
+                "eligible": true
+              }
+            }
+          ]
+        },
+        {
+          "jpeg_quality": 85,
+          "timings_ms": 14.578,
+          "exact_baseline_in_annotated_main": false,
+          "exact_shadow_in_annotated_main": false,
+          "corrections": 4,
+          "regressions": 0,
+          "abstentions": 11,
+          "true_circle_reads": 4,
+          "wrong_digits": 0,
+          "non_circle_reads": 0,
+          "details": [
+            {
+              "code": "OP07-064",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP10-067",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "ST10-010",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-071",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP05-077",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP09-077",
+              "expected": 1,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-061",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 4,
+              "evidence": {
+                "quantity": 4,
+                "score": 0.9089879515858668,
+                "center": [
+                  227.5,
+                  50.5
+                ],
+                "eligible": true
+              }
+            },
+            {
+              "code": "OP15-066",
+              "expected": 2,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP12-071",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-067",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-074",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-075",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 4,
+              "evidence": {
+                "quantity": 4,
+                "score": 0.895231266766389,
+                "center": [
+                  227.0,
+                  49.5
+                ],
+                "eligible": true
+              }
+            },
+            {
+              "code": "OP15-076",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 4,
+              "evidence": {
+                "quantity": 4,
+                "score": 0.8763423778775001,
+                "center": [
+                  227.0,
+                  49.5
+                ],
+                "eligible": true
+              }
+            },
+            {
+              "code": "OP15-077",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-078",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 4,
+              "evidence": {
+                "quantity": 4,
+                "score": 0.8955241740663703,
+                "center": [
+                  224.5,
+                  49.5
+                ],
+                "eligible": true
+              }
+            }
+          ]
+        },
+        {
+          "jpeg_quality": 65,
+          "timings_ms": 14.349,
+          "exact_baseline_in_annotated_main": false,
+          "exact_shadow_in_annotated_main": false,
+          "corrections": 4,
+          "regressions": 0,
+          "abstentions": 11,
+          "true_circle_reads": 4,
+          "wrong_digits": 0,
+          "non_circle_reads": 0,
+          "details": [
+            {
+              "code": "OP07-064",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP10-067",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "ST10-010",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-071",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP05-077",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP09-077",
+              "expected": 1,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-061",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 4,
+              "evidence": {
+                "quantity": 4,
+                "score": 0.8874534889886112,
+                "center": [
+                  227.5,
+                  50.5
+                ],
+                "eligible": true
+              }
+            },
+            {
+              "code": "OP15-066",
+              "expected": 2,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP12-071",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 4,
+              "evidence": {
+                "quantity": 4,
+                "score": 0.8807868223219445,
+                "center": [
+                  227.0,
+                  51.0
+                ],
+                "eligible": true
+              }
+            },
+            {
+              "code": "OP15-067",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-074",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-075",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 4,
+              "evidence": {
+                "quantity": 4,
+                "score": 0.8963423778775002,
+                "center": [
+                  227.0,
+                  50.0
+                ],
+                "eligible": true
+              }
+            },
+            {
+              "code": "OP15-076",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 4,
+              "evidence": {
+                "quantity": 4,
+                "score": 0.8774534889886112,
+                "center": [
+                  227.0,
+                  50.5
+                ],
+                "eligible": true
+              }
+            },
+            {
+              "code": "OP15-077",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-078",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            }
+          ]
+        },
+        {
+          "jpeg_quality": 45,
+          "timings_ms": 19.872,
+          "exact_baseline_in_annotated_main": false,
+          "exact_shadow_in_annotated_main": false,
+          "corrections": 4,
+          "regressions": 0,
+          "abstentions": 11,
+          "true_circle_reads": 4,
+          "wrong_digits": 0,
+          "non_circle_reads": 0,
+          "details": [
+            {
+              "code": "OP07-064",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP10-067",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "ST10-010",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-071",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP05-077",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP09-077",
+              "expected": 1,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-061",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 4,
+              "evidence": {
+                "quantity": 4,
+                "score": 0.9000990626969779,
+                "center": [
+                  227.5,
+                  51.0
+                ],
+                "eligible": true
+              }
+            },
+            {
+              "code": "OP15-066",
+              "expected": 2,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP12-071",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 4,
+              "evidence": {
+                "quantity": 4,
+                "score": 0.8841201556552779,
+                "center": [
+                  227.0,
+                  50.5
+                ],
+                "eligible": true
+              }
+            },
+            {
+              "code": "OP15-067",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-074",
+              "expected": 3,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-075",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 4,
+              "evidence": {
+                "quantity": 4,
+                "score": 0.895231266766389,
+                "center": [
+                  227.5,
+                  49.5
+                ],
+                "eligible": true
+              }
+            },
+            {
+              "code": "OP15-076",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 4,
+              "evidence": {
+                "quantity": 4,
+                "score": 0.8763423778775001,
+                "center": [
+                  227.0,
+                  50.5
+                ],
+                "eligible": true
+              }
+            },
+            {
+              "code": "OP15-077",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            },
+            {
+              "code": "OP15-078",
+              "expected": 4,
+              "baseline": 1,
+              "shadow_projection": 1,
+              "evidence": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "post": "reddit-1wbn1t7",
+      "image_sha256": "56c53055a8a63fa1603da525399784be1869a7213076edbd2c3d36fa8094fb85",
+      "source": "https://i.redd.it/c7ayg1gz7ioh1.jpg",
+      "baseline_assumption": "all boxes present and correct legacy rectangular readings; measures risk of circle route",
+      "jpeg_replays": [
+        {
+          "jpeg_quality": null,
+          "timings_ms": 11.0,
+          "exact_baseline_in_annotated_main": true,
+          "exact_shadow_in_annotated_main": true,
+          "corrections": 0,
+          "regressions": 0,
+          "abstentions": 14,
+          "true_circle_reads": 0,
+          "wrong_digits": 0,
+          "non_circle_reads": 0,
+          "details": [
+            {
+              "code": "OP17-086",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-094",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-080",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-081",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-082",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-087",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-091",
+              "expected": 2,
+              "baseline": 2,
+              "shadow_projection": 2,
+              "evidence": null
+            },
+            {
+              "code": "OP17-095",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-089",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP15-088",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-119",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-093",
+              "expected": 3,
+              "baseline": 3,
+              "shadow_projection": 3,
+              "evidence": null
+            },
+            {
+              "code": "OP17-098",
+              "expected": 2,
+              "baseline": 2,
+              "shadow_projection": 2,
+              "evidence": null
+            },
+            {
+              "code": "ST14-017",
+              "expected": 3,
+              "baseline": 3,
+              "shadow_projection": 3,
+              "evidence": null
+            }
+          ]
+        },
+        {
+          "jpeg_quality": 85,
+          "timings_ms": 43.967,
+          "exact_baseline_in_annotated_main": true,
+          "exact_shadow_in_annotated_main": true,
+          "corrections": 0,
+          "regressions": 0,
+          "abstentions": 14,
+          "true_circle_reads": 0,
+          "wrong_digits": 0,
+          "non_circle_reads": 0,
+          "details": [
+            {
+              "code": "OP17-086",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-094",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-080",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-081",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-082",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-087",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-091",
+              "expected": 2,
+              "baseline": 2,
+              "shadow_projection": 2,
+              "evidence": null
+            },
+            {
+              "code": "OP17-095",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-089",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP15-088",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-119",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-093",
+              "expected": 3,
+              "baseline": 3,
+              "shadow_projection": 3,
+              "evidence": null
+            },
+            {
+              "code": "OP17-098",
+              "expected": 2,
+              "baseline": 2,
+              "shadow_projection": 2,
+              "evidence": null
+            },
+            {
+              "code": "ST14-017",
+              "expected": 3,
+              "baseline": 3,
+              "shadow_projection": 3,
+              "evidence": null
+            }
+          ]
+        },
+        {
+          "jpeg_quality": 65,
+          "timings_ms": 10.757,
+          "exact_baseline_in_annotated_main": true,
+          "exact_shadow_in_annotated_main": true,
+          "corrections": 0,
+          "regressions": 0,
+          "abstentions": 14,
+          "true_circle_reads": 0,
+          "wrong_digits": 0,
+          "non_circle_reads": 0,
+          "details": [
+            {
+              "code": "OP17-086",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-094",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-080",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-081",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-082",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-087",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-091",
+              "expected": 2,
+              "baseline": 2,
+              "shadow_projection": 2,
+              "evidence": null
+            },
+            {
+              "code": "OP17-095",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-089",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP15-088",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-119",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-093",
+              "expected": 3,
+              "baseline": 3,
+              "shadow_projection": 3,
+              "evidence": null
+            },
+            {
+              "code": "OP17-098",
+              "expected": 2,
+              "baseline": 2,
+              "shadow_projection": 2,
+              "evidence": null
+            },
+            {
+              "code": "ST14-017",
+              "expected": 3,
+              "baseline": 3,
+              "shadow_projection": 3,
+              "evidence": null
+            }
+          ]
+        },
+        {
+          "jpeg_quality": 45,
+          "timings_ms": 10.399,
+          "exact_baseline_in_annotated_main": true,
+          "exact_shadow_in_annotated_main": true,
+          "corrections": 0,
+          "regressions": 0,
+          "abstentions": 14,
+          "true_circle_reads": 0,
+          "wrong_digits": 0,
+          "non_circle_reads": 0,
+          "details": [
+            {
+              "code": "OP17-086",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-094",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-080",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-081",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-082",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-087",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-091",
+              "expected": 2,
+              "baseline": 2,
+              "shadow_projection": 2,
+              "evidence": null
+            },
+            {
+              "code": "OP17-095",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-089",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP15-088",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-119",
+              "expected": 4,
+              "baseline": 4,
+              "shadow_projection": 4,
+              "evidence": null
+            },
+            {
+              "code": "OP17-093",
+              "expected": 3,
+              "baseline": 3,
+              "shadow_projection": 3,
+              "evidence": null
+            },
+            {
+              "code": "OP17-098",
+              "expected": 2,
+              "baseline": 2,
+              "shadow_projection": 2,
+              "evidence": null
+            },
+            {
+              "code": "ST14-017",
+              "expected": 3,
+              "baseline": 3,
+              "shadow_projection": 3,
+              "evidence": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

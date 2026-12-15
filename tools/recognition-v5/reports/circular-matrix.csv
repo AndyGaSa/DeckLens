@@ -1,0 +1,9 @@
+group,setting,tiles,corrected,regressions,abstentions,baseline_main_exact,shadow_main_exact,ocr_ms
+capture-1,original,15,4,0,11,False,False,25.535
+capture-1,jpeg85,15,4,0,11,False,False,14.578
+capture-1,jpeg65,15,4,0,11,False,False,14.349
+capture-1,jpeg45,15,4,0,11,False,False,19.872
+capture-2,original,14,0,0,14,True,True,11.0
+capture-2,jpeg85,14,0,0,14,True,True,43.967
+capture-2,jpeg65,14,0,0,14,True,True,10.757
+capture-2,jpeg45,14,0,0,14,True,True,10.399
