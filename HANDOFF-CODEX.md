@@ -8,6 +8,8 @@ intactos. Se mantienen los experimentos en esta rama, sin merge ni despliegue.
 [Inventario OP18 y huecos verificables](tools/recognition-v5-1/inventory/README.md).
 [Pruebas mixtas y exportación TXT](tools/recognition-v5-1/MIXED-PRINT-QA.md).
 
-En V5, OP18-088 desaparece antes del conteo, ya en la primera lectura. Se está
-aislando el mecanismo exacto mediante combinaciones de altas y trazas de las
-etapas previas.
+[Diagnóstico y ablación de OP18-088](tools/recognition-v5-1/reports/INDEX-DIAGNOSTIC.md):
+no cambian los vecinos de los descriptores afectados; el orden inestable
+de correspondencias cambia el ajuste geométrico. El orden estable restaura
+una de las dos copias visibles. Conservamos ambos resultados en el informe,
+sin cambiar el comportamiento por defecto.
