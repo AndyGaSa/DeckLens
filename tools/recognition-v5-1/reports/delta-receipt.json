@@ -1,0 +1,21 @@
+{
+  "prints": {
+    "OP11-041_v5mirror": {
+      "sha256": "8f5245da7b8c85c78ddf56a4fe4066ae8988a061fd84d74a770d1906f9ba79a4",
+      "descriptors": 165
+    },
+    "OP17-103_v5pcc": {
+      "sha256": "0385436e7b29555593de529fed0e20e0fae002275ed40ba452817e07ec959c48",
+      "descriptors": 165
+    },
+    "OP14-037_v5bandai": {
+      "sha256": "be5ccd9f97c28d5cf306085831d293247458153ba71b1dbcb2f1d7d5d271db9a",
+      "descriptors": 165
+    },
+    "OP15-113_v5mirror": {
+      "sha256": "f31f9bc604658251dfbf04fee4033fa79db028aade750d07e72037b526390718",
+      "descriptors": 165
+    }
+  },
+  "delta_sha256": "bafc7a780f5133585cd474ef88c51cf5d8f0354dfd6c35477748bee122f606aa"
+}

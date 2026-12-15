@@ -1,0 +1,45 @@
+{
+  "scope": "seven development cases only; no comparable timing",
+  "trace_sha256": {
+    "v4": "9d0f923ba23476c92625ad4794a98d43c8b7ba8656dacafa1915a1409607e532",
+    "v5": "7547b952831a213f13bbcbc53db86b9cb1c927cb7ded4e7ad5090750eb9ec2fa",
+    "additive": "ec96d2b89de066795601d806663fbf4064da0add014a199ca2466e211ddc7b65",
+    "stable_sort": "e924bd599e37f0b3d6d3327143b3255d24693ff185320a498c6e18a5596d16f2",
+    "span_retry": "4da2a5151d6fe7124d43f1076114ccfdff9f2d5bc8df539b011e7bfc7fa592e7"
+  },
+  "code_commits": {
+    "v4": "dbbfe49342182d30c1cd1948d01bd0189be34fa4",
+    "v5": "e7d3a0de5c3493d1ef66f142fdb913d1c84c0ec7",
+    "additive": "843dccab084fa994700c8cdc66064e8950b5f97c",
+    "stable_sort": "0aa1438",
+    "span_retry": "1e145757fab0f3149d3d6c0e850eed527b146dee"
+  },
+  "selected": "span_retry",
+  "totals": {
+    "v4": {
+      "exact": 0,
+      "absolute_copy_error": 32,
+      "regressions_vs_v4": 0
+    },
+    "v5": {
+      "exact": 2,
+      "absolute_copy_error": 22,
+      "regressions_vs_v4": 1
+    },
+    "additive": {
+      "exact": 1,
+      "absolute_copy_error": 24,
+      "regressions_vs_v4": 0
+    },
+    "stable_sort": {
+      "exact": 1,
+      "absolute_copy_error": 22,
+      "regressions_vs_v4": 0
+    },
+    "span_retry": {
+      "exact": 2,
+      "absolute_copy_error": 21,
+      "regressions_vs_v4": 0
+    }
+  }
+}

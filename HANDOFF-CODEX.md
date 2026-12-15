@@ -13,3 +13,5 @@ no cambian los vecinos de los descriptores afectados; el orden inestable
 de correspondencias cambia el ajuste geométrico. El orden estable restaura
 una de las dos copias visibles. Conservamos ambos resultados en el informe,
 sin cambiar el comportamiento por defecto.
+
+[Candidato seleccionado tras siete casos](tools/recognition-v5-1/SPAN-RETRY.md): reintento limitado al fallo de span. Se están midiendo los tres brazos completos en serie.

@@ -110,10 +110,25 @@ def locate(im, enhance=0, *, constrained=False):
             continue
         inside = mask.ravel() > 0
         n = len(np.unique(source[inside].round(), axis=0))
-        if (
-            n < (6 if enhance else 4)
-            or np.linalg.norm(np.ptp(source[inside], axis=0)) < 52
-        ):
+        # Do not change successful legacy fits. Retry only a geometrically
+        # plausible vote count whose tested source span fell short.
+        min_inliers = 6 if enhance else 4
+        span = np.linalg.norm(np.ptp(source[inside], axis=0)) if n else 0
+        if n >= min_inliers and span < 52 and os.getenv("DECKLENS_STABLE_SPAN_RETRY_V51") == "1":
+            stable = np.argsort(group)
+            if not np.array_equal(stable, np.arange(len(group))):
+                ss, tt = source[stable], target[stable]
+                aa, mm = cv.estimateAffinePartial2D(
+                    ss, tt, ransacReprojThreshold=6, maxIters=500
+                )
+                if aa is not None:
+                    support = ss[mm.ravel() > 0]
+                    nn = len(np.unique(support.round(), axis=0))
+                    if nn >= min_inliers and np.linalg.norm(np.ptp(support, axis=0)) >= 52:
+                        a, source, target, inside, n = aa, ss, tt, mm.ravel() > 0, nn
+                        span = np.linalg.norm(np.ptp(support, axis=0))
+                        record("stable_span_retry", inliers=n, source_span=float(span))
+        if n < min_inliers or span < 52:
             record("inliers_or_span", inliers=n)
             continue
         if n >= 7:
