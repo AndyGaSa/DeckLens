@@ -16,3 +16,5 @@ python -m unittest -v test_inventory.py
 - Variant synthesis and same-character negative controls are a different experiment; this inventory does not imply they ran.
 
 Scope includes the OP01–OP18 code prefixes and the supporting EB01–05, ST01–36, PRB01–02 and numbered promo records already known to the frozen sources. It does not claim that all external OP18-era products, earlier-code reprints or localized promos have been enumerated.
+
+[Comprobación de los cinco códigos sin referencia local](PROMO-RECHECK.md): se recuperó y verificó P-114 en Bandai, sin añadirlo al índice congelado.
