@@ -1,0 +1,72 @@
+{
+  "commit": "015f0338536c769c02618c4bb6e798ebe853a8e8",
+  "base_commit": "47fc2f868e35eb3fc2ea7556b0efe00b7e66aa7a",
+  "files": {
+    "digital_grid_v6.py": "1407a0a948e015ef510e741694e641ea08fef7d5b34d0b28c8e6abb1179dc772",
+    "vision.py": "d49afc800c2b53b279ecc4443ce6f8470b7d5e6e7298ffcc5c4b433b6e77776b"
+  },
+  "input_sha256": "97b5833a50af457519697daaf4829ece286d4150dfd01ec5c27198604f897577",
+  "index_lock_sha256": "311e2fab3fe9f670f8d35fde28b1203961ac92d58ee68d763615fabab6837bb5",
+  "index_sha256": {
+    "catalog.json": "bf72ba759bb5d9ba96153fae616781e6aa3d1396d0f3172839c88b97c20d8096",
+    "index.npz": "9b296c73807f46fb1a745c0606c9fe308c358e4e3043cdeffad46ec3854b7f38",
+    "points.npz": "144dedce29b43b9a9a613a3b2a2bd3fd1a2501fe409a15a7ecd0ac96d916cbc6",
+    "local.ivf": "1cdbb149587059b2e05c0d420122ddf08220876f9d79b59dd9e914409a5c796f",
+    "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f"
+  },
+  "flags": {
+    "both": {
+      "DECKLENS_STABLE_SPAN_RETRY_V51": "1"
+    },
+    "shadow": {
+      "DECKLENS_DIGITAL_GRID_V6": "shadow"
+    }
+  },
+  "arch": "x86_64",
+  "affinity_count": 2,
+  "python": "3.12.16",
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "peak_rss_kib": 1501428,
+  "scope": "Whole deck incl leader; current/live vs original OCR shadow vs hypothetical new shadow; no promotion",
+  "labels_sha256": "426f270937fccf51bf34cb4bd8fd47eaf9a874a70cc2060270b0a5e88ff7ddb7",
+  "predictions_sha256": "afc33e0e8205ddf32992cc85d3aea348dc62a4264a68675b3dc06abfdbd29470",
+  "rows": [
+    {
+      "alias": "circle-ja-02",
+      "layout": "circle",
+      "image_sha256": "17b822d4ad0b40e360670d6a2f325af91b51a04cec3cd25d6aa7871a5f834bea",
+      "mode": "digital",
+      "live_unchanged": true,
+      "state": "legacy_grid_abstained",
+      "base_ms": 7548.382454000148,
+      "shadow_ms": 6167.048429999795,
+      "legacy_ocr_ms": 18.003819000114163,
+      "qualification": "Independently published Japanese complete black-disc grid; header identity strip masked only.",
+      "dropped_slots": 0,
+      "hints": 3,
+      "projected_codes": 0,
+      "eligible_hints": 0,
+      "unchanged_codes": 17,
+      "publication_abstained": 1,
+      "corrected": 0,
+      "worsened": 0,
+      "closer": 0,
+      "base_exact": true,
+      "base_missing": 0,
+      "base_extra": 0,
+      "base_wrong_qty": 0,
+      "base_absolute_error": 0,
+      "legacy_exact": true,
+      "legacy_missing": 0,
+      "legacy_extra": 0,
+      "legacy_wrong_qty": 0,
+      "legacy_absolute_error": 0,
+      "candidate_exact": true,
+      "candidate_missing": 0,
+      "candidate_extra": 0,
+      "candidate_wrong_qty": 0,
+      "candidate_absolute_error": 0
+    }
+  ]
+}

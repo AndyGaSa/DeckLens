@@ -64,3 +64,18 @@ descargados por separado, y el cache local V4 ampliado:
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python tools/recognition-v6/phase5/diagnose.py --cache /local/cache-v4 --media /local/jpeg-sha-named --out /local/diagnostic.json
 
 [Informe JSON](reports/old-diagnostic.json). El runner no accede a entradas V6.
+
+
+## Evaluación independiente
+
+Dos originales japoneses nuevos, con cabecera identificativa enmascarada
+sin alterar casillas ni insignias, fueron 51/51 antes y después. Tres
+controles rectangulares, cero falsos cambios circulares; no resolvimos
+sus 45 errores de cantidad. Dos derivados JPEG reducidos (no muestras
+independientes) también quedaron exactos sin cambios. Las siete pruebas
+con salidas activas comparables se mantuvieron idénticas. La corrección
+observada en el caso antiguo sigue siendo diagnóstico, no mejora demostrada
+en los independientes. Mantener apagado salvo sombra.
+
+[Protocolo, matriz y recibos independientes](INDEPENDENT-QA.md) ·
+[cobertura de búsqueda de una segunda captura](reports/COVERAGE-RECEIPT.md).

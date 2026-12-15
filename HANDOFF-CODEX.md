@@ -26,7 +26,9 @@ No se escanearon los ciegos ni se reutilizó la pareja de fase 1.
 previos no cambió ninguna salida final en 25 fotos de desarrollo. No había
 ejemplos reales con autorización documentada: no se entrenó. Sigue el OCR.
 
-**Fase 5, variante congelada:** [cuadrícula circular en sombra](tools/recognition-v6/phase5/README.md).
-La captura Bandai ya expuesta pasa de rechazo a cuadrícula aceptada
-y de 4 a 3 errores proyectados. El control rectangular no cambia.
-En curso la prueba independiente con capturas nuevas; no se modifican salidas activas.
+**Fase 5 cerrada:** [OCR circular en sombra](tools/recognition-v6/phase5/README.md).
+El caso antiguo pasa la cuadrícula y corrige 1 cantidad proyectada.
+Dos nuevas capturas circulares ya eran exactas en ambos brazos; tres
+negativos rectangulares no cambiaron. Las variantes comprimidas tampoco.
+No hay mejora independiente demostrada; nada se activa. Sigue la integración
+comunitaria local, en otra rama.

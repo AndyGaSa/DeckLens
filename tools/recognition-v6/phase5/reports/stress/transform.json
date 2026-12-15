@@ -1,0 +1,38 @@
+[
+  {
+    "alias": "circle-ja-01-resize60-q70",
+    "source_sha256": "01a4538158fd6864c4c50e57864bd8bf5cfb1607570e651e12a8db0a5eeb9ec4",
+    "derived_sha256": "5957108094c59c1b727591c5bb785ed1586fe6f01c1adee51d14d31129358187",
+    "source_shape": [
+      4096,
+      2721,
+      3
+    ],
+    "derived_shape": [
+      2458,
+      1633,
+      3
+    ],
+    "scale": 0.6,
+    "interpolation": "INTER_AREA",
+    "quality": 70
+  },
+  {
+    "alias": "circle-ja-02-resize60-q70",
+    "source_sha256": "17b822d4ad0b40e360670d6a2f325af91b51a04cec3cd25d6aa7871a5f834bea",
+    "derived_sha256": "29154cf77c9775eb969c18d258db5c9efbfaba545cec4ce2355e8703ddca4ca9",
+    "source_shape": [
+      4096,
+      2768,
+      3
+    ],
+    "derived_shape": [
+      2458,
+      1661,
+      3
+    ],
+    "scale": 0.6,
+    "interpolation": "INTER_AREA",
+    "quality": 70
+  }
+]
