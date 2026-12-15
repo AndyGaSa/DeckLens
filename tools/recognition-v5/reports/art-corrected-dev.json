@@ -1,0 +1,377 @@
+{
+  "base_catalog_size": 5476,
+  "expanded_catalog_size": 5480,
+  "split": "development only",
+  "arms": {
+    "candidate-corrected": {
+      "index_hashes": {
+        "catalog.json": "fd806e2af8ffa19996f5f95ea195b0682ae91d0e1e8f6d73f108a05832ec5654",
+        "index.npz": "56e5e17abd11c2688ec5ef9918da0086bb9bc6a84147d83f1aa865e1de95aa57",
+        "points.npz": "2336ea82e7cc0d5d25209a32805b485a07ed8b02af14ef748ce326f72abcabd0",
+        "local.ivf": "feaf07658c7691bff97552cb8813e3c6eab35ae48b6748097aead30201130356",
+        "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f"
+      },
+      "ordered_additions": [
+        {
+          "key": "OP11-041_v5mirror",
+          "code": "OP11-041",
+          "source_sha256": "31462a57de062288d374051c2b20a914d30e85b3dcb98af3a52f5418a424e62f"
+        },
+        {
+          "key": "OP17-103_v5pcc",
+          "code": "OP17-103",
+          "source_sha256": "7c193300fb3cf015ab660617b36ac48c689c7fbdae724fd5d4f9d5db343e75f7"
+        },
+        {
+          "key": "OP14-037_v5bandai",
+          "code": "OP14-037",
+          "source_sha256": "8376fbb18d5f5806b99a71cc290d2dd21cb533cce7667a1b1ccd41816a33783f"
+        },
+        {
+          "key": "OP15-113_v5mirror",
+          "code": "OP15-113",
+          "source_sha256": "d7c70a01a0c2babdcc87834283c0311c24b5d4fdcc6381ddcff7cdcf671e0891"
+        }
+      ],
+      "rows": [
+        {
+          "code": "OP17-103",
+          "expected": 4,
+          "output": 4,
+          "list_exact": true,
+          "changed_codes": {
+            "OP17-103": [
+              0,
+              4
+            ]
+          },
+          "production_geometry": {
+            "id": "OP17-103",
+            "key": "OP17-103_v5pcc",
+            "qty": 4,
+            "matches": 7,
+            "quad": [
+              [
+                0.91323,
+                0.34097
+              ],
+              [
+                0.9945,
+                0.34178
+              ],
+              [
+                0.99229,
+                0.58508
+              ],
+              [
+                0.91102,
+                0.58427
+              ]
+            ],
+            "excluded": false,
+            "reason": null
+          }
+        },
+        {
+          "code": "OP14-037",
+          "expected": 2,
+          "output": 2,
+          "list_exact": false,
+          "changed_codes": {
+            "OP14-037": [
+              0,
+              2
+            ]
+          },
+          "production_geometry": {
+            "id": "OP14-037",
+            "key": "OP14-037_v5bandai",
+            "qty": 2,
+            "matches": 50,
+            "quad": [
+              [
+                0.76761,
+                0.646
+              ],
+              [
+                0.86802,
+                0.64964
+              ],
+              [
+                0.86678,
+                0.83416
+              ],
+              [
+                0.76637,
+                0.83052
+              ]
+            ],
+            "excluded": false,
+            "reason": null
+          }
+        },
+        {
+          "code": "OP15-113",
+          "expected": 1,
+          "output": 1,
+          "list_exact": false,
+          "changed_codes": {
+            "OP15-113": [
+              0,
+              1
+            ]
+          },
+          "production_geometry": {
+            "id": "OP15-113",
+            "key": "OP15-113_v5mirror",
+            "qty": 1,
+            "matches": 63,
+            "quad": [
+              [
+                0.17402,
+                0.36595
+              ],
+              [
+                0.28251,
+                0.36017
+              ],
+              [
+                0.28793,
+                0.61994
+              ],
+              [
+                0.17943,
+                0.62572
+              ]
+            ],
+            "excluded": false,
+            "reason": null
+          }
+        },
+        {
+          "code": "OP11-041",
+          "expected": 1,
+          "output": 1,
+          "list_exact": false,
+          "changed_codes": {
+            "OP11-041": [
+              0,
+              1
+            ]
+          },
+          "production_geometry": {
+            "id": "OP11-041",
+            "key": "OP11-041_v5mirror",
+            "qty": 1,
+            "matches": 36,
+            "quad": [
+              [
+                0.00902,
+                0.66074
+              ],
+              [
+                0.12445,
+                0.63727
+              ],
+              [
+                0.1331,
+                0.90191
+              ],
+              [
+                0.01766,
+                0.92538
+              ]
+            ],
+            "excluded": false,
+            "reason": null
+          }
+        }
+      ]
+    },
+    "candidate-corrected-reverse": {
+      "index_hashes": {
+        "catalog.json": "aed097eb851455f523c84f71981d5812ec65d73bd799f0c3992a397fce61e2ce",
+        "index.npz": "9a28ecb4278178d41fb11a19ac700019ffa906494adb14122fc40f56c7880e19",
+        "points.npz": "d652f4516e5585d7a3948abe2834c24d7957fa27db1a56918c411e70197eca52",
+        "local.ivf": "08bf9e9d3f23ae3e36f950d62f3fccd8ddb92f85ea970db7c45683d62e7d7fcb",
+        "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f"
+      },
+      "ordered_additions": [
+        {
+          "key": "OP15-113_v5mirror",
+          "code": "OP15-113",
+          "source_sha256": "d7c70a01a0c2babdcc87834283c0311c24b5d4fdcc6381ddcff7cdcf671e0891"
+        },
+        {
+          "key": "OP14-037_v5bandai",
+          "code": "OP14-037",
+          "source_sha256": "8376fbb18d5f5806b99a71cc290d2dd21cb533cce7667a1b1ccd41816a33783f"
+        },
+        {
+          "key": "OP17-103_v5pcc",
+          "code": "OP17-103",
+          "source_sha256": "7c193300fb3cf015ab660617b36ac48c689c7fbdae724fd5d4f9d5db343e75f7"
+        },
+        {
+          "key": "OP11-041_v5mirror",
+          "code": "OP11-041",
+          "source_sha256": "31462a57de062288d374051c2b20a914d30e85b3dcb98af3a52f5418a424e62f"
+        }
+      ],
+      "rows": [
+        {
+          "code": "OP17-103",
+          "expected": 4,
+          "output": 4,
+          "list_exact": true,
+          "changed_codes": {
+            "OP17-103": [
+              0,
+              4
+            ]
+          },
+          "production_geometry": {
+            "id": "OP17-103",
+            "key": "OP17-103_v5pcc",
+            "qty": 4,
+            "matches": 7,
+            "quad": [
+              [
+                0.91323,
+                0.34097
+              ],
+              [
+                0.9945,
+                0.34178
+              ],
+              [
+                0.99229,
+                0.58508
+              ],
+              [
+                0.91102,
+                0.58427
+              ]
+            ],
+            "excluded": false,
+            "reason": null
+          }
+        },
+        {
+          "code": "OP14-037",
+          "expected": 2,
+          "output": 2,
+          "list_exact": false,
+          "changed_codes": {
+            "OP14-037": [
+              0,
+              2
+            ]
+          },
+          "production_geometry": {
+            "id": "OP14-037",
+            "key": "OP14-037_v5bandai",
+            "qty": 2,
+            "matches": 50,
+            "quad": [
+              [
+                0.76762,
+                0.64601
+              ],
+              [
+                0.86793,
+                0.64958
+              ],
+              [
+                0.86681,
+                0.83418
+              ],
+              [
+                0.76651,
+                0.8306
+              ]
+            ],
+            "excluded": false,
+            "reason": null
+          }
+        },
+        {
+          "code": "OP15-113",
+          "expected": 1,
+          "output": 1,
+          "list_exact": false,
+          "changed_codes": {
+            "OP15-113": [
+              0,
+              1
+            ]
+          },
+          "production_geometry": {
+            "id": "OP15-113",
+            "key": "OP15-113_v5mirror",
+            "qty": 1,
+            "matches": 63,
+            "quad": [
+              [
+                0.17402,
+                0.36595
+              ],
+              [
+                0.28251,
+                0.36017
+              ],
+              [
+                0.28793,
+                0.61994
+              ],
+              [
+                0.17943,
+                0.62572
+              ]
+            ],
+            "excluded": false,
+            "reason": null
+          }
+        },
+        {
+          "code": "OP11-041",
+          "expected": 1,
+          "output": 1,
+          "list_exact": false,
+          "changed_codes": {
+            "OP11-041": [
+              0,
+              1
+            ]
+          },
+          "production_geometry": {
+            "id": "OP11-041",
+            "key": "OP11-041_v5mirror",
+            "qty": 1,
+            "matches": 36,
+            "quad": [
+              [
+                0.00902,
+                0.66074
+              ],
+              [
+                0.12445,
+                0.63727
+              ],
+              [
+                0.1331,
+                0.90191
+              ],
+              [
+                0.01766,
+                0.92538
+              ]
+            ],
+            "excluded": false,
+            "reason": null
+          }
+        }
+      ]
+    }
+  }
+}

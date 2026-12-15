@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "arms": {
+    "initial": [
+      "OP11-041_v5mirror",
+      "OP17-103_v5mirror",
+      "OP14-037_v5bandai",
+      "OP15-113_v5mirror"
+    ],
+    "corrected": [
+      "OP11-041_v5mirror",
+      "OP17-103_v5pcc",
+      "OP14-037_v5bandai",
+      "OP15-113_v5mirror"
+    ],
+    "control": [
+      "OP01-001_v5control",
+      "OP01-002_v5control",
+      "OP01-003_v5control",
+      "OP01-004_v5control"
+    ]
+  },
+  "sources": {
+    "OP11-041_v5mirror": {
+      "code": "OP11-041",
+      "file": "en-OP11-041_p2.png",
+      "sha256": "31462a57de062288d374051c2b20a914d30e85b3dcb98af3a52f5418a424e62f",
+      "from_catalog": false,
+      "url": "https://cdn.tcg-m.com/onepiece_en/card/OP11-041_p2.png"
+    },
+    "OP17-103_v5mirror": {
+      "code": "OP17-103",
+      "file": "jp-OP17-103.png",
+      "sha256": "b1c041f63560252c5af3bc2f893c2deea70fa8b49a5a98086a80dd622a8bc6e0",
+      "from_catalog": false,
+      "url": "https://cdn.tcg-m.com/onepiece_jp/card/OP17-103.png"
+    },
+    "OP14-037_v5bandai": {
+      "code": "OP14-037",
+      "file": "bandai-OP14-037_sample.png",
+      "sha256": "8376fbb18d5f5806b99a71cc290d2dd21cb533cce7667a1b1ccd41816a33783f",
+      "from_catalog": false,
+      "url": "https://files.bandai-tcg-plus.com/card_image/OP-JA/P/OP14-037_sample.png"
+    },
+    "OP15-113_v5mirror": {
+      "code": "OP15-113",
+      "file": "jp-OP15-113_p2.png",
+      "sha256": "d7c70a01a0c2babdcc87834283c0311c24b5d4fdcc6381ddcff7cdcf671e0891",
+      "from_catalog": false,
+      "url": "https://cdn.tcg-m.com/onepiece_jp/card/OP15-113_p2.png"
+    },
+    "OP17-103_v5pcc": {
+      "code": "OP17-103",
+      "file": "pcc-OP17-103-p1.webp",
+      "sha256": "7c193300fb3cf015ab660617b36ac48c689c7fbdae724fd5d4f9d5db343e75f7",
+      "from_catalog": false,
+      "url": "https://img.bountypedia.com/cards/optcg/premium-card-collection/op17-103-p1/front-390.webp?v=7c193300"
+    },
+    "OP01-001_v5control": {
+      "code": "OP01-001",
+      "file": "cards/OP01-001.jpg",
+      "sha256": "f270be739a44ee8bd3435279772655252eed21cacbab993da5e908c18f40934a",
+      "from_catalog": true
+    },
+    "OP01-002_v5control": {
+      "code": "OP01-002",
+      "file": "cards/OP01-002.jpg",
+      "sha256": "eeffde4c0b08d2702d303a9c49a9224b4240968939bea5d6325bdbb00dd8f0cd",
+      "from_catalog": true
+    },
+    "OP01-003_v5control": {
+      "code": "OP01-003",
+      "file": "cards/OP01-003.jpg",
+      "sha256": "81695ba2582f9d4f9308623e2bc673edbfb5e9ef78e9e3bc640274b2ea4ea913",
+      "from_catalog": true
+    },
+    "OP01-004_v5control": {
+      "code": "OP01-004",
+      "file": "cards/OP01-004.jpg",
+      "sha256": "d035bc52fd98956c44e7406ba1a6e62633fd57fc74d1e882ac3f37bf7d4a8ea9",
+      "from_catalog": true
+    }
+  },
+  "dev_hash_to_code": {
+    "91e9b6c60409250effcc43c8357caa80ae3cb8bceb0f04c1cadc6d611a9243cf": "OP17-103",
+    "409eed5070eb0ef851735af4b58c7f2c3b8073a91d1e051ce8cac908cb703560": "OP14-037",
+    "6688dd895495b4ec8df235051250917664cfca7090ee03646ae2aeb63f0fba10": "OP15-113",
+    "eae23d31dcf40877c9be0784f8807a92a71ce3e08af4be2cd7de0c40823452b3": "OP11-041"
+  }
+}

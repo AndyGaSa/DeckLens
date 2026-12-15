@@ -83,3 +83,34 @@ escáner completo. El mazo pasó a exacto; ningún otro código cambió.
 Esta ampliación posterior no modifica el candidato congelado de cuatro
 artes, ni su prueba histórica, ni sus controles. Antes de promoverla
 hace falta evaluar el índice final que realmente la incluya.
+
+## Candidato corregido de cuatro artes
+
+Una segunda ampliación independiente de 5.476 a 5.480 conservó las tres
+ilustraciones respaldadas y reemplazó el Katakuri débil por Best Selection Vol.7.
+En las cuatro fotos de desarrollo: OP17-103 4/4, OP14-037 2/2, OP15-113 1/1, OP11-041 1/1. Exactos: 1/4.
+Consultar diferencias entre órdenes.
+[Ablación corregida, hashes y cambios](art-corrected-dev.json). No es un conjunto reservado.
+
+## Regenerar el índice corregido sin publicar arte ni fotos
+
+[Manifiesto de fuentes, hashes y casos por digest](art-catalog-plan.json).
+Descarga únicamente a una carpeta local `$ART`; conserva los nombres exactos
+de los archivos. El script no hace red y aborta si una imagen o activo no
+coincide con sus hashes. El catálogo congelado se deja intacto:
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_THREAD_LIMIT=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+python tools/recognition-v5/prepare_catalog_trial.py \
+  --cache "$CACHE" --lock "$LOCK" --manifest "$MANIFEST" \
+  --art "$ART" --variant corrected --out "$CANDIDATE" \
+  --case-list "$PRIVATE_OUT/development-four.json"
+```
+
+Verificación: se regeneraron `index.npz`, `points.npz`, `local.ivf` y
+`catalog.json` del candidato corregido y los cuatro coincidieron byte por
+byte. Para repetir el control indica `--variant control` y no reutilices una
+ruta de salida. `--reverse` invierte sólo las cuatro altas. Para resultados
+comparables al desarrollo, fija los dos flags de impresión de la tabla al
+ejecutar `art_full_photo.py`, no al congelar el banco. Para los 34 históricos
+no actives esos flags ni el OCR, y conserva el manifiesto sin los reservados.
