@@ -1094,7 +1094,7 @@ def recover_repeated_stack(previous, current):
             )
 
 
-def analyze(im, mode="auto"):
+def _scan_with_refinement(im, mode="auto"):
     result = _analyze(im, mode)
     if max(im.shape[:2]) > 1350:
         from refine import refine
@@ -1192,3 +1192,10 @@ def analyze(im, mode="auto"):
         elif max(im.shape[:2]) < 1200:
             recover_sheet(frame, result["items"])
     return result
+
+
+
+def analyze(im, mode="auto"):
+    from overlap import mark_nested_duplicate_groups
+
+    return mark_nested_duplicate_groups(_scan_with_refinement(im, mode))
