@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "baseline_code": "dbbfe49342182d30c1cd1948d01bd0189be34fa4",
+  "v5_parent": "6e46b49b961cb474759608c1235013aa79ea2f35",
+  "manifest_sha256": "4294e7c60f7900458fa911766e137d7dc021c1499b60484d238ad7bb8604a848",
+  "cache_lock_sha256": "e0f4a6fb31a8d7e0ed933a6bdfc3480e994d12c8f1a6459c5f10bcc3768a8fae",
+  "asset_entry_count": 5486,
+  "photo_count": 37,
+  "splits": {
+    "development": 31,
+    "test": 2,
+    "validation": 1
+  },
+  "code": {
+    "vision.py": "85a3b0e16352a2ca8d06b0c569e113e8b5100895b44a1fc5ce982943f21032f6",
+    "digital_corner_v4.py": "c1053c47c5e875fe743fa90cc4b65551993d8f82f7c64bede7cb9744f03b3a6f",
+    "digital_multiplier_v4.py": "7218a1e685ae8a44820482a29d015f7e9e291a5cdf59f5b7be008b4b06cef308",
+    "physical_count_v4.py": "09fbcc316cc642dc840f48b4d3aec204171d1f241e5bda3b0e643e7923dd9e8e",
+    "tools/recognition-v2/bench.py": "8dd2458d1cfcba214724ed7408e7df010fd881d9ee82207407cff12b20f8103f",
+    "tools/recognition-v4/compare_quantities.py": "588be419dcfac070c0af7169c7de7ec8a4ebc39ad961ea5fd87c6fa473340177",
+    "tools/detection-v3/reports/holdout-reservation.json": "9da1ab638c592ec8a1ca7042f9f593284de0cec1065663e3f25ce00747b024a7"
+  },
+  "holdout_policy": "Two reserved original images and labels excluded from benchmark, search, training, and selection. Existing validation and test may be scored only with frozen settings.",
+  "ocr_policy": "V4 exploratory code is frozen without fitting to new publications; isolated shadow evaluation only.",
+  "flags": "V4 base uses no non-default DECKLENS experimental flags. Oracle D is a distinct configuration."
+}
