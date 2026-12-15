@@ -1,0 +1,117 @@
+{
+  "scope": "two prior reservations, one authorized frozen evaluation; no selection or tuning",
+  "sealed_file_sha256": "b9ea568758af35c82254316f045eac0a4080d3e1dd7e80f3519dceb09a54989c",
+  "platform": "x86_64",
+  "python": "3.12.16",
+  "run_flags": {
+    "v4": {},
+    "v51": {
+      "DECKLENS_STABLE_SPAN_RETRY_V51": "1"
+    }
+  },
+  "comparability": "Serial two-core affinity, diagnostics off; 4 GB not hard-enforced; n=2 timings illustrative.",
+  "transparency": {
+    "physical": "registered-list agreement only; opaque/glare/prize photo",
+    "digital": "registered list and complete digital capture"
+  },
+  "matrix": [
+    {
+      "case": "reserve-1",
+      "arm": "v4",
+      "media": "digital",
+      "scanner_mode": "digital",
+      "photo_sha256": "a479eb1167fe57192cbcfc38b66c179c41e2e99b24b33f4fd81a420e20be6e17",
+      "exact": 1,
+      "expected_cards": 51,
+      "detected_cards": 51,
+      "seconds": 5.827010870999999,
+      "missing": 0,
+      "extra": 0,
+      "wrong_qty": 0,
+      "abs_error": 0
+    },
+    {
+      "case": "reserve-2",
+      "arm": "v4",
+      "media": "photo",
+      "scanner_mode": "photo",
+      "photo_sha256": "03f6a4c0882d5dc4ca56e0fd97432b3993403f3dbb2ddbcb4a3e560fa5acd10c",
+      "exact": 0,
+      "expected_cards": 51,
+      "detected_cards": 44,
+      "seconds": 9.47709227899999,
+      "missing": 2,
+      "extra": 0,
+      "wrong_qty": 0,
+      "abs_error": 7
+    },
+    {
+      "case": "reserve-1",
+      "arm": "v51",
+      "media": "digital",
+      "scanner_mode": "digital",
+      "photo_sha256": "a479eb1167fe57192cbcfc38b66c179c41e2e99b24b33f4fd81a420e20be6e17",
+      "exact": 1,
+      "expected_cards": 51,
+      "detected_cards": 51,
+      "seconds": 5.683520901999998,
+      "missing": 0,
+      "extra": 0,
+      "wrong_qty": 0,
+      "abs_error": 0
+    },
+    {
+      "case": "reserve-2",
+      "arm": "v51",
+      "media": "photo",
+      "scanner_mode": "photo",
+      "photo_sha256": "03f6a4c0882d5dc4ca56e0fd97432b3993403f3dbb2ddbcb4a3e560fa5acd10c",
+      "exact": 0,
+      "expected_cards": 51,
+      "detected_cards": 44,
+      "seconds": 9.008774490000008,
+      "missing": 2,
+      "extra": 0,
+      "wrong_qty": 0,
+      "abs_error": 7
+    }
+  ],
+  "arms": {
+    "v4": {
+      "commit": "dbbfe49342182d30c1cd1948d01bd0189be34fa4",
+      "trace_sha256": "958c688349ec1485af999499e7317140b52d312c16ab0bda28147ec8f4246e6e",
+      "lock_sha256": "718af51b868706a822d938286d58442734e03fdb15d42c89bdcf7ad01c53b507",
+      "catalog_sha256": "cce7fb8e70533faafe19c42438dca81fa4851c66cc781eff8dbd9a335eb2ed21",
+      "model_sha256": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f",
+      "index_sha256": {
+        "index.npz": "a94d396d4bdca3aea290ba283c375062f1e99a70a62ce113e665260f1dd86196",
+        "points.npz": "4a672988ac0b48c7097563a371b06c267963a76632391714312d5610646d9354",
+        "local.ivf": "b9a41899706df2003d3a215b61c6e378617ea0f47b0e2f28bb392fc3420c58e5"
+      },
+      "opencv": "4.12.0",
+      "numpy": "2.2.6",
+      "exact": 1,
+      "median_seconds": 7.652051574999994,
+      "max_seconds": 9.47709227899999,
+      "peak_rss_kib": 1584840
+    },
+    "v51": {
+      "commit": "c698d666f0192ebdd1e7b3b35bcab2b2a8d77db4",
+      "trace_sha256": "de94b741a23a9a013bb9973c981892ae3c3e656f64a7b8b6fb3741a138372d69",
+      "lock_sha256": "cb1ab7429019056cfc0f642aa5d553d4ceb2256e4d0223aabf20d413c804498c",
+      "catalog_sha256": "fd806e2af8ffa19996f5f95ea195b0682ae91d0e1e8f6d73f108a05832ec5654",
+      "model_sha256": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f",
+      "index_sha256": {
+        "index.npz": "56e5e17abd11c2688ec5ef9918da0086bb9bc6a84147d83f1aa865e1de95aa57",
+        "points.npz": "2336ea82e7cc0d5d25209a32805b485a07ed8b02af14ef748ce326f72abcabd0",
+        "local.ivf": "feaf07658c7691bff97552cb8813e3c6eab35ae48b6748097aead30201130356"
+      },
+      "opencv": "4.12.0",
+      "numpy": "2.2.6",
+      "exact": 1,
+      "median_seconds": 7.346147696000003,
+      "max_seconds": 9.008774490000008,
+      "peak_rss_kib": 1585576
+    }
+  }
+}

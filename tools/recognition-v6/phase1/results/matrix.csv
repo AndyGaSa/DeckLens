@@ -1,0 +1,5 @@
+case,arm,media,scanner_mode,photo_sha256,exact,expected_cards,detected_cards,seconds,missing,extra,wrong_qty,abs_error
+reserve-1,v4,digital,digital,a479eb1167fe57192cbcfc38b66c179c41e2e99b24b33f4fd81a420e20be6e17,1,51,51,5.827010870999999,0,0,0,0
+reserve-2,v4,photo,photo,03f6a4c0882d5dc4ca56e0fd97432b3993403f3dbb2ddbcb4a3e560fa5acd10c,0,51,44,9.47709227899999,2,0,0,7
+reserve-1,v51,digital,digital,a479eb1167fe57192cbcfc38b66c179c41e2e99b24b33f4fd81a420e20be6e17,1,51,51,5.683520901999998,0,0,0,0
+reserve-2,v51,photo,photo,03f6a4c0882d5dc4ca56e0fd97432b3993403f3dbb2ddbcb4a3e560fa5acd10c,0,51,44,9.008774490000008,2,0,0,7
