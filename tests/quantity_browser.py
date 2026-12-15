@@ -54,6 +54,7 @@ with sync_playwright() as pw:
         assert page.locator("#qtyDown").is_disabled()
         page.click("#qtyUp")
         assert page.input_value("#groupQty") == "2"
+        assert page.inner_text("#groupTotal") == "3"
         assert not page.locator("#groupQty").evaluate("(el) => el === document.activeElement")
         page.click("#qtyDown")
         assert page.input_value("#groupQty") == "1"

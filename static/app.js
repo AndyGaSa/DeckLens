@@ -1035,9 +1035,10 @@ function editQuantity(i) {
   const maxHere = remainingCopies(c.id, c);
   dialog(tr("Corregir cantidad"), `
     <p>${esc(card(c.id).name)} · ${esc(c.id)}</p>
-    <p>${tr("Copias de este grupo")}: ${c.qty} · ${tr("Copias en toda la lista")}: ${totalHere}</p>
+    <p>${tr("Copias de este grupo")}: ${c.qty} · ${tr("Copias en toda la lista")}: <output id="groupTotal">${totalHere}</output></p>
     <p>${tr("Cambia solo el grupo que tocaste. Las otras copias se mantienen.")}</p>
     ${c.suggestion?.qty ? `<button class="ghost" id="useCount">${tr("Usar sugerencia")} · ${c.suggestion.qty}×</button>` : ""}
+    ${c.verifyQuantity ? `<label class="separateCopy"><input type="checkbox" id="separateCopy"> ${tr("Estoy sumando una copia separada que no se detectó.")}</label>` : ""}
     <div class="between quantity-actions"><div class="quantity-stepper">
       <button type="button" id="qtyDown" aria-label="${tr("Restar")}">↓</button>
       <input type="number" aria-label="${tr("Copias de este grupo")}" min="1" max="${maxHere}" inputmode="numeric" value="${c.qty}" id="groupQty">
@@ -1045,6 +1046,7 @@ function editQuantity(i) {
     </div><button class="primary" id="confirmQty">${tr("Confirmar")}</button></div>`);
   const input = $("#groupQty");
   input.oninput = () => {
+    $("#groupTotal").value = input.checkValidity() && input.value ? totalHere - c.qty + Number(input.value) : "—";
     $("#confirmQty").disabled = !input.checkValidity() || !input.value;
     $("#qtyDown").disabled = input.value !== "" && Number(input.value) <= 1;
     $("#qtyUp").disabled = input.value !== "" && Number(input.value) >= maxHere;
@@ -1067,7 +1069,7 @@ function editQuantity(i) {
     const qty = Number(input.value);
     if (!Number.isInteger(qty) || qty < 1 || qty > remainingCopies(c.id, c)) return;
     c.qty = qty;
-    c.quantityVerified = Boolean(c.verifyQuantity && qty <= 4);
+    c.quantityVerified = Boolean(c.verifyQuantity && qty <= 4 && !$("#separateCopy")?.checked);
     delete c.suggestion;
     c.review = false;
     modal.close();

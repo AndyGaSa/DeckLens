@@ -1,4 +1,7 @@
 const english = {
+  "Costes y bordes repetidos": "Repeated cost icons and edges",
+  "Ilustración japonesa": "Japanese print",
+  "Estoy sumando una copia separada que no se detectó.": "I am adding a separate copy that was missed.",
   "Pruebas con fotos de referencia": "Reference photo checks",
   "listas exactas": "exact lists",
   "Códigos omitidos": "Missed card codes",

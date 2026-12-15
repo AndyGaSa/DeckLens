@@ -1198,4 +1198,16 @@ def _scan_with_refinement(im, mode="auto"):
 
 
 def analyze(im, mode="auto"):
-    return apply_copy_limits(_scan_with_refinement(im, mode))
+    return finish_scan(im, _scan_with_refinement(im, mode))
+
+
+def finish_scan(im, result):
+    """Run the same final checks for the scanner and paired offline evaluation."""
+    if result["mode"] == "photo" and len(result["items"]) >= 8:
+        from print_runs import check_print_runs
+        from regional import recover
+
+        frame = np.rot90(im, -result["rotation"])
+        recover(frame, result["items"], catalog(), copies)
+        check_print_runs(im, result, catalog())
+    return apply_copy_limits(result)

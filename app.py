@@ -30,6 +30,9 @@ from deck_rules import allowed_copies
 
 @asynccontextmanager
 async def lifespan(_app):
+    import regional
+
+    regional.start()
     stop, runner = idle_training.start()
     try:
         yield

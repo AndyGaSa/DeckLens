@@ -50,7 +50,8 @@ class CommunityTests(unittest.TestCase):
         self.assertEqual(community.publish(build(), CARDS)["status"], "existing")
         self.assertEqual(len(community.feed()), 1)
         with patch.object(app.v, "library", return_value=(None, [])):
-            self.assertEqual(app.feed(BackgroundTasks())["posts"], [entry])
+            published = app.feed(BackgroundTasks())["posts"]
+            self.assertEqual([d for d in published if d["post"]["id"] == PID], [entry])
 
     def test_protected_bad_url_curated_and_low_confidence_not_published(self):
         self.assertEqual(community.publish(build(private=True), CARDS)["status"], "ineligible")

@@ -210,3 +210,15 @@ numbers. No synthetic scans are added to the usage funnel. The quantity
 model can use up to four regions per photo, while evaluation splits by
 author and keeps minimums and improvement requirements on distinct
 photos. A partial region match is not evidence that the full deck was read.
+
+### Physical stacks and regional artwork
+
+On aligned tabletop photos, DeckLens checks for repeated cost icons and long sleeve edges. It uses a narrower strip when multiple stacks have very little exposed artwork. Dice, partially covered groups found by occlusion recovery and digital lists bypass this recount. Changes are flagged for review. The detector never uses a target deck size to select the count.
+
+At startup a background thread fetches five optional Japanese print references from Bandai into cache/regional-v1. Existing installations do not need to rebuild the English index. Matching looks for an unoccupied position at the scale of adjacent cards and checks leader colors. Preload the references for offline QA with `python -c 'import regional; regional.populate()'`. If unavailable, the detector skips those references.
+
+For a separate copy that was missed elsewhere in the image, select the separate-copy checkbox in the group editor. A shared correction then stays out of the verified stack training data. For an actual stack, confirm its count and choose **Share corrections** to contribute. Normal editing alone does not submit training labels.
+
+Run `python audit_counts.py references.json photos > /tmp/paired.jsonl` on a local cache. The input maps image filenames to reference counts by code including the leader. Each pair uses one identical initial scan. Copy limits apply to both sides. The audit includes normalized quadrilaterals, changed quantities and match evidence. Keep these records private when using private photos.
+
+In a local paired replay against c90e04f of the 17 labeled launch images from the qa/launch-barcelona branch, exact lists rose from 2 to 11. Eight development photos went from 0 to 6 exact. The nine remaining photos went from 2 to 5. Previous errors on this collection were already known. On three additional Nami references (Sofia, Mexico and São Paulo) both versions recovered the two digital lists and missed the tabletop list. These small sets do not establish accuracy on new uploads.

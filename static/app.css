@@ -1345,3 +1345,15 @@ dialog:has(.cardViewer) .between {
 .activity-worker { margin-top: 16px; }
 .activity-breakdown { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-block: 12px; }
 .activity-breakdown ul { margin-block: 8px; padding-left: 20px; }
+dialog label.separateCopy {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 400;
+  font-size: 13px;
+}
+#separateCopy {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
