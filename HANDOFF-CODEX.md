@@ -12,3 +12,12 @@ reversión para Muse](https://github.com/AndyGaSa/DeckLens/blob/e5620d7157a604c2
 71 pruebas del release pasaron. No se comprobó el volumen vivo o ARM64
 de Oracle; la comprobación local con fotos y snapshot está en curso.
 Nada de merge, Oracle o despliegue.
+
+**Fase 2:** [interfaces digitales en sombra](tools/recognition-v8/phase2/README.md).
+Discos TCG+, rectángulos y cifras sin insignia, más póster con panel
+incrustado de dos escalas. En la captura TCG+ V7 de desarrollo, 17/17
+insignias leídas y una corrección válida de 3→5; no aparece el líder y
+no se inventa. Tres correcciones de cantidad en el diagnóstico anterior
+de V5; abstención en los cinco controles V6. Rectángulos y cifras
+sueltas solo verificados con fixtures sintéticos. Píldoras V7 intactas.
+Las propuestas nuevas no alteran las listas.

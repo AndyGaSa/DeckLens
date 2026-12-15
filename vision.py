@@ -1252,6 +1252,22 @@ def finish_scan(im, result):
         from digital_quantity_v7 import apply as apply_digital_quantity_v7
 
         result = apply_digital_quantity_v7(im, result, catalog())
+    if os.getenv("DECKLENS_DIGITAL_QUANTITY_V8") == "shadow":
+        from digital_quantity_v8 import apply as apply_digital_quantity_v8
+
+        result = apply_digital_quantity_v8(im, result, catalog())
+    if os.getenv("DECKLENS_DIGITAL_PROMO_V8") == "shadow":
+        from digital_promo_v8 import infer as infer_digital_promo
+        from digital_quantity_v8 import inspect as inspect_digital_quantity
+
+        try:
+            result["digitalPromoV8"] = infer_digital_promo(
+                im, result, catalog(), _analyze, inspect_digital_quantity
+            )
+        except (ValueError, TypeError, cv.error) as error:
+            result["digitalPromoV8"] = {
+                "state": "invalid_input", "error": type(error).__name__, "proposed_counts": {}
+            }
     if os.getenv("DECKLENS_PHYSICAL_V4") == "shadow":
         from physical_count_v4 import apply_physical
 
