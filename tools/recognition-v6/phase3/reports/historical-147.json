@@ -1,0 +1,20 @@
+{
+  "scope": "published historical ingestion only; scan results never labels",
+  "published_urls": 147,
+  "unique_publications": 147,
+  "journal_rows": 147,
+  "status": {
+    "scanned": 120,
+    "error": 27
+  },
+  "reference_maps": 17,
+  "photo_references_with_official_registration": 16,
+  "non_labelled_predictions_used": 0,
+  "files": {
+    "links.txt": "0470f0a37ccb3db39e52ab08543eac21382d05ce0504f31f254a948ade9e5d6c",
+    "results.jsonl": "a44ab9ae5a525b3fcc729aac01e237cb5516fca4354bb618c2b46f38029909e0",
+    "reference_sources.json": "40f1b88e521269f6188d19437b0ee986bc9a8a45b0e5485a2870dc0b6195eb6b",
+    "references.json": "577056d510a8f78e398a5945337663347fb340d15ddd6027b356b69df4bd1180",
+    "progress.json": "63eb468b6e918e6879da32f2b7f35ec0ac820ef66765dd3adb4a9b6e1dc9646b"
+  }
+}

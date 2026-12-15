@@ -1,0 +1,58 @@
+{
+  "genuine_public_originals": 0,
+  "verified_public_lists_rendered": 42,
+  "source_platform": "Limitless tournament decklists",
+  "catalog_sha256": "bf72ba759bb5d9ba96153fae616781e6aa3d1396d0f3172839c88b97c20d8096",
+  "old_manifest_sha256": "4294e7c60f7900458fa911766e137d7dc021c1499b60484d238ad7bb8604a848",
+  "events": [
+    {
+      "event": 395,
+      "source": "https://onepiece.limitlesstcg.com/tournaments/395/decklists",
+      "sha256": "7d8b23de4f02109cd2956d4265d41b019fe7a677a571df5cd4371de5284c8f94",
+      "parsed": 32,
+      "accepted": 6
+    },
+    {
+      "event": 415,
+      "source": "https://onepiece.limitlesstcg.com/tournaments/415/decklists",
+      "sha256": "46c33c16c62ebcb4ea7826d4e88990578b6eb66dcb4c91021bb4b581a3c6f3e2",
+      "parsed": 32,
+      "accepted": 6
+    },
+    {
+      "event": 431,
+      "source": "https://onepiece.limitlesstcg.com/tournaments/431/decklists",
+      "sha256": "a4ab361af72e5c1a49d356a2080166e1c2d62d80f46f6bceb33acb94bb7a2e5f",
+      "parsed": 64,
+      "accepted": 6
+    },
+    {
+      "event": 432,
+      "source": "https://onepiece.limitlesstcg.com/tournaments/432/decklists",
+      "sha256": "31301b612b8bc49dfed21ea23537de09345efb8bd0675212c3c8f8fe67481a1e",
+      "parsed": 32,
+      "accepted": 6
+    },
+    {
+      "event": 433,
+      "source": "https://onepiece.limitlesstcg.com/tournaments/433/decklists",
+      "sha256": "210511d6696efd2a8c2c804c6a2a9c19e0316b40423d2e346b0acdf2ff0cc82d",
+      "parsed": 32,
+      "accepted": 6
+    },
+    {
+      "event": 434,
+      "source": "https://onepiece.limitlesstcg.com/tournaments/434/decklists",
+      "sha256": "e8ab85d010d89eee01b2afe6650750033e4719f1c225823615d4d75fa9e7068b",
+      "parsed": 16,
+      "accepted": 6
+    },
+    {
+      "event": 430,
+      "source": "https://onepiece.limitlesstcg.com/tournaments/430/decklists",
+      "sha256": "739951389f388d652af834f846d1d506cfe6841772bd239d2c625a58b791d416",
+      "parsed": 16,
+      "accepted": 6
+    }
+  ]
+}
