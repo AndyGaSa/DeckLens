@@ -145,7 +145,7 @@ def score(a):
     rows=receipt["results"]
     if {r["alias"] for r in rows}!=labels.keys() or len(rows)!=len(labels):
         raise ValueError("Unpaired cases")
-    matrix=[]; summaries={}; times={}
+    matrix=[]; summaries={}; times={}; confusion=Counter()
     for row in rows:
         truth=labels[row["alias"]]
         base=row["arms"]["base"]["counts"]
@@ -161,11 +161,17 @@ def score(a):
             cell=(row["domain"],arm)
             summaries.setdefault(cell,Counter()).update({k:v for k,v in detail.items() if isinstance(v,int)})
             summaries[cell]["cases"]+=1
-            if row["domain"]=="digital" and "seconds" in r:
-                times.setdefault(arm,[]).append(r["seconds"])
+            if row["domain"]=="digital":
+                for k in truth.keys()|r["counts"].keys():
+                    confusion[arm,truth.get(k,0),r["counts"].get(k,0)]+=1
+                if "seconds" in r:
+                    times.setdefault(arm,[]).append(r["seconds"])
     a.out.mkdir(parents=True,exist_ok=False)
     with (a.out/"development-ablation.csv").open("x",newline="") as f:
         w=csv.DictWriter(f,fieldnames=list(matrix[0]),lineterminator="\n");w.writeheader();w.writerows(matrix)
+    with (a.out/"development-quantity-confusion.csv").open("x",newline="") as f:
+        w=csv.writer(f,lineterminator="\n");w.writerow(["arm","expected_qty","output_qty","code_count"])
+        w.writerows((*k,n) for k,n in sorted(confusion.items()))
     write(a.out/"development-ablation.json",
           {k:v for k,v in receipt.items() if k!="results"}|
           {"predictions_sha256":a.predictions_sha256,"labels_sha256":sha(a.labels),

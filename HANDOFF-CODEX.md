@@ -16,3 +16,10 @@ se evalúan por separado. La CNN sintética (66,11 % bruto en fuentes y
 estilos nuevos) no pasó su calibración: se abstiene y no participa.
 Discos en sombra. El modo candidato experimental modifica solo cantidades
 con multiplicador explícito; nada se activa por defecto.
+
+**Fase 3 cerrada:** [ablaciones, regresiones y congelación](tools/recognition-v7/VALIDATION.md).
+11/12 capturas digitales exactas de extremo a extremo (0/12 en la base);
+153 errores de cantidad corregidos, queda 1. Los 34 originales conservan
+exactamente las mismas salidas (22/34 exactos); las dos fotos nuevas
+también quedan idénticas. Candidato `88ded18` fijado en el
+[recibo](tools/recognition-v7/reports/freeze.json) antes de abrir los cinco.

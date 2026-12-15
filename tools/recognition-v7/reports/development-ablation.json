@@ -1,0 +1,253 @@
+{
+  "scope": "development-only paired geometry; no blind entries",
+  "input_sha256": "ea340bed7ec23e0770c4b9d9e08c6ca7732f2743e4e31d76128251b90b66ac08",
+  "index_lock_sha256": "311e2fab3fe9f670f8d35fde28b1203961ac92d58ee68d763615fabab6837bb5",
+  "reader_sha256": "130174ceeb9f5b88511e3c9887b2792022302c77c76cdcdb5973acd5d3a1d22e",
+  "vision_sha256": "39c7d808c5c8a6c7ce9fb087e5c25fb5b13313a833037f3d6fdee65f44e601ae",
+  "weights_sha256": "00a74cf96a8e470d08c3426f48437510ce8142a6663b1cb16e747837132bf1e8",
+  "cpu_affinity": 2,
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "tesseract": "tesseract 5.5.0",
+  "peak_rss_kib": 1605984,
+  "predictions_sha256": "37bd29c201f36b1b99fedfb5061846b440c079a983fa755c6033ba9bbcbc38d6",
+  "labels_sha256": "e21eec9d0795263a0751266f453a91f984bf2fa42fde53c274298c287201b289",
+  "digital_reader_time_s": {
+    "color_templates_no_peers": {
+      "median": 0.0225,
+      "p95_nearest_rank": 0.0433
+    },
+    "contrast_templates": {
+      "median": 0.01,
+      "p95_nearest_rank": 0.0186
+    },
+    "color_templates_peers": {
+      "median": 0.0369,
+      "p95_nearest_rank": 0.0629
+    },
+    "circle_only": {
+      "median": 0.0369,
+      "p95_nearest_rank": 0.0629
+    },
+    "pill_only": {
+      "median": 0.0369,
+      "p95_nearest_rank": 0.0629
+    },
+    "local_ocr": {
+      "median": 1.8316,
+      "p95_nearest_rank": 2.3301
+    },
+    "template_ocr_agreement": {
+      "median": 1.6997,
+      "p95_nearest_rank": 2.6673
+    },
+    "synthetic_cnn": {
+      "median": 0.0545,
+      "p95_nearest_rank": 0.0676
+    }
+  },
+  "summary": {
+    "digital": {
+      "base": {
+        "reads": 0,
+        "improvements": 0,
+        "regressions": 0,
+        "exact": 0,
+        "omissions": 1,
+        "extras": 0,
+        "qty_errors": 154,
+        "absolute": 391,
+        "cases": 12
+      },
+      "color_templates_no_peers": {
+        "reads": 68,
+        "improvements": 54,
+        "regressions": 0,
+        "exact": 0,
+        "omissions": 1,
+        "extras": 0,
+        "qty_errors": 100,
+        "absolute": 263,
+        "cases": 12
+      },
+      "contrast_templates": {
+        "reads": 12,
+        "improvements": 0,
+        "regressions": 0,
+        "exact": 0,
+        "omissions": 1,
+        "extras": 0,
+        "qty_errors": 154,
+        "absolute": 391,
+        "cases": 12
+      },
+      "color_templates_peers": {
+        "reads": 169,
+        "improvements": 154,
+        "regressions": 0,
+        "exact": 11,
+        "omissions": 1,
+        "extras": 0,
+        "qty_errors": 0,
+        "absolute": 1,
+        "cases": 12
+      },
+      "circle_only": {
+        "reads": 16,
+        "improvements": 1,
+        "regressions": 0,
+        "exact": 0,
+        "omissions": 1,
+        "extras": 0,
+        "qty_errors": 153,
+        "absolute": 389,
+        "cases": 12
+      },
+      "pill_only": {
+        "reads": 153,
+        "improvements": 153,
+        "regressions": 0,
+        "exact": 11,
+        "omissions": 1,
+        "extras": 0,
+        "qty_errors": 1,
+        "absolute": 3,
+        "cases": 12
+      },
+      "local_ocr": {
+        "reads": 77,
+        "improvements": 62,
+        "regressions": 0,
+        "exact": 0,
+        "omissions": 1,
+        "extras": 0,
+        "qty_errors": 92,
+        "absolute": 263,
+        "cases": 12
+      },
+      "template_ocr_agreement": {
+        "reads": 74,
+        "improvements": 62,
+        "regressions": 0,
+        "exact": 0,
+        "omissions": 1,
+        "extras": 0,
+        "qty_errors": 92,
+        "absolute": 263,
+        "cases": 12
+      },
+      "synthetic_cnn": {
+        "reads": 0,
+        "improvements": 0,
+        "regressions": 0,
+        "exact": 0,
+        "omissions": 1,
+        "extras": 0,
+        "qty_errors": 154,
+        "absolute": 391,
+        "cases": 12
+      }
+    },
+    "photo": {
+      "base": {
+        "reads": 0,
+        "improvements": 0,
+        "regressions": 0,
+        "exact": 1,
+        "omissions": 1,
+        "extras": 0,
+        "qty_errors": 1,
+        "absolute": 4,
+        "cases": 2
+      },
+      "color_templates_no_peers": {
+        "reads": 0,
+        "improvements": 0,
+        "regressions": 0,
+        "exact": 1,
+        "omissions": 1,
+        "extras": 0,
+        "qty_errors": 1,
+        "absolute": 4,
+        "cases": 2
+      },
+      "contrast_templates": {
+        "reads": 0,
+        "improvements": 0,
+        "regressions": 0,
+        "exact": 1,
+        "omissions": 1,
+        "extras": 0,
+        "qty_errors": 1,
+        "absolute": 4,
+        "cases": 2
+      },
+      "color_templates_peers": {
+        "reads": 0,
+        "improvements": 0,
+        "regressions": 0,
+        "exact": 1,
+        "omissions": 1,
+        "extras": 0,
+        "qty_errors": 1,
+        "absolute": 4,
+        "cases": 2
+      },
+      "circle_only": {
+        "reads": 0,
+        "improvements": 0,
+        "regressions": 0,
+        "exact": 1,
+        "omissions": 1,
+        "extras": 0,
+        "qty_errors": 1,
+        "absolute": 4,
+        "cases": 2
+      },
+      "pill_only": {
+        "reads": 0,
+        "improvements": 0,
+        "regressions": 0,
+        "exact": 1,
+        "omissions": 1,
+        "extras": 0,
+        "qty_errors": 1,
+        "absolute": 4,
+        "cases": 2
+      },
+      "local_ocr": {
+        "reads": 0,
+        "improvements": 0,
+        "regressions": 0,
+        "exact": 1,
+        "omissions": 1,
+        "extras": 0,
+        "qty_errors": 1,
+        "absolute": 4,
+        "cases": 2
+      },
+      "template_ocr_agreement": {
+        "reads": 0,
+        "improvements": 0,
+        "regressions": 0,
+        "exact": 1,
+        "omissions": 1,
+        "extras": 0,
+        "qty_errors": 1,
+        "absolute": 4,
+        "cases": 2
+      },
+      "synthetic_cnn": {
+        "reads": 0,
+        "improvements": 0,
+        "regressions": 0,
+        "exact": 1,
+        "omissions": 1,
+        "extras": 0,
+        "qty_errors": 1,
+        "absolute": 4,
+        "cases": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "scope": "1 synthetic gold-pill fixture, fixed quads, no model tuning or selection",
+  "opencv": "4.12.0",
+  "variants": [
+    {
+      "scale": 1.0,
+      "jpeg_quality": 92,
+      "layout": "pill",
+      "read": 12,
+      "abstained": 0,
+      "wrong": 0
+    },
+    {
+      "scale": 1.0,
+      "jpeg_quality": 72,
+      "layout": "pill",
+      "read": 12,
+      "abstained": 0,
+      "wrong": 0
+    },
+    {
+      "scale": 1.0,
+      "jpeg_quality": 48,
+      "layout": "pill",
+      "read": 12,
+      "abstained": 0,
+      "wrong": 0
+    },
+    {
+      "scale": 0.8,
+      "jpeg_quality": 92,
+      "layout": "pill",
+      "read": 12,
+      "abstained": 0,
+      "wrong": 0
+    },
+    {
+      "scale": 0.8,
+      "jpeg_quality": 72,
+      "layout": "pill",
+      "read": 12,
+      "abstained": 0,
+      "wrong": 0
+    },
+    {
+      "scale": 0.8,
+      "jpeg_quality": 48,
+      "layout": "pill",
+      "read": 11,
+      "abstained": 1,
+      "wrong": 0
+    },
+    {
+      "scale": 0.6,
+      "jpeg_quality": 92,
+      "layout": "pill",
+      "read": 12,
+      "abstained": 0,
+      "wrong": 0
+    },
+    {
+      "scale": 0.6,
+      "jpeg_quality": 72,
+      "layout": "pill",
+      "read": 10,
+      "abstained": 2,
+      "wrong": 0
+    },
+    {
+      "scale": 0.6,
+      "jpeg_quality": 48,
+      "layout": "pill",
+      "read": 10,
+      "abstained": 2,
+      "wrong": 0
+    },
+    {
+      "scale": 0.5,
+      "jpeg_quality": 92,
+      "layout": "pill",
+      "read": 11,
+      "abstained": 1,
+      "wrong": 0
+    },
+    {
+      "scale": 0.5,
+      "jpeg_quality": 72,
+      "layout": "pill",
+      "read": 9,
+      "abstained": 3,
+      "wrong": 0
+    },
+    {
+      "scale": 0.5,
+      "jpeg_quality": 48,
+      "layout": null,
+      "read": 0,
+      "abstained": 12,
+      "wrong": 0
+    },
+    {
+      "scale": 0.4,
+      "jpeg_quality": 92,
+      "layout": "pill",
+      "read": 8,
+      "abstained": 4,
+      "wrong": 0
+    },
+    {
+      "scale": 0.4,
+      "jpeg_quality": 72,
+      "layout": null,
+      "read": 0,
+      "abstained": 12,
+      "wrong": 0
+    },
+    {
+      "scale": 0.4,
+      "jpeg_quality": 48,
+      "layout": null,
+      "read": 0,
+      "abstained": 12,
+      "wrong": 0
+    }
+  ]
+}

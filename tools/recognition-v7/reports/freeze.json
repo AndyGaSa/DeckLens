@@ -1,0 +1,31 @@
+{
+  "decision": "freeze_then_score_once_no_retuning",
+  "base_commit": "2a1ee7bff7206c97f7509b71af64c639a521fcec",
+  "candidate_commit": "88ded188108e81ce663f458c20a71d2ae34b9141",
+  "base_flags": {
+    "DECKLENS_STABLE_SPAN_RETRY_V51": "1"
+  },
+  "candidate_flags": {
+    "DECKLENS_DIGITAL_QUANTITY_V7": "candidate",
+    "DECKLENS_STABLE_SPAN_RETRY_V51": "1"
+  },
+  "development_exact": 11,
+  "development_cases": 12,
+  "physical_cases_unchanged": 2,
+  "historical_exact": {
+    "base": 22,
+    "candidate": 22
+  },
+  "historical_cases": 34,
+  "historical_code_regressions": 0,
+  "asset_lock_sha256": "311e2fab3fe9f670f8d35fde28b1203961ac92d58ee68d763615fabab6837bb5",
+  "digital_reader_sha256": "130174ceeb9f5b88511e3c9887b2792022302c77c76cdcdb5973acd5d3a1d22e",
+  "no_blind_data_used_for_selection": true,
+  "blind_protocol": "same V6 sealed five; scan each image once per arm, seal hashes before running scorer; never adjust using results",
+  "gate_inputs_sha256": {
+    "development": "37bd29c201f36b1b99fedfb5061846b440c079a983fa755c6033ba9bbcbc38d6",
+    "end_to_end": "efb8301d194c59aab24942722621081f3feb2edc709cbd6d2e5416e6d64e5834",
+    "scores": "f3b4e3d8d92f5a0296ace91dbacaa2983dcd479e2a7a563aaf32ea2e615a4bc3",
+    "historical": "2994d89c91644c35aa85794e82f6fe7fdfc18c22c04685d9ce713eb0008f01e0"
+  }
+}
