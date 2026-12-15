@@ -1,4 +1,4 @@
-import { tr, locale, initLanguage } from "./language.js?v=community-reviews";
+import { tr, locale, initLanguage } from "./language.js?v=live-reviews";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -135,6 +135,7 @@ async function api(url, body) {
     body
       ? {
           method: "POST",
+          ...(url === "community/review" ? { keepalive: true } : {}),
           ...(body instanceof FormData
             ? { body, headers: auth }
             : {
@@ -146,11 +147,13 @@ async function api(url, body) {
   );
   if (!res.ok) {
     const msg = await res.json().catch(() => ({}));
-    throw Error(
+    const error = Error(
       typeof msg.detail === "string"
         ? tr(msg.detail)
         : tr("No se pudo completar la operación."),
     );
+    error.status = res.status;
+    throw error;
   }
   return res.json();
 }
@@ -357,7 +360,7 @@ function mergePublic(data) {
     else if (feed.posts[i].community) feed.posts[i] = entry;
   }
 }
-function publicDeck(entry, live) {
+function publicDeck(entry, live, publicEdit = true) {
   if (!entry.community || entry.publicView) return entry;
   const original = entry.items.map((c, publicIndex) => {
     const current = live?.items.find((l) => c.id === l.id && c.qty === l.qty
@@ -369,7 +372,7 @@ function publicDeck(entry, live) {
     return { ...group, publicIndex: g.index, id: g.code, qty: g.qty,
       key: card(g.code).key, excluded: false, review: false, suggestion: undefined };
   });
-  return { ...entry, publicView: true,
+  return { ...entry, publicView: true, publicEdit,
     event: entry.manual ? "Revisión manual de la comunidad" : entry.event,
     leader: entry.manual?.leader || entry.leader,
     raw: !corrected, items: structuredClone(corrected || original),
@@ -399,7 +402,7 @@ function openDeck(d, group) {
 function linkDialog(value = "") {
   dialog(
     tr("Importar de X"),
-    `<p>${tr("Usa un post público. Se analizarán todas las imágenes. Si hay varios mazos, podrás elegir cada uno por separado.")}</p><form><label for="url">${tr("Enlace de la publicación")}</label><input id="url" required type="url" value="${esc(value)}" placeholder="${tr("https://x.com/usuario/status/…")}"><label class="share-public"><input type="checkbox" id="sharePublic" checked> <span>${tr("Añadir el enlace público a Torneos para todos si se reconoce un mazo.")}</span></label><button class="primary" id="analyzePost">${tr("Analizar publicación")}</button></form><small>${tr("La lectura de X depende de servicios públicos. Si falla, sube la captura.")}</small>`,
+    `<p>${tr("Usa un post público. Se analizarán todas las imágenes. Si hay varios mazos, podrás elegir cada uno por separado.")}</p><form><label for="url">${tr("Enlace de la publicación")}</label><input id="url" required type="url" value="${esc(value)}" placeholder="${tr("https://x.com/usuario/status/…")}"><label class="share-public"><input type="checkbox" id="sharePublic" checked> <span>${tr("Compartir en Torneos. Las correcciones del mazo se guardarán para todos.")}</span></label><button class="primary" id="analyzePost">${tr("Analizar publicación")}</button></form><small>${tr("La lectura de X depende de servicios públicos. Si falla, sube la captura.")}</small>`,
   );
   $("#url").focus();
   $("#sharePublic").onchange = () => {
@@ -448,10 +451,10 @@ async function analyze(file, url, mode = "auto", sharePublic = false) {
     const builds = scans.map((scan, i) => {
       const build = makeBuild(scan, p, file, i, scans.length);
       const entry = shared?.entries.find((d) => d.file === scan.file);
-      return entry ? publicDeck(entry, build) : build;
+      return entry ? publicDeck(entry, build, sharePublic) : build;
     });
     for (const entry of shared?.entries || []) {
-      if (!builds.some((b) => b.file === entry.file)) builds.push(publicDeck(entry));
+      if (!builds.some((b) => b.file === entry.file)) builds.push(publicDeck(entry, undefined, sharePublic));
     }
     const imports = builds.filter((x) => x.post && !x.reference);
     if (imports.length) {
@@ -695,37 +698,73 @@ function learningControls() {
     };
   };
 }
+const reviewQueues = new Map();
+function ownsPublicReview(d) {
+  return d.community && d.publicEdit && publicKey() && get("publicOwned").includes(d.post.id);
+}
 function updatePublicReview() {
   const panel = $("#publicReview");
   if (!panel) return;
   panel.replaceChildren();
-  if (!deck.community || !publicKey() || !get("publicOwned").includes(deck.post.id)) return;
+  if (!ownsPublicReview(deck)) return;
+  const message = reviewQueues.get(deck.file)?.message;
+  panel.innerHTML = `<p class="small" role="status">${esc(tr(message || "Compartido en Torneos: tus correcciones se guardan automáticamente."))}</p>`;
+}
+function queuePublicReview() {
   const current = deck;
+  if (!ownsPublicReview(current)) return;
   const obj = counts(current.items);
   const legal = complete(obj) && Object.keys(obj).every((code) => obj[code] <= 4 || code === "OP18-093");
-  panel.innerHTML = `<button class="ghost" id="publishReview"${legal ? "" : " disabled"}>${tr("Guardar revisión pública")}</button><p class="small">${tr(legal ? "Tu revisión será la vista por defecto de este enlace en Torneos." : "Completa un líder y 50 cartas para guardar la revisión pública.")}</p>`;
-  $("#publishReview").onclick = async (e) => {
-    const b = e.target;
-    b.disabled = true;
-    try {
-      const data = await api("community/review", {
-        post_id: current.post.id, file: current.file,
-        version: current.manual?.version ?? 0,
-        groups: current.items.filter((c) => !c.excluded).map((c) => ({
-          code: c.id, qty: c.qty, index: c.publicIndex ?? null,
-        })),
-      });
-      mergePublic(data);
-      if (deck === current) {
-        const updated = data.entries.find((x) => x.file === current.file);
-        if (updated) openDeck(updated);
-        toast(tr("Revisión publicada en Torneos."));
-      }
-    } catch (error) {
-      b.disabled = false;
-      toast(error.message);
+  const state = reviewQueues.get(current.file) || {};
+  reviewQueues.set(current.file, state);
+  clearTimeout(state.timer);
+  state.draft = legal ? {
+    deck: current,
+    groups: current.items.filter((c) => !c.excluded).map((c) => ({
+      code: c.id, qty: c.qty, index: c.publicIndex ?? null,
+    })),
+  } : null;
+  state.message = legal ? "Guardando cambios en Torneos…" : "Los cambios se publicarán al tener un líder y 50 cartas con cantidades válidas.";
+  if (legal) state.timer = setTimeout(() => flushPublicReview(state), 300);
+  updatePublicReview();
+}
+async function flushPublicReview(state) {
+  if (state.pending || !state.draft) return;
+  const work = state.draft;
+  const current = work.deck;
+  state.draft = null;
+  state.pending = true;
+  let retry = false;
+  try {
+    const data = await api("community/review", {
+      post_id: current.post.id, file: current.file,
+      version: Math.max(current.manual?.version ?? 0, state.version ?? 0),
+      groups: work.groups,
+    });
+    mergePublic(data);
+    const updated = data.entries.find((x) => x.file === current.file);
+    if (updated?.manual) {
+      state.version = updated.manual.version;
+      current.manual = updated.manual;
+      current.reviewedItems = publicDeck(updated).reviewedItems;
+      current.reference = updated.manual.deck;
     }
-  };
+    if (!state.draft && state.message === "Guardando cambios en Torneos…")
+      state.message = "Revisión guardada para todos en Torneos.";
+  } catch (error) {
+    if (!state.draft && state.message === "Guardando cambios en Torneos…" &&
+        (!error.status || error.status >= 500) && (work.retries || 0) < 2) {
+      retry = true;
+      state.draft = { ...work, retries: (work.retries || 0) + 1 };
+      state.timer = setTimeout(() => flushPublicReview(state), 1800);
+    } else if (!state.draft && state.message === "Guardando cambios en Torneos…") {
+      state.message = error.message;
+    }
+  } finally {
+    state.pending = false;
+    if (deck?.file === current.file) updatePublicReview();
+    if (state.draft && !retry) flushPublicReview(state);
+  }
 }
 function update() {
   learningControls();
@@ -941,6 +980,7 @@ function editQuantity(i) {
     delete c.suggestion;
     c.review = false;
     modal.close();
+    queuePublicReview();
     update();
   };
 }
@@ -1018,6 +1058,7 @@ function edit(i, initial) {
     if (c) deck.items[i] = item;
     else deck.items.push(item);
     modal.close();
+    queuePublicReview();
     update();
   };
 }
@@ -1165,6 +1206,7 @@ root.onclick = async (e) => {
     else c.excluded = true;
   }
   if (ds.restore !== undefined) deck.items[ds.restore].excluded = false;
+  if (ds.delta || a === "exclude" || ds.restore !== undefined) queuePublicReview();
   if (a === "raw" || a === "transcribed") {
     deck.raw = a === "raw";
     deck.items = deck.raw

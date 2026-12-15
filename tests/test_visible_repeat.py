@@ -4,7 +4,7 @@ import cv2 as cv
 import numpy as np
 
 from repeated import recover_visible_copies
-from vision import horizontal_evidence
+from vision import horizontal_evidence, second_print_has_edge
 
 
 class VisibleRepeatTests(unittest.TestCase):
@@ -60,3 +60,15 @@ class VisibleRepeatTests(unittest.TestCase):
         self.assertIsNone(horizontal_evidence(signal, witnesses, [45, 75], gray))
         gray[:, 186:190] = 200
         self.assertEqual(horizontal_evidence(signal, witnesses, [45, 75], gray), 4)
+
+    def test_faint_print_must_have_a_long_edge(self):
+        signal = np.zeros(210)
+        signals = [signal.copy() for _ in range(3)]
+        gray = np.zeros((400, 500), np.uint8)
+        signal[33] = .70
+        signals[0][33], signals[-1][33] = .78, .94
+        self.assertFalse(second_print_has_edge(signal, signals, [33], gray))
+        gray[85:245, 255:260] = 90
+        self.assertTrue(second_print_has_edge(signal, signals, [33], gray))
+        signals[-1][33] = .65
+        self.assertFalse(second_print_has_edge(signal, signals, [33], gray))

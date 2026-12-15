@@ -56,15 +56,20 @@ with tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
             other.get_by_role("button", name="Analizar y compartir").click()
             other.wait_for_selector("#list .line")
             other.wait_for_function("document.querySelector('#toast').innerText.includes('añadido')")
-            assert other.locator("#publishReview").is_disabled()
+            assert "automáticamente" in other.locator("#publicReview").inner_text()
+            assert not other.locator("#publicReview button").count()
             other.locator("[data-quantity]").first.click()
             other.click("#qtyDown")
             other.click("#qtyDown")
             other.click("#confirmQty")
-            assert other.locator("#publishReview").is_enabled()
-            other.click("#publishReview")
-            other.get_by_role("button", name="Revisión manual", exact=True).wait_for()
-            other.wait_for_function("document.querySelector('#toast').innerText.includes('Revisión publicada')")
+            other.wait_for_function("document.querySelector('#publicReview').innerText.includes('guardada para todos')")
+            saved = other.request.get(BASE+"/api/feed").json()["posts"][0]["manual"]
+            assert saved["version"] == 1
+            other.locator("[data-quantity]").first.click()
+            other.click("#qtyDown")
+            other.click("#confirmQty")
+            assert "se publicarán al tener" in other.locator("#publicReview").inner_text()
+            assert other.request.get(BASE+"/api/feed").json()["posts"][0]["manual"] == saved
             other.goto(BASE+"/#torneos")
             other.wait_for_selector("#gallery .tile")
             assert other.locator("#gallery .tile").count() == 1
@@ -76,7 +81,7 @@ with tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
             viewer.wait_for_selector("#list .line")
             assert viewer.locator(f'a[href="{url}"]').count() == 1
             assert "50/50" in viewer.locator("#status").inner_text()
-            assert not viewer.locator("#publishReview").count()
+            assert not viewer.locator("#publicReview").inner_text()
             viewer.get_by_role("button",name="Lectura automática",exact=True).click()
             assert "52/50" in viewer.locator("#status").inner_text()
             viewer.get_by_role("button",name="Revisión manual",exact=True).click()
@@ -91,8 +96,23 @@ with tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
             assert "50/50" in direct.locator("#status").inner_text()
             assert viewer.request.post(BASE+"/api/read", data={"url":url,"share_public":True}).json()["shared"]["status"] == "existing"
             assert len(viewer.request.get(BASE+"/api/feed").json()["posts"]) == 1
+            # The original owner can select Scan only too; those edits must
+            # never reach the shared deck, even if the resulting list is valid.
+            other.goto(BASE)
+            other.click('[data-a="link"]')
+            other.fill("#url", url)
+            other.uncheck("#sharePublic")
+            other.get_by_role("button", name="Solo analizar").click()
+            other.get_by_role("button", name="Revisión manual", exact=True).wait_for()
+            assert not other.locator("#publicReview").inner_text()
+            for group, arrow in [(1,"#qtyDown"), (0,"#qtyUp")]:
+                other.locator("[data-quantity]").nth(group).click()
+                other.click(arrow)
+                other.click("#confirmQty")
+            assert "50/50" in other.locator("#status").inner_text()
+            assert other.request.get(BASE+"/api/feed").json()["posts"][0]["manual"] == saved
             browser.close()
-        print("Scan only, public import, owner review, another browser, original comparison, canonical reimport")
+        print("Shared valid edits autosave; partial and scan-only edits stay private; second visitor sees review and original")
     finally:
         server.should_exit=True
         thread.join(timeout=5)

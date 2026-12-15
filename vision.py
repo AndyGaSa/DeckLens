@@ -522,28 +522,80 @@ def horizontal_evidence(signal, witnesses, peaks, gray):
     return None
 
 
-def verify_horizontal_counts(im, result):
+def second_print_has_edge(signal, witnesses, peaks, gray):
+    """Check a faint copy using both print patches and a long sleeve edge."""
+    if len(peaks) != 1:
+        return False
+    peak = peaks[0]
+    if not (23 <= peak <= 59 and .64 <= signal[peak] < .71
+            and witnesses[-1][peak] >= .9 and witnesses[0][peak] >= .74):
+        return False
+    x = 290 - peak
+    edge = np.abs(np.diff(gray[85:320, x-10:x+11].astype(float), axis=1))
+    return sum(
+        np.percentile(segment, 65, axis=0).max() >= 20
+        for segment in np.array_split(edge, 3)
+    ) >= 2
+
+
+def verify_horizontal_counts(im, result, cards):
     if result["mode"] != "photo" or max(im.shape[:2]) < 1600:
         return
+    from right_stacks import FRONT, sleeve_count
+
     frame = np.ascontiguousarray(np.rot90(im, -result["rotation"]))
-    for item in result["items"]:
-        if item["excluded"] or item.get("die") or item["qty"] != 3 or item.get("quad") is None:
+    h, w = frame.shape[:2]
+    frame_size = np.float32([w, h])
+    all_items = [c for c in result["items"] if c.get("quad") is not None]
+    boxes = np.float32([item["quad"] for item in all_items]) * frame_size
+    flipped = None
+    for item, q in zip(all_items, boxes):
+        if item["excluded"] or item.get("die") or item["qty"] not in (1, 3):
             continue
-        if item.get("reason") or item["id"] == "OP18-093":
-            continue
-        q = np.float32(item["quad"]) * np.float32(frame.shape[:2][::-1])
-        if abs(q[0, 1] - q[1, 1]) > np.linalg.norm(q[0] - q[1]) * .15:
+        if item.get("reason") or item["id"] == "OP18-093" or cards.get(item["id"], {}).get("kind") == "Leader":
             continue
         u = q[1] - q[0]
-        votes = [copies(frame, q + np.float32([[d, 0, 0, d]]).T * u,
+        if abs(u[1]) > np.linalg.norm(u) * .15 or not cv.isContourConvex(q):
+            continue
+        if item["qty"] == 1:
+            if copies(frame, q, item["id"], verify_second=True):
+                item.update(qty=2, review=True, reason="Bordes de la pila revisados")
+            continue
+        votes = [copies(frame, q + np.float32([d, 0, 0, d])[:, None] * u,
                        item["id"], verify_horizontal=True) for d in (0, -.009, .009)]
         for expected in (2, 4):
             if votes.count(expected) >= 2:
                 item.update(qty=expected, review=True, reason="Bordes de la pila revisados")
                 break
+        if item["qty"] != 3:
+            continue
+        # The detected corners can land a few pixels inside the foil
+        # sleeve. Expand toward the exposed edge, and require three
+        # physical borders at more than one rectification.
+        repeats, confidence, _ = copies(frame, q, item["id"], right_probe=True)
+        if repeats < 2 or confidence < .78:
+            continue
+        if flipped is None:
+            flipped = cv.flip(frame, 1)
+        m = q[[1, 0, 3, 2]].copy()
+        m[:, 0] = w - 1 - m[:, 0]
+        others = boxes.copy()
+        others[:, :, 0] = w - 1 - others[:, :, 0]
+        axis = m[1] - m[0]
+        physical = []
+        for d in (.015, .03, .045):
+            candidate = m + np.float32([0, d, d, 0])[:, None] * axis
+            matrix = cv.getPerspectiveTransform(candidate, FRONT)
+            projected = cv.perspectiveTransform(others, matrix)
+            stop = min((int(p[:, 0].min()) - 4 for p in projected
+                        if p[:, 0].min() > 237 and 55 < p.mean(axis=0)[1] < 269), default=500)
+            tile = cv.warpPerspective(flipped, matrix, (max(272, min(500, stop+24)), 325))
+            physical.append(sleeve_count(tile, 4, stop))
+        if physical.count(4) >= 2:
+            item.update(qty=4, review=True, reason="Bordes de la pila revisados")
 
 
-def copies(im, q, code, concealed=None, *, recheck=None, verify_horizontal=False, right_probe=False):
+def copies(im, q, code, concealed=None, *, recheck=None, verify_horizontal=False, right_probe=False, verify_second=False):
     # Compare three strips around the leading edge and the cost icon in
     # the physical plane of the front card. Allow vertical misalignment.
     matrix = cv.getPerspectiveTransform(
@@ -629,6 +681,8 @@ def copies(im, q, code, concealed=None, *, recheck=None, verify_horizontal=False
             and extension(tile, *peaks[:2]) < 0.54
         ):
             count = 3
+    if verify_second:
+        return second_print_has_edge(s, scores, peaks, g)
     if right_probe:
         # Count only a run of strong printed matches. Geometry can then
         # independently restore edges where the adjacent artwork differs.
@@ -1049,7 +1103,7 @@ def analyze(im, mode="auto"):
             existing = result["items"]
             if len(existing) >= 8:
                 recover_visible_copies(frame, existing, catalog())
-            verify_horizontal_counts(im, result)
+            verify_horizontal_counts(im, result, catalog())
             from right_stacks import check_right_stacks
 
             if len(existing) >= 6:

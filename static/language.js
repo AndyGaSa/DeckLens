@@ -1,11 +1,11 @@
 const english = {
   "Revisión manual de la comunidad": "Community manual review",
-  "Guardar revisión pública": "Save public review",
-  "Tu revisión será la vista por defecto de este enlace en Torneos.":
-    "Your review will be the default view for this link in Tournaments.",
-  "Completa un líder y 50 cartas para guardar la revisión pública.":
-    "Complete one leader and 50 cards to save the public review.",
-  "Revisión publicada en Torneos.": "Review published in Tournaments.",
+  "Compartido en Torneos: tus correcciones se guardan automáticamente.":
+    "Shared in Tournaments: your corrections are saved automatically.",
+  "Guardando cambios en Torneos…": "Saving changes in Tournaments…",
+  "Los cambios se publicarán al tener un líder y 50 cartas con cantidades válidas.":
+    "Changes will become public once there is one leader and 50 cards with valid quantities.",
+  "Revisión guardada para todos en Torneos.": "Review saved for everyone in Tournaments.",
   "Abre el enlace desde el navegador que lo compartió.": "Open the link from the browser that shared it.",
   "El mazo ya no está en Torneos.": "This deck is no longer in Tournaments.",
   "La revisión cambió. Vuelve a abrir el mazo.": "The review changed. Open the deck again.",
@@ -17,8 +17,8 @@ const english = {
   "Otra copia visible en la foto": "Another visible copy in the photo",
   "Analizar y compartir": "Scan and share",
   "Solo analizar": "Scan only",
-  "Añadir el enlace público a Torneos para todos si se reconoce un mazo.":
-    "Add the public link to Tournaments for everyone if a deck is recognized.",
+  "Compartir en Torneos. Las correcciones del mazo se guardarán para todos.":
+    "Share in Tournaments. Deck corrections will be saved for everyone.",
   "Importación de X sin verificar": "Unverified X import",
   "Enlace añadido a Torneos.": "Link added to Tournaments.",
   "Escaneo disponible. El enlace no se añadió a Torneos.":

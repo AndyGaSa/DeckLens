@@ -153,12 +153,12 @@ for a scan is separate and also applies to the scan-only choice.
 
 ### Shared manual revisions
 
-After sharing an X import, use **Save public review** once the list has one
-leader and 50 cards. It stores only the review groups and counts for that
-public post and image; the original automatic reading stays available.
-Others see the manual revision by default from Tournaments or when pasting
-the same link. A revision is labeled as a community review, not as verified
-by the original poster. Ordinary edits and local saves do not publish.
+With **Scan and share**, the publishing browser's eligible corrections are
+saved automatically once the list has one leader and 50 cards. It stores only
+review groups and counts for that public post and image; the original automatic
+reading stays available. A partial edit does not replace the last valid
+public revision. Others see the revision by default from Tournaments or when
+pasting the same link. **Scan only** never publishes edits.
 Quantity validation permits more than four for Sleeptids (OP18-093);
 it is not a full deck legality check.
 
