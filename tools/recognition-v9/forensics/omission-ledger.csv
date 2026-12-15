@@ -1,0 +1,11 @@
+alias,code,partition,mode,scanned,registered,visibility,first_observed_stage,mechanism
+h07,EB05-033,development,photo,0,4,face_verified,geometry_min_votes_and_unique_inliers,art_indexed_local_support_below_gate
+h21,ST25-004,development,photo,0,2,two_faces_same_pile,geometry_unique_inliers,local_support_below_gate_exact_print_unknown
+h26,OP13-001,development,photo,0,1,leader_visible,geometry_overlap,reused_illustration_confused_with_event
+known-development-12,OP18-060,development,digital,0,1,leader_not_in_view,input_visibility,no_pixel_evidence
+known-development-13,OP17-062,development,photo,0,3,plausible_pile_unverified_exact_print,geometry_unique_inliers,indexed_artworks_visually_differ_unknown_exact_edition
+h32,,historical_test,photo,0,,not_reopened,no_new_attribution,omission_1_of_2_in_frozen_summary
+h32,,historical_test,photo,0,,not_reopened,no_new_attribution,omission_2_of_2_in_frozen_summary
+h34,,historical_test,photo,0,,not_reopened,no_new_attribution,omission_1_of_3_in_frozen_summary
+h34,,historical_test,photo,0,,not_reopened,no_new_attribution,omission_2_of_3_in_frozen_summary
+h34,,historical_test,photo,0,,not_reopened,no_new_attribution,omission_3_of_3_in_frozen_summary

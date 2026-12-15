@@ -1,0 +1,6 @@
+alias,image_ordinal,width,height,x0,y0,x1,y1,v8_quantity,reference_quantity,visible_target_front_starts,flags
+h04,0,1600,941,640,272,1027,555,1,2,2,same_cost_distinct_adjacent_piles
+h07,0,4096,3072,3021,608,3744,1277,0,4,1,multiple_dice_faces_and_occluded_art
+h15,0,1477,1108,697,462,948,697,1,4,4,mixed_print_single_pile
+h21,0,1200,658,240,217,398,392,0,2,2,clean_low_count_pile_entirely_missing
+h23,0,1200,710,570,419,941,596,4,3,3,same_cost_adjacent_negative_and_extra_count
