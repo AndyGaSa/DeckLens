@@ -1,9 +1,10 @@
 # DeckLens Recognition V5 · relevo para Codex
 
-**Estado:** protocolo congelado; fases de evaluación en curso. Sin merge,
+**Estado:** protocolo congelado y replay de base verificado; fases de evaluación en curso. Sin merge,
 despliegue, activación de OCR ni acceso a los dos mazos reservados.
 
 - [Protocolo y verificación de entradas](tools/recognition-v5/README.md)
+- [Reproducción de las 100 filas de V4](tools/recognition-v5/V4-BASELINE.md)
 - [Hashes del experimento](tools/recognition-v5/reports/freeze.json)
 - [Handoff V4 inmutable](https://github.com/AndyGaSa/DeckLens/blob/dbbfe49342182d30c1cd1948d01bd0189be34fa4/HANDOFF-CODEX.md)
 
@@ -16,7 +17,7 @@ y recursos regionales), y los hashes del código. No abrió los reservados.
 
 ## Pendientes de esta iteración
 
-1. Repetir V4 en frío y reconciliar la matriz por mazo y código.
+1. El replay local reconcilió las 100 filas de V4. Falta finalizar la corrida del detector en frío.
 2. Mantener congelado el OCR circular y medirlo sólo en sombra, agrupado
    por publicaciones nuevas, con negativos y recompresión.
 3. Verificar artes oficiales en recortes y separar sus efectos de los

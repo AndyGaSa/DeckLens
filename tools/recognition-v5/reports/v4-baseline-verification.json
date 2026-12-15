@@ -1,0 +1,74 @@
+{
+  "scope": "Archived V4 Dot 34-deck full detector trace (not Oracle D or new sealed holdout)",
+  "archive_trace_sha256": "12d5ee2ac91a9bc6d024502d0990f63f6c192cdd798758c5e527147bc2ae90e9",
+  "frozen_manifest_sha256": "4294e7c60f7900458fa911766e137d7dc021c1499b60484d238ad7bb8604a848",
+  "frozen_index_sha256": {
+    "catalog.json": "cce7fb8e70533faafe19c42438dca81fa4851c66cc781eff8dbd9a335eb2ed21",
+    "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f",
+    "index.npz": "a94d396d4bdca3aea290ba283c375062f1e99a70a62ce113e665260f1dd86196",
+    "local.ivf": "b9a41899706df2003d3a215b61c6e378617ea0f47b0e2f28bb392fc3420c58e5",
+    "points.npz": "4a672988ac0b48c7097563a371b06c267963a76632391714312d5610646d9354"
+  },
+  "frozen_images": 37,
+  "archive": {
+    "by_split": {
+      "all": {
+        "cases": 34,
+        "exact": 19,
+        "scan_errors": 0,
+        "omissions": 12,
+        "extras": 2,
+        "qty_errors": 26
+      },
+      "development": {
+        "cases": 31,
+        "exact": 19,
+        "scan_errors": 0,
+        "omissions": 7,
+        "extras": 1,
+        "qty_errors": 17
+      },
+      "test": {
+        "cases": 2,
+        "exact": 0,
+        "scan_errors": 0,
+        "omissions": 5,
+        "extras": 1,
+        "qty_errors": 4
+      },
+      "validation": {
+        "cases": 1,
+        "exact": 0,
+        "scan_errors": 0,
+        "omissions": 0,
+        "extras": 0,
+        "qty_errors": 5
+      }
+    },
+    "median_seconds": 6.352408185999934,
+    "p95_seconds_nearest_rank": 13.882637839000154,
+    "measurements": {
+      "process_user_seconds": 269.643526,
+      "process_system_seconds": 27.862081,
+      "process_peak_rss_kib": 2111148,
+      "child_peak_rss_kib": 2111148,
+      "child_user_seconds": 2.566344,
+      "child_system_seconds": 0.37668799999999997,
+      "wall_seconds_including_diagnostics": 263.419119809,
+      "frozen_asset_bytes": 713527700,
+      "frozen_photo_bytes": 54568117
+    },
+    "opencv": "4.12.0",
+    "numpy": "2.2.6"
+  },
+  "published_counts_match": true,
+  "quantity_replay": {
+    "scope": "Rerun all V4 quantity arms over archived detector trace",
+    "published_matrix_rows": 100,
+    "matching_rows_excluding_timings": 100,
+    "per_code_change_csv_match": true,
+    "per_code_change_csv_sha256": "74301db7d97ecce8cac6c6fda5a0c201a1ab1a07be639d4f453f2e37a4c5904b",
+    "peak_worker_rss_kib": 161908,
+    "variant_wall_seconds": 4.959239351999997
+  }
+}
