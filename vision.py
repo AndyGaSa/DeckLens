@@ -1248,6 +1248,10 @@ def finish_scan(im, result):
     from quantity_integration_v2 import apply
 
     result = apply_copy_limits(apply(im, result, catalog))
+    if os.getenv("DECKLENS_DIGITAL_QUANTITY_V7") in {"shadow", "candidate"}:
+        from digital_quantity_v7 import apply as apply_digital_quantity_v7
+
+        result = apply_digital_quantity_v7(im, result, catalog())
     if os.getenv("DECKLENS_PHYSICAL_V4") == "shadow":
         from physical_count_v4 import apply_physical
 

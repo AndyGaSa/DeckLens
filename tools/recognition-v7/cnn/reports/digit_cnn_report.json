@@ -1,0 +1,1349 @@
+{
+  "seed": 71,
+  "epochs": 18,
+  "fonts": {
+    "train": [
+      {
+        "filename": "DejaVuSans-Bold.ttf",
+        "family": "DejaVu Sans",
+        "sha256": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
+      },
+      {
+        "filename": "LiberationMono-Regular.ttf",
+        "family": "Liberation Mono",
+        "sha256": "5883330d94debd992952cd8f0571b225f478c2d797d3f36c7521b0a5c9bde0f2"
+      },
+      {
+        "filename": "OpenSans-Regular.ttf",
+        "family": "Open Sans",
+        "sha256": "e64e508b2aa2880f907e470c4550980ec4c0694d103a43f36150ac3f93189bee"
+      },
+      {
+        "filename": "NimbusRoman-Regular.otf",
+        "family": "Nimbus Roman",
+        "sha256": "fd41669443616a7ae890c42e53a58f47fa24a940fd1e367acaff665cf5b6e9d8"
+      }
+    ],
+    "validation": [
+      {
+        "filename": "IBMPlexSans_400Regular.ttf",
+        "family": "IBM Plex Sans",
+        "sha256": "8685116dfbcfa639621631c4af0ad62e52ddeb9979acbec0007ccef2e4801a27"
+      }
+    ],
+    "test": [
+      {
+        "filename": "CormorantGaramond_400Regular.ttf",
+        "family": "Cormorant Garamond",
+        "sha256": "7b99138ffa3baab8616d8491dc6d75961c5ae568b206c5031fbc7bb127385428"
+      },
+      {
+        "filename": "DMSans_700Bold.ttf",
+        "family": "DM Sans",
+        "sha256": "3764a2ce62fa95596c3315c1a0ca379e7cf827ed397c97fc036925b9b20b74dc"
+      },
+      {
+        "filename": "WorkSans_700Bold.ttf",
+        "family": "Work Sans",
+        "sha256": "240d125fc9f8561363dc1ea3f513501253bd70942f41468f48f0b0cafb0c82e2"
+      }
+    ]
+  },
+  "styles": {
+    "train": [
+      "disk",
+      "rect",
+      "bare"
+    ],
+    "validation": [
+      "soft-edged",
+      "outline"
+    ],
+    "test": [
+      "capsule",
+      "off-axis",
+      "outline-inverted"
+    ]
+  },
+  "labels": [
+    "reject",
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "threshold": 1.0,
+  "margin": 1.0,
+  "fallback_full_abstention": true,
+  "architecture": "24x24; Conv4x4 stride2 with 8 channels + ReLU + avgpool + linear 5-way",
+  "dimensions": {
+    "conv": [
+      16,
+      8
+    ],
+    "bias": [
+      8
+    ],
+    "head": [
+      200,
+      5
+    ],
+    "out": [
+      5
+    ]
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "opencv": "4.12.0",
+    "pillow": "13.0.0",
+    "arch": "x86_64"
+  },
+  "weights_sha256": "00a74cf96a8e470d08c3426f48437510ce8142a6663b1cb16e747837132bf1e8",
+  "weights_bytes": 23467,
+  "training_wall_sec": 16.943,
+  "rss_peak_kib": 263156,
+  "dataset_disk_bytes": 0,
+  "metrics": {
+    "train": {
+      "n": 14000,
+      "raw_accuracy": 0.84464,
+      "raw_confusion": [
+        [
+          1862,
+          261,
+          196,
+          306,
+          175
+        ],
+        [
+          115,
+          2473,
+          33,
+          141,
+          38
+        ],
+        [
+          125,
+          44,
+          2459,
+          130,
+          42
+        ],
+        [
+          175,
+          123,
+          74,
+          2397,
+          31
+        ],
+        [
+          79,
+          27,
+          22,
+          38,
+          2634
+        ]
+      ],
+      "confusion": [
+        [
+          2800,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2800,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2800,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2800,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2800,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "digit_reads_correct": 0,
+      "digit_reads_wrong": 0,
+      "digit_abstentions": 11200,
+      "negative_false_reads": 0
+    },
+    "validation": {
+      "n": 2500,
+      "raw_accuracy": 0.846,
+      "raw_confusion": [
+        [
+          348,
+          46,
+          34,
+          50,
+          22
+        ],
+        [
+          23,
+          452,
+          7,
+          14,
+          4
+        ],
+        [
+          20,
+          13,
+          435,
+          25,
+          7
+        ],
+        [
+          29,
+          32,
+          20,
+          412,
+          7
+        ],
+        [
+          12,
+          5,
+          7,
+          8,
+          468
+        ]
+      ],
+      "confusion": [
+        [
+          500,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          500,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          500,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          500,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          500,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "digit_reads_correct": 0,
+      "digit_reads_wrong": 0,
+      "digit_abstentions": 2000,
+      "negative_false_reads": 0
+    },
+    "test": {
+      "n": 3500,
+      "raw_accuracy": 0.66114,
+      "raw_confusion": [
+        [
+          448,
+          75,
+          40,
+          98,
+          39
+        ],
+        [
+          129,
+          444,
+          12,
+          94,
+          21
+        ],
+        [
+          140,
+          38,
+          367,
+          118,
+          37
+        ],
+        [
+          105,
+          70,
+          16,
+          491,
+          18
+        ],
+        [
+          72,
+          17,
+          7,
+          40,
+          564
+        ]
+      ],
+      "confusion": [
+        [
+          700,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          700,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          700,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          700,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          700,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "digit_reads_correct": 0,
+      "digit_reads_wrong": 0,
+      "digit_abstentions": 2800,
+      "negative_false_reads": 0
+    }
+  },
+  "held_out_strata": {
+    "CormorantGaramond_400Regular.ttf/capsule": {
+      "n": 375,
+      "raw_accuracy": 0.52267,
+      "raw_confusion": [
+        [
+          36,
+          17,
+          4,
+          25,
+          6
+        ],
+        [
+          12,
+          50,
+          3,
+          12,
+          1
+        ],
+        [
+          5,
+          11,
+          26,
+          12,
+          3
+        ],
+        [
+          4,
+          34,
+          4,
+          31,
+          0
+        ],
+        [
+          11,
+          6,
+          0,
+          9,
+          53
+        ]
+      ],
+      "confusion": [
+        [
+          88,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          78,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          57,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          73,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          79,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "digit_reads_correct": 0,
+      "digit_reads_wrong": 0,
+      "digit_abstentions": 287,
+      "negative_false_reads": 0
+    },
+    "CormorantGaramond_400Regular.ttf/off-axis": {
+      "n": 416,
+      "raw_accuracy": 0.52163,
+      "raw_confusion": [
+        [
+          41,
+          9,
+          5,
+          14,
+          8
+        ],
+        [
+          18,
+          42,
+          3,
+          16,
+          10
+        ],
+        [
+          22,
+          8,
+          23,
+          15,
+          21
+        ],
+        [
+          13,
+          14,
+          0,
+          62,
+          2
+        ],
+        [
+          14,
+          0,
+          1,
+          6,
+          49
+        ]
+      ],
+      "confusion": [
+        [
+          77,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          89,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          89,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          91,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          70,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "digit_reads_correct": 0,
+      "digit_reads_wrong": 0,
+      "digit_abstentions": 339,
+      "negative_false_reads": 0
+    },
+    "CormorantGaramond_400Regular.ttf/outline-inverted": {
+      "n": 386,
+      "raw_accuracy": 0.45337,
+      "raw_confusion": [
+        [
+          32,
+          2,
+          9,
+          19,
+          6
+        ],
+        [
+          18,
+          32,
+          6,
+          16,
+          5
+        ],
+        [
+          14,
+          6,
+          26,
+          31,
+          6
+        ],
+        [
+          17,
+          16,
+          1,
+          45,
+          0
+        ],
+        [
+          16,
+          8,
+          1,
+          14,
+          40
+        ]
+      ],
+      "confusion": [
+        [
+          68,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          77,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          83,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          79,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          79,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "digit_reads_correct": 0,
+      "digit_reads_wrong": 0,
+      "digit_abstentions": 318,
+      "negative_false_reads": 0
+    },
+    "DMSans_700Bold.ttf/capsule": {
+      "n": 361,
+      "raw_accuracy": 0.81163,
+      "raw_confusion": [
+        [
+          56,
+          10,
+          8,
+          4,
+          0
+        ],
+        [
+          2,
+          58,
+          0,
+          5,
+          0
+        ],
+        [
+          9,
+          3,
+          64,
+          5,
+          1
+        ],
+        [
+          7,
+          2,
+          0,
+          60,
+          0
+        ],
+        [
+          4,
+          2,
+          3,
+          3,
+          55
+        ]
+      ],
+      "confusion": [
+        [
+          78,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          65,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          82,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          69,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          67,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "digit_reads_correct": 0,
+      "digit_reads_wrong": 0,
+      "digit_abstentions": 283,
+      "negative_false_reads": 0
+    },
+    "DMSans_700Bold.ttf/off-axis": {
+      "n": 406,
+      "raw_accuracy": 0.75123,
+      "raw_confusion": [
+        [
+          60,
+          7,
+          2,
+          6,
+          6
+        ],
+        [
+          11,
+          58,
+          0,
+          15,
+          0
+        ],
+        [
+          12,
+          4,
+          58,
+          11,
+          1
+        ],
+        [
+          12,
+          0,
+          4,
+          57,
+          4
+        ],
+        [
+          4,
+          0,
+          0,
+          2,
+          72
+        ]
+      ],
+      "confusion": [
+        [
+          81,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          84,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          86,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          77,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          78,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "digit_reads_correct": 0,
+      "digit_reads_wrong": 0,
+      "digit_abstentions": 325,
+      "negative_false_reads": 0
+    },
+    "DMSans_700Bold.ttf/outline-inverted": {
+      "n": 421,
+      "raw_accuracy": 0.75297,
+      "raw_confusion": [
+        [
+          64,
+          6,
+          6,
+          7,
+          3
+        ],
+        [
+          17,
+          64,
+          0,
+          6,
+          0
+        ],
+        [
+          17,
+          2,
+          60,
+          9,
+          2
+        ],
+        [
+          16,
+          0,
+          4,
+          53,
+          1
+        ],
+        [
+          2,
+          1,
+          1,
+          4,
+          76
+        ]
+      ],
+      "confusion": [
+        [
+          86,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          87,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          90,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          74,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          84,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "digit_reads_correct": 0,
+      "digit_reads_wrong": 0,
+      "digit_abstentions": 335,
+      "negative_false_reads": 0
+    },
+    "WorkSans_700Bold.ttf/capsule": {
+      "n": 398,
+      "raw_accuracy": 0.76884,
+      "raw_confusion": [
+        [
+          55,
+          6,
+          4,
+          7,
+          4
+        ],
+        [
+          7,
+          53,
+          0,
+          6,
+          1
+        ],
+        [
+          15,
+          2,
+          42,
+          13,
+          1
+        ],
+        [
+          8,
+          3,
+          1,
+          80,
+          4
+        ],
+        [
+          7,
+          0,
+          1,
+          2,
+          76
+        ]
+      ],
+      "confusion": [
+        [
+          76,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          67,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          73,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          96,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          86,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "digit_reads_correct": 0,
+      "digit_reads_wrong": 0,
+      "digit_abstentions": 322,
+      "negative_false_reads": 0
+    },
+    "WorkSans_700Bold.ttf/off-axis": {
+      "n": 358,
+      "raw_accuracy": 0.6676,
+      "raw_confusion": [
+        [
+          49,
+          11,
+          1,
+          7,
+          3
+        ],
+        [
+          27,
+          39,
+          0,
+          11,
+          3
+        ],
+        [
+          19,
+          1,
+          34,
+          10,
+          1
+        ],
+        [
+          14,
+          0,
+          1,
+          55,
+          4
+        ],
+        [
+          6,
+          0,
+          0,
+          0,
+          62
+        ]
+      ],
+      "confusion": [
+        [
+          71,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          80,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          65,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          74,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          68,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "digit_reads_correct": 0,
+      "digit_reads_wrong": 0,
+      "digit_abstentions": 287,
+      "negative_false_reads": 0
+    },
+    "WorkSans_700Bold.ttf/outline-inverted": {
+      "n": 379,
+      "raw_accuracy": 0.70185,
+      "raw_confusion": [
+        [
+          55,
+          7,
+          1,
+          9,
+          3
+        ],
+        [
+          17,
+          48,
+          0,
+          7,
+          1
+        ],
+        [
+          27,
+          1,
+          34,
+          12,
+          1
+        ],
+        [
+          14,
+          1,
+          1,
+          48,
+          3
+        ],
+        [
+          8,
+          0,
+          0,
+          0,
+          81
+        ]
+      ],
+      "confusion": [
+        [
+          75,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          73,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          75,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          67,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          89,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "digit_reads_correct": 0,
+      "digit_reads_wrong": 0,
+      "digit_abstentions": 304,
+      "negative_false_reads": 0
+    }
+  },
+  "validation_sweep": [
+    {
+      "threshold": 0.55,
+      "margin": 0.1,
+      "false_reads": 72,
+      "wrong_digits": 55,
+      "correct_digits": 1589
+    },
+    {
+      "threshold": 0.55,
+      "margin": 0.18,
+      "false_reads": 70,
+      "wrong_digits": 53,
+      "correct_digits": 1584
+    },
+    {
+      "threshold": 0.55,
+      "margin": 0.25,
+      "false_reads": 67,
+      "wrong_digits": 50,
+      "correct_digits": 1578
+    },
+    {
+      "threshold": 0.55,
+      "margin": 0.35,
+      "false_reads": 58,
+      "wrong_digits": 43,
+      "correct_digits": 1537
+    },
+    {
+      "threshold": 0.6,
+      "margin": 0.1,
+      "false_reads": 59,
+      "wrong_digits": 42,
+      "correct_digits": 1544
+    },
+    {
+      "threshold": 0.6,
+      "margin": 0.18,
+      "false_reads": 59,
+      "wrong_digits": 42,
+      "correct_digits": 1544
+    },
+    {
+      "threshold": 0.6,
+      "margin": 0.25,
+      "false_reads": 59,
+      "wrong_digits": 41,
+      "correct_digits": 1544
+    },
+    {
+      "threshold": 0.6,
+      "margin": 0.35,
+      "false_reads": 54,
+      "wrong_digits": 38,
+      "correct_digits": 1524
+    },
+    {
+      "threshold": 0.65,
+      "margin": 0.1,
+      "false_reads": 53,
+      "wrong_digits": 30,
+      "correct_digits": 1473
+    },
+    {
+      "threshold": 0.65,
+      "margin": 0.18,
+      "false_reads": 53,
+      "wrong_digits": 30,
+      "correct_digits": 1473
+    },
+    {
+      "threshold": 0.65,
+      "margin": 0.25,
+      "false_reads": 53,
+      "wrong_digits": 30,
+      "correct_digits": 1473
+    },
+    {
+      "threshold": 0.65,
+      "margin": 0.35,
+      "false_reads": 50,
+      "wrong_digits": 30,
+      "correct_digits": 1470
+    },
+    {
+      "threshold": 0.7,
+      "margin": 0.1,
+      "false_reads": 42,
+      "wrong_digits": 22,
+      "correct_digits": 1406
+    },
+    {
+      "threshold": 0.7,
+      "margin": 0.18,
+      "false_reads": 42,
+      "wrong_digits": 22,
+      "correct_digits": 1406
+    },
+    {
+      "threshold": 0.7,
+      "margin": 0.25,
+      "false_reads": 42,
+      "wrong_digits": 22,
+      "correct_digits": 1406
+    },
+    {
+      "threshold": 0.7,
+      "margin": 0.35,
+      "false_reads": 42,
+      "wrong_digits": 22,
+      "correct_digits": 1406
+    },
+    {
+      "threshold": 0.75,
+      "margin": 0.1,
+      "false_reads": 32,
+      "wrong_digits": 17,
+      "correct_digits": 1308
+    },
+    {
+      "threshold": 0.75,
+      "margin": 0.18,
+      "false_reads": 32,
+      "wrong_digits": 17,
+      "correct_digits": 1308
+    },
+    {
+      "threshold": 0.75,
+      "margin": 0.25,
+      "false_reads": 32,
+      "wrong_digits": 17,
+      "correct_digits": 1308
+    },
+    {
+      "threshold": 0.75,
+      "margin": 0.35,
+      "false_reads": 32,
+      "wrong_digits": 17,
+      "correct_digits": 1308
+    },
+    {
+      "threshold": 0.8,
+      "margin": 0.1,
+      "false_reads": 29,
+      "wrong_digits": 11,
+      "correct_digits": 1217
+    },
+    {
+      "threshold": 0.8,
+      "margin": 0.18,
+      "false_reads": 29,
+      "wrong_digits": 11,
+      "correct_digits": 1217
+    },
+    {
+      "threshold": 0.8,
+      "margin": 0.25,
+      "false_reads": 29,
+      "wrong_digits": 11,
+      "correct_digits": 1217
+    },
+    {
+      "threshold": 0.8,
+      "margin": 0.35,
+      "false_reads": 29,
+      "wrong_digits": 11,
+      "correct_digits": 1217
+    },
+    {
+      "threshold": 0.85,
+      "margin": 0.1,
+      "false_reads": 21,
+      "wrong_digits": 6,
+      "correct_digits": 1103
+    },
+    {
+      "threshold": 0.85,
+      "margin": 0.18,
+      "false_reads": 21,
+      "wrong_digits": 6,
+      "correct_digits": 1103
+    },
+    {
+      "threshold": 0.85,
+      "margin": 0.25,
+      "false_reads": 21,
+      "wrong_digits": 6,
+      "correct_digits": 1103
+    },
+    {
+      "threshold": 0.85,
+      "margin": 0.35,
+      "false_reads": 21,
+      "wrong_digits": 6,
+      "correct_digits": 1103
+    },
+    {
+      "threshold": 0.9,
+      "margin": 0.1,
+      "false_reads": 16,
+      "wrong_digits": 4,
+      "correct_digits": 942
+    },
+    {
+      "threshold": 0.9,
+      "margin": 0.18,
+      "false_reads": 16,
+      "wrong_digits": 4,
+      "correct_digits": 942
+    },
+    {
+      "threshold": 0.9,
+      "margin": 0.25,
+      "false_reads": 16,
+      "wrong_digits": 4,
+      "correct_digits": 942
+    },
+    {
+      "threshold": 0.9,
+      "margin": 0.35,
+      "false_reads": 16,
+      "wrong_digits": 4,
+      "correct_digits": 942
+    },
+    {
+      "threshold": 0.95,
+      "margin": 0.1,
+      "false_reads": 9,
+      "wrong_digits": 2,
+      "correct_digits": 726
+    },
+    {
+      "threshold": 0.95,
+      "margin": 0.18,
+      "false_reads": 9,
+      "wrong_digits": 2,
+      "correct_digits": 726
+    },
+    {
+      "threshold": 0.95,
+      "margin": 0.25,
+      "false_reads": 9,
+      "wrong_digits": 2,
+      "correct_digits": 726
+    },
+    {
+      "threshold": 0.95,
+      "margin": 0.35,
+      "false_reads": 9,
+      "wrong_digits": 2,
+      "correct_digits": 726
+    }
+  ]
+}

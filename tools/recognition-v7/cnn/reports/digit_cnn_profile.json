@@ -1,0 +1,6 @@
+{
+  "samples": 1500,
+  "p50_ms": 0.07481499999999999,
+  "p95_ms": 0.15313954999999996,
+  "scope": "one grayscale ROI, warmed Python; excludes detection and model load, no ARM64 measurement"
+}
