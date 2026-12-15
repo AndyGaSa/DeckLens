@@ -1,0 +1,13 @@
+case,image,split,media,missing_code,expected_quantity,best_shadow_rank,corroborated,final_detected_quantity,hint_requires_position_verification
+2129893698787782803/0/main,2129893698787782803-0.jpg,development,photo,EB05-033,4,,False,0,False
+2117542300947816587/0/main,2117542300947816587-0.jpg,development,photo,OP17-103,4,,False,0,False
+2119391989384843331/0/main,2119391989384843331-0.jpg,development,photo,OP14-037,2,,False,0,False
+2126975957466829086/0/main,2126975957466829086-0.jpg,development,photo,ST25-004,2,,False,0,False
+2129518712386715685/0/main,2129518712386715685-0.jpg,development,photo,OP15-113,1,,False,0,False
+2132026197571997791/0/main,2132026197571997791-0.jpg,development,photo,OP13-001,1,,False,0,False
+2069098163592417325/0/main,2069098163592417325-0.jpg,development,photo,OP11-041,1,,False,0,False
+2086566377112903915/0/main,2086566377112903915-0.jpg,test,photo,OP12-037,2,,False,0,False
+2086566377112903915/0/main,2086566377112903915-0.jpg,test,photo,OP14-020,1,,False,0,False
+2089059392796623107/0/kevin-zagreb,2089059392796623107-0.jpg,test,photo,OP16-106,1,,False,0,False
+2089059392796623107/0/kevin-zagreb,2089059392796623107-0.jpg,test,photo,OP16-108,4,,False,0,False
+2089059392796623107/0/kevin-zagreb,2089059392796623107-0.jpg,test,photo,OP16-110,4,,False,0,False

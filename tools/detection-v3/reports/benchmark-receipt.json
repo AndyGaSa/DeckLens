@@ -1,0 +1,33 @@
+{
+  "versions": {
+    "A": {
+      "ref": "d2ede2e424c984767acb4734edb16af0fb027fa7",
+      "flags": {
+        "DECKLENS_COUNT_V2": "off"
+      }
+    },
+    "B": {
+      "engine_ref": "be59561c6e346486bb4a2ed739e56113040502c8",
+      "flags": {
+        "DECKLENS_COUNT_V2": "off",
+        "DECKLENS_QUAD_V3": "shadow",
+        "DECKLENS_QUAD_V3_OCR": "1"
+      },
+      "engine_hashes": {
+        "quad_detector.py": "e6c791a9b866ca1ecfbfcd8a93443d75819d7387c6e4b731e7498e186bc5b770",
+        "quad_verify.py": "f3580d5fb4666a49fe63c632b7702251ef2d179a5b94a8dc70f3f64c2863c7d7",
+        "vision.py": "398f314cfeea317e90c8d3a8d6da6be5d529671338eb2e6e522b0fdedf011527",
+        "tools/recognition-v2/bench.py": "f209e6e45aa607eda2c864ef5f5968fb36a3c3e47a8c8060e97e7b18e3a2ad59"
+      }
+    }
+  },
+  "cache_lock_sha256": "e0f4a6fb31a8d7e0ed933a6bdfc3480e994d12c8f1a6459c5f10bcc3768a8fae",
+  "manifest_sha256": "4294e7c60f7900458fa911766e137d7dc021c1499b60484d238ad7bb8604a848",
+  "unique_photos_in_lock": 37,
+  "case_count": 34,
+  "trace": true,
+  "architecture": "x86_64",
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "note": "B repeats the full benchmark after fixing JSON float conversion. The separately marked replay reused A regions and reports proposal-stage metrics only."
+}

@@ -1,0 +1,13 @@
+case,image,split,code,expected_quantity,v2_rect_available,approx_overlap,spatial_proposal_hit,proposal_gate,protected_overlap_codes,candidate_top1,v2_working_hypothesis
+2129893698787782803/0/main,2129893698787782803-0.jpg,development,EB05-033,4,True,0.0,False,,,,sin_evidencia_suficiente
+2117542300947816587/0/main,2117542300947816587-0.jpg,development,OP17-103,4,True,0.0,False,,,,arte_alternativo_ausente
+2119391989384843331/0/main,2119391989384843331-0.jpg,development,OP14-037,2,True,1.0,True,color_not_verified,,OP14-067,ilustracion_japonesa
+2126975957466829086/0/main,2126975957466829086-0.jpg,development,ST25-004,2,True,0.0,False,,,,sin_evidencia_suficiente
+2129518712386715685/0/main,2129518712386715685-0.jpg,development,OP15-113,1,True,0.0,False,,,,arte_alternativo_ausente
+2132026197571997791/0/main,2132026197571997791-0.jpg,development,OP13-001,1,True,0.0,False,,,,clasificacion_lider
+2069098163592417325/0/main,2069098163592417325-0.jpg,development,OP11-041,1,True,1.0,True,color_not_verified,,OP12-021,arte_alternativo_ausente
+2086566377112903915/0/main,2086566377112903915-0.jpg,test,OP12-037,2,True,0.0,False,,,,reflejo
+2086566377112903915/0/main,2086566377112903915-0.jpg,test,OP14-020,1,False,,False,,,,seleccion_foto
+2089059392796623107/0/kevin-zagreb,2089059392796623107-0.jpg,test,OP16-106,1,True,0.0,False,,,,reflejo
+2089059392796623107/0/kevin-zagreb,2089059392796623107-0.jpg,test,OP16-108,4,True,1.0,True,insufficient_visual,,OP11-106,arte_alternativo_ausente
+2089059392796623107/0/kevin-zagreb,2089059392796623107-0.jpg,test,OP16-110,4,True,0.0,False,,,,parcialmente_oculta
