@@ -1,0 +1,19 @@
+{
+  "arms": {
+    "v8-base": {
+      "prediction_sha256": "ae1075b00a067fe0d5ecc19f7393cee00bcd24383f84f20735d34bf19e605f42",
+      "rows": 53
+    },
+    "v8-digital": {
+      "prediction_sha256": "5300eeb036021dfb0245682c312807d44936bfdcf421bc050136331d54459037",
+      "rows": 53
+    },
+    "v9-combined": {
+      "prediction_sha256": "20baddbee70585822b5c4b348242c3f4915d7cdac206f8ae22cca7f608da240b",
+      "rows": 53
+    }
+  },
+  "freeze_sha256": "2b1f8a039add3215d9b12603758164a2ae7988dcb42902622546d989ee869a85",
+  "label_sha256": "90f8a0e84e1e267e9edc4f0242a8fed91708b99f9b51957f4c5b73f81b132936",
+  "scope": "Historical, previously examined and reported. Hashes here document the same already scored 53, not a new blind seal."
+}

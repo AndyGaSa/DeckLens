@@ -2,7 +2,8 @@
 
 [Base y resultados V8 congelados](https://github.com/AndyGaSa/DeckLens/blob/08ba1a7b037f2fb4165d3a505a95e3ceb0651f70/HANDOFF-CODEX.md).
 V9 trabaja sobre el mismo banco, sin sumar mazos, infraestructuras ni
-clasificadores. Las 44 nuevas reservas de V8 se mantienen cerradas.
+clasificadores. Las 44 reservas de V8 siguieron cerradas durante el desarrollo.
+Después se autorizaron para una sola evaluación independiente.
 
 **Fase 1:** [informe forense y paneles reproducibles](tools/recognition-v9/forensics/FORENSIC-AUDIT.md).
 Cinco casos con un error, [recortes y evidencia visual](tools/recognition-v9/forensics/visual-review.md)
@@ -50,6 +51,29 @@ y 39/53 de salida V8. Se cumplió la meta ambiciosa: **cero pérdidas de
 listas exactas y cero regresiones por código**. Omisiones 10→8, extras
 2→1, cantidades erróneas 19→15 frente al brazo digital. Cuatro de las
 cinco fotos prioritarias quedan exactas; h07 sigue sin evidencia de arte
-suficiente. Las cinco mejoras completas están en desarrollo; el banco de
-44 casos nuevos sigue cerrado. El candidato permanece local y apagado
+suficiente. Las cinco mejoras completas están en desarrollo. En esta fase
+todavía no se habían abierto los 44 casos nuevos. El candidato permanece local y apagado
 por defecto. Sin merge, despliegue, producción ni Oracle.
+
+## Evaluación independiente posterior · no promover V9 combinado
+
+[Comparativa de 44 y 53 por separado](tools/recognition-v9/independent/README.md)
+y [diagnóstico de la regresión](tools/recognition-v9/independent/DIAGNOSIS.md).
+Se congelaron el código, flags, dependencias, catálogo e índices
+antes de abrir las entradas; se publicaron y verificaron los SHA256
+de las 132 predicciones antes de consultar los registros.
+
+**44 reservas: V8 base 15/44, V8 digital 15/44, V9 combinado 14/44.**
+Fotos 13/42 → 12/42; ambas capturas 2/2 en todos los brazos. V9
+recuperó una identidad y acercó otra cantidad, pero perdió una lista
+exacta por un falso segundo ejemplar en add-041. Frente a V8 digital:
+omisiones 28→27, extras 1→1, cantidades erróneas 32→34. Media/p95
+8,64/16,43 s → 10,65/20,43 s, RSS pico de ~2,1 GiB en local x86.
+Los 53 históricos conservan 39/53, 40/53 y 45/53, respectivamente;
+no se mezclan las poblaciones ni se reajusta el candidato.
+
+[Release separado desde main](https://github.com/AndyGaSa/DeckLens/blob/d71e5f55bc8c6df94ec82254da0efa2d0c9bc2bb/HANDOFF-CODEX.md):
+90 pruebas, verificación por HTTP y rollback por mecanismo. Los flags
+quedan apagados; el port no es equivalente al candidato de la prueba
+ciega. No hacer merge ni desplegar. La reserva ya vista no es un test
+nuevo para futuras versiones.

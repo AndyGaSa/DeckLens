@@ -1,0 +1,5 @@
+alias,medium,baseline,candidate,code,baseline_qty,candidate_qty,reference_qty
+add-021,photo,v8-base,v9-combined,ST21-017,0,3,2
+add-021,photo,v8-digital,v9-combined,ST21-017,0,3,2
+add-022,photo,v8-base,v9-combined,OP11-106,1,3,4
+add-022,photo,v8-digital,v9-combined,OP11-106,1,3,4
