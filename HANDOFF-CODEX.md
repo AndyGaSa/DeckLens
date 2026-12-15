@@ -29,3 +29,17 @@ V6 0/5 → V7 **5/5** exactas; 70 errores de cantidad → 0.
 Sin omisiones, extras ni fallos en ambos brazos. Mejora independiente para
 las píldoras, no evidencia general sobre otras interfaces. Sin reajustes
 sobre el ciego. Los discos y la CNN no participan en el candidato.
+
+**Fase 5 cerrada:** [cuatro fotos con registro oficial independiente y
+62 regiones anotadas](tools/recognition-v7/physical/README.md).
+Dos grupos de evento, 53 pilas solapadas, 9 cartas sueltas y cuatro fotos
+con reflejos e impresiones mezcladas. Las cantidades visibles concuerdan
+con sus listas oficiales; no es entrenamiento ni un nuevo test ciego.
+Solo se subieron metadatos anónimos y verificadores. Seis pruebas del
+kit físico y 124 del escáner pasaron.
+
+**Decisión:** conservar el lector de píldoras como candidato reproducible,
+desactivado por defecto. Los cinco ciegos ya se usaron una vez; no sirven
+para afinarlo otra vez. El siguiente benchmark independiente debe incluir
+más interfaces, sobre todo discos de TCG+, y fotos de orígenes distintos.
+Sin cambios en `main`, Oracle o producción.

@@ -1,0 +1,24 @@
+{
+  "algorithm": "128-bit EXIF-oriented horizontal dHash, same as V6; flags near at Hamming <=5, not a proof of independence",
+  "inputs": {
+    "historical_37": {
+      "compared": 148,
+      "exact": 0,
+      "near_hamming_at_most_five": 0,
+      "minimum_hamming": 35
+    },
+    "v6_development_14": {
+      "compared": 56,
+      "exact": 0,
+      "near_hamming_at_most_five": 0,
+      "minimum_hamming": 39
+    },
+    "within_intake": {
+      "compared": 6,
+      "exact": 0,
+      "near_hamming_at_most_five": 0,
+      "minimum_hamming": 46
+    }
+  },
+  "sealed_photos_used": false
+}

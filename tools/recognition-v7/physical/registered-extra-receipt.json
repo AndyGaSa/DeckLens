@@ -1,0 +1,21 @@
+{
+  "scope": "Matching author, rank, event and organizer photo was checked privately. Independent registration establishes reference, not visibility of each printed code or training consent.",
+  "official_html_sha256": "f4765fa228f9f0fe9ea45cde1caae759bfffe0e542905c8abad6315a8ce725d7",
+  "verified": 2,
+  "cases": [
+    {
+      "alias": "kyoto-dev-3",
+      "official_count": 51,
+      "editorial_count": 51,
+      "different_codes": 0,
+      "verified_official_reference": true
+    },
+    {
+      "alias": "kyoto-dev-4",
+      "official_count": 51,
+      "editorial_count": 51,
+      "different_codes": 0,
+      "verified_official_reference": true
+    }
+  ]
+}

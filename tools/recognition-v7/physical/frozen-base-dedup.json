@@ -1,0 +1,7 @@
+{
+  "base_rows": 34,
+  "distinct_base_photo_hashes_checked": 37,
+  "new_photo_rows": 4,
+  "exact_hash_or_post_collisions": 0,
+  "scope": "known reusable base comparison only. Sealed cohort not read; separate fingerprint veto required before formal benchmark use."
+}

@@ -1,0 +1,10 @@
+{
+  "new_photos": 4,
+  "exact_matches": 0,
+  "compared_counts": {
+    "historical_images": 37,
+    "old_independent_images": 2,
+    "v6_blind_images": 5
+  },
+  "method": "Exact image hashes only for reserved sets. Labels, prior results and image pixels were not input to this deduplication."
+}

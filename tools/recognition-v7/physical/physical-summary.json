@@ -1,0 +1,20 @@
+{
+  "photos": 4,
+  "event_groups": 2,
+  "source_groups": 4,
+  "main_deck_regions": 62,
+  "visible_qty_agrees": 62,
+  "overlapping_regions": 53,
+  "standalone_regions": 9,
+  "visible_quantities_gt_four": 1,
+  "flags_by_photo": {
+    "glare": 4,
+    "overlap": 4,
+    "separated": 4,
+    "mixed_print": 4,
+    "count_gt_four": 1
+  },
+  "registered_lists": 4,
+  "protection_list_supplied": true,
+  "method": "development only; no scanner, no held-out outcomes"
+}

@@ -1,0 +1,26 @@
+{
+  "source": "https://onepiecetopdecks.com/deck-list/japan-op16-deck-list-the-time-of-battle/",
+  "matched": [
+    {
+      "case": "kyoto-dev-1",
+      "both_reference_sums_51": true,
+      "identical_counts": true
+    },
+    {
+      "case": "kyoto-dev-2",
+      "both_reference_sums_51": true,
+      "identical_counts": true
+    },
+    {
+      "case": "kyoto-dev-3",
+      "both_reference_sums_51": true,
+      "identical_counts": true
+    },
+    {
+      "case": "kyoto-dev-4",
+      "both_reference_sums_51": true,
+      "identical_counts": true
+    }
+  ],
+  "scope": "second public publication matches ordered editorial list; common upstream physical photo remains possible, so not registration-backed"
+}
