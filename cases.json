@@ -1,0 +1,17 @@
+[
+  {
+    "staged": "new-001.jpg",
+    "image_sha256": "3223b6e68274edf79331e7ad81d08a7b529e743c948fbd306632dd1662b31d78",
+    "domain": "digital"
+  },
+  {
+    "staged": "new-017.jpg",
+    "image_sha256": "14b9850223d520c2c7cedef95bda0ee397b05e4cb9afdc1b67f6858a350f341f",
+    "domain": "digital"
+  },
+  {
+    "staged": "new-019.jpg",
+    "image_sha256": "304ff477f98c0b1f7dd1f756bf2e7930ac363d8932f2557226b1930a84bfa9d7",
+    "domain": "photo"
+  }
+]

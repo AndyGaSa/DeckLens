@@ -1,7 +1,0 @@
-cache
-.deps
-.venv
-.git
-.ruff_cache
-__pycache__
-*.zip
