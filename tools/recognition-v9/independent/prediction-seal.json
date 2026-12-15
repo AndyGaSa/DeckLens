@@ -1,0 +1,21 @@
+{
+  "arms": {
+    "v8-base": {
+      "prediction_sha256": "849ebc4e11bcddc3adbd54a7478aa40cb44c9eb4c27a6ce561e98a4ff5cd3078",
+      "rows": 44,
+      "scanner_errors": 0
+    },
+    "v8-digital": {
+      "prediction_sha256": "cd0b3a40ddd6e1f6f276a0091066c354bca6548dc40e80a1693ff70c5eee7a48",
+      "rows": 44,
+      "scanner_errors": 0
+    },
+    "v9-combined": {
+      "prediction_sha256": "1ad049ea90bf6be4e5a14fa9352eb8f07acd0db1253a53f3bdad07e34fed68e6",
+      "rows": 44,
+      "scanner_errors": 0
+    }
+  },
+  "freeze_commit": "11a6b44c40d0b3c3e163adfb18a50b747cd71423",
+  "freeze_sha256": "2b1f8a039add3215d9b12603758164a2ae7988dcb42902622546d989ee869a85"
+}
