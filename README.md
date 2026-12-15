@@ -101,7 +101,7 @@ Code is MIT licensed. Third-party images, post text, models, data and fonts rema
 
 After a fresh upload or X import, edit a detected card code or quantity. Choose **Share corrections**, review the selected rows, then explicitly confirm. Saving, exporting and scanning alone never submit labels. Gallery examples, added cards and removed rows are excluded. Re-scan if a ticket expires (30 minutes, up to 4,096 pending regions per process, lost on restart).
 
-The server rectifies the detected region and extracts 256-bit DCT fingerprints of the art, surrounding context and source. This is incremental nearest-neighbor learning alongside the existing scanner. MobileNet weights stay fixed. For the same mode and predicted code, it checks up to 256 recent cases. A close personal match can suggest a correction on the next scan. A community suggestion needs agreement among close matches from at least two browser IDs and visually distinct sources. Browser IDs are not verified people. Counts require the same original count, unchanged code and similar surroundings. When both fields change, only the code is suggested. All suggestions require confirmation. Coverage and accuracy on unseen decks remain unmeasured.
+The server rectifies the detected region and extracts 256-bit DCT fingerprints of the art, surrounding context and source. This is incremental nearest-neighbor learning alongside the existing scanner. MobileNet weights stay fixed. For the same mode and predicted code, it checks up to 256 recent cases. A close personal match can suggest a card ID or a digital quantity on the next scan. Tabletop quantities use the separate community calibrator below. A community suggestion needs agreement among close matches from at least two browser IDs and visually distinct sources. Browser IDs are not verified people. Counts require the same original count, unchanged code and similar surroundings. When both fields change, only the code is suggested. All suggestions require confirmation. Coverage and accuracy on unseen decks remain unmeasured.
 
 Keep cache/learning-v1.sqlite3 on the persistent Docker volume. Use one worker. Override DECKLENS_LEARNING_DB for isolated tests. The main database holds at most 4,096 cases with a 2,048-page limit (8 MiB with default pages), plus temporary journal space. Cases older than 90 days are ignored and pruned on the next submission. The store contains pseudonymous browser hashes, fingerprints, mode, original and edited codes and counts, and timestamps. Treat fingerprints as potentially linkable. Learning stores no image files. Public X caching is separate.
 
@@ -114,3 +114,24 @@ Run tests/learning_browser.py only against a disposable localhost instance on po
 **Try an example** opens a cached automatic reading from the seeded examples. It does not submit a new scan. Select a thumbnail for the English base print or a photo marker for a side-by-side comparison with the detected region. Tap the card to zoom and scroll to read effects. Select the name to edit. The original crop may show alternate artwork. Bandai and OPTCG API receive the requested card code from the server on cache misses. The server caches at most 24 full-size images in memory and keeps the local thumbnail available offline.
 
 The home page fetches aggregate counts from /api/stats. Each interactive upload or X build with at least one included detection increments the scan counter from deployment onward, including repeated scans. Gallery views and CLI benchmarks are excluded. Active corrections are unexpired stored cases, which can decrease after deletion or expiration. Neither counter measures accuracy or unique players. Set BASE_URL to your running seeded instance to run python tests/reader.py.
+
+### Community quantity calibration for tabletop photos
+
+On a photo marker or the count in the list, open **Correct quantity**. The
+dialog distinguishes this group from the total for this card, so two separate
+groups stay separate. Confirm the visible quantity even when the scanner was
+right, then opt in through **Share corrections**. Applying or exporting a
+count does not share it. This path collects only quantized measurements of
+header/edge repetitions, the verified label, and the existing pseudonymous
+contribution data. No additional image is retained. Ordinary OCR/dice and
+card-ID paths are unchanged; cards the scanner failed to locate still need to
+be added manually.
+
+The tabletop calibrator does not read the card code as a model feature. It
+keeps one sample per near-identical whole photo, caps contributions per
+browser, and holds out entire browsers and their card codes. It only offers
+a one-copy adjustment if the held-out results improved with no wrong
+adjustments; otherwise the base scanner remains in use. Suggestions do not
+alter the export without confirmation. Deleting contributions invalidates
+the in-memory calibrator. Synthetic tests verify this gate, not accuracy on
+new real-world decks.

@@ -29,7 +29,7 @@ class Learning(unittest.TestCase):
             )
         )
 
-    def scan(self, key=None, seed=1):
+    def scan(self, key=None, seed=1, mode="photo"):
         image = np.random.default_rng(seed).integers(
             0, 256, (300, 300, 3), dtype=np.uint8
         )
@@ -38,7 +38,7 @@ class Learning(unittest.TestCase):
         )
         scan = {
             "rotation": 0,
-            "mode": "photo",
+            "mode": mode,
             "items": [
                 {
                     "id": ONE,
@@ -60,7 +60,7 @@ class Learning(unittest.TestCase):
         )
 
     def test_opt_in_and_forget(self):
-        item = self.scan()
+        item = self.scan(mode="grid")
         self.assertNotIn("_features", item)
         self.assertFalse(l.DB.exists())
         for kwargs in ({"consent": False}, {"code": "OP99-999"}, {"key": None}):
@@ -69,10 +69,10 @@ class Learning(unittest.TestCase):
         self.submit(item, code=ONE)
         with self.assertRaises(HTTPException):
             self.submit(item)
-        self.assertEqual(self.scan(A)["suggestion"], {"qty": 3, "scope": "personal"})
-        self.assertNotIn("suggestion", self.scan(B))
+        self.assertEqual(self.scan(A, mode="grid")["suggestion"], {"qty": 3, "scope": "personal"})
+        self.assertNotIn("suggestion", self.scan(B, mode="grid"))
         l.forget(A)
-        self.assertNotIn("suggestion", self.scan(A))
+        self.assertNotIn("suggestion", self.scan(A, mode="grid"))
 
     def test_consensus(self):
         self.submit(self.scan())
@@ -102,6 +102,36 @@ class Learning(unittest.TestCase):
             )
             db.execute("UPDATE samples SET created=0")
         self.assertNotIn("suggestion", self.scan(B))
+
+    def test_verified_stack_label_is_explicit_and_never_personal(self):
+        item = self.scan()
+        self.assertTrue(item["verifyQuantity"])
+        self.assertNotIn("_features", item)
+        label = {"ticket": item["ticket"], "code": ONE, "qty": 4}
+        with self.assertRaises(HTTPException):
+            l.contribute(l.Submission(consent=True, corrections=[label]), A)
+        with self.assertRaises(HTTPException):
+            l.contribute(l.Submission(corrections=[dict(label, verified=True)]), A)
+        l.contribute(l.Submission(consent=True, corrections=[dict(label, verified=True)]), A)
+        with l.database() as db:
+            cols = db.execute("SELECT qty,quantity_features FROM samples").fetchone()
+        self.assertEqual((cols[0], len(cols[1])), (4, l.quantity.SIZE))
+        self.assertNotIn("suggestion", self.scan(A))
+        ordinary = self.scan(seed=9)
+        self.submit(ordinary, code=ONE)
+        with l.database() as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM samples WHERE quantity_features IS NOT NULL").fetchone()[0], 1)
+        l.forget(A)
+        with l.database() as db:
+            self.assertFalse(db.execute("SELECT * FROM samples").fetchall())
+
+    def test_existing_database_migrates_without_losing_rows(self):
+        import sqlite3
+        with sqlite3.connect(l.DB) as db:
+            db.execute("CREATE TABLE samples (author BLOB,source BLOB,face BLOB,context BLOB,mode TEXT,original TEXT,count_before INTEGER,code TEXT,qty INTEGER,created INTEGER)")
+            db.execute("INSERT INTO samples (original,qty,created) VALUES (?, ?, ?)", (ONE,4,0))
+        with l.database() as db:
+            self.assertEqual(db.execute("SELECT original,qty,quantity_features FROM samples").fetchone(), (ONE,4,None))
 
     def test_stats(self):
         self.assertEqual(l.stats(), {"scans": 0, "corrections": 0})

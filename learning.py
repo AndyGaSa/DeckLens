@@ -21,6 +21,7 @@ from fastapi import HTTPException
 from pydantic import BaseModel, Field
 
 from vision import catalog
+import quantity
 
 DB = Path(os.getenv("DECKLENS_LEARNING_DB", "cache/learning-v1.sqlite3"))
 LIMIT = 4096
@@ -30,12 +31,15 @@ TICKET_TTL = 1800
 lock = Lock()
 tickets = OrderedDict()
 log = logging.getLogger(__name__)
+model_lock = Lock()
+model_cache = None
 
 
 class Correction(BaseModel):
     ticket: str = Field(pattern=r"^[a-f0-9]{32}$")
     code: str = Field(pattern=r"^[A-Z0-9]{1,8}-[0-9]{3}$")
     qty: int = Field(ge=1, le=50, strict=True)
+    verified: bool = False
 
 
 class Submission(BaseModel):
@@ -92,7 +96,12 @@ def describe(image, scan):
         art = crop[57:137, 60:132]
         if art.std() < 10:
             continue
-        item["_features"] = (source, fingerprint(art), fingerprint(crop))
+        stack = None
+        if (scan["mode"] == "photo" and 1 <= item["qty"] <= 4
+                and not item.get("die")
+                and catalog().get(item["id"], {}).get("kind") != "Leader"):
+            stack = quantity.describe(gray, q)
+        item["_features"] = (source, fingerprint(art), fingerprint(crop), stack)
     return scan
 
 
@@ -106,6 +115,12 @@ def database():
           mode TEXT, original TEXT, count_before INTEGER,
           code TEXT, qty INTEGER, created INTEGER,
           UNIQUE(author,source,face,context,mode,original,count_before))""")
+        if not any(row[1] == "quantity_features" for row in db.execute("PRAGMA table_info(samples)")):
+            try:
+                db.execute("ALTER TABLE samples ADD COLUMN quantity_features BLOB")
+            except sqlite3.OperationalError as exc:
+                if "duplicate column name" not in str(exc):
+                    raise
         db.execute(
             "CREATE INDEX IF NOT EXISTS by_card ON samples(mode,original,created)"
         )
@@ -125,7 +140,7 @@ def agree(neighbors, owner):
     return None
 
 
-def predict(sample, rows, owner):
+def predict(sample, rows, owner, *, allow_count=True):
     _, face, context, _, original, qty = sample
     codes = []
     counts = []
@@ -137,7 +152,7 @@ def predict(sample, rows, owner):
             codes.append((d, author, source, target))
         # Never extrapolate a count from the card face alone.
         gap = distance(context, scene)
-        if target == original and qty == previous and gap <= 18 and number != qty:
+        if allow_count and target == original and qty == previous and gap <= 18 and number != qty:
             counts.append((gap, author, source, number))
     suggestion = {}
     for key, neighbors in (("code", codes), ("qty", counts)):
@@ -151,36 +166,72 @@ def predict(sample, rows, owner):
     return suggestion
 
 
+def invalidate_model():
+    global model_cache
+    with model_lock:
+        model_cache = None
+
+
+def stack_model(db):
+    global model_cache
+    with model_lock:
+        now = time.time()
+        scope = str(DB)
+        if model_cache is None or model_cache[0] != scope or now >= model_cache[1]:
+            rows = db.execute(
+                """SELECT author,source,original,count_before,qty,quantity_features,created
+                   FROM samples WHERE quantity_features IS NOT NULL AND created>=?
+                   ORDER BY created DESC,rowid DESC LIMIT 256""",
+                (now - LIFETIME,),
+            ).fetchall()
+            model = quantity.train([quantity.Case(*r[:-1]) for r in rows])
+            expires = min((r[-1] + LIFETIME for r in rows), default=now + 60)
+            model_cache = (scope, min(now + 60, expires), model)
+        return model_cache[2]
+
+
 def offer(scan, secret=None):
     """Read the latest cases even when the underlying public scan is cached."""
     samples = []
     for c in scan["items"]:
         features = c.pop("_features", None)
         if features and c.get("quad") is not None:
-            samples.append((c, (*features, scan["mode"], c["id"], c["qty"])))
+            samples.append((c, (*features[:3], scan["mode"], c["id"], c["qty"]), features[3]))
     if not samples:
         return scan
     try:
         by_card = defaultdict(list)
+        model = None
         if DB.exists():
             with database() as db:
-                for code in {c["id"] for c, _ in samples}:
+                if any(stack for _, _, stack in samples):
+                    model = stack_model(db)
+                for code in {c["id"] for c, _, _ in samples}:
                     by_card[code] = db.execute(
                         """SELECT author,source,face,context,count_before,code,qty FROM samples
                     WHERE mode=? AND original=? AND created>=? ORDER BY created DESC LIMIT 256""",
                         (scan["mode"], code, time.time() - LIFETIME),
                     ).fetchall()
         owner = identity(secret)
-        for c, sample in samples:
-            suggestion = predict(sample, by_card[c["id"]], owner)
+        for c, sample, stack in samples:
+            # Personal card-ID suggestions remain available, but not personal
+            # tabletop quantity memory. Community quantity uses visual evidence.
+            suggestion = predict(sample, by_card[c["id"]], owner,
+                                 allow_count=scan["mode"] != "photo")
+            if not suggestion and model and stack:
+                n = model.predict(stack)
+                if n is not None and n != c["qty"] and abs(n - c["qty"]) == 1:
+                    suggestion = {"qty": n, "scope": "community"}
             if suggestion:
                 c["suggestion"] = suggestion
+            if stack:
+                c["verifyQuantity"] = True
         with lock:
             while tickets and next(iter(tickets.values()))[0] < time.monotonic():
                 tickets.popitem(last=False)
-            for c, sample in samples:
+            for c, sample, stack in samples:
                 token = secrets.token_hex(16)
-                tickets[token] = (time.monotonic() + TICKET_TTL, sample)
+                tickets[token] = (time.monotonic() + TICKET_TTL, sample, stack)
                 c["ticket"] = token
             while len(tickets) > MAX_TICKETS:
                 tickets.popitem(last=False)
@@ -204,15 +255,17 @@ def contribute(submission, secret):
                 )
             sample = record[1]
             code, qty = sample[-2:]
+            stack = record[2]
+            verified = bool(fix.verified and stack and fix.code == code and fix.qty <= 4)
             entry = catalog().get(fix.code)
             if (
                 not entry
                 or (entry["kind"] == "Leader" and fix.qty != 1)
-                or (code, qty) == (fix.code, fix.qty)
+                or ((code, qty) == (fix.code, fix.qty) and not verified)
                 or fix.ticket in updates
             ):
                 raise HTTPException(422, "Revisa los códigos y las cantidades.")
-            updates[fix.ticket] = (author, *sample, fix.code, fix.qty, now)
+            updates[fix.ticket] = (author, *sample, fix.code, fix.qty, now, stack if verified else None)
         try:
             with database() as db:
                 db.execute("DELETE FROM samples WHERE created<?", (now - LIFETIME,))
@@ -225,7 +278,9 @@ def contribute(submission, secret):
                         429, "Límite de aportaciones alcanzado. Inténtalo más tarde."
                     )
                 db.executemany(
-                    "INSERT OR REPLACE INTO samples VALUES(?,?,?,?,?,?,?,?,?,?)",
+                    """INSERT OR REPLACE INTO samples
+                    (author,source,face,context,mode,original,count_before,code,qty,created,quantity_features)
+                    VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
                     updates.values(),
                 )
                 db.execute(
@@ -236,6 +291,7 @@ def contribute(submission, secret):
             raise HTTPException(
                 503, "No se pudieron guardar las correcciones."
             ) from exc
+        invalidate_model()
         for ticket in updates:
             tickets.pop(ticket, None)
     return {"accepted": len(updates)}
@@ -249,6 +305,7 @@ def forget(secret):
         try:
             with lock, database() as db:
                 db.execute("DELETE FROM samples WHERE author=?", (author,))
+            invalidate_model()
         except sqlite3.Error as exc:
             raise HTTPException(503, "No se pudieron borrar las correcciones.") from exc
     return {"deleted": True}

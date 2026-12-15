@@ -21,23 +21,20 @@ with sync_playwright() as pw:
 
     upload()
     row = page.locator(".line:has(.step b:text-is('4'))").first
-    row.locator('[data-delta="-1"]').click()
+    row.locator("[data-quantity]").click()
+    page.fill("#groupQty", "3")
+    page.click("#confirmQty")
     page.click("#teach")
     assert not page.evaluate("localStorage.getItem('dl.learnKey')")
     page.click("#sendFix")
     page.wait_for_selector("#sendFix", state="hidden", timeout=5000)
+    assert page.request.get(url + "api/stats").json()["corrections"] == 1
     upload()
     page.select_option("#language", "en")
-    hint = page.locator(".learnHint").first
-    assert "Your correction" in hint.inner_text()
-    hint.click()
-    page.click("#applyHint")
-    assert page.input_value("#qty") == "3"
-    page.click("#confirm")
+    assert not page.locator(".learnHint").count()
     page.click("#about")
     page.click("#forget")
     page.wait_for_selector("#forget", state="hidden")
-    upload()
-    assert not page.locator(".learnHint").count()
-    print("Opt-in, personal suggestion, confirmation, erasure passed")
+    assert page.request.get(url + "api/stats").json()["corrections"] == 0
+    print("Opt-in, no personal tabletop hint, and erasure passed")
     browser.close()

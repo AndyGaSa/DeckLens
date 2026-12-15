@@ -1,4 +1,9 @@
 const english = {
+  "Corregir cantidad": "Correct quantity",
+  "Copias de este grupo": "Copies in this group",
+  "Copias en toda la lista": "Copies in the whole deck",
+  "Cambia solo el grupo que tocaste. Las otras copias se mantienen.":
+    "Change only the group you selected. Other copies are unchanged.",
   "Al ampliar una carta, el servidor consulta su código en Bandai u OPTCG API. Contamos los escaneos con resultados sin guardar el contenido del mazo en el contador.":
     "When you open a card, the server looks up its code on Bandai or OPTCG API. The scan counter records successful scans without storing deck contents.",
   "Probar con un ejemplo": "Try an example",
@@ -14,8 +19,8 @@ const english = {
   "Solo carta": "Card only",
   "Comparar con foto": "Compare with photo",
   "¿Quieres contribuir?": "Want to contribute?",
-  "Solo si compartes correcciones, guardamos en el servidor huellas visuales de la imagen y la carta, modo, predicción, cambio, fecha e identificador seudónimo. Se usan durante 90 días y se purgan al recibir nuevas aportaciones. Dos navegadores con imágenes distintas pueden generar una sugerencia pública. Puedes borrar tus aportaciones en Datos y privacidad mientras conserves los datos de este navegador.":
-    "Only when you share corrections do we store visual fingerprints of the image and card, mode, prediction, change, date and a pseudonymous ID on the server. They are used for 90 days and purged on new submissions. Two browsers with different images can generate a public suggestion. You can delete contributions in Data and privacy as long as you keep your browser data.",
+  "Solo si compartes correcciones, guardamos huellas visuales, medidas de bordes, recuento y un identificador seudónimo. No guardamos tu foto para entrenar. Las aportaciones se usan durante 90 días. Puedes borrarlas en Datos y privacidad mientras conserves los datos de este navegador.":
+    "Only when you share corrections do we store visual fingerprints, edge measurements, counts and a pseudonymous ID. We do not store your photo for training. Contributions are used for 90 days. You can delete them in Data and privacy while you keep this browser's data.",
   "Borrar mis aportaciones": "Delete my contributions",
   "¿Borrar todas las aportaciones de este navegador?":
     "Delete all contributions from this browser?",

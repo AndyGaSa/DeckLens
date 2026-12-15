@@ -1,4 +1,4 @@
-import { tr, locale, initLanguage } from "./language.js";
+import { tr, locale, initLanguage } from "./language.js?v=quantity-v2";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -552,7 +552,7 @@ function learningKey() {
 }
 function privacy() {
   return tr(
-    "Solo si compartes correcciones, guardamos en el servidor huellas visuales de la imagen y la carta, modo, predicción, cambio, fecha e identificador seudónimo. Se usan durante 90 días y se purgan al recibir nuevas aportaciones. Dos navegadores con imágenes distintas pueden generar una sugerencia pública. Puedes borrar tus aportaciones en Datos y privacidad mientras conserves los datos de este navegador.",
+    "Solo si compartes correcciones, guardamos huellas visuales, medidas de bordes, recuento y un identificador seudónimo. No guardamos tu foto para entrenar. Las aportaciones se usan durante 90 días. Puedes borrarlas en Datos y privacidad mientras conserves los datos de este navegador.",
   );
 }
 function hint(c) {
@@ -571,7 +571,7 @@ function learningControls() {
   const originals = new Map(deck.scan.items.map((c) => [c.ticket, c]));
   const fixes = deck.items.filter((c) => {
     const old = c.ticket && originals.get(c.ticket);
-    return old && !c.excluded && (c.id !== old.id || c.qty !== old.qty);
+    return old && !c.excluded && (c.id !== old.id || c.qty !== old.qty || c.quantityVerified);
   });
   if (!fixes.length) {
     panel.textContent = tr(
@@ -598,7 +598,10 @@ function learningControls() {
       (send.disabled = !boxes.some((b) => b.checked));
     send.onclick = async () => {
       const corrections = fixes.flatMap((c, i) =>
-        boxes[i].checked ? [{ ticket: c.ticket, code: c.id, qty: c.qty }] : [],
+        boxes[i].checked ? [{
+          ticket: c.ticket, code: c.id, qty: c.qty,
+          verified: Boolean(c.quantityVerified && c.verifyQuantity),
+        }] : [],
       );
       send.disabled = true;
       boxes.forEach((b) => (b.disabled = true));
@@ -647,7 +650,7 @@ function update() {
     { id, qty, excluded, review, key, reason, die },
     i,
   ) => `<div class="line ${excluded ? "excluded" : ""}"><button class="cardThumb" data-preview="${i}" aria-label="${tr("Ver carta")} · ${esc(card(id).name)}"><img alt="" src="/card/${esc(key || card(id).key)}"></button><button data-edit="${i}"><span>${esc(card(id).name)}<small>${dots(id)} ${esc(id)} ${leader(id) ? tr("· Líder") : ""} ${review ? tr("· Revisar") : ""} ${die ? tr("· Dado") : ""} ${esc(tr(reason || ""))}</small>${hint(items[i]) ? `<small class="learnHint">${hint(items[i])}</small>` : ""}</span></button>
- ${excluded ? '<button data-restore="' + i + `" class="smallbtn">${tr("Incluir")}</button>` : `<div class="step"><button aria-label="${tr("Restar")}" data-delta="-1" data-index="${i}">−</button><b>${qty}</b><button aria-label="${tr("Sumar")}" data-delta="1" data-index="${i}">+</button></div>`}${btn("exclude", "close", tr("Quitar")).replace("data-a", 'data-index="' + i + '" data-a')}</div>`;
+ ${excluded ? '<button data-restore="' + i + `" class="smallbtn">${tr("Incluir")}</button>` : `<div class="step"><button aria-label="${tr("Restar")}" data-delta="-1" data-index="${i}">−</button>${leader(id) ? `<b>${qty}</b>` : `<button data-quantity="${i}" aria-label="${tr("Corregir cantidad")}">${qty}</button>`}<button aria-label="${tr("Sumar")}" data-delta="1" data-index="${i}">+</button></div>`}${btn("exclude", "close", tr("Quitar")).replace("data-a", 'data-index="' + i + '" data-a')}</div>`;
   const indexed = items.map((c, i) => [c, i]);
   $("#list").innerHTML =
     (items.length
@@ -738,7 +741,7 @@ function previewCard(i, compare = false) {
       <figure><figcaption hidden>${tr("Carta identificada")}</figcaption><button class="bigCard" aria-label="${tr("Ampliar")}" aria-pressed="false"><img src="${art(c.id)}" alt="${esc(name)}"></button></figure>
     </div>
     <div class="small" role="status">${tr("Cargando carta…")}</div>
-    <div class="viewerActions">${canCompare ? `<button id="compareCard"></button>` : ""}<button id="fixCard">${tr("Corregir carta")}</button></div></div>`,
+    <div class="viewerActions">${canCompare ? `<button id="compareCard"></button>` : ""}<button id="fixCard">${tr("Corregir carta")}</button>${!c.excluded && !leader(c.id) ? `<button id="fixQuantity">${tr("Corregir cantidad")}</button>` : ""}</div></div>`,
   );
   const viewer = $(".cardViewer"),
     pair = viewer.querySelector(".pair"),
@@ -787,9 +790,43 @@ function previewCard(i, compare = false) {
     };
     showPair();
   }
+  if ($("#fixQuantity")) $("#fixQuantity").onclick = () => {
+    modal.close();
+    editQuantity(i);
+  };
   $("#fixCard").onclick = () => {
     modal.close();
     edit(i);
+  };
+}
+function editQuantity(i) {
+  const c = deck.items[i];
+  if (!c || c.excluded || leader(c.id)) return;
+  const totalHere = deck.items
+    .filter((other) => other.id === c.id && !other.excluded)
+    .reduce((n, other) => n + other.qty, 0);
+  dialog(tr("Corregir cantidad"), `
+    <p>${esc(card(c.id).name)} · ${esc(c.id)}</p>
+    <p>${tr("Copias de este grupo")}: ${c.qty} · ${tr("Copias en toda la lista")}: ${totalHere}</p>
+    <p>${tr("Cambia solo el grupo que tocaste. Las otras copias se mantienen.")}</p>
+    ${c.suggestion?.qty ? `<button class="ghost" id="useCount">${tr("Usar sugerencia")} · ${c.suggestion.qty}×</button>` : ""}
+    <div class="between"><input type="number" aria-label="${tr("Copias de este grupo")}" min="1" max="50" value="${c.qty}" id="groupQty"><button class="primary" id="confirmQty">${tr("Confirmar")}</button></div>`);
+  const input = $("#groupQty");
+  input.oninput = () => $("#confirmQty").disabled = !input.checkValidity() || !input.value;
+  if ($("#useCount")) $("#useCount").onclick = () => {
+    input.value = c.suggestion.qty;
+    input.oninput();
+  };
+  $("#confirmQty").onclick = () => {
+    if (!input.checkValidity() || !input.value) return;
+    const qty = Number(input.value);
+    if (!Number.isInteger(qty) || qty < 1 || qty > 50) return;
+    c.qty = qty;
+    c.quantityVerified = Boolean(c.verifyQuantity && qty <= 4);
+    delete c.suggestion;
+    c.review = false;
+    modal.close();
+    update();
   };
 }
 function edit(i, initial) {
@@ -862,6 +899,7 @@ function edit(i, initial) {
       excluded: false,
     };
     delete item.suggestion;
+    delete item.quantityVerified;
     if (c) deck.items[i] = item;
     else deck.items.push(item);
     modal.close();
@@ -998,10 +1036,12 @@ root.onclick = async (e) => {
     return;
   }
   if (ds.edit !== undefined) return edit(Number(ds.edit));
+  if (ds.quantity !== undefined) return editQuantity(Number(ds.quantity));
   if (ds.suggest) return edit(-1, ds.suggest);
   if (a === "add") return edit(-1);
   if (ds.delta) {
     delete c.suggestion;
+    delete c.quantityVerified;
     c.qty = Math.min(50, Math.max(1, c.qty + Number(ds.delta)));
     c.review = false;
   }
