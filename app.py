@@ -338,8 +338,9 @@ def card_crop(file: UploadFile):
                 front = cv.cvtColor(np.asarray(image.convert("RGB")), cv.COLOR_RGB2BGR)
         except (OSError, ValueError, Image.DecompressionBombError) as error:
             raise HTTPException(422, "JPEG inválido.") from error
-        matches = v.identify([front])[0]
-        return {"choices": [key.split("_")[0] for key, _ in matches]}
+        from front_search import rank_front
+        choices = [key.split("_")[0] for key, _ in v.identify([front])[0]]
+        return {"choices": rank_front(front, choices)}
 
 
 @app.post("/api/scan")
