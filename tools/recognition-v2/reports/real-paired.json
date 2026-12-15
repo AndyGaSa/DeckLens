@@ -1,0 +1,504 @@
+{
+  "before": {
+    "development": {
+      "submitted": 31,
+      "status": {
+        "scanned": 31
+      },
+      "exact": 18,
+      "error_categories": {
+        "missing_code": 13,
+        "wrong_quantity": 13,
+        "extra_code": 1
+      },
+      "quantity_confusion": {
+        "0,0": 8,
+        "0,4": 1,
+        "1,0": 4,
+        "1,1": 64,
+        "2,0": 3,
+        "2,1": 2,
+        "2,2": 62,
+        "2,3": 1,
+        "3,0": 2,
+        "3,3": 62,
+        "3,4": 2,
+        "4,0": 4,
+        "4,1": 3,
+        "4,3": 5,
+        "4,4": 280,
+        "5,5": 1,
+        "6,6": 1
+      }
+    },
+    "validation": {
+      "submitted": 1,
+      "status": {
+        "scanned": 1
+      },
+      "exact": 0,
+      "error_categories": {
+        "wrong_quantity": 5
+      },
+      "quantity_confusion": {
+        "1,1": 1,
+        "2,2": 1,
+        "3,3": 4,
+        "4,1": 5,
+        "4,4": 4
+      }
+    },
+    "test": {
+      "submitted": 2,
+      "status": {
+        "scanned": 2
+      },
+      "exact": 0,
+      "error_categories": {
+        "missing_code": 5,
+        "wrong_quantity": 4,
+        "extra_code": 1
+      },
+      "quantity_confusion": {
+        "0,1": 1,
+        "1,0": 2,
+        "1,1": 4,
+        "2,0": 1,
+        "2,2": 2,
+        "2,4": 1,
+        "3,1": 1,
+        "3,3": 3,
+        "4,0": 2,
+        "4,1": 1,
+        "4,3": 1,
+        "4,4": 15
+      }
+    }
+  },
+  "after": {
+    "development": {
+      "submitted": 31,
+      "status": {
+        "scanned": 31
+      },
+      "exact": 18,
+      "error_categories": {
+        "missing_code": 13,
+        "wrong_quantity": 12,
+        "extra_code": 1
+      },
+      "quantity_confusion": {
+        "0,0": 8,
+        "0,4": 1,
+        "1,0": 4,
+        "1,1": 64,
+        "2,0": 3,
+        "2,1": 1,
+        "2,2": 63,
+        "2,3": 1,
+        "3,0": 2,
+        "3,3": 62,
+        "3,4": 2,
+        "4,0": 4,
+        "4,1": 3,
+        "4,3": 5,
+        "4,4": 280,
+        "5,5": 1,
+        "6,6": 1
+      }
+    },
+    "validation": {
+      "submitted": 1,
+      "status": {
+        "scanned": 1
+      },
+      "exact": 0,
+      "error_categories": {
+        "wrong_quantity": 5
+      },
+      "quantity_confusion": {
+        "1,1": 1,
+        "2,2": 1,
+        "3,3": 4,
+        "4,1": 5,
+        "4,4": 4
+      }
+    },
+    "test": {
+      "submitted": 2,
+      "status": {
+        "scanned": 2
+      },
+      "exact": 0,
+      "error_categories": {
+        "missing_code": 5,
+        "wrong_quantity": 4,
+        "extra_code": 1
+      },
+      "quantity_confusion": {
+        "0,1": 1,
+        "1,0": 2,
+        "1,1": 4,
+        "2,0": 1,
+        "2,2": 2,
+        "2,4": 1,
+        "3,1": 1,
+        "3,3": 3,
+        "4,0": 2,
+        "4,1": 1,
+        "4,3": 1,
+        "4,4": 15
+      }
+    }
+  },
+  "changes": [
+    {
+      "id": "2056216868952699017/0/main",
+      "before_status": "scanned",
+      "after_status": "scanned",
+      "before": {
+        "OP10-067": [
+          1,
+          2
+        ],
+        "OP12-071": [
+          3,
+          4
+        ]
+      },
+      "after": {
+        "OP12-071": [
+          3,
+          4
+        ]
+      }
+    }
+  ],
+  "before_resources": {
+    "process_user_seconds": 338.348241,
+    "process_system_seconds": 32.032611,
+    "process_peak_rss_kib": 2127236,
+    "child_peak_rss_kib": 2127236,
+    "child_user_seconds": 2.533249,
+    "child_system_seconds": 0.247444,
+    "wall_seconds_including_diagnostics": 232.59865923999996,
+    "frozen_asset_bytes": 709399373,
+    "frozen_photo_bytes": 54568117
+  },
+  "after_resources": {
+    "process_user_seconds": 347.397531,
+    "process_system_seconds": 31.0324,
+    "process_peak_rss_kib": 2126668,
+    "child_peak_rss_kib": 2126668,
+    "child_user_seconds": 2.545505,
+    "child_system_seconds": 0.298869,
+    "wall_seconds_including_diagnostics": 237.60295434700015,
+    "frozen_asset_bytes": 709399373,
+    "frozen_photo_bytes": 54568117
+  },
+  "baseline_commit": "743fffe45eea95a78176c25b9c96233667c23ff0",
+  "candidate_commit": "1572c0712c5ab3909a0b22a035c7140e94ab6055",
+  "feature_settings": {
+    "before": {},
+    "after": {
+      "DECKLENS_MICROPRINT_REPEAT": "1",
+      "DECKLENS_ALT_PRINT_REPEAT": "1",
+      "DECKLENS_COUNT_V2": "shadow",
+      "DECKLENS_COUNT_V2_WEIGHTS": {
+        "filename": "quantity-v2.npz",
+        "sha256": "8e3687ba42979180b233c0941fe24ffd5799219ab7c930b6dab02e96ac76bd5d",
+        "size_bytes": 12179
+      }
+    }
+  },
+  "cached_local_index": true,
+  "groups": {
+    "before": {
+      "originales": {
+        "total": 11,
+        "scanned": 11,
+        "exact": 8,
+        "errors": 5,
+        "missing_code": 5
+      },
+      "referencias_17": {
+        "total": 17,
+        "scanned": 17,
+        "errors": 18,
+        "missing_code": 6,
+        "exact": 8,
+        "wrong_quantity": 11,
+        "extra_code": 1
+      },
+      "nami_extra": {
+        "total": 3,
+        "scanned": 3,
+        "exact": 2,
+        "errors": 4,
+        "missing_code": 2,
+        "wrong_quantity": 2
+      },
+      "test": {
+        "total": 2,
+        "scanned": 2,
+        "errors": 10,
+        "missing_code": 5,
+        "wrong_quantity": 4,
+        "extra_code": 1
+      },
+      "validation": {
+        "total": 1,
+        "scanned": 1,
+        "errors": 5,
+        "wrong_quantity": 5
+      }
+    },
+    "after": {
+      "originales": {
+        "total": 11,
+        "scanned": 11,
+        "exact": 8,
+        "errors": 5,
+        "missing_code": 5
+      },
+      "referencias_17": {
+        "total": 17,
+        "scanned": 17,
+        "errors": 17,
+        "missing_code": 6,
+        "exact": 8,
+        "wrong_quantity": 10,
+        "extra_code": 1
+      },
+      "nami_extra": {
+        "total": 3,
+        "scanned": 3,
+        "exact": 2,
+        "errors": 4,
+        "missing_code": 2,
+        "wrong_quantity": 2
+      },
+      "test": {
+        "total": 2,
+        "scanned": 2,
+        "errors": 10,
+        "missing_code": 5,
+        "wrong_quantity": 4,
+        "extra_code": 1
+      },
+      "validation": {
+        "total": 1,
+        "scanned": 1,
+        "errors": 5,
+        "wrong_quantity": 5
+      }
+    }
+  },
+  "source_version": "743fffe45eea95a78176c25b9c96233667c23ff0",
+  "candidate_engine": "ca410c5afb6ac0f62ca5feffeb87468848f22d31",
+  "engine_tree": "f167c24839730824a5e438b827916642754e68f6",
+  "flags": {
+    "DECKLENS_MICROPRINT_REPEAT": "1",
+    "DECKLENS_ALT_PRINT_REPEAT": "1",
+    "DECKLENS_COUNT_V2": "shadow"
+  },
+  "runtime_arch": "x86_64",
+  "remaining": {
+    "2131140144006938760/1/main": {
+      "EB05-034": [
+        0,
+        1
+      ],
+      "OP18-088": [
+        0,
+        2
+      ]
+    },
+    "2129893698787782803/0/main": {
+      "EB05-033": [
+        0,
+        4
+      ],
+      "ST21-003": [
+        0,
+        3
+      ]
+    },
+    "2132275806915502155/0/main": {
+      "OP13-043": [
+        0,
+        4
+      ]
+    },
+    "2117542300947816587/0/main": {
+      "OP17-103": [
+        0,
+        4
+      ]
+    },
+    "2119391989384843331/0/main": {
+      "OP14-037": [
+        0,
+        2
+      ],
+      "ST32-002": [
+        1,
+        4
+      ]
+    },
+    "2121536113978253715/0/main": {
+      "OP17-040": [
+        3,
+        4
+      ]
+    },
+    "2126975706169225699/0/main": {
+      "OP16-056": [
+        0,
+        4
+      ]
+    },
+    "2126975957466829086/0/main": {
+      "ST25-004": [
+        0,
+        2
+      ]
+    },
+    "2129161609566200292/0/main": {
+      "OP09-060": [
+        4,
+        3
+      ]
+    },
+    "2129518712386715685/0/main": {
+      "EB04-058": [
+        3,
+        4
+      ],
+      "OP06-115": [
+        1,
+        4
+      ],
+      "OP14-104": [
+        3,
+        4
+      ],
+      "OP14-118": [
+        4,
+        3
+      ],
+      "OP15-113": [
+        0,
+        1
+      ],
+      "OP17-112": [
+        1,
+        4
+      ],
+      "OP17-114": [
+        3,
+        4
+      ]
+    },
+    "2132026197571997791/0/main": {
+      "OP13-001": [
+        0,
+        1
+      ],
+      "P-024": [
+        4,
+        0
+      ]
+    },
+    "2056216868952699017/0/main": {
+      "OP12-071": [
+        3,
+        4
+      ]
+    },
+    "2069098163592417325/0/main": {
+      "OP11-041": [
+        0,
+        1
+      ],
+      "OP15-119": [
+        3,
+        2
+      ],
+      "OP16-056": [
+        0,
+        3
+      ],
+      "OP16-119": [
+        1,
+        2
+      ]
+    },
+    "2086566377112903915/0/main": {
+      "OP12-037": [
+        0,
+        2
+      ],
+      "OP14-020": [
+        0,
+        1
+      ],
+      "ST24-004": [
+        1,
+        4
+      ]
+    },
+    "2095985462720500200/1/main": {
+      "OP17-074": [
+        1,
+        4
+      ],
+      "OP17-102": [
+        1,
+        4
+      ],
+      "OP17-106": [
+        1,
+        4
+      ],
+      "OP17-109": [
+        1,
+        4
+      ],
+      "OP17-112": [
+        1,
+        4
+      ]
+    },
+    "2089059392796623107/0/kevin-zagreb": {
+      "OP07-113": [
+        1,
+        0
+      ],
+      "OP09-096": [
+        1,
+        3
+      ],
+      "OP16-106": [
+        0,
+        1
+      ],
+      "OP16-108": [
+        0,
+        4
+      ],
+      "OP16-109": [
+        3,
+        4
+      ],
+      "OP16-110": [
+        0,
+        4
+      ],
+      "OP16-116": [
+        4,
+        2
+      ]
+    }
+  }
+}

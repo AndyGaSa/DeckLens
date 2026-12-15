@@ -1,0 +1,13 @@
+{
+  "purpose": "Semillas públicas de desarrollo revisadas por imagen y lista oficial; no entrenan ni promueven nada por sí solas. Los rectángulos son contexto de grupo y no esquinas de una carta. No se usaron fotografías del holdout.",
+  "images": [
+    {"image":"2117542300947816587-0.jpg","split":"development","reference":"https://d.bandai-tcg-plus.com/opja/tournament/single/01M6ZDVH2V7AJ9Q2SPRJ0W0PDB","groups":[
+      {"code":"OP17-076","qty":1,"rect":[0.876,0.645,0.967,0.914],"evidence":"Un evento aislado de coste 0 abajo a la derecha."},
+      {"code":"OP11-067","qty":3,"rect":[0.413,0.641,0.562,0.918],"evidence":"Tres cabeceras de coste 8; arte e identificación por lista oficial."},
+      {"code":"OP17-103","qty":4,"rect":[0.850,0.321,0.998,0.616],"evidence":"Cuatro cabeceras de coste 6 y 4000 de fuerza; el detector omitió el código. No se usa su predicción."}
+    ]},
+    {"image":"2126975706169225699-0.jpg","split":"development","reference":"https://d.bandai-tcg-plus.com/opja/tournament/single/01M8V9PKY0G699ZBHK2VKT3D8S","groups":[
+      {"code":"OP06-058","qty":2,"rect":[0.649,0.646,0.794,0.941],"evidence":"Dos bordes de coste 7 en la pila al extremo derecho de la fila inferior; contraste con registro oficial."}
+    ]}
+  ]
+}

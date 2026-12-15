@@ -1,0 +1,687 @@
+{
+  "catalog_records": 5568,
+  "indexed_prints": 5444,
+  "old_readme_prints": 5472,
+  "old_snapshot_available": false,
+  "difference_in_count": 28,
+  "explanation": "124 catalog records have no local JPG after the public-source download/validation pass. The old 5472 is from the checked-in README; no corresponding file hashes were available. The net gap cannot be equated to an exact list of 28 missing files.",
+  "unavailable_local_prints": [
+    {
+      "key": "EB01-003_pr4",
+      "code": "EB01-003",
+      "origin": "https://optcgapi.com/media/static/Card_Images/EB01-003_pr4.jpg"
+    },
+    {
+      "key": "EB01-023_pr1",
+      "code": "EB01-023",
+      "origin": "https://optcgapi.com/media/static/Card_Images/EB01-023_pr1.jpg"
+    },
+    {
+      "key": "EB01-043_pr4",
+      "code": "EB01-043",
+      "origin": "https://optcgapi.com/media/static/Card_Images/EB01-043_pr4.jpg"
+    },
+    {
+      "key": "EB01-043_pr5",
+      "code": "EB01-043",
+      "origin": "https://optcgapi.com/media/static/Card_Images/EB01-043_pr5.jpg"
+    },
+    {
+      "key": "EB01-043_pr6",
+      "code": "EB01-043",
+      "origin": "https://optcgapi.com/media/static/Card_Images/EB01-043_pr6.jpg"
+    },
+    {
+      "key": "EB01-043_pr7",
+      "code": "EB01-043",
+      "origin": "https://optcgapi.com/media/static/Card_Images/EB01-043_pr7.jpg"
+    },
+    {
+      "key": "EB05-034_p1",
+      "code": "EB05-034",
+      "origin": "https://en.onepiece-cardgame.com/images/cardlist/card/EB05-034_p1.png"
+    },
+    {
+      "key": "OP01-004_pr1",
+      "code": "OP01-004",
+      "origin": "https://optcgapi.com/media/static/Card_Images/Usopp_Demo_Deck_2023_img.jpg"
+    },
+    {
+      "key": "OP01-006_pr5",
+      "code": "OP01-006",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP01-006_pr5.jpg"
+    },
+    {
+      "key": "OP01-013_pr1",
+      "code": "OP01-013",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP01-013_pr1.jpg"
+    },
+    {
+      "key": "OP01-013_vfe274a475",
+      "code": "OP01-013",
+      "origin": "https://optcgapi.com/media/static/Card_Images/Sanji_Demo_Deck_2023_img.jpg"
+    },
+    {
+      "key": "OP01-052_v5eb48a043",
+      "code": "OP01-052",
+      "origin": "https://optcgapi.com/media/static/Card_Images/Raizo_CS_2023_Event_Pack_Finalist_Ver._img.jpg"
+    },
+    {
+      "key": "OP02-022_pr1",
+      "code": "OP02-022",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP02-022_pr1.jpg"
+    },
+    {
+      "key": "OP02-034_pr1",
+      "code": "OP02-034",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP02-034_pr1.jpg"
+    },
+    {
+      "key": "OP02-106_v695692096",
+      "code": "OP02-106",
+      "origin": "https://optcgapi.com/media/static/Card_Images/Tsuru_CS_2023_Event_Pack_Finalist_Ver._img.jpg"
+    },
+    {
+      "key": "OP03-088_pr3",
+      "code": "OP03-088",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP03-088_pr3.jpg"
+    },
+    {
+      "key": "OP03-112_pr2",
+      "code": "OP03-112",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP03-112_pr2.jpg"
+    },
+    {
+      "key": "OP03-112_pr3",
+      "code": "OP03-112",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP03-112_pr3.jpg"
+    },
+    {
+      "key": "OP04-087_v7b0698f3e",
+      "code": "OP04-087",
+      "origin": "https://optcgapi.com/media/static/Card_Images/Trafalgar_Law_Welcome_Pack_Vol._1_img.jpg"
+    },
+    {
+      "key": "OP05-030_pr1",
+      "code": "OP05-030",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP05-030_pr1.jpg"
+    },
+    {
+      "key": "OP05-036_pr1",
+      "code": "OP05-036",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP05-036_pr1.jpg"
+    },
+    {
+      "key": "OP05-037_pr1",
+      "code": "OP05-037",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP05-037_pr1.jpg"
+    },
+    {
+      "key": "OP05-042_v5528e4d75",
+      "code": "OP05-042",
+      "origin": "https://optcgapi.com/media/static/Card_Images/Issho_Welcome_Pack_Vol._1_img.jpg"
+    },
+    {
+      "key": "OP05-105_v040768aaf",
+      "code": "OP05-105",
+      "origin": "https://optcgapi.com/media/static/Card_Images/Satori_Welcome_Pack_Vol._1_img.jpg"
+    },
+    {
+      "key": "OP05-106_pr2",
+      "code": "OP05-106",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP05-106_pr2.jpg"
+    },
+    {
+      "key": "OP06-076_pr1",
+      "code": "OP06-076",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP06-076_pr1.jpg"
+    },
+    {
+      "key": "OP06-093_pr1",
+      "code": "OP06-093",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP06-093_pr1.jpg"
+    },
+    {
+      "key": "OP07-021_pr6",
+      "code": "OP07-021",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP07-021_pr6.jpg"
+    },
+    {
+      "key": "OP07-021_pr7",
+      "code": "OP07-021",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP07-021_pr7.jpg"
+    },
+    {
+      "key": "OP07-021_pr8",
+      "code": "OP07-021",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP07-021_pr8.jpg"
+    },
+    {
+      "key": "OP07-040_pr3",
+      "code": "OP07-040",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP07-040_pr3.jpg"
+    },
+    {
+      "key": "OP07-047_pr7",
+      "code": "OP07-047",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP07-047_pr7.jpg"
+    },
+    {
+      "key": "OP07-080_pr1",
+      "code": "OP07-080",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP07-080_pr1.jpg"
+    },
+    {
+      "key": "OP07-080_pr2",
+      "code": "OP07-080",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP07-080_pr2.jpg"
+    },
+    {
+      "key": "OP07-109_pr4",
+      "code": "OP07-109",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP07-109_pr4.jpg"
+    },
+    {
+      "key": "OP09-002_pr2",
+      "code": "OP09-002",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP09-002_pr2.jpg"
+    },
+    {
+      "key": "OP09-011_pr2",
+      "code": "OP09-011",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP09-011_pr2.jpg"
+    },
+    {
+      "key": "OP09-106_pr5",
+      "code": "OP09-106",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP09-106_pr5.jpg"
+    },
+    {
+      "key": "OP09-106_pr6",
+      "code": "OP09-106",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP09-106_pr6.jpg"
+    },
+    {
+      "key": "OP09-106_pr7",
+      "code": "OP09-106",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP09-106_pr7.jpg"
+    },
+    {
+      "key": "OP12-028_pr1",
+      "code": "OP12-028",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP12-028_pr1.jpg"
+    },
+    {
+      "key": "OP12-093_pr1",
+      "code": "OP12-093",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP12-093_pr1.jpg"
+    },
+    {
+      "key": "OP12-112_pr1",
+      "code": "OP12-112",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP12-112_pr1.jpg"
+    },
+    {
+      "key": "OP12-112_pr2",
+      "code": "OP12-112",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP12-112_pr2.jpg"
+    },
+    {
+      "key": "OP13-043_p1_jp",
+      "code": "OP13-043",
+      "origin": "https://www.onepiece-cardgame.com/images/cardlist/card/OP13-043_p1.png"
+    },
+    {
+      "key": "OP16-022_p1",
+      "code": "OP16-022",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP16-022_p1_NLeZnzz.jpg"
+    },
+    {
+      "key": "OP16-026_p1",
+      "code": "OP16-026",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP16-026_p1_CFyAuoY.jpg"
+    },
+    {
+      "key": "OP16-032_p1",
+      "code": "OP16-032",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP16-032_p1_YgUseLD.jpg"
+    },
+    {
+      "key": "OP16-034_p1",
+      "code": "OP16-034",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP16-034_p1_rYPd1n8.jpg"
+    },
+    {
+      "key": "OP16-041_p1",
+      "code": "OP16-041",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP16-041_p1_XzwbnlK.jpg"
+    },
+    {
+      "key": "OP16-048_p1",
+      "code": "OP16-048",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP16-048_p1_XrgdosL.jpg"
+    },
+    {
+      "key": "OP16-055_p1",
+      "code": "OP16-055",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP16-055_p1_zbCLyxp.jpg"
+    },
+    {
+      "key": "OP16-056_p1",
+      "code": "OP16-056",
+      "origin": "https://optcgapi.com/media/static/Card_Images/OP16-056_p1_lCCqPWh.jpg"
+    },
+    {
+      "key": "OP18-093_p1",
+      "code": "OP18-093",
+      "origin": "https://en.onepiece-cardgame.com/images/cardlist/card/OP18-093_p1.png"
+    },
+    {
+      "key": "P-001_pr5",
+      "code": "P-001",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-001_pr5.jpg"
+    },
+    {
+      "key": "P-001_pr7",
+      "code": "P-001",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-001_pr7.jpg"
+    },
+    {
+      "key": "P-003_pr2",
+      "code": "P-003",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-003_pr2.jpg"
+    },
+    {
+      "key": "P-004",
+      "code": "P-004",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-004.jpg"
+    },
+    {
+      "key": "P-006",
+      "code": "P-006",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-006.jpg"
+    },
+    {
+      "key": "P-011_pr1",
+      "code": "P-011",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-011_pr1.jpg"
+    },
+    {
+      "key": "P-014",
+      "code": "P-014",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-014.jpg"
+    },
+    {
+      "key": "P-017",
+      "code": "P-017",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-017.jpg"
+    },
+    {
+      "key": "P-027",
+      "code": "P-027",
+      "origin": "https://optcgapi.com/media/static/Card_Images/General_Franky_CS_2023_Event_Pack_Finalist_Ver._img.jpg"
+    },
+    {
+      "key": "P-027_pr2",
+      "code": "P-027",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-027_pr2.jpg"
+    },
+    {
+      "key": "P-028",
+      "code": "P-028",
+      "origin": "https://optcgapi.com/media/static/Card_Images/Portgas.D.Ace_CS_2023_Event_Pack_Finalist_Ver._img.jpg"
+    },
+    {
+      "key": "P-029",
+      "code": "P-029",
+      "origin": "https://optcgapi.com/media/static/Card_Images/Bartolomeo_CS_2023_Event_Pack_Finalist_Ver._img.jpg"
+    },
+    {
+      "key": "P-029_pr2",
+      "code": "P-029",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-029_pr2.jpg"
+    },
+    {
+      "key": "P-030",
+      "code": "P-030",
+      "origin": "https://optcgapi.com/media/static/Card_Images/Jinbe_CS_2023_Event_Pack_Finalist_Ver._img.jpg"
+    },
+    {
+      "key": "P-030_pr1",
+      "code": "P-030",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-030_pr1.jpg"
+    },
+    {
+      "key": "P-030_pr2",
+      "code": "P-030",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-030_pr2.jpg"
+    },
+    {
+      "key": "P-031",
+      "code": "P-031",
+      "origin": "https://optcgapi.com/media/static/Card_Images/Uta_CS_2023_Event_Pack_Finalist_Ver._img.jpg"
+    },
+    {
+      "key": "P-031_pr1",
+      "code": "P-031",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-031_pr1.jpg"
+    },
+    {
+      "key": "P-032",
+      "code": "P-032",
+      "origin": "https://optcgapi.com/media/static/Card_Images/Sengoku_CS_2023_Event_Pack_Finalist_Ver._img.jpg"
+    },
+    {
+      "key": "P-033",
+      "code": "P-033",
+      "origin": "https://optcgapi.com/media/static/Card_Images/Monkey.D.Luffy_CS_2023_Event_Pack_Finalist_Ver._img.jpg"
+    },
+    {
+      "key": "P-033_pr2",
+      "code": "P-033",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-033_pr2.jpg"
+    },
+    {
+      "key": "P-034",
+      "code": "P-034",
+      "origin": "https://optcgapi.com/media/static/Card_Images/Sanji_CS_2023_Event_Pack_Finalist_Ver._img.jpg"
+    },
+    {
+      "key": "P-035",
+      "code": "P-035",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-035.jpg"
+    },
+    {
+      "key": "P-036_pr1",
+      "code": "P-036",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-036_pr1.jpg"
+    },
+    {
+      "key": "P-038_pr2",
+      "code": "P-038",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-038_pr2.jpg"
+    },
+    {
+      "key": "P-041_pr8",
+      "code": "P-041",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-041_pr8.jpg"
+    },
+    {
+      "key": "P-042_pr1",
+      "code": "P-042",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-042_pr1.jpg"
+    },
+    {
+      "key": "P-046_pr2",
+      "code": "P-046",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-046_pr2.jpg"
+    },
+    {
+      "key": "P-049",
+      "code": "P-049",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-049.jpg"
+    },
+    {
+      "key": "P-051",
+      "code": "P-051",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-051.jpg"
+    },
+    {
+      "key": "P-052",
+      "code": "P-052",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-052.jpg"
+    },
+    {
+      "key": "P-052_pr1",
+      "code": "P-052",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-052_pr1.jpg"
+    },
+    {
+      "key": "P-065_pr1",
+      "code": "P-065",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-065_pr1.jpg"
+    },
+    {
+      "key": "P-065_pr2",
+      "code": "P-065",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-065_pr2.jpg"
+    },
+    {
+      "key": "P-067",
+      "code": "P-067",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-067.jpg"
+    },
+    {
+      "key": "P-069_pr3",
+      "code": "P-069",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-069_pr3.jpg"
+    },
+    {
+      "key": "P-071_pr1",
+      "code": "P-071",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-071_pr1.jpg"
+    },
+    {
+      "key": "P-072_pr1",
+      "code": "P-072",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-072_pr1.jpg"
+    },
+    {
+      "key": "P-078_pr5",
+      "code": "P-078",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-078_pr5.jpg"
+    },
+    {
+      "key": "P-078_pr6",
+      "code": "P-078",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-078_pr6.jpg"
+    },
+    {
+      "key": "P-078_pr7",
+      "code": "P-078",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-078_pr7.jpg"
+    },
+    {
+      "key": "P-080",
+      "code": "P-080",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-080.jpg"
+    },
+    {
+      "key": "P-082_pr1",
+      "code": "P-082",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-082_pr1.jpg"
+    },
+    {
+      "key": "P-083_pr1",
+      "code": "P-083",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-083_pr1.jpg"
+    },
+    {
+      "key": "P-083_pr2",
+      "code": "P-083",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-083_pr2.jpg"
+    },
+    {
+      "key": "P-085_pr5",
+      "code": "P-085",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-085_pr5.jpg"
+    },
+    {
+      "key": "P-090",
+      "code": "P-090",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-090.jpg"
+    },
+    {
+      "key": "P-092_pr1",
+      "code": "P-092",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-092_pr1.jpg"
+    },
+    {
+      "key": "P-101",
+      "code": "P-101",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-101.jpg"
+    },
+    {
+      "key": "P-104_pr2",
+      "code": "P-104",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-104_pr2.jpg"
+    },
+    {
+      "key": "P-114",
+      "code": "P-114",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-114.jpg"
+    },
+    {
+      "key": "P-115",
+      "code": "P-115",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-115.jpg"
+    },
+    {
+      "key": "P-138",
+      "code": "P-138",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-138.jpg"
+    },
+    {
+      "key": "P-142",
+      "code": "P-142",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-142.jpg"
+    },
+    {
+      "key": "P-700",
+      "code": "P-700",
+      "origin": "https://optcgapi.com/media/static/Card_Images/P-700.jpg"
+    },
+    {
+      "key": "ST01-007_pr2",
+      "code": "ST01-007",
+      "origin": "https://optcgapi.com/media/static/Card_Images/ST01-007_pr2.jpg"
+    },
+    {
+      "key": "ST01-007_pr4",
+      "code": "ST01-007",
+      "origin": "https://optcgapi.com/media/static/Card_Images/ST01-007_pr4.jpg"
+    },
+    {
+      "key": "ST01-010_pr1",
+      "code": "ST01-010",
+      "origin": "https://optcgapi.com/media/static/Card_Images/ST01-010_pr1.jpg"
+    },
+    {
+      "key": "ST01-011_pr5",
+      "code": "ST01-011",
+      "origin": "https://optcgapi.com/media/static/Card_Images/ST01-011_pr5.jpg"
+    },
+    {
+      "key": "ST01-012_pr1",
+      "code": "ST01-012",
+      "origin": "https://optcgapi.com/media/static/Card_Images/ST01-012_pr1.jpg"
+    },
+    {
+      "key": "ST02-008_pr1",
+      "code": "ST02-008",
+      "origin": "https://optcgapi.com/media/static/Card_Images/ST02-008_pr1.jpg"
+    },
+    {
+      "key": "ST02-008_pr3",
+      "code": "ST02-008",
+      "origin": "https://optcgapi.com/media/static/Card_Images/ST02-008_pr3.jpg"
+    },
+    {
+      "key": "ST02-013_pr2",
+      "code": "ST02-013",
+      "origin": "https://optcgapi.com/media/static/Card_Images/ST02-013_pr2.jpg"
+    },
+    {
+      "key": "ST03-014_pr5",
+      "code": "ST03-014",
+      "origin": "https://optcgapi.com/media/static/Card_Images/ST03-014_pr5.jpg"
+    },
+    {
+      "key": "ST04-010_pr1",
+      "code": "ST04-010",
+      "origin": "https://optcgapi.com/media/static/Card_Images/ST04-010_pr1.jpg"
+    },
+    {
+      "key": "ST13-002_pr1",
+      "code": "ST13-002",
+      "origin": "https://optcgapi.com/media/static/Card_Images/ST13-002_pr1.jpg"
+    },
+    {
+      "key": "ST13-016_pr1",
+      "code": "ST13-016",
+      "origin": "https://optcgapi.com/media/static/Card_Images/ST13-016_pr1.jpg"
+    },
+    {
+      "key": "ST14-004",
+      "code": "ST14-004",
+      "origin": "https://optcgapi.com/media/static/Card_Images/ST14-004.jpg"
+    },
+    {
+      "key": "ST15-005_pr3",
+      "code": "ST15-005",
+      "origin": "https://optcgapi.com/media/static/Card_Images/ST15-005_pr3.jpg"
+    },
+    {
+      "key": "ST21-003_p3",
+      "code": "ST21-003",
+      "origin": "https://en.onepiece-cardgame.com/images/cardlist/card/ST21-003_p3.png"
+    }
+  ],
+  "index_hashes": {
+    "catalog.json": "cce7fb8e70533faafe19c42438dca81fa4851c66cc781eff8dbd9a335eb2ed21",
+    "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f",
+    "index.npz": "5ae61f88875ef8359d5d10af6ed86eb2f91b19c976e6969a7b9acaa2a2fbf84f",
+    "local.ivf": "d5f2a2f353c1f6497b1756f688de250c7832f9bae3ae7bbb0a573cd06916cd8d",
+    "points.npz": "a245bbe26b8ef7c4a3566534aaee3d3248e5f518c9d5c797f55aca75be5ea9af",
+    "regional-v1/EB05-028_p1.png": "8d25b40b5e4b68bc4be84b6646115476ac0ccd62e59b8923f2b39ef18896ba6f",
+    "regional-v1/OP17-044_p1.png": "d3b533a481e8d7ce5b39aa2f8f9486fbea1fa6eb26a1d5483301463f3a7a9215",
+    "regional-v1/OP17-054_p2.png": "69e88d544084a56aaa0286156e15563cf4d6abf85d5c4d660b90906d636712a7",
+    "regional-v1/OP18-059.png": "a967ec72bd8e5db8f1a57ed129cb42cc948546c6cf541e42b65e242a03a33122",
+    "regional-v1/ST32-001_p1.png": "4839eb3e0756f11dd122b3fe6c0933177581376e7791a82f2cf56b810d941627"
+  },
+  "photo_hashes": {
+    "2056216868952699017-0.jpg": "c028123d86e1df40fe504c1cf7f74d6bf5a54ff199dd84975ff702a325b7ee4a",
+    "2069098163592417325-0.jpg": "eae23d31dcf40877c9be0784f8807a92a71ce3e08af4be2cd7de0c40823452b3",
+    "2079061680676311426-0.jpg": "01ca748ab36c95411ebb5f51df63a807d79dfe23ff074b769492c24820a7d9d7",
+    "2081372116172075488-0.jpg": "18a13f5844e25e45cfee69b3998b7c26d469621e504ec3fcbdbc7040d7fa55d1",
+    "2086566377112903915-0.jpg": "7c35f49850156b0a3deead2cdcf0f1342a74f0ec39eb27cc1dc2e8a5242442f2",
+    "2089059392796623107-0.jpg": "98634deedb357bb478cb69313587c252d213c9c27bec37c733a267a821becf57",
+    "2095985462720500200-0.jpg": "5d13e9f272e28e49a3d5bf08d3c848ff4c56151d604f71c292d28f5437ac92cf",
+    "2095985462720500200-1.jpg": "ac00115308afe2e4039f11e5dd7cc6c3912a203124a1e58e00033ac43d315f10",
+    "2117542300947816587-0.jpg": "91e9b6c60409250effcc43c8357caa80ae3cb8bceb0f04c1cadc6d611a9243cf",
+    "2117542548738646098-0.jpg": "573316edc8d301c9a4347804223aa2e674d3d93704a1a82157dd65e6c5324025",
+    "2119391985639555156-0.jpg": "ad19c1af7b02d03389f8f2e57883d5b81e596dc7ddbb069134c698aeef8f42a3",
+    "2119391989384843331-0.jpg": "409eed5070eb0ef851735af4b58c7f2c3b8073a91d1e051ce8cac908cb703560",
+    "2121536113978253715-0.jpg": "61d04f4857b8883c5e2887e1e218d207fdba7466d16b8bd235d20bcd251da242",
+    "2121536364814676440-0.jpg": "228380d0f70c54ed473803e6c9e7a3d6b427bbe053609d7278fdc5be4882d0be",
+    "2124067610623185072-0.jpg": "ac7d9f917bce885df396a3f70c551ad914ea8ba42dbca6f1215d64f995e2add7",
+    "2124068475568341106-0.jpg": "4da72f6adacf68b87fc4d324e74996bba28ab441e80e13ad3e6b8a229f8a8bc7",
+    "2126975706169225699-0.jpg": "21ab4a959d538f41c55141ccacc50a28f966414a098b5b5ecc412ad9bbc386d2",
+    "2126975957466829086-0.jpg": "fb27f1c6c26d80b90a8a6ea1958a79e0eaf25db55d614e14a5fe831e92cbdf82",
+    "2129161358096630195-0.jpg": "5d38ef04349b9beb0671d3a53bb063522447042c23a3ab8a09b1cd4eb3337574",
+    "2129161609566200292-0.jpg": "d0163ab65af4a5be3d5a7a7380f33a8173ea747ebb633464bb8f8764497cd21a",
+    "2129518712386715685-0.jpg": "6688dd895495b4ec8df235051250917664cfca7090ee03646ae2aeb63f0fba10",
+    "2129518712440946858-0.jpg": "8bd293a00bca64b3013526c247dc0927cf03e5da8f4c0e931bbfdd43ea1bd250",
+    "2129893698787782803-0.jpg": "96895092977da8d6e31c044ea3534d5ecc3f163d1495a2db66ebc7a56fe6ead8",
+    "2131140144006938760-0.jpg": "d4977ea9d72486abf0831de50706e769a442c20bbb4a5fbe86c89eb855353285",
+    "2131140144006938760-1.jpg": "27e63fc342445339aa1bc14dd7e33ab4f425547c6b1c1569307cf26e06f3e4b6",
+    "2131921987781963918-2.jpg": "2b7190f561e342ad63f3b858d8eec30d4c0ffbfb78b17393d4333a6ba41d32a4",
+    "2131926476916236532-2.jpg": "557a8acd0d4176e2b59b54dd9e503b691c9ed7a52c540dd383b7ff104bf9371f",
+    "2132026197571997791-0.jpg": "09e1a3f6d99547db73edfb576fdeab5c4b1e383f08082e703533df777b71ca32",
+    "2132026475759227159-0.jpg": "02d6e76fe8f02796176c4b4ec3c8889d3122575546a6ba0cd9333f402852df77",
+    "2132033706021781812-0.jpg": "ed63874452f39b28d2725db35df6858ed99022eb8852e1678a71a0795ca7b4f5",
+    "2132033706021781812-1.jpg": "11ca0801ff4d639aeffbd2403291f70169ca5a3f4db91829f1cbdb208a65b49d",
+    "2132197313728897033-0.jpg": "ffbad68cffb60d6930be71fd649710a02c2ad029a067a348f9c1b04288346e0f",
+    "2132275806915502155-0.jpg": "7b9d91905579494876de9764b208f595b6f08190a214f688e9a0b1b9bba78ced",
+    "2132490803960504468-0.jpg": "db049dd1cc4886f970e73cc33252383af5ba86b289aeec0ab8dfd4055cf13a54",
+    "2132503403301405050-0.jpg": "cb4db9af96e16b56580638cd8e3efcfbf394ed9236681a313f88740cb0dbdbac",
+    "2132503403301405050-1.jpg": "f274a590f62de956f7101e854a2006ba953926c741347b35559ac06ad910b306",
+    "2132538771132301440-1.jpg": "e3bfb3c3797b1b01c7be631508c75e018d5c4b7ba2bb432ff6b33c260fb7e7bb"
+  },
+  "manifest_sha256": "4294e7c60f7900458fa911766e137d7dc021c1499b60484d238ad7bb8604a848",
+  "shadow_weights": {
+    "filename": "quantity-v2.npz",
+    "sha256": "8e3687ba42979180b233c0941fe24ffd5799219ab7c930b6dab02e96ac76bd5d",
+    "size_bytes": 12179
+  }
+}

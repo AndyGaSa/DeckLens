@@ -16,12 +16,23 @@ descriptores privados a Git.
   opcionales; genera comparación, trazas reales, coordenadas, señales de
   borde/coste, confusión y CPU/RAM/disco. No adivina una posición para una
   carta ausente. Foto, jugador, variantes y duplicados no deben cruzar splits.
-- **Real.** El resultado histórico de Codex fue **11/17 exactos, 17 errores,
-  11/11 originales y 2/3 Nami**. Es una referencia suministrada, no tiempo de
-  ejecución de este ordenador. Los 31 casos históricos son desarrollo; Benjo
-  es validación nueva (líder en una foto aparte), ClydeTCG y Kevin Le son test
-  dos fotos nuevas con elementos que no pertenecen al mazo. Se congelan antes
-  de medir. No ajustar los umbrales mirando esos resultados.
+- **Real, 34/34 sin reiniciar.** `743fffe` frente a impresión:
+  **18/34 → 18/34 exactos**, **42 → 41 errores**. Se corrigió OP10-067
+  (1→2) en Luka; Pudding sigue en 3/4. Las **18 omisiones y 2 códigos
+  extra no cambiaron**, ni empeoró ninguna lista al activar impresión.
+  Desarrollo 18/31; validación 0/1; test independiente 0/2.
+  Las 17 referencias históricas dieron **8/17 → 8/17, 18→17 errores**;
+  las 11 originales **8/11** y Nami **2/3**, sin cambio. No se reprodujo
+  el 11/17 ni el 11/11 de Codex: fue otro caché. Los
+  [resultados y matrices](tools/recognition-v2/reports/RESULTADOS.md)
+  separan digital/físico, tiempo, RAM y disco.
+- **Sombra, no desplegar.** Sobre los mismos 34 resultados, si se usara
+  el ligero elegible se obtendrían **127 errores**; con fusión, **80**,
+  frente a 41. En 378 grupos elegibles con referencia, el ligero aceptó
+  361 y acertó 200 de los aceptados (ECE 0,339). La fusión aceptó 256
+  y acertó 159 (ECE 0,221). A ≥0,90 hubo 89 y 38 propuestas erróneas
+  respectivamente. Los recuentos de grupo único son un proxy: la
+  referencia es por mazo y puede haber una copia separada no detectada.
 - **Errores y candidatos.** Los seis diagnósticos están en
   `tools/recognition-v2/RECOGNITION-AUDIT.md`. Quedan casos de evento
   con poco contraste, arte localizado, vidrio/reflejo, premio, pila estrecha
@@ -48,9 +59,14 @@ descriptores privados a Git.
   `tools/recognition-v2/`.
 - **Cobertura.** Se indexaron **5.444/5.568 impresiones** y **2.970/2.979
   códigos** del catálogo local, más cinco plantillas japonesas identificadas
-  por hash. Hay **124** impresiones sin fichero. El idioma de la mayor parte
-  del arte no está verificado: no es una medida de cobertura oficial EN/JP.
-  Ver `reports/catalog-local-coverage.json`.
+  por hash. Hay **124** entradas sin fichero tras la descarga y validación,
+  entre ellas EB05-034_p1, ST21-003_p3, OP18-093_p1 y OP13-043_p1_jp.
+  El README de Codex registra 5.472 archivos, 28 más en total, pero no
+  tenemos su lock: no se conoce qué 28 netas difieren. La procedencia
+  lingüística de la mayoría de los JPG no está verificada. El
+  [inventario](tools/recognition-v2/reports/catalog-inventory.json)
+  lista assets, ausencias y hashes. Comparar ambos locks con
+  `python tools/recognition-v2/compare_locks.py frozen-local.json frozen-muse.json`.
 - **Comunidad.** Correcciones con consentimiento y ticket; código,
   cantidad y grupos separados se distinguen en el registro local. Se
   deduplican fotos parecidas, se retiran etiquetas contradictorias y se
@@ -109,8 +125,15 @@ incluido el cálculo de matrices y la comprobación ARM, está en
 
 ## Criterio para continuar
 
-Primero mantener las originales y medir el cambio con el **mismo** catálogo,
-luego sumar fotos independientes de otros estilos y jugadores. Explorar
-cobertura oficial EN/JP, OCR en regiones dudosas y posiciones libres; no
-subir 38 %→77 % sintético a producción como una mejora real. Si fallan cartas
-o cantidades, revisar señal y evidencia por región, no rellenar hasta 50.
+Prioridad: las **18 omisiones** locales y las **29** comunicadas por Muse
+(no son necesariamente los mismos casos). Pedir el lock y CSV de Oracle,
+resolver primero las impresiones ausentes verificadas y reprobar en un
+snapshot nuevo, nunca sobre el lock original. Para cartas ya indexadas:
+usar huecos de la rejilla, recorte ortogonal y OCR local de código solo
+como confirmación. Separar candidato de líder y objetos externos;
+no rellenar hasta 50. Los CSV y los paneles de omisiones identifican
+causa probable, ausencia de evidencia y coordenadas revisadas cuando
+existen. Hay cuatro semillas de 1–4 copias de dos fotos de desarrollo
+anotadas mediante píxeles y lista oficial; ampliar y rotular las
+esquinas antes de entrenar. Mantener congeladas las fotos del test.
+El benchmark ARM64 y la promoción siguen pendientes.

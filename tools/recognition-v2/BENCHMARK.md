@@ -81,3 +81,39 @@ usando una carpeta nueva. El comando notifica las fotos ausentes y sale
 con error si la descarga fue parcial. No copia los textos de los posts.
 Un descargado posterior puede cambiar los hashes JPEG; la corrida sigue
 siendo un A/B reproducible, pero no es el snapshot de la corrida anterior.
+
+## Resultados por formato, calibración y omisiones
+
+La comparación puede producir cuatro políticas sobre el mismo banco:
+`743fffe`, ajuste de impresión, clasificador ligero en sombra y fusión en
+sombra (CNN también en el CSV). Sombra no modifica la salida real. El CSV
+muestra un contrafactual: conserva todos los códigos detectados y aplica
+solo la propuesta elegible, aceptada y a distancia 1; además etiqueta las
+salidas no observadas. Para separar una discrepancia de códigos en dos
+eventos use la fila del código omitido y la fila del código extra.
+
+```sh
+python tools/recognition-v2/report_cases.py --before "$OUTPUT/before.json" \
+  --after "$OUTPUT/after.json" --manifest "$MANIFEST" \
+  --weights /ruta/quantity-v2.npz --out "$OUTPUT/tables"
+python tools/recognition-v2/omission_panels.py --after "$OUTPUT/after.json" \
+  --manifest "$MANIFEST" --photos "$ASSETS/posts" --cache "$ASSETS" \
+  --annotations tools/recognition-v2/reports/omission-review.json \
+  --out "$OUTPUT/diagnostic"
+python tools/recognition-v2/compare_locks.py "$FROZEN" /ruta/muse-frozen.json
+```
+
+El auditor de omisiones busca fuera del motor, usando el arte de la referencia
+correcta. Las propuestas geométricas no verificadas y la ausencia de
+localización se distinguen de recortes revisados. Una etiqueta de causa puede
+ser una hipótesis; no alimenta el motor. Los paneles y trazas se comparten
+solo con el mantenedor, no se incorporan al repositorio.
+
+`calibration.json` incluye 10 intervalos, ECE, NLL, Brier, aciertos,
+propuestas erróneas con confianza ≥0,90 y regresiones. Solo compara grupos
+únicos elegibles y códigos con referencia 1–4; no prueba calibración de
+códigos omitidos ni sustituye anotaciones de pilas. El fichero de 4 semillas
+reales se anotó mirando las fotos de desarrollo y sus listas oficiales;
+antes de entrenar hay que delimitar la carta frontal y añadir más fotos
+de autores distintos. No entrenar con capturas del test ni con salidas de
+detector como etiqueta.

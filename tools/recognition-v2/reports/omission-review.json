@@ -1,0 +1,43 @@
+{
+  "2069098163592417325/0/main": {
+    "OP11-041": {"cause":"arte_alternativo_ausente","rect":[0.003,0.63,0.161,0.943],"evidence":"Probable: el líder separado abajo a la izquierda usa un arte que no coincide con las cuatro miniaturas guardadas. Confirmar la edición leyendo el código de la funda."},
+    "OP16-056": {"cause":"reflejo","rect":[0.824,0.278,0.998,0.625],"evidence":"Galdino es el grupo derecho de la fila central, con el mismo dibujo de referencia. El acabado oscurece el arte y refleja el entorno; no se ha aislado el reflejo del resto del fallo."}
+  },
+  "2086566377112903915/0/main": {
+    "OP12-037": {"cause":"reflejo","rect":[0.167,0.448,0.319,0.691],"evidence":"Dos bordes de coste 1 en la fila inferior; brillo especular centrado sobre el arte y el texto del evento."},
+    "OP14-020": {"cause":"seleccion_foto","evidence":"Candidato: en el plano anotado se ven las copias de Mihawk de coste 6 y los premios, no se ha localizado el líder OP14-020. No afirmar que otro plano lo contiene sin recuperarlo."}
+  },
+  "2089059392796623107/0/kevin-zagreb": {
+    "OP16-106": {"cause":"reflejo","rect":[0.755,0.015,0.879,0.266],"evidence":"El nombre Sanjuan.Wolf se lee en la esquina superior derecha y la funda produce un brillo amplio. El impreso visible no parece idéntico al único arte canónico local."},
+    "OP16-108": {"cause":"arte_alternativo_ausente","rect":[0.348,0.022,0.519,0.274],"evidence":"El frente tiene el nombre Shiryu: cuatro rangos de coste 6. El arte rojo del frente no coincide con los dos artes azules guardados."},
+    "OP16-110": {"cause":"parcialmente_oculta","rect":[0.657,0.253,0.85,0.534],"evidence":"Los cuatro bordes de Vasco Shot están detrás de la pila de Van Augur que tapa parte de la cara frontal; también hay reflejo."}
+  },
+  "2117542300947816587/0/main": {
+    "OP17-103": {"cause":"arte_alternativo_ausente","rect":[0.849,0.324,0.998,0.615],"evidence":"Katakuri de coste 6/4000, cuatro bandas en el extremo derecho de la segunda fila. El frente japonés de ilustración oscura no coincide con la única plantilla local visible de Katakuri."}
+  },
+  "2119391989384843331/0/main": {
+    "OP14-037": {"cause":"ilustracion_japonesa","rect":[0.47,0.649,0.661,0.85],"evidence":"Probable: el texto japonés y el arte en la franja inferior no coinciden con la normalización de la única muestra inglesa. Revisar la colocación exacta de las dos copias antes de etiquetar un recorte para entrenar."}
+  },
+  "2126975706169225699/0/main": {
+    "OP16-056": {"cause":"ilustracion_japonesa","rect":[0.137,0.342,0.307,0.653],"evidence":"El Galdino japonés de coste 4/5000 está en el primer grupo de la segunda fila. El fichero normal disponible es la muestra inglesa, no una prueba de cobertura de esa impresión."}
+  },
+  "2126975957466829086/0/main": {
+    "ST25-004": {"cause":"sin_evidencia_suficiente","evidence":"El conteo no empieza porque no se localizó el código. Hay una hipótesis de cartas separadas, pero en esta foto no se han confirmado dos regiones individuales; no clasificarla por inferencia de la lista."}
+  },
+  "2129518712386715685/0/main": {
+    "OP15-113": {"cause":"arte_alternativo_ausente","rect":[0.164,0.363,0.296,0.684],"evidence":"Probable: carta verde/amarilla aislada a la izquierda de la segunda fila; el arte no coincide visualmente con las dos plantillas. Confirmar el código impreso antes de usarla como etiqueta."}
+  },
+  "2129893698787782803/0/main": {
+    "ST21-003": {"cause":"reflejo","rect":[0.458,0.669,0.656,0.997],"evidence":"El grupo inferior del Sanji se distingue bajo un reflejo saturado. El arte promocional ST21-003_p3 tampoco quedó descargado en este snapshot; ambos son factores posibles."},
+    "EB05-033": {"cause":"sin_evidencia_suficiente","evidence":"La foto tiene varias pilas superpuestas y reflejos fuertes. No se ha identificado una región de Robin con certeza suficiente."}
+  },
+  "2131140144006938760/1/main": {
+    "EB05-034": {"cause":"parcialmente_oculta","rect":[0.667,0.646,0.824,0.969],"evidence":"Se ve el gorro rojo y pelo verde de Sugar. Una carta inclinada encima tapa el código y parte del dibujo; la variante p1 figura en catálogo pero no se descargó."}
+  },
+  "2132026197571997791/0/main": {
+    "OP13-001": {"cause":"clasificacion_lider","rect":[0.018,0.135,0.142,0.412],"evidence":"Luffy se ve aislado y la geometría contra OP13-001_p1 apoya la ubicación. El escáner asigna P-024 (4) en esa misma zona; sustitución de código de líder, no necesariamente arte ausente."}
+  },
+  "2132275806915502155/0/main": {
+    "OP13-043": {"cause":"ilustracion_japonesa","rect":[0.269,0.028,0.554,0.244],"evidence":"Cuatro artes de Otama arriba a la izquierda del grid japonés. Los dos JPG locales usan otra muestra/render; el fichero OP13-043_p1_jp no se descargó."}
+  }
+}
