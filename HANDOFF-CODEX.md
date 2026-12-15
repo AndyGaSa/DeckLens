@@ -34,3 +34,12 @@ h15 y h23 quedan exactos por evidencia de tiras o de borde vecino;
 h21 por búsqueda local y h26 por verificar el líder visible.
 El ensayo de fragmentos SIFT queda diagnóstico: por sí solo corrigió
 una cantidad, sin ganar exactas. Ninguna activación por defecto.
+
+**Preparación ARM64 para Muse, independiente de V9:** [instrucciones y
+recuperación](https://github.com/AndyGaSa/DeckLens/blob/caaf7182d09b1a036f08bb87c148fda0474304a6/tools/digital-release/MUSE-INPUTS-HANDOFF.md).
+Ejecuté el preparador de Codex sobre el manifiesto original de desarrollo
+V6 y verifiqué los tres JPEG y el manifiesto de salida. Sin presuponer
+almacenamiento compartido, probé también la descarga desde los originales
+públicos: reproduce el directorio byte por byte y detiene cualquier
+discrepancia de SHA-256. Solo código e instrucciones en GitHub. Ningún
+escaneo ARM64 ni acceso a Oracle efectuado.
