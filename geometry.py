@@ -1,5 +1,6 @@
 """Find visible cards independently of the playmat, sleeves or rotation."""
 
+import os
 from functools import lru_cache
 
 import cv2 as cv
@@ -83,6 +84,7 @@ def locate(im, enhance=0, *, constrained=False):
     owners = data["owners"][idx[ii, jj]]
     order = np.argsort(owners)
     hits = []
+    recover_separate = os.getenv("DECKLENS_SEPARATE_REGIONS") == "1" and not constrained
     for group in np.split(order, np.where(np.diff(owners[order]))[0] + 1):
         if len(group) < 4:
             continue
@@ -116,7 +118,17 @@ def locate(im, enhance=0, *, constrained=False):
         side = np.linalg.norm(quad[0] - quad[1])
         if side < 0.036 * max(w, h) or side > min(w, h) * 1.25:
             continue
-        hits.append((n, str(data["keys"][owners[group[0]]]), quad))
+        key = str(data["keys"][owners[group[0]]])
+        hits.append((n, key, quad))
+        if recover_separate and n >= 9:
+            from separate_regions import separate_region
+
+            extra = separate_region(source, target, quad * scale)
+            if extra is not None:
+                votes, region = extra
+                region = region / scale
+                if np.all(region >= 0) and np.all(region < [w, h]):
+                    hits.append((votes, key, region))
     result = []
 
     def aligned(q, r):

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "2086566377112903915/0/main",
+    "url": "https://x.com/ClydeTCG/status/2086566377112903915",
+    "image": "2086566377112903915-0.jpg",
+    "leader_image": null,
+    "split": "test",
+    "exposed": false,
+    "variant_groups": [
+      "xpost:2086566377112903915"
+    ],
+    "licence": "public-post-reference",
+    "player": "clydetcg",
+    "source": "https://www.shufflephase.com/news/op14-dracule-mihawk-wins-oklahoma-city-regional",
+    "expected": {
+      "OP14-020": 1,
+      "OP07-022": 3,
+      "ST32-001": 4,
+      "OP12-034": 4,
+      "OP12-023": 4,
+      "ST32-002": 4,
+      "OP14-033": 4,
+      "ST32-003": 4,
+      "OP14-027": 2,
+      "ST16-004": 1,
+      "ST24-004": 4,
+      "OP12-037": 2,
+      "OP14-037": 3,
+      "OP06-038": 4,
+      "OP01-055": 4,
+      "OP14-039": 3
+    }
+  },
+  {
+    "id": "2095985462720500200/1/main",
+    "url": "https://x.com/ONEPIECE_tcg_EN/status/2095985462720500200",
+    "image": "2095985462720500200-1.jpg",
+    "leader_image": "2095985462720500200-0.jpg",
+    "split": "validation",
+    "exposed": false,
+    "variant_groups": [
+      "xpost:2095985462720500200"
+    ],
+    "licence": "public-post-reference",
+    "player": "benjo@@@1",
+    "source": "https://x.com/ONEPIECE_tcg_EN/status/2095985462720500200/photo/2",
+    "expected": {
+      "OP09-062": 1,
+      "OP17-112": 4,
+      "OP16-119": 3,
+      "OP17-110": 3,
+      "OP17-114": 4,
+      "OP17-106": 4,
+      "OP17-102": 4,
+      "OP05-073": 3,
+      "OP17-074": 4,
+      "OP17-107": 4,
+      "OP17-109": 4,
+      "OP17-111": 3,
+      "OP17-113": 4,
+      "ST34-003": 2,
+      "OP09-078": 4
+    }
+  }
+]

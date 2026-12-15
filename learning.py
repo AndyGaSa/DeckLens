@@ -13,6 +13,7 @@ import time
 from collections import OrderedDict, defaultdict
 from contextlib import closing, contextmanager
 from pathlib import Path
+from typing import Literal
 from threading import Lock
 
 import cv2 as cv
@@ -41,6 +42,7 @@ class Correction(BaseModel):
     code: str = Field(pattern=r"^[A-Z0-9]{1,8}-[0-9]{3}$")
     qty: int = Field(ge=1, le=50, strict=True)
     verified: bool = False
+    layout: Literal["single_group", "separate_groups"] | None = None
 
 
 class Submission(BaseModel):
@@ -116,9 +118,15 @@ def database():
           mode TEXT, original TEXT, count_before INTEGER,
           code TEXT, qty INTEGER, created INTEGER,
           UNIQUE(author,source,face,context,mode,original,count_before))""")
-        if not any(row[1] == "quantity_features" for row in db.execute("PRAGMA table_info(samples)")):
+        columns = {row[1] for row in db.execute("PRAGMA table_info(samples)")}
+        for name, kind in (
+            ("quantity_features", "BLOB"),
+            ("label_kind", "TEXT NOT NULL DEFAULT 'legacy'"),
+        ):
+            if name in columns:
+                continue
             try:
-                db.execute("ALTER TABLE samples ADD COLUMN quantity_features BLOB")
+                db.execute(f"ALTER TABLE samples ADD COLUMN {name} {kind}")
             except sqlite3.OperationalError as exc:
                 if "duplicate column name" not in str(exc):
                     raise
@@ -173,25 +181,38 @@ def invalidate_model():
         model_cache = None
 
 
+def stack_rows(db):
+    from idle_training import cases
+
+    rows = db.execute(
+        """SELECT author,source,original,count_before,qty,quantity_features,created
+           FROM samples WHERE quantity_features IS NOT NULL AND created>=?
+           ORDER BY created DESC,rowid DESC LIMIT 256""",
+        (time.time() - LIFETIME,),
+    ).fetchall()
+    return [quantity.Case(*r[:-1]) for r in rows] + cases(), rows
+
+
 def stack_model(db):
     global model_cache
+    import community_v2
+
     with model_lock:
         now = time.time()
         scope = str(DB)
         if model_cache is None or model_cache[0] != scope or now >= model_cache[1]:
-            rows = db.execute(
-                """SELECT author,source,original,count_before,qty,quantity_features,created
-                   FROM samples WHERE quantity_features IS NOT NULL AND created>=?
-                   ORDER BY created DESC,rowid DESC LIMIT 256""",
-                (now - LIFETIME,),
-            ).fetchall()
-            from idle_training import cases
-
-            manual = [quantity.Case(*r[:-1]) for r in rows]
-            model = quantity.train(manual + cases())
+            combined, rows = stack_rows(db)
+            model = quantity.train(combined)
             expires = min((r[-1] + LIFETIME for r in rows), default=now + 60)
             model_cache = (scope, min(now + 60, expires), model)
-        return model_cache[2]
+        legacy = model_cache[2]
+        if community_v2.enabled():
+            # Never serve a saved model after an example expires or is deleted.
+            combined, _ = stack_rows(db)
+            candidate = community_v2.load_active(combined)
+            if candidate is not None:
+                return community_v2.WithFallback(candidate, legacy)
+        return legacy
 
 
 def offer(scan, secret=None):
@@ -213,7 +234,8 @@ def offer(scan, secret=None):
                 for code in {c["id"] for c, _, _ in samples}:
                     by_card[code] = db.execute(
                         """SELECT author,source,face,context,count_before,code,qty FROM samples
-                    WHERE mode=? AND original=? AND created>=? ORDER BY created DESC LIMIT 256""",
+                    WHERE mode=? AND original=? AND created>=? AND label_kind != 'separate_groups'
+                      ORDER BY created DESC LIMIT 256""",
                         (scan["mode"], code, time.time() - LIFETIME),
                     ).fetchall()
         owner = identity(secret)
@@ -223,7 +245,7 @@ def offer(scan, secret=None):
             suggestion = predict(sample, by_card[c["id"]], owner,
                                  allow_count=scan["mode"] != "photo")
             if not suggestion and model and stack:
-                n = model.predict(stack)
+                n = model.decide(stack, c["qty"]) if hasattr(model, "decide") else model.predict(stack)
                 if n is not None and n != c["qty"] and abs(n - c["qty"]) == 1:
                     suggestion = {"qty": n, "scope": "community"}
             if suggestion:
@@ -260,17 +282,22 @@ def contribute(submission, secret):
             sample = record[1]
             code, qty = sample[-2:]
             stack = record[2]
-            verified = bool(fix.verified and stack and fix.code == code and fix.qty <= 4)
+            separate = fix.layout == "separate_groups"
+            verified = bool(fix.verified and not separate and stack and fix.code == code and fix.qty <= 4)
+            # Multiple physical groups are evidence about layout, not labels
+            # for a one-region quantity model.
+            kind = ("separate_groups" if separate else "code" if fix.code != code
+                    else "quantity" if qty != fix.qty else "confirmation")
             entry = catalog().get(fix.code)
             if (
                 not entry
                 or fix.qty > allowed_copies(fix.code)
                 or (entry["kind"] == "Leader" and fix.qty != 1)
-                or ((code, qty) == (fix.code, fix.qty) and not verified)
+                or ((code, qty) == (fix.code, fix.qty) and not verified and not separate)
                 or fix.ticket in updates
             ):
                 raise HTTPException(422, "Revisa los códigos y las cantidades.")
-            updates[fix.ticket] = (author, *sample, fix.code, fix.qty, now, stack if verified else None)
+            updates[fix.ticket] = (author, *sample, fix.code, fix.qty, now, stack if verified else None, kind)
         try:
             with database() as db:
                 db.execute("DELETE FROM samples WHERE created<?", (now - LIFETIME,))
@@ -284,8 +311,8 @@ def contribute(submission, secret):
                     )
                 db.executemany(
                     """INSERT OR REPLACE INTO samples
-                    (author,source,face,context,mode,original,count_before,code,qty,created,quantity_features)
-                    VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                    (author,source,face,context,mode,original,count_before,code,qty,created,quantity_features,label_kind)
+                    VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
                     updates.values(),
                 )
                 db.execute(
@@ -311,7 +338,9 @@ def forget(secret):
             with lock, database() as db:
                 db.execute("DELETE FROM samples WHERE author=?", (author,))
             invalidate_model()
-        except sqlite3.Error as exc:
+            import community_v2
+            community_v2.forget()
+        except (sqlite3.Error, OSError) as exc:
             raise HTTPException(503, "No se pudieron borrar las correcciones.") from exc
     return {"deleted": True}
 

@@ -1,0 +1,6 @@
+{
+  "aligned_gray_callback_median_ms": 0.287554,
+  "aligned_gray_callback_p95_ms": 0.6135460999999999,
+  "peak_rss_linux_kib": 48896,
+  "full_deck_preprocessing_included": false
+}

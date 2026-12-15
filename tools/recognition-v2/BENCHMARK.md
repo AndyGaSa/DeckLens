@@ -1,0 +1,56 @@
+# QA reproducible de reconocimiento (offline)
+
+## Fuentes y separación
+
+- Se recuperaron los 147 enlaces públicos y los artefactos publicados de Muse en `tools/launch-qa/` desde `qa/launch-barcelona` (punta `eda5e93`; primer informe `ab2c3d2`). `progress.json` y `results.jsonl` son el informe histórico, no una nueva medición. No sobrescribirlos al ejecutar: usar un directorio diferente o una copia del QA. El retest de 37 se recibió aparte; no está en ese informe original.
+- `qa/overlap-counting` (`7c40567`) conserva un experimento de duplicados geométricos. No se monta como dependencia, no se mezcla con la referencia.
+- `bench-public-development.json` contiene 11 ejemplos originales, 17 referencias de torneo y tres Nami ya vistas. **Todos son desarrollo/expuestos**: no hay resultado de test ciego en ese archivo. Las URL y cantidades solo viven en el banco; ninguno de estos campos llega al algoritmo.
+- Para ampliar, adjuntar etiquetas **verificadas** de fotos públicas; elegir `development`, `validation` o `test` antes de entrenar. Mantener el jugador y todas las reexportaciones/recortes/variantes de una misma foto en un solo conjunto. Especificar un `variant_groups` compartido también entre posts cuando corresponda. Se rechazan cruces por jugador normalizado, post, foto, SHA idéntico o grupo explícito, y cualquier ejemplo con `exposed:true` en validación/test. El SHA exacto no reconoce un recorte o una recompresión por sí solo; identificarlos al preparar el manifiesto.
+- Cada fila incluye `id,url,image,leader_image,split,player,variant_groups,licence,source,expected`. `image`/ `leader_image` coinciden con nombre de caché del post público; `expected` registra 50 cartas más el líder; `licence` vale `public-post-reference`. No introducir fotos privadas ni resultados automáticos como etiquetas. No se empareja una carta detectada con la posición de una esperada distinta sin verdad anotada.
+
+## Ejecutar (Muse / Oracle ARM64)
+
+En la raíz del checkout QA, con Python y las dependencias de DeckLens instaladas (incl. OpenCV, FAISS, OCR Tesseract si se usa), preparar dos checkouts **limpios** del mismo repositorio, y congelar el caché **ya poblado** de referencias públicas. Usar un snapshot del caché, no el volumen que producción esté modificando en ese momento. Montarlo en solo lectura si se usa Docker y, durante la comparación, preferiblemente `--network none`. No arrancar la API ni tocar sus bases de datos.
+
+```sh
+ROOT="$PWD"
+BASE_DIR=/tmp/decklens-743fffe
+CAND_DIR=/tmp/decklens-candidate
+ASSETS=/ruta/al/snapshot-publico/cache
+OUTPUT=/tmp/decklens-paired
+git worktree add --detach "$BASE_DIR" 743fffe
+git worktree add --detach "$CAND_DIR" feature/recognition-v2
+mkdir -p "$OUTPUT"
+python "$ROOT/tools/recognition-v2/bench.py" freeze \
+  --manifest "$ROOT/tools/recognition-v2/bench-public-development.json" \
+  --cache "$ASSETS" --photos "$ASSETS/posts" --lock "$OUTPUT/frozen.json"
+python "$ROOT/tools/recognition-v2/bench.py" compare \
+  --baseline "$BASE_DIR" --candidate "$CAND_DIR" \
+  --manifest "$ROOT/tools/recognition-v2/bench-public-development.json" \
+  --cache "$ASSETS" --photos "$ASSETS/posts" --lock "$OUTPUT/frozen.json" \
+  --out "$OUTPUT" --trace
+```
+
+Congelar exige `catalog.json`, `model.onnx`, `index.npz`, `local.ivf`, `points.npz`; también toma hashes de artes normales/regionales y todas las fotos etiquetadas. Con `--allow-missing` se permite un banco parcial pero se muestran los ausentes; no presentar el resultado como completo. El runner no baja fotos, no publica, no activa worker y no accede a datos de aprendizaje. Si se necesita materializar una foto no disponible desde X, hacerlo de forma separada y volver a congelar; no alterar un manifiesto de una medición existente. El runner comprueba que los bytes no cambiaron después de cada ejecución, que los checkouts son commits limpios y que las dos variantes usan las mismas versiones de NumPy/OpenCV. Para una opción explícita usar `--candidate-setting DECKLENS_NOMBRE=valor`. Si el flag lee un modelo archivo separado, conservar su SHA/vínculo con el informe aparte.
+
+## Leer el resultado
+
+`comparison.json` separa exactitud y errores por conjunto, cambios por referencia, tiempo CPU/tiempo real, máximo RSS del proceso y bytes de fotos/arte/índice. `quantity_confusion` usa filas esperadas y columnas detectadas: `3,0` significa 3 esperadas, 0 detectadas; `0,N` significa código extra. Los fallos de lectura y ausencias se cuentan como casos no exactos, no inventan valores en la matriz. Comparar primero sin `--trace` para latencia; la versión con trazas añade coste de diagnóstico y no es una medida de producción.
+
+`before.json` y `after.json` conservan código y cantidad esperados/detectados, regiones normalizadas de la imagen rotada, cantidad de coincidencias (no probabilidad), razones explícitas, evidencia cuando la ofrece `recognition_evidence.describe_region`, y las salidas reales de las etapas instrumentadas. El código esperado sin detección tiene coordenadas nulas/ausentes. Una heurística no llamada o una versión que no expone evidencia deja el campo sin dato: no se inventa una puntuación. El auditor existente `audit_counts.py` sigue siendo útil para estudiar la base y los últimos pases de una foto; no reemplaza la comparación entre commits.
+
+No subir salidas que incluyan procedencias privadas ni fotos/cache. Publicar sólo informes verificados y anonimizados si corresponde.
+
+```sh
+python -m unittest discover -s tools/recognition-v2 -p 'test_bench.py' -v
+```
+
+## Nuevas referencias selladas para v2
+
+`bench-extra-test.json` añade un **test físico** de ClydeTCG (incluye premios
+junto al mazo) y una **validación digital** de Benjo (líder en una foto aparte).
+No se usaron para ajustar los candidatos. La publicación oficial de Benjo
+muestra 4 Oven y 3 Miss Doublefinger; la ficha secundaria invierte esas dos
+cantidades, así que se usa el texto visible de la publicación oficial.
+Para comprobar la separación frente al conjunto anterior y evaluarlos juntos,
+concatena los dos archivos como una sola lista JSON antes de `freeze`.

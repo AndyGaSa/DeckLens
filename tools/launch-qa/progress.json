@@ -1,0 +1,26 @@
+{
+  "at": 1797339085,
+  "discovered": 147,
+  "processed": 147,
+  "status": {
+    "scanned": 120,
+    "error": 27
+  },
+  "distinct_scanned_photos": 160,
+  "independent_reference_photos": 16,
+  "independent_exact_photos": 2,
+  "curated_reference_photos": 8,
+  "curated_exact_photos": 8,
+  "error_reasons": {
+    "ValueError: No se pudo leer el post público. Prueba subiendo la foto.": 14,
+    "ValueError: operands could not be broadcast together with shapes (0,) (2,) ": 13
+  },
+  "complete_predictions_not_truth": 27,
+  "median_scan_seconds": 10.9,
+  "workers": [
+    "decklens-launch-qa",
+    "decklens-launch-qa2",
+    "decklens-launch-qa3"
+  ],
+  "note": "Combined results from 3 parallel workers; 147 unique links."
+}

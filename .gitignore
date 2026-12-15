@@ -5,3 +5,6 @@ cache/
 __pycache__/
 *.zip
 .DS_Store
+
+# Local QA outputs/caches are never published.
+private-qa/

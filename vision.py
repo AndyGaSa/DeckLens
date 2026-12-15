@@ -1,6 +1,7 @@
 """Local card retrieval. No uploads to model providers."""
 
 import json
+import os
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -688,7 +689,13 @@ def copies(im, q, code, concealed=None, *, recheck=None, verify_horizontal=False
         ):
             count = 3
     if verify_second:
-        return second_print_has_edge(s, scores, peaks, g)
+        if second_print_has_edge(s, scores, peaks, g):
+            return True
+        if os.getenv("DECKLENS_MICROPRINT_REPEAT") == "1":
+            from microprint_repeat import weak_second_copy
+
+            return weak_second_copy(s, scores, peaks, g)
+        return False
     if right_probe:
         # Count only a run of strong printed matches. Geometry can then
         # independently restore edges where the adjacent artwork differs.
@@ -1210,4 +1217,6 @@ def finish_scan(im, result):
         frame = np.rot90(im, -result["rotation"])
         recover(frame, result["items"], catalog(), copies)
         check_print_runs(im, result, catalog())
-    return apply_copy_limits(result)
+    from quantity_integration_v2 import apply
+
+    return apply_copy_limits(apply(im, result, catalog))

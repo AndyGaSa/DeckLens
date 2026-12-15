@@ -1,0 +1,902 @@
+{
+  "schema": 1,
+  "domain": "synthetic catalog-art stack patches; NOT real deck accuracy",
+  "feature_version": "quantity-v2.1",
+  "generator_version": "stacks-v2.2",
+  "rollout_ready": false,
+  "reference_commit": "743fffe45eea95a78176c25b9c96233667c23ff0",
+  "visual_source_manifest_sha256": "d646b9cc77c2934851db191e124da07de4dc5db39189f9e9f06cc26e946cf53c",
+  "catalog_json_sha256": "cce7fb8e70533faafe19c42438dca81fa4851c66cc781eff8dbd9a335eb2ed21",
+  "weights_sha256": "8e3687ba42979180b233c0941fe24ffd5799219ab7c930b6dab02e96ac76bd5d",
+  "seed": 741,
+  "epochs": 10,
+  "splits": {
+    "train": {
+      "images": 16000,
+      "per_class": [
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "prints": 2212,
+      "codes": 1961
+    },
+    "valid": {
+      "images": 2000,
+      "per_class": [
+        500,
+        500,
+        500,
+        500
+      ],
+      "prints": 457,
+      "codes": 420
+    },
+    "test": {
+      "images": 2000,
+      "per_class": [
+        500,
+        500,
+        500,
+        500
+      ],
+      "prints": 505,
+      "codes": 420
+    }
+  },
+  "comparisons": {
+    "A_legacy": {
+      "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+        [
+          462,
+          24,
+          5,
+          9,
+          0
+        ],
+        [
+          370,
+          81,
+          20,
+          29,
+          0
+        ],
+        [
+          351,
+          29,
+          94,
+          26,
+          0
+        ],
+        [
+          347,
+          23,
+          5,
+          125,
+          0
+        ]
+      ],
+      "n": 2000,
+      "correct": 762,
+      "coverage": 1.0,
+      "conditional_accuracy": 0.381,
+      "accuracy_including_abstention": 0.381
+    },
+    "B_linear": {
+      "raw": {
+        "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+          [
+            485,
+            13,
+            0,
+            2,
+            0
+          ],
+          [
+            36,
+            428,
+            31,
+            5,
+            0
+          ],
+          [
+            6,
+            72,
+            294,
+            128,
+            0
+          ],
+          [
+            4,
+            12,
+            148,
+            336,
+            0
+          ]
+        ],
+        "n": 2000,
+        "correct": 1543,
+        "coverage": 1.0,
+        "conditional_accuracy": 0.7715,
+        "accuracy_including_abstention": 0.7715
+      },
+      "with_abstention": {
+        "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+          [
+            462,
+            8,
+            0,
+            0,
+            30
+          ],
+          [
+            22,
+            379,
+            16,
+            0,
+            83
+          ],
+          [
+            5,
+            43,
+            220,
+            79,
+            153
+          ],
+          [
+            0,
+            5,
+            88,
+            292,
+            115
+          ]
+        ],
+        "n": 2000,
+        "correct": 1353,
+        "coverage": 0.8095,
+        "conditional_accuracy": 0.8357010500308832,
+        "accuracy_including_abstention": 0.6765
+      },
+      "deployed_behavior_simulation_with_legacy_fallback": {
+        "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+          [
+            489,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            392,
+            19,
+            3,
+            0
+          ],
+          [
+            108,
+            52,
+            249,
+            91,
+            0
+          ],
+          [
+            95,
+            10,
+            89,
+            306,
+            0
+          ]
+        ],
+        "n": 2000,
+        "correct": 1436,
+        "coverage": 1.0,
+        "conditional_accuracy": 0.718,
+        "accuracy_including_abstention": 0.718
+      },
+      "corrections_vs_legacy": 732,
+      "regressions_vs_legacy": 58,
+      "temperature": 1.009322033898305,
+      "confidence_threshold": 0.58,
+      "margin_threshold": 0.1,
+      "by_layout": {
+        "left": {
+          "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+            [
+              136,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              113,
+              5,
+              2,
+              0
+            ],
+            [
+              0,
+              14,
+              67,
+              39,
+              0
+            ],
+            [
+              1,
+              0,
+              17,
+              115,
+              0
+            ]
+          ],
+          "n": 512,
+          "correct": 431,
+          "coverage": 1.0,
+          "conditional_accuracy": 0.841796875,
+          "accuracy_including_abstention": 0.841796875
+        },
+        "right": {
+          "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+            [
+              121,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              19,
+              108,
+              4,
+              1,
+              0
+            ],
+            [
+              32,
+              11,
+              74,
+              8,
+              0
+            ],
+            [
+              38,
+              3,
+              27,
+              64,
+              0
+            ]
+          ],
+          "n": 517,
+          "correct": 367,
+          "coverage": 1.0,
+          "conditional_accuracy": 0.7098646034816247,
+          "accuracy_including_abstention": 0.7098646034816247
+        },
+        "above": {
+          "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+            [
+              110,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              34,
+              81,
+              4,
+              0,
+              0
+            ],
+            [
+              36,
+              18,
+              60,
+              18,
+              0
+            ],
+            [
+              11,
+              4,
+              29,
+              68,
+              0
+            ]
+          ],
+          "n": 474,
+          "correct": 319,
+          "coverage": 1.0,
+          "conditional_accuracy": 0.6729957805907173,
+          "accuracy_including_abstention": 0.6729957805907173
+        },
+        "below": {
+          "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+            [
+              122,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              31,
+              90,
+              6,
+              0,
+              0
+            ],
+            [
+              40,
+              9,
+              48,
+              26,
+              0
+            ],
+            [
+              45,
+              3,
+              16,
+              59,
+              0
+            ]
+          ],
+          "n": 497,
+          "correct": 319,
+          "coverage": 1.0,
+          "conditional_accuracy": 0.641851106639839,
+          "accuracy_including_abstention": 0.641851106639839
+        }
+      }
+    },
+    "C_cnn": {
+      "raw": {
+        "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+          [
+            478,
+            20,
+            1,
+            1,
+            0
+          ],
+          [
+            94,
+            339,
+            59,
+            8,
+            0
+          ],
+          [
+            35,
+            101,
+            294,
+            70,
+            0
+          ],
+          [
+            12,
+            42,
+            256,
+            190,
+            0
+          ]
+        ],
+        "n": 2000,
+        "correct": 1301,
+        "coverage": 1.0,
+        "conditional_accuracy": 0.6505,
+        "accuracy_including_abstention": 0.6505
+      },
+      "with_abstention": {
+        "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+          [
+            412,
+            1,
+            0,
+            0,
+            87
+          ],
+          [
+            45,
+            180,
+            7,
+            0,
+            268
+          ],
+          [
+            16,
+            33,
+            70,
+            17,
+            364
+          ],
+          [
+            5,
+            2,
+            45,
+            100,
+            348
+          ]
+        ],
+        "n": 2000,
+        "correct": 762,
+        "coverage": 0.4665,
+        "conditional_accuracy": 0.8167202572347267,
+        "accuracy_including_abstention": 0.381
+      },
+      "deployed_behavior_simulation_with_legacy_fallback": {
+        "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+          [
+            488,
+            10,
+            0,
+            2,
+            0
+          ],
+          [
+            265,
+            212,
+            10,
+            13,
+            0
+          ],
+          [
+            290,
+            56,
+            123,
+            31,
+            0
+          ],
+          [
+            289,
+            20,
+            46,
+            145,
+            0
+          ]
+        ],
+        "n": 2000,
+        "correct": 968,
+        "coverage": 1.0,
+        "conditional_accuracy": 0.484,
+        "accuracy_including_abstention": 0.484
+      },
+      "corrections_vs_legacy": 252,
+      "regressions_vs_legacy": 46,
+      "temperature": 0.9627118644067796,
+      "confidence_threshold": 0.65,
+      "margin_threshold": 0.3,
+      "by_layout": {
+        "left": {
+          "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+            [
+              134,
+              2,
+              0,
+              1,
+              0
+            ],
+            [
+              12,
+              99,
+              6,
+              5,
+              0
+            ],
+            [
+              4,
+              17,
+              78,
+              21,
+              0
+            ],
+            [
+              2,
+              1,
+              20,
+              110,
+              0
+            ]
+          ],
+          "n": 512,
+          "correct": 421,
+          "coverage": 1.0,
+          "conditional_accuracy": 0.822265625,
+          "accuracy_including_abstention": 0.822265625
+        },
+        "right": {
+          "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+            [
+              125,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              84,
+              42,
+              1,
+              5,
+              0
+            ],
+            [
+              100,
+              15,
+              8,
+              2,
+              0
+            ],
+            [
+              110,
+              8,
+              6,
+              8,
+              0
+            ]
+          ],
+          "n": 517,
+          "correct": 183,
+          "coverage": 1.0,
+          "conditional_accuracy": 0.3539651837524178,
+          "accuracy_including_abstention": 0.3539651837524178
+        },
+        "above": {
+          "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+            [
+              109,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              71,
+              45,
+              2,
+              1,
+              0
+            ],
+            [
+              81,
+              15,
+              34,
+              2,
+              0
+            ],
+            [
+              61,
+              5,
+              20,
+              26,
+              0
+            ]
+          ],
+          "n": 474,
+          "correct": 214,
+          "coverage": 1.0,
+          "conditional_accuracy": 0.45147679324894513,
+          "accuracy_including_abstention": 0.45147679324894513
+        },
+        "below": {
+          "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+            [
+              120,
+              3,
+              0,
+              1,
+              0
+            ],
+            [
+              98,
+              26,
+              1,
+              2,
+              0
+            ],
+            [
+              105,
+              9,
+              3,
+              6,
+              0
+            ],
+            [
+              116,
+              6,
+              0,
+              1,
+              0
+            ]
+          ],
+          "n": 497,
+          "correct": 150,
+          "coverage": 1.0,
+          "conditional_accuracy": 0.30181086519114686,
+          "accuracy_including_abstention": 0.30181086519114686
+        }
+      }
+    },
+    "D_fusion": {
+      "raw": {
+        "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+          [
+            495,
+            4,
+            0,
+            1,
+            0
+          ],
+          [
+            49,
+            423,
+            25,
+            3,
+            0
+          ],
+          [
+            20,
+            72,
+            314,
+            94,
+            0
+          ],
+          [
+            7,
+            14,
+            173,
+            306,
+            0
+          ]
+        ],
+        "n": 2000,
+        "correct": 1538,
+        "coverage": 1.0,
+        "conditional_accuracy": 0.769,
+        "accuracy_including_abstention": 0.769
+      },
+      "with_abstention": {
+        "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+          [
+            465,
+            2,
+            0,
+            0,
+            33
+          ],
+          [
+            25,
+            314,
+            13,
+            0,
+            148
+          ],
+          [
+            4,
+            42,
+            194,
+            35,
+            225
+          ],
+          [
+            2,
+            3,
+            99,
+            172,
+            224
+          ]
+        ],
+        "n": 2000,
+        "correct": 1145,
+        "coverage": 0.685,
+        "conditional_accuracy": 0.8357664233576643,
+        "accuracy_including_abstention": 0.5725
+      },
+      "deployed_behavior_simulation_with_legacy_fallback": {
+        "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+          [
+            496,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            140,
+            336,
+            18,
+            6,
+            0
+          ],
+          [
+            163,
+            61,
+            230,
+            46,
+            0
+          ],
+          [
+            174,
+            15,
+            100,
+            211,
+            0
+          ]
+        ],
+        "n": 2000,
+        "correct": 1273,
+        "coverage": 1.0,
+        "conditional_accuracy": 0.6365,
+        "accuracy_including_abstention": 0.6365
+      },
+      "corrections_vs_legacy": 551,
+      "regressions_vs_legacy": 40,
+      "temperature": null,
+      "confidence_threshold": 0.5,
+      "margin_threshold": 0.1,
+      "by_layout": {
+        "left": {
+          "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+            [
+              136,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              108,
+              7,
+              2,
+              0
+            ],
+            [
+              1,
+              15,
+              77,
+              27,
+              0
+            ],
+            [
+              0,
+              0,
+              16,
+              117,
+              0
+            ]
+          ],
+          "n": 512,
+          "correct": 438,
+          "coverage": 1.0,
+          "conditional_accuracy": 0.85546875,
+          "accuracy_including_abstention": 0.85546875
+        },
+        "right": {
+          "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+            [
+              128,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              35,
+              92,
+              3,
+              2,
+              0
+            ],
+            [
+              47,
+              14,
+              60,
+              4,
+              0
+            ],
+            [
+              63,
+              4,
+              36,
+              29,
+              0
+            ]
+          ],
+          "n": 517,
+          "correct": 309,
+          "coverage": 1.0,
+          "conditional_accuracy": 0.597678916827853,
+          "accuracy_including_abstention": 0.597678916827853
+        },
+        "above": {
+          "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+            [
+              109,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              42,
+              73,
+              4,
+              0,
+              0
+            ],
+            [
+              43,
+              19,
+              64,
+              6,
+              0
+            ],
+            [
+              26,
+              5,
+              31,
+              50,
+              0
+            ]
+          ],
+          "n": 474,
+          "correct": 296,
+          "coverage": 1.0,
+          "conditional_accuracy": 0.6244725738396625,
+          "accuracy_including_abstention": 0.6244725738396625
+        },
+        "below": {
+          "matrix_truth_rows_1_to_4_pred_columns_1_to_4_then_abstention": [
+            [
+              123,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              58,
+              63,
+              4,
+              2,
+              0
+            ],
+            [
+              72,
+              13,
+              29,
+              9,
+              0
+            ],
+            [
+              85,
+              6,
+              17,
+              15,
+              0
+            ]
+          ],
+          "n": 497,
+          "correct": 230,
+          "coverage": 1.0,
+          "conditional_accuracy": 0.46277665995975853,
+          "accuracy_including_abstention": 0.46277665995975853
+        }
+      }
+    }
+  },
+  "resources": {
+    "train_and_benchmark_wall_s": 154.56401344000005,
+    "process_cpu_s": 162.317883424,
+    "peak_rss_linux_kib": 132704,
+    "generated_image_disk_bytes": 0,
+    "weights_disk_bytes": 12179,
+    "legacy_test_median_inference_ms": 3.0123799999728362,
+    "legacy_out_of_range_test_examples": 0,
+    "architecture": "x86_64",
+    "threads_cv": 2
+  }
+}

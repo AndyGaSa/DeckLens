@@ -84,8 +84,22 @@ def cases():
 @lru_cache(maxsize=1)
 def scanner_version():
     digest = hashlib.sha256()
-    for name in ("vision.py","right_stacks.py","refine.py","geometry.py","strips.py","glare.py","repeated.py","requirements.txt"):
+    for name in ("vision.py", "right_stacks.py", "refine.py", "geometry.py",
+                 "strips.py", "glare.py", "repeated.py", "print_runs.py",
+                 "regional.py", "deck_rules.py", "requirements.txt",
+                 "separate_regions.py", "microprint_repeat.py",
+                 "quantity_integration_v2.py", "quantity_model_v2.py"):
         digest.update(Path(__file__).with_name(name).read_bytes())
+    for name in ("DECKLENS_SEPARATE_REGIONS", "DECKLENS_MICROPRINT_REPEAT", "DECKLENS_COUNT_V2"):
+        digest.update((name + "=" + os.getenv(name, "")).encode())
+    if os.getenv("DECKLENS_COUNT_V2") in {"shadow", "fuse"}:
+        path = os.getenv("DECKLENS_COUNT_V2_WEIGHTS")
+        if path:
+            try:
+                with open(path, "rb") as f:
+                    digest.update(hashlib.file_digest(f, "sha256").digest())
+            except OSError:
+                pass
     return digest.hexdigest()[:16]
 
 
@@ -316,6 +330,15 @@ def one_job():
     # This makes the validation run in the background too, not just on a
     # later user request. The scanner uses the same held-out model gate.
     import learning
+    import community_v2
+    if community_v2.enabled():
+        def read_rows():
+            with learning.database() as db:
+                return learning.stack_rows(db)[0]
+        try:
+            community_v2.batch(read_rows)
+        except (OSError, sqlite3.Error, ValueError):
+            log.warning("Community quantity v2 batch unavailable")
     with learning.database() as db:
         promoted = learning.stack_model(db) is not None
     with database() as db:

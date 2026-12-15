@@ -1,0 +1,16 @@
+{
+  "linear": {
+    "onnx_bytes": 3152,
+    "max_parity_error": 1.2275736059885745e-06,
+    "opencv_dnn_median_ms": 0.011067,
+    "opencv_dnn_p95_ms": 0.017163049999999996,
+    "crop_and_features_included": false
+  },
+  "cnn": {
+    "onnx_bytes": 4616,
+    "max_parity_error": 5.85264460672974e-07,
+    "opencv_dnn_median_ms": 0.021802,
+    "opencv_dnn_p95_ms": 0.023995049999999997,
+    "crop_and_features_included": false
+  }
+}

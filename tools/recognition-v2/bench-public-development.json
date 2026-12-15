@@ -1,0 +1,1089 @@
+[
+  {
+    "id": "2132538771132301440/1/main",
+    "url": "https://x.com/silveroptcg/status/2132538771132301440",
+    "image": "2132538771132301440-1.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2132538771132301440"
+    ],
+    "licence": "public-post-reference",
+    "player": "silveroptcg",
+    "source": "examples.py",
+    "variant": "",
+    "expected": {
+      "EB05-010": 1,
+      "OP13-113": 4,
+      "EB05-050": 2,
+      "OP09-106": 4,
+      "EB05-057": 4,
+      "OP17-109": 4,
+      "OP18-031": 3,
+      "OP12-112": 2,
+      "EB05-052": 4,
+      "EB05-055": 4,
+      "EB04-058": 2,
+      "EB05-016": 4,
+      "OP13-031": 1,
+      "OP17-114": 4,
+      "OP17-112": 1,
+      "OP17-022": 3,
+      "OP14-118": 4
+    }
+  },
+  {
+    "id": "2132490803960504468/0/main",
+    "url": "https://x.com/dogxwisdom/status/2132490803960504468",
+    "image": "2132490803960504468-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2132490803960504468"
+    ],
+    "licence": "public-post-reference",
+    "player": "dogxwisdom",
+    "source": "examples.py",
+    "variant": "",
+    "expected": {
+      "OP18-021": 1,
+      "EB02-017": 4,
+      "OP18-061": 4,
+      "PRB02-005": 4,
+      "OP18-031": 2,
+      "OP18-027": 4,
+      "EB02-035": 3,
+      "OP18-072": 2,
+      "OP18-034": 4,
+      "OP15-078": 4,
+      "OP09-078": 3,
+      "OP18-038": 2,
+      "OP18-075": 4,
+      "OP18-076": 4,
+      "OP18-077": 3,
+      "OP18-078": 3
+    }
+  },
+  {
+    "id": "2131921987781963918/2/main",
+    "url": "https://x.com/mint_wnw/status/2131921987781963918",
+    "image": "2131921987781963918-2.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2131921987781963918"
+    ],
+    "licence": "public-post-reference",
+    "player": "mint_wnw",
+    "source": "examples.py",
+    "variant": "",
+    "expected": {
+      "OP12-061": 1,
+      "EB05-040": 4,
+      "OP15-078": 4,
+      "OP13-076": 1,
+      "OP12-108": 3,
+      "OP16-064": 4,
+      "OP16-078": 4,
+      "OP12-115": 4,
+      "OP07-076": 1,
+      "ST10-010": 3,
+      "P-093": 4,
+      "P-088": 4,
+      "EB04-058": 4,
+      "EB04-038": 4,
+      "OP16-065": 4,
+      "EB03-062": 1,
+      "OP14-061": 1
+    }
+  },
+  {
+    "id": "2131140144006938760/1/main",
+    "url": "https://x.com/speedroop99/status/2131140144006938760",
+    "image": "2131140144006938760-1.jpg",
+    "leader_image": "2131140144006938760-0.jpg",
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2131140144006938760"
+    ],
+    "licence": "public-post-reference",
+    "player": "speedroop99",
+    "source": "examples.py",
+    "variant": "",
+    "expected": {
+      "OP18-060": 1,
+      "OP18-084": 4,
+      "OP18-097": 4,
+      "OP18-095": 4,
+      "OP18-085": 4,
+      "OP18-064": 4,
+      "OP18-083": 4,
+      "OP18-088": 2,
+      "OP13-091": 2,
+      "OP15-078": 4,
+      "OP18-093": 5,
+      "OP18-119": 4,
+      "OP18-096": 4,
+      "OP05-077": 2,
+      "OP18-065": 1,
+      "EB05-034": 1,
+      "OP05-119": 1
+    }
+  },
+  {
+    "id": "2132033706021781812/0/main",
+    "url": "https://x.com/bangla__boi/status/2132033706021781812",
+    "image": "2132033706021781812-0.jpg",
+    "leader_image": "2132033706021781812-1.jpg",
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2132033706021781812"
+    ],
+    "licence": "public-post-reference",
+    "player": "bangla__boi",
+    "source": "examples.py",
+    "variant": "",
+    "expected": {
+      "OP18-060": 1,
+      "OP18-084": 4,
+      "OP18-085": 4,
+      "EB05-034": 3,
+      "OP18-064": 4,
+      "OP18-083": 4,
+      "OP18-088": 2,
+      "OP16-065": 3,
+      "OP18-119": 4,
+      "OP05-119": 1,
+      "OP18-093": 6,
+      "OP15-078": 4,
+      "OP18-095": 4,
+      "OP18-096": 3,
+      "OP18-097": 4
+    }
+  },
+  {
+    "id": "2132197313728897033/0/main",
+    "url": "https://x.com/giorgioking98/status/2132197313728897033",
+    "image": "2132197313728897033-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2132197313728897033"
+    ],
+    "licence": "public-post-reference",
+    "player": "giorgioking98",
+    "source": "examples.py",
+    "variant": "",
+    "expected": {
+      "OP09-042": 1,
+      "OP09-056": 4,
+      "OP17-050": 3,
+      "OP09-057": 4,
+      "OP16-058": 1,
+      "OP09-060": 4,
+      "OP18-047": 2,
+      "OP18-051": 2,
+      "OP17-054": 2,
+      "OP16-056": 4,
+      "ST25-005": 4,
+      "ST25-002": 3,
+      "OP12-049": 2,
+      "OP09-048": 4,
+      "ST25-003": 4,
+      "EB05-021": 4,
+      "OP09-051": 3
+    }
+  },
+  {
+    "id": "2129893698787782803/0/main",
+    "url": "https://x.com/davidmelee98/status/2129893698787782803",
+    "image": "2129893698787782803-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2129893698787782803"
+    ],
+    "licence": "public-post-reference",
+    "player": "davidmelee98",
+    "source": "examples.py",
+    "variant": "",
+    "expected": {
+      "ST10-002": 1,
+      "OP09-078": 4,
+      "EB04-007": 4,
+      "P-107": 3,
+      "OP05-119": 4,
+      "OP17-074": 4,
+      "EB05-033": 4,
+      "EB04-002": 4,
+      "OP15-078": 4,
+      "OP01-016": 4,
+      "OP13-016": 1,
+      "ST21-003": 3,
+      "ST18-001": 3,
+      "EB01-061": 4,
+      "ST31-005": 4
+    }
+  },
+  {
+    "id": "2131926476916236532/2/main",
+    "url": "https://x.com/jinbeenjoyernr1/status/2131926476916236532",
+    "image": "2131926476916236532-2.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2131926476916236532"
+    ],
+    "licence": "public-post-reference",
+    "player": "jinbeenjoyernr1",
+    "source": "examples.py",
+    "variant": "",
+    "expected": {
+      "OP14-040": 1,
+      "OP14-042": 4,
+      "OP14-050": 4,
+      "OP14-051": 4,
+      "OP14-046": 4,
+      "OP18-051": 1,
+      "OP14-056": 4,
+      "P-048": 4,
+      "OP14-043": 4,
+      "OP14-047": 2,
+      "EB05-028": 1,
+      "OP17-049": 2,
+      "OP08-047": 3,
+      "OP14-054": 4,
+      "OP14-049": 4,
+      "OP18-046": 2,
+      "OP07-057": 3
+    }
+  },
+  {
+    "id": "2132503403301405050/0/A",
+    "url": "https://x.com/sstorm_tcg/status/2132503403301405050",
+    "image": "2132503403301405050-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2132503403301405050"
+    ],
+    "licence": "public-post-reference",
+    "player": "sstorm_tcg",
+    "source": "examples.py",
+    "variant": "A",
+    "expected": {
+      "OP18-021": 1,
+      "EB02-017": 4,
+      "OP18-076": 4,
+      "OP18-077": 3,
+      "OP18-034": 4,
+      "OP18-031": 4,
+      "OP18-061": 4,
+      "OP18-075": 4,
+      "OP18-078": 3,
+      "OP18-027": 4,
+      "OP18-029": 1,
+      "OP18-038": 4,
+      "OP15-078": 4,
+      "OP09-078": 3,
+      "EB02-035": 4
+    }
+  },
+  {
+    "id": "2132503403301405050/1/B",
+    "url": "https://x.com/sstorm_tcg/status/2132503403301405050",
+    "image": "2132503403301405050-1.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2132503403301405050"
+    ],
+    "licence": "public-post-reference",
+    "player": "sstorm_tcg",
+    "source": "examples.py",
+    "variant": "B",
+    "expected": {
+      "OP18-021": 1,
+      "EB02-017": 4,
+      "OP18-038": 4,
+      "OP09-078": 2,
+      "OP18-061": 4,
+      "OP18-077": 3,
+      "OP18-078": 3,
+      "OP18-075": 4,
+      "OP18-076": 4,
+      "OP18-029": 1,
+      "OP13-027": 3,
+      "OP18-027": 4,
+      "PRB02-005": 4,
+      "OP18-034": 4,
+      "OP15-078": 4,
+      "OP18-072": 2
+    }
+  },
+  {
+    "id": "2132275806915502155/0/main",
+    "url": "https://x.com/ittyan_onepiece/status/2132275806915502155",
+    "image": "2132275806915502155-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2132275806915502155"
+    ],
+    "licence": "public-post-reference",
+    "player": "ittyan_onepiece",
+    "source": "examples.py",
+    "variant": "",
+    "expected": {
+      "OP11-040": 1,
+      "OP13-043": 4,
+      "ST18-001": 4,
+      "OP17-074": 4,
+      "EB01-061": 4,
+      "OP11-053": 2,
+      "OP11-054": 4,
+      "OP09-048": 4,
+      "P-107": 4,
+      "OP06-119": 4,
+      "OP18-046": 2,
+      "EB05-021": 4,
+      "OP09-078": 4,
+      "OP11-080": 4,
+      "OP08-076": 2
+    }
+  },
+  {
+    "id": "2117542300947816587/0/main",
+    "url": "https://x.com/ONEPIECE_tcg/status/2117542300947816587",
+    "image": "2117542300947816587-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2117542300947816587"
+    ],
+    "licence": "public-post-reference",
+    "player": "Ryo",
+    "source": {
+      "player": "Ryo",
+      "official_registered_list": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M6ZDVH2V7AJ9Q2SPRJ0W0PDB"
+    },
+    "variant": "",
+    "expected": {
+      "OP11-070": 4,
+      "OP08-062": 4,
+      "OP11-106": 4,
+      "OP17-104": 4,
+      "OP17-107": 4,
+      "OP17-109": 4,
+      "ST34-002": 3,
+      "OP12-112": 3,
+      "OP17-103": 4,
+      "OP17-114": 4,
+      "OP11-067": 3,
+      "OP17-112": 4,
+      "OP15-078": 4,
+      "OP17-076": 1,
+      "OP08-058": 1
+    }
+  },
+  {
+    "id": "2117542548738646098/0/main",
+    "url": "https://x.com/ONEPIECE_tcg/status/2117542548738646098",
+    "image": "2117542548738646098-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2117542548738646098"
+    ],
+    "licence": "public-post-reference",
+    "player": "神威",
+    "source": {
+      "player": "神威",
+      "official_registered_list": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M6ZDVH2V7AJ9Q2SPRJ0W0PDB"
+    },
+    "variant": "",
+    "expected": {
+      "OP08-051": 4,
+      "OP17-045": 4,
+      "OP17-052": 4,
+      "OP17-054": 4,
+      "OP17-041": 2,
+      "OP17-042": 3,
+      "OP17-044": 1,
+      "OP17-046": 4,
+      "OP17-049": 4,
+      "OP17-040": 4,
+      "OP17-048": 4,
+      "OP17-118": 4,
+      "OP17-055": 4,
+      "OP17-056": 4,
+      "OP17-039": 1
+    }
+  },
+  {
+    "id": "2119391985639555156/0/main",
+    "url": "https://x.com/ONEPIECE_tcg/status/2119391985639555156",
+    "image": "2119391985639555156-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2119391985639555156"
+    ],
+    "licence": "public-post-reference",
+    "player": "トーリュ",
+    "source": {
+      "player": "トーリュ",
+      "official_registered_list": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M6ZDVR6ACSRYB6BA83M1859V"
+    },
+    "variant": "",
+    "expected": {
+      "OP09-106": 4,
+      "OP13-113": 4,
+      "EB05-050": 4,
+      "EB05-057": 3,
+      "OP17-109": 4,
+      "EB04-018": 4,
+      "EB05-052": 4,
+      "EB05-055": 4,
+      "OP13-031": 2,
+      "OP17-114": 4,
+      "EB05-016": 4,
+      "OP17-022": 3,
+      "OP17-112": 3,
+      "OP06-115": 1,
+      "OP14-118": 2,
+      "EB05-010": 1
+    }
+  },
+  {
+    "id": "2119391989384843331/0/main",
+    "url": "https://x.com/ONEPIECE_tcg/status/2119391989384843331",
+    "image": "2119391989384843331-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2119391989384843331"
+    ],
+    "licence": "public-post-reference",
+    "player": "はんくん",
+    "source": {
+      "player": "はんくん",
+      "official_registered_list": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M6ZDVR6ACSRYB6BA83M1859V"
+    },
+    "variant": "",
+    "expected": {
+      "ST30-004": 4,
+      "ST32-001": 1,
+      "OP07-022": 4,
+      "OP13-016": 4,
+      "OP06-033": 4,
+      "OP14-031": 4,
+      "EB01-013": 4,
+      "ST32-002": 4,
+      "OP12-023": 4,
+      "EB05-001": 4,
+      "OP13-031": 4,
+      "OP17-022": 3,
+      "OP01-055": 3,
+      "OP14-037": 2,
+      "OP10-040": 1,
+      "OP13-001": 1
+    }
+  },
+  {
+    "id": "2121536113978253715/0/main",
+    "url": "https://x.com/ONEPIECE_tcg/status/2121536113978253715",
+    "image": "2121536113978253715-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2121536113978253715"
+    ],
+    "licence": "public-post-reference",
+    "player": "いかるが",
+    "source": {
+      "player": "いかるが",
+      "official_registered_list": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M7CQK7K0HMQP6BTMCM5HT2VH"
+    },
+    "variant": "",
+    "expected": {
+      "OP08-051": 3,
+      "OP17-050": 2,
+      "OP17-045": 4,
+      "OP17-052": 4,
+      "OP17-054": 4,
+      "OP17-042": 3,
+      "OP17-044": 1,
+      "OP17-046": 4,
+      "EB05-028": 1,
+      "OP17-049": 4,
+      "OP17-040": 4,
+      "OP17-048": 4,
+      "OP17-118": 4,
+      "OP17-055": 4,
+      "OP17-056": 4,
+      "OP17-039": 1
+    }
+  },
+  {
+    "id": "2121536364814676440/0/main",
+    "url": "https://x.com/ONEPIECE_tcg/status/2121536364814676440",
+    "image": "2121536364814676440-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2121536364814676440"
+    ],
+    "licence": "public-post-reference",
+    "player": "よーすけ",
+    "source": {
+      "player": "よーすけ",
+      "official_registered_list": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M7CQK7K0HMQP6BTMCM5HT2VH"
+    },
+    "variant": "",
+    "expected": {
+      "ST30-004": 3,
+      "ST32-001": 2,
+      "OP07-022": 4,
+      "OP13-016": 4,
+      "OP06-033": 4,
+      "OP14-031": 4,
+      "EB01-013": 4,
+      "ST32-002": 4,
+      "OP12-023": 4,
+      "EB05-001": 4,
+      "OP13-031": 4,
+      "OP17-022": 4,
+      "OP01-055": 2,
+      "OP14-037": 2,
+      "OP10-040": 1,
+      "OP13-001": 1
+    }
+  },
+  {
+    "id": "2124067610623185072/0/main",
+    "url": "https://x.com/ONEPIECE_tcg/status/2124067610623185072",
+    "image": "2124067610623185072-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2124067610623185072"
+    ],
+    "licence": "public-post-reference",
+    "player": "カヲル",
+    "source": {
+      "player": "カヲル",
+      "official_registered_list": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M7YMXWPNCAPWHAXF473RQV0V"
+    },
+    "variant": "",
+    "expected": {
+      "ST30-004": 4,
+      "ST32-001": 2,
+      "OP07-022": 4,
+      "OP13-016": 4,
+      "OP06-033": 4,
+      "OP14-031": 4,
+      "EB01-013": 4,
+      "ST32-002": 4,
+      "OP12-023": 4,
+      "EB05-001": 4,
+      "OP13-031": 4,
+      "OP17-022": 4,
+      "OP01-055": 2,
+      "OP14-037": 2,
+      "OP13-001": 1
+    }
+  },
+  {
+    "id": "2124068475568341106/0/main",
+    "url": "https://x.com/ONEPIECE_tcg/status/2124068475568341106",
+    "image": "2124068475568341106-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2124068475568341106"
+    ],
+    "licence": "public-post-reference",
+    "player": "ryusei",
+    "source": {
+      "player": "ryusei",
+      "official_registered_list": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M7YMXWPNCAPWHAXF473RQV0V"
+    },
+    "variant": "",
+    "expected": {
+      "ST30-004": 3,
+      "ST32-001": 2,
+      "OP07-022": 4,
+      "OP13-016": 4,
+      "OP06-033": 4,
+      "OP14-031": 4,
+      "EB01-013": 4,
+      "ST32-002": 4,
+      "OP12-023": 4,
+      "EB05-001": 4,
+      "OP13-031": 4,
+      "OP17-022": 4,
+      "OP01-055": 2,
+      "OP14-037": 2,
+      "OP10-040": 1,
+      "OP13-001": 1
+    }
+  },
+  {
+    "id": "2126975706169225699/0/main",
+    "url": "https://x.com/ONEPIECE_tcg/status/2126975706169225699",
+    "image": "2126975706169225699-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2126975706169225699"
+    ],
+    "licence": "public-post-reference",
+    "player": "あるた",
+    "source": {
+      "player": "あるた",
+      "official_registered_list": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M8V9PKY0G699ZBHK2VKT3D8S"
+    },
+    "variant": "",
+    "expected": {
+      "OP09-056": 4,
+      "ST33-003": 4,
+      "ST25-002": 4,
+      "ST25-004": 4,
+      "ST25-005": 4,
+      "OP16-056": 4,
+      "OP09-048": 4,
+      "OP16-051": 2,
+      "ST25-003": 4,
+      "EB05-021": 4,
+      "OP09-051": 4,
+      "OP18-059": 2,
+      "OP09-057": 4,
+      "OP06-058": 2,
+      "OP09-042": 1
+    }
+  },
+  {
+    "id": "2126975957466829086/0/main",
+    "url": "https://x.com/ONEPIECE_tcg/status/2126975957466829086",
+    "image": "2126975957466829086-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2126975957466829086"
+    ],
+    "licence": "public-post-reference",
+    "player": "爆撃太郎",
+    "source": {
+      "player": "爆撃太郎",
+      "official_registered_list": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M8V9PKY0G699ZBHK2VKT3D8S"
+    },
+    "variant": "",
+    "expected": {
+      "OP09-056": 4,
+      "OP18-047": 4,
+      "ST25-001": 4,
+      "ST25-002": 4,
+      "ST25-004": 2,
+      "ST25-005": 4,
+      "OP16-056": 4,
+      "OP09-048": 4,
+      "OP16-051": 2,
+      "ST25-003": 4,
+      "EB05-021": 4,
+      "OP09-051": 4,
+      "OP18-059": 2,
+      "OP09-057": 4,
+      "OP09-042": 1
+    }
+  },
+  {
+    "id": "2129161358096630195/0/main",
+    "url": "https://x.com/ONEPIECE_tcg/status/2129161358096630195",
+    "image": "2129161358096630195-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2129161358096630195"
+    ],
+    "licence": "public-post-reference",
+    "player": "shohei",
+    "source": {
+      "player": "shohei",
+      "official_registered_list": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M92XAJRGNY79QT9PQCE7AV20"
+    },
+    "variant": "",
+    "expected": {
+      "EB02-017": 4,
+      "OP18-061": 4,
+      "OP18-031": 2,
+      "PRB02-005": 3,
+      "OP18-027": 4,
+      "OP18-072": 2,
+      "EB02-035": 3,
+      "OP18-034": 4,
+      "OP15-078": 4,
+      "OP09-078": 4,
+      "OP18-038": 2,
+      "OP18-075": 4,
+      "OP18-076": 4,
+      "OP18-077": 3,
+      "OP18-078": 3,
+      "OP18-021": 1
+    }
+  },
+  {
+    "id": "2129161609566200292/0/main",
+    "url": "https://x.com/ONEPIECE_tcg/status/2129161609566200292",
+    "image": "2129161609566200292-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2129161609566200292"
+    ],
+    "licence": "public-post-reference",
+    "player": "ロナウジーコ",
+    "source": {
+      "player": "ロナウジーコ",
+      "official_registered_list": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M92XAJRGNY79QT9PQCE7AV20"
+    },
+    "variant": "",
+    "expected": {
+      "OP09-056": 4,
+      "OP18-047": 2,
+      "OP18-053": 4,
+      "ST25-002": 3,
+      "ST25-005": 4,
+      "OP10-045": 4,
+      "OP16-056": 4,
+      "OP09-048": 4,
+      "ST25-003": 4,
+      "EB05-021": 4,
+      "OP09-051": 3,
+      "OP18-059": 3,
+      "OP09-057": 4,
+      "OP09-060": 3,
+      "OP09-042": 1
+    }
+  },
+  {
+    "id": "2129518712440946858/0/main",
+    "url": "https://x.com/ONEPIECE_tcg/status/2129518712440946858",
+    "image": "2129518712440946858-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2129518712440946858"
+    ],
+    "licence": "public-post-reference",
+    "player": "さかのこ",
+    "source": {
+      "player": "さかのこ",
+      "official_registered_list": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M95C9Y0GE2Z2YC370808CYNC"
+    },
+    "variant": "",
+    "expected": {
+      "OP18-105": 4,
+      "OP17-109": 4,
+      "EB05-051": 4,
+      "OP17-114": 4,
+      "OP18-100": 4,
+      "OP18-103": 4,
+      "OP18-098": 1,
+      "OP18-099": 4,
+      "OP18-104": 1,
+      "OP18-106": 1,
+      "OP18-111": 1,
+      "OP18-112": 1,
+      "OP16-119": 4,
+      "OP18-113": 4,
+      "OP17-112": 3,
+      "OP18-116": 4,
+      "OP18-117": 2,
+      "OP18-079": 1
+    }
+  },
+  {
+    "id": "2129518712386715685/0/main",
+    "url": "https://x.com/ONEPIECE_tcg/status/2129518712386715685",
+    "image": "2129518712386715685-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2129518712386715685"
+    ],
+    "licence": "public-post-reference",
+    "player": "Kyohe",
+    "source": {
+      "player": "Kyohe",
+      "official_registered_list": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M95C9Y0GE2Z2YC370808CYNC"
+    },
+    "variant": "",
+    "expected": {
+      "OP11-106": 3,
+      "OP15-103": 4,
+      "OP17-107": 4,
+      "OP17-109": 4,
+      "OP07-107": 4,
+      "OP15-113": 1,
+      "EB04-058": 4,
+      "OP17-114": 4,
+      "OP14-104": 4,
+      "OP16-119": 4,
+      "OP17-112": 4,
+      "OP06-115": 4,
+      "OP14-118": 3,
+      "EB04-059": 3,
+      "OP05-098": 1
+    }
+  },
+  {
+    "id": "2132026197571997791/0/main",
+    "url": "https://x.com/ONEPIECE_tcg/status/2132026197571997791",
+    "image": "2132026197571997791-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2132026197571997791"
+    ],
+    "licence": "public-post-reference",
+    "player": "Y0-x",
+    "source": {
+      "player": "Y0-x",
+      "official_registered_list": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M9Q9MHMW51F1RVENM32ZF9RM"
+    },
+    "variant": "",
+    "expected": {
+      "OP01-016": 4,
+      "OP15-009": 4,
+      "EB04-002": 4,
+      "OP18-026": 2,
+      "OP14-022": 2,
+      "OP14-031": 3,
+      "OP18-031": 4,
+      "OP13-027": 4,
+      "OP18-027": 3,
+      "OP18-034": 3,
+      "EB04-007": 3,
+      "OP18-118": 4,
+      "OP17-022": 2,
+      "OP05-038": 4,
+      "ST31-005": 4,
+      "OP13-001": 1
+    }
+  },
+  {
+    "id": "2132026475759227159/0/main",
+    "url": "https://x.com/ONEPIECE_tcg/status/2132026475759227159",
+    "image": "2132026475759227159-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2132026475759227159"
+    ],
+    "licence": "public-post-reference",
+    "player": "CALPIS",
+    "source": {
+      "player": "CALPIS",
+      "official_registered_list": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M9Q9MHMW51F1RVENM32ZF9RM"
+    },
+    "variant": "",
+    "expected": {
+      "OP09-056": 4,
+      "OP18-047": 2,
+      "OP18-051": 2,
+      "OP18-053": 4,
+      "OP17-054": 1,
+      "ST25-005": 4,
+      "OP10-045": 4,
+      "OP16-056": 4,
+      "OP09-048": 4,
+      "ST25-003": 4,
+      "EB05-021": 4,
+      "OP09-051": 3,
+      "OP18-059": 4,
+      "OP09-057": 4,
+      "OP09-060": 2,
+      "OP09-042": 1
+    }
+  },
+  {
+    "id": "2056216868952699017/0/main",
+    "url": "https://x.com/LukaTCG/status/2056216868952699017",
+    "image": "2056216868952699017-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2056216868952699017"
+    ],
+    "licence": "public-post-reference",
+    "player": "Luka Forjan",
+    "source": {
+      "player": "Luka Forjan",
+      "source_type": "published tournament list",
+      "tournament": "Regional Toronto, 2026-05-16",
+      "list": "https://onepiece.limitlesstcg.com/tournaments/392/decklists",
+      "photo_post": "https://x.com/LukaTCG/status/2056216868952699017",
+      "match_evidence": "https://www.shufflephase.com/news/luka-forjan-wins-toronto-with-p-enel"
+    },
+    "variant": "",
+    "expected": {
+      "OP15-058": 1,
+      "OP12-071": 4,
+      "OP15-061": 4,
+      "OP15-067": 4,
+      "OP15-066": 2,
+      "OP12-063": 4,
+      "OP09-072": 3,
+      "OP10-067": 2,
+      "OP15-118": 4,
+      "OP15-075": 4,
+      "OP15-076": 4,
+      "OP15-077": 4,
+      "OP15-078": 4,
+      "OP15-074": 3,
+      "OP13-076": 1,
+      "OP05-077": 3
+    }
+  },
+  {
+    "id": "2079061680676311426/0/main",
+    "url": "https://x.com/gverap92/status/2079061680676311426",
+    "image": "2079061680676311426-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2079061680676311426"
+    ],
+    "licence": "public-post-reference",
+    "player": "gverap92",
+    "source": {
+      "reference": "https://www.shufflephase.com/decks/op11-nami-july-sao-paulo-regional-winner",
+      "mode": "digital"
+    },
+    "variant": "",
+    "expected": {
+      "OP11-041": 1,
+      "OP14-102": 4,
+      "OP06-104": 2,
+      "OP14-110": 4,
+      "OP13-042": 2,
+      "PRB02-008": 1,
+      "OP06-106": 2,
+      "OP14-111": 4,
+      "EB04-058": 4,
+      "EB03-055": 4,
+      "OP14-104": 4,
+      "OP11-106": 3,
+      "EB03-053": 4,
+      "OP16-056": 3,
+      "OP16-119": 2,
+      "OP15-113": 2,
+      "OP14-108": 1,
+      "OP12-112": 2,
+      "OP06-058": 2
+    }
+  },
+  {
+    "id": "2081372116172075488/0/main",
+    "url": "https://x.com/AngeloT_OP/status/2081372116172075488",
+    "image": "2081372116172075488-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2081372116172075488"
+    ],
+    "licence": "public-post-reference",
+    "player": "AngeloT_OP",
+    "source": {
+      "reference": "https://www.shufflephase.com/decks/op11-nami-sofia-regional-winner",
+      "mode": "digital"
+    },
+    "variant": "",
+    "expected": {
+      "OP11-041": 1,
+      "OP14-102": 4,
+      "OP11-106": 3,
+      "OP14-110": 4,
+      "OP14-111": 4,
+      "OP12-112": 3,
+      "PRB02-008": 1,
+      "OP16-056": 4,
+      "OP06-104": 2,
+      "EB04-058": 4,
+      "EB03-053": 4,
+      "EB03-055": 4,
+      "OP14-104": 4,
+      "OP13-042": 4,
+      "P-096": 3,
+      "OP06-058": 2
+    }
+  },
+  {
+    "id": "2069098163592417325/0/main",
+    "url": "https://x.com/SantiagoMunozOP/status/2069098163592417325/photo/1",
+    "image": "2069098163592417325-0.jpg",
+    "leader_image": null,
+    "split": "development",
+    "exposed": true,
+    "variant_groups": [
+      "xpost:2069098163592417325"
+    ],
+    "licence": "public-post-reference",
+    "player": "SantiagoMunozOP",
+    "source": {
+      "reference": "https://www.shufflephase.com/decks/op11-nami-mexico-regional-winner",
+      "mode": "tabletop"
+    },
+    "variant": "",
+    "expected": {
+      "OP11-041": 1,
+      "OP14-102": 4,
+      "OP11-106": 4,
+      "OP06-106": 2,
+      "OP14-110": 4,
+      "OP16-056": 3,
+      "OP14-111": 4,
+      "OP06-104": 3,
+      "PRB02-008": 1,
+      "OP15-113": 2,
+      "EB04-058": 4,
+      "EB03-053": 4,
+      "OP15-119": 2,
+      "EB03-055": 4,
+      "OP14-104": 4,
+      "OP16-119": 2,
+      "OP13-042": 3
+    }
+  }
+]
