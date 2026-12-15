@@ -6,6 +6,7 @@ despliegue, activación de OCR ni acceso a los dos mazos reservados.
 - [Protocolo y verificación de entradas](tools/recognition-v5/README.md)
 - [Detector completo y reproducción de las 100 filas de V4](tools/recognition-v5/V4-BASELINE.md)
 - [OCR circular: 4 correcciones con recuadros manuales; 0 con escáner de extremo a extremo](tools/recognition-v5/CIRCULAR-OCR.md)
+- [Catálogo: matriz histórica, mejoras y regresiones](tools/recognition-v5/reports/CATALOG-REGRESSION.md)
 - [Artes: recuperación controlada en desarrollo](tools/recognition-v5/reports/ART-DEV.md)
 - [Diagnóstico físico: 28 grupos, dos fotos de desarrollo](tools/recognition-v5/physical/README.md)
 - [Hashes del experimento](tools/recognition-v5/reports/freeze.json)

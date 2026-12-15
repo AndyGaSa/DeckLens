@@ -1,0 +1,8 @@
+case,split,code,expected,baseline,candidate,baseline_result,candidate_result,candidate_print_keys,direction
+case-04,development,OP18-088,2,1,0,quantity,missing,,further
+case-07,development,P-107,3,3,4,correct,quantity,P-107_p1,regressed
+case-08,development,P-048,4,1,4,quantity,correct,P-048_pr1,corrected
+case-15,development,OP14-037,2,0,2,missing,correct,OP14-037_v5bandai,corrected
+case-25,development,OP15-113,1,0,1,missing,correct,OP15-113_v5mirror,corrected
+case-31,development,OP11-041,1,0,1,missing,correct,OP11-041_v5mirror,corrected
+case-32,test,OP12-034,4,4,0,correct,missing,,regressed
