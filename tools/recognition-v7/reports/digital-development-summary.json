@@ -1,0 +1,28 @@
+{
+  "scope": "development digital only",
+  "benchmark_commit": "c698d666f0192ebdd1e7b3b35bcab2b2a8d77db4",
+  "manifest_sha256": "ea340bed7ec23e0770c4b9d9e08c6ca7732f2743e4e31d76128251b90b66ac08",
+  "index_lock_sha256": "311e2fab3fe9f670f8d35fde28b1203961ac92d58ee68d763615fabab6837bb5",
+  "digital_aliases": 12,
+  "layout_counts": {
+    "gold_pill_deckvine": 11,
+    "black_disc_tcgplus": 1
+  },
+  "digital_mode_correct": 12,
+  "visible_omissions": 0,
+  "registered_omissions": 1,
+  "extras": 0,
+  "quantity_mismatches": 154,
+  "visible_abs_qty_error": 390,
+  "registered_abs_qty_error": 391,
+  "mismatch_histogram": {
+    "4→1": 105,
+    "2→1": 25,
+    "3→1": 22,
+    "5→1": 1,
+    "5→3": 1
+  },
+  "flags": {
+    "DECKLENS_STABLE_SPAN_RETRY_V51": "1"
+  }
+}
