@@ -1,0 +1,66 @@
+[
+  {
+    "id": "h04",
+    "code": "OP18-088",
+    "legacy_qty": 1,
+    "expected_qty": 2,
+    "print_keys": [
+      "OP18-088_p1",
+      "OP18-088"
+    ],
+    "state": "no_verified_anchor",
+    "fragment_count": null,
+    "offsets": []
+  },
+  {
+    "id": "h15",
+    "code": "ST32-002",
+    "legacy_qty": 1,
+    "expected_qty": 4,
+    "print_keys": [
+      "ST32-002_p1",
+      "ST32-002"
+    ],
+    "state": "single_or_insufficient",
+    "fragment_count": null,
+    "offsets": [
+      {
+        "point": [
+          -0.2370452880859375,
+          -0.02318572998046875
+        ],
+        "votes": 78,
+        "key": "ST32-002_p1",
+        "span": [
+          183.48104858398438,
+          221.09817504882812
+        ]
+      }
+    ]
+  },
+  {
+    "id": "h23",
+    "code": "OP09-060",
+    "legacy_qty": 4,
+    "expected_qty": 3,
+    "print_keys": [
+      "OP09-060"
+    ],
+    "state": "single_or_insufficient",
+    "fragment_count": null,
+    "offsets": [
+      {
+        "point": [
+          -0.1589813232421875,
+          -0.4530029296875
+        ],
+        "votes": 24,
+        "key": "OP09-060",
+        "span": [
+          181.505126953125,
+          88.14779663085938
+        ]
+      }
+    ]
+  }
+]

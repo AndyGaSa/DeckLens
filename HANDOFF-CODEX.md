@@ -26,3 +26,11 @@ h07 queda sin verificación de identidad pese a localizar la zona.
 En h26 se verifica la pose y el diseño de un líder visible confundido
 con un evento de arte parecido. Ninguna regla usa publicaciones, códigos
 de referencia esperados o totales para rellenar.
+
+**Fase 3:** [conteo geométrico y variantes de impresión](tools/recognition-v9/physical/README.md).
+La proyección combinada sobre 25 fotos de desarrollo pasó de **16 a
+21 exactas**; siete correcciones por código, cero regresiones. h04,
+h15 y h23 quedan exactos por evidencia de tiras o de borde vecino;
+h21 por búsqueda local y h26 por verificar el líder visible.
+El ensayo de fragmentos SIFT queda diagnóstico: por sí solo corrigió
+una cantidad, sin ganar exactas. Ninguna activación por defecto.

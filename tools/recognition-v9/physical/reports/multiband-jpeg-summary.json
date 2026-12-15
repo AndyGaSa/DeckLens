@@ -1,0 +1,200 @@
+[
+  {
+    "alias": "h15",
+    "code": "ST32-002",
+    "quality": 95,
+    "projection": 4,
+    "reference": 4,
+    "signal": "distributed_same_code_print_run",
+    "bands": [
+      [
+        254,
+        0.789,
+        9,
+        10
+      ],
+      [
+        218,
+        0.827,
+        9,
+        10
+      ],
+      [
+        173,
+        0.797,
+        7,
+        10
+      ]
+    ]
+  },
+  {
+    "alias": "h15",
+    "code": "ST32-002",
+    "quality": 70,
+    "projection": 4,
+    "reference": 4,
+    "signal": "distributed_same_code_print_run",
+    "bands": [
+      [
+        254,
+        0.788,
+        9,
+        10
+      ],
+      [
+        218,
+        0.815,
+        9,
+        10
+      ],
+      [
+        173,
+        0.79,
+        7,
+        10
+      ]
+    ]
+  },
+  {
+    "alias": "h15",
+    "code": "ST32-002",
+    "quality": 45,
+    "projection": 4,
+    "reference": 4,
+    "signal": "distributed_same_code_print_run",
+    "bands": [
+      [
+        253,
+        0.777,
+        7,
+        10
+      ],
+      [
+        218,
+        0.813,
+        8,
+        10
+      ],
+      [
+        173,
+        0.782,
+        7,
+        10
+      ]
+    ]
+  },
+  {
+    "alias": "h23",
+    "code": "OP09-060",
+    "quality": 95,
+    "projection": 3,
+    "reference": 3,
+    "signal": "unsupported_edge_owned_by_neighbor",
+    "bands": [
+      [
+        243,
+        0.846,
+        10,
+        10
+      ],
+      [
+        195,
+        0.611,
+        4,
+        7
+      ]
+    ]
+  },
+  {
+    "alias": "h23",
+    "code": "OP09-060",
+    "quality": 70,
+    "projection": 3,
+    "reference": 3,
+    "signal": "unsupported_edge_owned_by_neighbor",
+    "bands": [
+      [
+        243,
+        0.847,
+        10,
+        10
+      ],
+      [
+        195,
+        0.621,
+        5,
+        7
+      ]
+    ]
+  },
+  {
+    "alias": "h23",
+    "code": "OP09-060",
+    "quality": 45,
+    "projection": 3,
+    "reference": 3,
+    "signal": "unsupported_edge_owned_by_neighbor",
+    "bands": [
+      [
+        243,
+        0.843,
+        9,
+        10
+      ],
+      [
+        195,
+        0.604,
+        4,
+        7
+      ]
+    ]
+  },
+  {
+    "alias": "h31",
+    "code": "OP16-119",
+    "quality": 95,
+    "projection": 2,
+    "reference": 2,
+    "signal": "distributed_same_code_print_run",
+    "bands": [
+      [
+        254,
+        0.879,
+        9,
+        10
+      ]
+    ]
+  },
+  {
+    "alias": "h31",
+    "code": "OP16-119",
+    "quality": 70,
+    "projection": 2,
+    "reference": 2,
+    "signal": "distributed_same_code_print_run",
+    "bands": [
+      [
+        254,
+        0.871,
+        9,
+        10
+      ]
+    ]
+  },
+  {
+    "alias": "h31",
+    "code": "OP16-119",
+    "quality": 45,
+    "projection": 2,
+    "reference": 2,
+    "signal": "distributed_same_code_print_run",
+    "bands": [
+      [
+        254,
+        0.864,
+        9,
+        10
+      ]
+    ]
+  }
+]

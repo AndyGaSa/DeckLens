@@ -1,0 +1,399 @@
+{
+  "scope": "Comparison on frozen development regions only, using the executable candidate adapter",
+  "metrics": {
+    "cases": 25,
+    "base_exact": 16,
+    "candidate_exact": 21,
+    "codes_improved": 7,
+    "codes_regressed": 0
+  },
+  "cases": [
+    {
+      "alias": "h03",
+      "base_exact": true,
+      "candidate_exact": true,
+      "changes": [],
+      "physical": {},
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h04",
+      "base_exact": false,
+      "candidate_exact": true,
+      "changes": [
+        [
+          "OP18-088",
+          1,
+          2,
+          2
+        ]
+      ],
+      "physical": {
+        "OP18-088": {
+          "method": "right_visible_print",
+          "observed": {
+            "offset_px": 76,
+            "vertical_offset_px": 6,
+            "support": [
+              0.825,
+              0.886,
+              0.784,
+              0.785
+            ],
+            "seam": [
+              54.0,
+              40.0,
+              60.0
+            ]
+          }
+        }
+      },
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h06",
+      "base_exact": true,
+      "candidate_exact": true,
+      "changes": [],
+      "physical": {},
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h07",
+      "base_exact": false,
+      "candidate_exact": false,
+      "changes": [],
+      "physical": {},
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h08",
+      "base_exact": true,
+      "candidate_exact": true,
+      "changes": [],
+      "physical": {},
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h09",
+      "base_exact": true,
+      "candidate_exact": true,
+      "changes": [],
+      "physical": {},
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h10",
+      "base_exact": true,
+      "candidate_exact": true,
+      "changes": [],
+      "physical": {},
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h12",
+      "base_exact": true,
+      "candidate_exact": true,
+      "changes": [],
+      "physical": {},
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h13",
+      "base_exact": true,
+      "candidate_exact": true,
+      "changes": [],
+      "physical": {},
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h14",
+      "base_exact": true,
+      "candidate_exact": true,
+      "changes": [],
+      "physical": {},
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h15",
+      "base_exact": false,
+      "candidate_exact": true,
+      "changes": [
+        [
+          "ST32-002",
+          1,
+          4,
+          4
+        ]
+      ],
+      "physical": {
+        "ST32-002": {
+          "method": "mixed_print_left",
+          "strips": [
+            [
+              254,
+              0.789,
+              "ST32-002",
+              9,
+              10
+            ],
+            [
+              218,
+              0.827,
+              "ST32-002",
+              9,
+              10
+            ],
+            [
+              173,
+              0.797,
+              "ST32-002",
+              7,
+              10
+            ]
+          ]
+        }
+      },
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h16",
+      "base_exact": true,
+      "candidate_exact": true,
+      "changes": [],
+      "physical": {},
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h17",
+      "base_exact": true,
+      "candidate_exact": true,
+      "changes": [],
+      "physical": {},
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h18",
+      "base_exact": true,
+      "candidate_exact": true,
+      "changes": [],
+      "physical": {},
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h19",
+      "base_exact": true,
+      "candidate_exact": true,
+      "changes": [],
+      "physical": {},
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h20",
+      "base_exact": true,
+      "candidate_exact": true,
+      "changes": [],
+      "physical": {},
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h21",
+      "base_exact": false,
+      "candidate_exact": true,
+      "changes": [
+        [
+          "ST25-004",
+          0,
+          2,
+          2
+        ]
+      ],
+      "physical": {},
+      "role": null,
+      "omission": [
+        {
+          "slot": "row_end_supported_by_column",
+          "id": "ST25-004",
+          "key": "ST25-004",
+          "inliers": 30,
+          "runner_up": 0,
+          "source_span": [
+            151.33450317382812,
+            205.7440185546875
+          ],
+          "reason": "local_exact_SIFT",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "alias": "h22",
+      "base_exact": true,
+      "candidate_exact": true,
+      "changes": [],
+      "physical": {},
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h23",
+      "base_exact": false,
+      "candidate_exact": true,
+      "changes": [
+        [
+          "OP09-060",
+          4,
+          3,
+          3
+        ]
+      ],
+      "physical": {
+        "OP09-060": {
+          "method": "neighbor_edge_ownership",
+          "neighbor": "OP09-057",
+          "print_strips": [
+            [
+              243,
+              0.848,
+              "OP09-060",
+              10,
+              10
+            ],
+            [
+              195,
+              0.613,
+              "OP09-060",
+              4,
+              7
+            ]
+          ],
+          "legacy": {
+            "offsets": [
+              46,
+              89,
+              129
+            ],
+            "scores": [
+              0.9892646670341492,
+              0.9837718605995178,
+              0.6096884608268738
+            ]
+          }
+        }
+      },
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h24",
+      "base_exact": true,
+      "candidate_exact": true,
+      "changes": [],
+      "physical": {},
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h25",
+      "base_exact": false,
+      "candidate_exact": false,
+      "changes": [],
+      "physical": {},
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h26",
+      "base_exact": false,
+      "candidate_exact": true,
+      "changes": [
+        [
+          "OP13-001",
+          0,
+          1,
+          1
+        ],
+        [
+          "P-024",
+          4,
+          0,
+          0
+        ]
+      ],
+      "physical": {},
+      "role": {
+        "code": "OP13-001",
+        "key": "OP13-001_p1",
+        "former": "P-024",
+        "inliers": 14,
+        "power": 0.697,
+        "nonleader_power": 0.272,
+        "seconds": 0.18300630399994589
+      },
+      "omission": []
+    },
+    {
+      "alias": "h27",
+      "base_exact": true,
+      "candidate_exact": true,
+      "changes": [],
+      "physical": {},
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h28",
+      "base_exact": false,
+      "candidate_exact": false,
+      "changes": [],
+      "physical": {},
+      "role": null,
+      "omission": []
+    },
+    {
+      "alias": "h31",
+      "base_exact": false,
+      "candidate_exact": false,
+      "changes": [
+        [
+          "OP16-119",
+          1,
+          2,
+          2
+        ]
+      ],
+      "physical": {
+        "OP16-119": {
+          "method": "mixed_print_left",
+          "strips": [
+            [
+              254,
+              0.88,
+              "OP16-119",
+              9,
+              10
+            ]
+          ]
+        }
+      },
+      "role": null,
+      "omission": []
+    }
+  ]
+}

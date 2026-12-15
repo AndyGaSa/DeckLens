@@ -1,0 +1,3277 @@
+{
+  "cases": 25,
+  "base_exact": 16,
+  "projected_exact": 16,
+  "base_code_errors": 18,
+  "projected_code_errors": 17,
+  "corrections": 1,
+  "regressions": 0,
+  "median_ms": 990.26,
+  "p95_ms": 2513.74,
+  "peak_rss_kib": 208352,
+  "versions": {
+    "platform": "x86_64",
+    "python": "3.12.16",
+    "opencv": "4.12.0",
+    "numpy": "2.2.6"
+  },
+  "source_sha256": "08868b70a9b84d612904f23fbcf5e5db5f3c3674bfddeab37556cfe88c59dc41",
+  "manifest_sha256": "322ed799b8e2ab3c51b75e8e5a4def92b178b3e890c7ca91410439d9f685c970",
+  "catalog_sha256": "bf72ba759bb5d9ba96153fae616781e6aa3d1396d0f3172839c88b97c20d8096",
+  "scope": "25 historical development photos only; decode+fragment projection over frozen geometry, not full scan",
+  "rows": [
+    {
+      "id": "h03",
+      "base_exact": true,
+      "projected_exact": true,
+      "base_code_errors": 0,
+      "projected_code_errors": 0,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "EB03-062": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.420379638671875,
+                0.6303176879882812
+              ],
+              "votes": 13,
+              "span": [
+                78.98298645019531,
+                178.13922119140625
+              ],
+              "distance": 0.24257375299930573,
+              "residual": 0.4960186298076923,
+              "key": "EB03-062_p1",
+              "anchor": true
+            }
+          ]
+        },
+        "OP07-076": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.31104278564453125,
+                0.6110267639160156
+              ],
+              "votes": 86,
+              "span": [
+                184.29949951171875,
+                216.31817626953125
+              ],
+              "distance": 0.17307524383068085,
+              "residual": 1.0766416594039563,
+              "key": "OP07-076",
+              "anchor": true
+            },
+            {
+              "point": [
+                -0.380615234375,
+                0.6651153564453125
+              ],
+              "votes": 81,
+              "span": [
+                184.26644897460938,
+                216.6620330810547
+              ],
+              "distance": 0.19664087891578674,
+              "residual": 1.1666586605119116,
+              "key": "OP07-076_vc2261de4e",
+              "anchor": true
+            },
+            {
+              "point": [
+                -0.31024169921875,
+                0.6683197021484375
+              ],
+              "votes": 86,
+              "span": [
+                182.38674926757812,
+                216.66233825683594
+              ],
+              "distance": 0.17217835038900375,
+              "residual": 1.1097857453102289,
+              "key": "OP07-076_vc9ac20556",
+              "anchor": true
+            }
+          ]
+        },
+        "OP12-108": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.40044403076171875,
+                0.2003631591796875
+              ],
+              "votes": 25,
+              "span": [
+                154.1029052734375,
+                214.31417846679688
+              ],
+              "distance": 0.26597458124160767,
+              "residual": 0.5346542358398437,
+              "key": "OP12-108_p2",
+              "anchor": true
+            }
+          ]
+        },
+        "OP13-076": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.237335205078125,
+                0.285736083984375
+              ],
+              "votes": 25,
+              "span": [
+                153.87966918945312,
+                213.74281311035156
+              ],
+              "distance": 0.2391144335269928,
+              "residual": 0.6378262329101563,
+              "key": "OP13-076_p1",
+              "anchor": true
+            }
+          ]
+        },
+        "OP14-061": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.691162109375,
+                0.1263885498046875
+              ],
+              "votes": 17,
+              "span": [
+                111.70155334472656,
+                218.67039489746094
+              ],
+              "distance": 0.2608642876148224,
+              "residual": 0.49118715174057903,
+              "key": "OP14-061_p1",
+              "anchor": true
+            }
+          ]
+        },
+        "ST10-010": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.7382049560546875,
+                -0.047119140625
+              ],
+              "votes": 13,
+              "span": [
+                162.46226501464844,
+                191.48265075683594
+              ],
+              "distance": 0.33493927121162415,
+              "residual": 0.7159517728365384,
+              "key": "ST10-010_p4",
+              "anchor": true
+            }
+          ]
+        }
+      },
+      "ms": 2598.82
+    },
+    {
+      "id": "h04",
+      "base_exact": false,
+      "projected_exact": false,
+      "base_code_errors": 1,
+      "projected_code_errors": 1,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "EB05-034": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.02678680419921875,
+                -0.14873886108398438
+              ],
+              "votes": 12,
+              "span": [
+                117.34832763671875,
+                178.7811279296875
+              ],
+              "distance": 0.2620551139116287,
+              "residual": 0.28792858123779297,
+              "key": "EB05-034_p1",
+              "anchor": true
+            }
+          ]
+        },
+        "OP05-077": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -50.02439880371094,
+                -7.1463623046875
+              ],
+              "votes": 14,
+              "span": [
+                21.882465362548828,
+                155.53733825683594
+              ],
+              "distance": 0.1953238919377327,
+              "residual": 1.2170540945870536,
+              "key": "OP05-077_r1",
+              "anchor": false
+            }
+          ]
+        },
+        "OP05-119": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.183502197265625,
+                0.316009521484375
+              ],
+              "votes": 51,
+              "span": [
+                180.69227600097656,
+                217.6739959716797
+              ],
+              "distance": 0.2169305682182312,
+              "residual": 0.4630306468290441,
+              "key": "OP05-119_v6dabfd923",
+              "anchor": true
+            }
+          ]
+        },
+        "OP13-091": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -80.0458984375,
+                1.1194305419921875
+              ],
+              "votes": 16,
+              "span": [
+                57.12680435180664,
+                196.4678955078125
+              ],
+              "distance": 0.1942826807498932,
+              "residual": 0.6479687690734863,
+              "key": "OP13-091_p1",
+              "anchor": false
+            }
+          ]
+        },
+        "OP18-065": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.09397125244140625,
+                -0.11499786376953125
+              ],
+              "votes": 8,
+              "span": [
+                80.86166381835938,
+                182.281005859375
+              ],
+              "distance": 0.21918398141860962,
+              "residual": 0.19095611572265625,
+              "key": "OP18-065_p1",
+              "anchor": true
+            }
+          ]
+        },
+        "OP18-088": {
+          "state": "no_verified_anchor",
+          "count": null,
+          "proposals": []
+        }
+      },
+      "ms": 2065.04
+    },
+    {
+      "id": "h06",
+      "base_exact": true,
+      "projected_exact": true,
+      "base_code_errors": 0,
+      "projected_code_errors": 0,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "OP09-051": {
+          "state": "corroborated_offsets",
+          "count": 3,
+          "proposals": [
+            {
+              "point": [
+                -53.357295989990234,
+                0.7549209594726562
+              ],
+              "votes": 12,
+              "span": [
+                18.303625106811523,
+                216.35336303710938
+              ],
+              "distance": 0.16165661811828613,
+              "residual": 0.9506889979044596,
+              "key": "OP09-051_r1",
+              "anchor": false
+            },
+            {
+              "point": [
+                -94.9171371459961,
+                -0.4054412841796875
+              ],
+              "votes": 10,
+              "span": [
+                15.386577606201172,
+                160.4376678466797
+              ],
+              "distance": 0.23029941320419312,
+              "residual": 0.44417800903320315,
+              "key": "OP09-051_r1",
+              "anchor": false
+            }
+          ]
+        },
+        "OP12-049": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.0583038330078125,
+                -0.03582000732421875
+              ],
+              "votes": 55,
+              "span": [
+                188.02513122558594,
+                208.35374450683594
+              ],
+              "distance": 0.17971384525299072,
+              "residual": 0.3578708995472301,
+              "key": "OP12-049",
+              "anchor": true
+            }
+          ]
+        },
+        "OP16-058": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.00030517578125,
+                0.035602569580078125
+              ],
+              "votes": 90,
+              "span": [
+                183.11441040039062,
+                185.39097595214844
+              ],
+              "distance": 0.15593234449625015,
+              "residual": 0.2048322041829427,
+              "key": "OP16-058",
+              "anchor": true
+            }
+          ]
+        },
+        "OP17-050": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.030120849609375,
+                0.17208099365234375
+              ],
+              "votes": 52,
+              "span": [
+                182.71734619140625,
+                220.99594116210938
+              ],
+              "distance": 0.1998344287276268,
+              "residual": 0.5975582416240985,
+              "key": "OP17-050",
+              "anchor": true
+            }
+          ]
+        },
+        "OP17-054": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -58.78166198730469,
+                3.0303802490234375
+              ],
+              "votes": 13,
+              "span": [
+                23.74478530883789,
+                217.78099060058594
+              ],
+              "distance": 0.2069898545742035,
+              "residual": 0.8412763155423678,
+              "key": "OP17-054",
+              "anchor": false
+            }
+          ]
+        },
+        "OP18-047": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -48.38885498046875,
+                3.002655029296875
+              ],
+              "votes": 5,
+              "span": [
+                14.58962631225586,
+                167.5146942138672
+              ],
+              "distance": 0.24679051339626312,
+              "residual": 1.90416259765625,
+              "key": "OP18-047",
+              "anchor": false
+            }
+          ]
+        },
+        "OP18-051": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -57.27153396606445,
+                0.8144035339355469
+              ],
+              "votes": 10,
+              "span": [
+                32.33146667480469,
+                202.96266174316406
+              ],
+              "distance": 0.23711097240447998,
+              "residual": 1.0216682434082032,
+              "key": "OP18-051",
+              "anchor": false
+            }
+          ]
+        },
+        "ST25-002": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.1254730224609375,
+                -0.002166748046875
+              ],
+              "votes": 21,
+              "span": [
+                188.89569091796875,
+                220.75856018066406
+              ],
+              "distance": 0.1913548856973648,
+              "residual": 0.35543241954985116,
+              "key": "ST25-002",
+              "anchor": true
+            }
+          ]
+        }
+      },
+      "ms": 2129.45
+    },
+    {
+      "id": "h07",
+      "base_exact": false,
+      "projected_exact": false,
+      "base_code_errors": 1,
+      "projected_code_errors": 1,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "P-107": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.049346923828125,
+                0.05329132080078125
+              ],
+              "votes": 93,
+              "span": [
+                186.80982971191406,
+                218.98561096191406
+              ],
+              "distance": 0.2636010944843292,
+              "residual": 1.5723982780210433,
+              "key": "P-107_p1",
+              "anchor": true
+            }
+          ]
+        }
+      },
+      "ms": 458.31
+    },
+    {
+      "id": "h08",
+      "base_exact": true,
+      "projected_exact": true,
+      "base_code_errors": 0,
+      "projected_code_errors": 0,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "EB05-028": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.1334686279296875,
+                0.3111572265625
+              ],
+              "votes": 15,
+              "span": [
+                86.01494598388672,
+                212.222412109375
+              ],
+              "distance": 0.2558518946170807,
+              "residual": 0.5479761759440104,
+              "key": "EB05-028",
+              "anchor": true
+            },
+            {
+              "point": [
+                0.1334686279296875,
+                0.3111572265625
+              ],
+              "votes": 15,
+              "span": [
+                86.01494598388672,
+                212.222412109375
+              ],
+              "distance": 0.2558518946170807,
+              "residual": 0.5479761759440104,
+              "key": "EB05-028_ve81c51728",
+              "anchor": true
+            }
+          ]
+        },
+        "OP07-057": {
+          "state": "corroborated_offsets",
+          "count": 3,
+          "proposals": [
+            {
+              "point": [
+                -66.32378005981445,
+                -0.1490478515625
+              ],
+              "votes": 25,
+              "span": [
+                45.818477630615234,
+                216.55450439453125
+              ],
+              "distance": 0.21868601441383362,
+              "residual": 0.5600904846191406,
+              "key": "OP07-057_vc5bafd01e",
+              "anchor": false
+            },
+            {
+              "point": [
+                -114.46039581298828,
+                -4.4146575927734375
+              ],
+              "votes": 16,
+              "span": [
+                24.060771942138672,
+                189.97463989257812
+              ],
+              "distance": 0.24363523721694946,
+              "residual": 0.6464390754699707,
+              "key": "OP07-057_vc5bafd01e",
+              "anchor": false
+            }
+          ]
+        },
+        "OP08-047": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.232879638671875,
+                0.066375732421875
+              ],
+              "votes": 29,
+              "span": [
+                175.16294860839844,
+                220.2282257080078
+              ],
+              "distance": 0.32030442357063293,
+              "residual": 0.568060250117861,
+              "key": "OP08-047",
+              "anchor": true
+            }
+          ]
+        },
+        "OP17-049": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -56.23259353637695,
+                -3.008636474609375
+              ],
+              "votes": 10,
+              "span": [
+                67.34967041015625,
+                214.9359893798828
+              ],
+              "distance": 0.26038958132267,
+              "residual": 1.3558204650878907,
+              "key": "OP17-049",
+              "anchor": false
+            }
+          ]
+        },
+        "OP18-046": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -59.607662200927734,
+                -2.5493240356445312
+              ],
+              "votes": 9,
+              "span": [
+                24.812721252441406,
+                212.4976348876953
+              ],
+              "distance": 0.17642347514629364,
+              "residual": 1.086163838704427,
+              "key": "OP18-046",
+              "anchor": false
+            }
+          ]
+        },
+        "OP18-051": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.061309814453125,
+                0.22442626953125
+              ],
+              "votes": 49,
+              "span": [
+                189.6597442626953,
+                203.1942596435547
+              ],
+              "distance": 0.2364010363817215,
+              "residual": 0.6814670173489318,
+              "key": "OP18-051",
+              "anchor": true
+            }
+          ]
+        }
+      },
+      "ms": 1499.54
+    },
+    {
+      "id": "h09",
+      "base_exact": true,
+      "projected_exact": true,
+      "base_code_errors": 0,
+      "projected_code_errors": 0,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "OP09-078": {
+          "state": "corroborated_offsets",
+          "count": 3,
+          "proposals": [
+            {
+              "point": [
+                -34.76119613647461,
+                1.1814651489257812
+              ],
+              "votes": 6,
+              "span": [
+                5.81362247467041,
+                155.71563720703125
+              ],
+              "distance": 0.22889187186956406,
+              "residual": 1.1141109466552734,
+              "key": "OP09-078_p1",
+              "anchor": false
+            },
+            {
+              "point": [
+                -80.35981750488281,
+                -3.4754791259765625
+              ],
+              "votes": 5,
+              "span": [
+                19.323009490966797,
+                147.35910034179688
+              ],
+              "distance": 0.28857406973838806,
+              "residual": 1.5219009399414063,
+              "key": "OP09-078_p1",
+              "anchor": false
+            }
+          ]
+        },
+        "OP18-029": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.36065673828125,
+                -0.0102691650390625
+              ],
+              "votes": 30,
+              "span": [
+                170.14364624023438,
+                205.51654052734375
+              ],
+              "distance": 0.22315768152475357,
+              "residual": 0.48337249755859374,
+              "key": "OP18-029_p1",
+              "anchor": true
+            }
+          ]
+        },
+        "OP18-077": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -44.70171356201172,
+                2.3261260986328125
+              ],
+              "votes": 10,
+              "span": [
+                11.897714614868164,
+                195.907958984375
+              ],
+              "distance": 0.2163698449730873,
+              "residual": 1.2210990905761718,
+              "key": "OP18-077",
+              "anchor": false
+            }
+          ]
+        },
+        "OP18-078": {
+          "state": "corroborated_offsets",
+          "count": 3,
+          "proposals": [
+            {
+              "point": [
+                -103.53678512573242,
+                -0.8642578125
+              ],
+              "votes": 9,
+              "span": [
+                21.08523178100586,
+                115.66253662109375
+              ],
+              "distance": 0.24725458025932312,
+              "residual": 1.2790052625868056,
+              "key": "OP18-078",
+              "anchor": false
+            },
+            {
+              "point": [
+                -46.78663635253906,
+                2.8207550048828125
+              ],
+              "votes": 6,
+              "span": [
+                13.079916954040527,
+                186.21609497070312
+              ],
+              "distance": 0.1573839783668518,
+              "residual": 0.7123705546061198,
+              "key": "OP18-078",
+              "anchor": false
+            }
+          ]
+        }
+      },
+      "ms": 990.26
+    },
+    {
+      "id": "h10",
+      "base_exact": true,
+      "projected_exact": true,
+      "base_code_errors": 0,
+      "projected_code_errors": 0,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "OP09-078": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                6.6314544677734375,
+                -70.09100341796875
+              ],
+              "votes": 15,
+              "span": [
+                133.20692443847656,
+                32.96735382080078
+              ],
+              "distance": 0.23360463976860046,
+              "residual": 2.1295257568359376,
+              "key": "OP09-078",
+              "anchor": false
+            }
+          ]
+        },
+        "OP18-072": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                0.300811767578125,
+                -50.11024475097656
+              ],
+              "votes": 11,
+              "span": [
+                156.88388061523438,
+                17.799474716186523
+              ],
+              "distance": 0.27245816588401794,
+              "residual": 2.2366228970614346,
+              "key": "OP18-072",
+              "anchor": false
+            }
+          ]
+        },
+        "OP18-077": {
+          "state": "no_verified_anchor",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                5.033660888671875,
+                -91.26015949249268
+              ],
+              "votes": 8,
+              "span": [
+                114.84785461425781,
+                21.71139144897461
+              ],
+              "distance": 0.23776769638061523,
+              "residual": 1.0060720443725586,
+              "key": "OP18-077",
+              "anchor": false
+            },
+            {
+              "point": [
+                2.02105712890625,
+                -48.31304168701172
+              ],
+              "votes": 5,
+              "span": [
+                102.2587890625,
+                14.665313720703125
+              ],
+              "distance": 0.21241357922554016,
+              "residual": 0.9627029418945312,
+              "key": "OP18-077",
+              "anchor": false
+            }
+          ]
+        },
+        "OP18-078": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -3.83905029296875,
+                -0.8850479125976562
+              ],
+              "votes": 25,
+              "span": [
+                180.7466278076172,
+                90.09423828125
+              ],
+              "distance": 0.17480799555778503,
+              "residual": 3.1301058959960937,
+              "key": "OP18-078",
+              "anchor": true
+            }
+          ]
+        }
+      },
+      "ms": 805.41
+    },
+    {
+      "id": "h12",
+      "base_exact": true,
+      "projected_exact": true,
+      "base_code_errors": 0,
+      "projected_code_errors": 0,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "OP11-067": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.20827484130859375,
+                -1.2746810913085938
+              ],
+              "votes": 27,
+              "span": [
+                137.68423461914062,
+                92.11162567138672
+              ],
+              "distance": 0.28385064005851746,
+              "residual": 2.011074772587529,
+              "key": "OP11-067_p3",
+              "anchor": true
+            }
+          ]
+        },
+        "OP12-112": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.3125762939453125,
+                -0.440399169921875
+              ],
+              "votes": 28,
+              "span": [
+                168.4584197998047,
+                204.577880859375
+              ],
+              "distance": 0.2971128821372986,
+              "residual": 0.8417001451764788,
+              "key": "OP12-112_p3",
+              "anchor": true
+            }
+          ]
+        },
+        "OP17-076": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.323577880859375,
+                0.2321624755859375
+              ],
+              "votes": 31,
+              "span": [
+                154.42172241210938,
+                218.09132385253906
+              ],
+              "distance": 0.3107406198978424,
+              "residual": 1.0862886982579385,
+              "key": "OP17-076",
+              "anchor": true
+            }
+          ]
+        },
+        "ST34-002": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.4243316650390625,
+                -0.02149200439453125
+              ],
+              "votes": 45,
+              "span": [
+                184.77554321289062,
+                220.6366729736328
+              ],
+              "distance": 0.20277877151966095,
+              "residual": 0.6223117404513889,
+              "key": "ST34-002",
+              "anchor": true
+            }
+          ]
+        }
+      },
+      "ms": 805.12
+    },
+    {
+      "id": "h13",
+      "base_exact": true,
+      "projected_exact": true,
+      "base_code_errors": 0,
+      "projected_code_errors": 0,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "OP17-041": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.07126617431640625,
+                -0.3434257507324219
+              ],
+              "votes": 14,
+              "span": [
+                181.8582763671875,
+                163.0471954345703
+              ],
+              "distance": 0.3254438191652298,
+              "residual": 0.8441004071916852,
+              "key": "OP17-041",
+              "anchor": true
+            }
+          ]
+        },
+        "OP17-042": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.30340576171875,
+                -0.4645538330078125
+              ],
+              "votes": 17,
+              "span": [
+                178.48585510253906,
+                217.54037475585938
+              ],
+              "distance": 0.25414180755615234,
+              "residual": 0.6800263348747703,
+              "key": "OP17-042",
+              "anchor": true
+            }
+          ]
+        }
+      },
+      "ms": 375.02
+    },
+    {
+      "id": "h14",
+      "base_exact": true,
+      "projected_exact": true,
+      "base_code_errors": 0,
+      "projected_code_errors": 0,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "EB05-057": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.1632232666015625,
+                -0.08216094970703125
+              ],
+              "votes": 21,
+              "span": [
+                178.32484436035156,
+                203.46946716308594
+              ],
+              "distance": 0.2534983456134796,
+              "residual": 0.5530776977539062,
+              "key": "EB05-057",
+              "anchor": true
+            },
+            {
+              "point": [
+                -0.1632232666015625,
+                -0.08216094970703125
+              ],
+              "votes": 21,
+              "span": [
+                178.32484436035156,
+                203.46946716308594
+              ],
+              "distance": 0.2534983456134796,
+              "residual": 0.5530776977539062,
+              "key": "EB05-057_v140268a07",
+              "anchor": true
+            }
+          ]
+        },
+        "OP06-115": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.0035552978515625,
+                0.007537841796875
+              ],
+              "votes": 34,
+              "span": [
+                169.51119995117188,
+                215.36923217773438
+              ],
+              "distance": 0.24991164356470108,
+              "residual": 0.6428577198701746,
+              "key": "OP06-115",
+              "anchor": true
+            },
+            {
+              "point": [
+                -0.07723236083984375,
+                -0.13276290893554688
+              ],
+              "votes": 31,
+              "span": [
+                169.7340087890625,
+                215.2231903076172
+              ],
+              "distance": 0.24596178531646729,
+              "residual": 0.5552171276461694,
+              "key": "OP06-115_r1",
+              "anchor": true
+            }
+          ]
+        },
+        "OP13-031": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.0083770751953125,
+                -0.0543670654296875
+              ],
+              "votes": 24,
+              "span": [
+                176.6074676513672,
+                218.51675415039062
+              ],
+              "distance": 0.2673172652721405,
+              "residual": 0.3356180191040039,
+              "key": "OP13-031",
+              "anchor": true
+            }
+          ]
+        },
+        "OP14-118": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -53.247047424316406,
+                3.3419265747070312
+              ],
+              "votes": 6,
+              "span": [
+                22.20293617248535,
+                215.04266357421875
+              ],
+              "distance": 0.3021773099899292,
+              "residual": 0.7241859436035156,
+              "key": "OP14-118",
+              "anchor": false
+            }
+          ]
+        },
+        "OP17-112": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.11286163330078125,
+                -0.13335418701171875
+              ],
+              "votes": 23,
+              "span": [
+                170.510009765625,
+                163.4892578125
+              ],
+              "distance": 0.24841974675655365,
+              "residual": 0.4120141734247622,
+              "key": "OP17-112",
+              "anchor": true
+            }
+          ]
+        }
+      },
+      "ms": 1492.06
+    },
+    {
+      "id": "h15",
+      "base_exact": false,
+      "projected_exact": false,
+      "base_code_errors": 1,
+      "projected_code_errors": 1,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "OP01-055": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -41.93056106567383,
+                -3.2232093811035156
+              ],
+              "votes": 5,
+              "span": [
+                6.740427017211914,
+                88.90652465820312
+              ],
+              "distance": 0.34532493352890015,
+              "residual": 0.37308425903320314,
+              "key": "OP01-055_p1",
+              "anchor": false
+            }
+          ]
+        },
+        "OP10-040": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.0544586181640625,
+                -0.25002288818359375
+              ],
+              "votes": 10,
+              "span": [
+                169.66368103027344,
+                157.19786071777344
+              ],
+              "distance": 0.35870474576950073,
+              "residual": 1.2710914611816406,
+              "key": "OP10-040",
+              "anchor": true
+            }
+          ]
+        },
+        "OP14-037": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.2296142578125,
+                -0.24438858032226562
+              ],
+              "votes": 72,
+              "span": [
+                182.6947021484375,
+                212.10552978515625
+              ],
+              "distance": 0.22795173525810242,
+              "residual": 0.6326842837863498,
+              "key": "OP14-037_v5bandai",
+              "anchor": true
+            }
+          ]
+        },
+        "OP17-022": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.021942138671875,
+                -0.4087944030761719
+              ],
+              "votes": 38,
+              "span": [
+                176.5714569091797,
+                221.5655517578125
+              ],
+              "distance": 0.28404830396175385,
+              "residual": 0.7862246663946855,
+              "key": "OP17-022_p1",
+              "anchor": true
+            }
+          ]
+        },
+        "ST32-002": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.2370452880859375,
+                -0.02318572998046875
+              ],
+              "votes": 78,
+              "span": [
+                183.48104858398438,
+                221.09817504882812
+              ],
+              "distance": 0.24305686354637146,
+              "residual": 0.5429365696051182,
+              "key": "ST32-002_p1",
+              "anchor": true
+            }
+          ]
+        }
+      },
+      "ms": 1460.95
+    },
+    {
+      "id": "h16",
+      "base_exact": true,
+      "projected_exact": true,
+      "base_code_errors": 0,
+      "projected_code_errors": 0,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "OP08-051": {
+          "state": "corroborated_offsets",
+          "count": 3,
+          "proposals": [
+            {
+              "point": [
+                -82.59703063964844,
+                0.5006942749023438
+              ],
+              "votes": 7,
+              "span": [
+                10.227601051330566,
+                167.47967529296875
+              ],
+              "distance": 0.29770269989967346,
+              "residual": 0.34893798828125,
+              "key": "OP08-051",
+              "anchor": false
+            },
+            {
+              "point": [
+                -41.63591766357422,
+                -1.0893936157226562
+              ],
+              "votes": 6,
+              "span": [
+                9.74450969696045,
+                167.47967529296875
+              ],
+              "distance": 0.2683463469147682,
+              "residual": 0.5020764668782552,
+              "key": "OP08-051",
+              "anchor": false
+            }
+          ]
+        },
+        "OP17-042": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.28067779541015625,
+                -0.16345596313476562
+              ],
+              "votes": 16,
+              "span": [
+                136.11968994140625,
+                180.96234130859375
+              ],
+              "distance": 0.22626062482595444,
+              "residual": 0.7478995323181152,
+              "key": "OP17-042",
+              "anchor": true
+            }
+          ]
+        },
+        "OP17-050": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.0966033935546875,
+                -0.19065093994140625
+              ],
+              "votes": 49,
+              "span": [
+                178.67324829101562,
+                220.99594116210938
+              ],
+              "distance": 0.2494955062866211,
+              "residual": 0.828134653519611,
+              "key": "OP17-050",
+              "anchor": true
+            }
+          ]
+        }
+      },
+      "ms": 426.92
+    },
+    {
+      "id": "h17",
+      "base_exact": true,
+      "projected_exact": true,
+      "base_code_errors": 0,
+      "projected_code_errors": 0,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "OP01-055": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.43947601318359375,
+                -0.29729461669921875
+              ],
+              "votes": 29,
+              "span": [
+                144.02659606933594,
+                156.99600219726562
+              ],
+              "distance": 0.21495358645915985,
+              "residual": 0.6015506612843481,
+              "key": "OP01-055_r1",
+              "anchor": true
+            },
+            {
+              "point": [
+                -0.8056716918945312,
+                -0.061954498291015625
+              ],
+              "votes": 27,
+              "span": [
+                120.6583480834961,
+                157.2256622314453
+              ],
+              "distance": 0.20433858036994934,
+              "residual": 0.6188056380660446,
+              "key": "OP01-055",
+              "anchor": true
+            },
+            {
+              "point": [
+                -0.4374847412109375,
+                -0.3172454833984375
+              ],
+              "votes": 27,
+              "span": [
+                144.04750061035156,
+                157.03123474121094
+              ],
+              "distance": 0.2160196453332901,
+              "residual": 0.606119226526331,
+              "key": "OP01-055_p1",
+              "anchor": true
+            }
+          ]
+        },
+        "OP10-040": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.610198974609375,
+                -0.12117767333984375
+              ],
+              "votes": 9,
+              "span": [
+                182.25942993164062,
+                157.19786071777344
+              ],
+              "distance": 0.35658493638038635,
+              "residual": 0.6833089192708334,
+              "key": "OP10-040",
+              "anchor": true
+            }
+          ]
+        },
+        "OP14-037": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.3619537353515625,
+                -0.1154022216796875
+              ],
+              "votes": 18,
+              "span": [
+                174.78314208984375,
+                87.78848266601562
+              ],
+              "distance": 0.24490958452224731,
+              "residual": 0.6376660664876302,
+              "key": "OP14-037",
+              "anchor": true
+            }
+          ]
+        },
+        "ST30-004": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.4506072998046875,
+                -0.4845390319824219
+              ],
+              "votes": 20,
+              "span": [
+                74.84921264648438,
+                68.64006042480469
+              ],
+              "distance": 0.22669383883476257,
+              "residual": 0.40768909454345703,
+              "key": "ST30-004_p1",
+              "anchor": true
+            },
+            {
+              "point": [
+                -0.7490386962890625,
+                -4.548774719238281
+              ],
+              "votes": 20,
+              "span": [
+                130.9630126953125,
+                90.3492202758789
+              ],
+              "distance": 0.28846050798892975,
+              "residual": 2.379482650756836,
+              "key": "ST30-004",
+              "anchor": true
+            }
+          ]
+        },
+        "ST32-001": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.29779052734375,
+                -0.4045066833496094
+              ],
+              "votes": 29,
+              "span": [
+                184.40438842773438,
+                221.22811889648438
+              ],
+              "distance": 0.24111926555633545,
+              "residual": 0.7287024136247306,
+              "key": "ST32-001",
+              "anchor": true
+            }
+          ]
+        }
+      },
+      "ms": 786.21
+    },
+    {
+      "id": "h18",
+      "base_exact": true,
+      "projected_exact": true,
+      "base_code_errors": 0,
+      "projected_code_errors": 0,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "OP01-055": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -47.31133270263672,
+                0.40776824951171875
+              ],
+              "votes": 5,
+              "span": [
+                7.256697654724121,
+                147.00787353515625
+              ],
+              "distance": 0.2923472225666046,
+              "residual": 0.219696044921875,
+              "key": "OP01-055_p1",
+              "anchor": false
+            }
+          ]
+        },
+        "OP14-037": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.08995819091796875,
+                0.2180023193359375
+              ],
+              "votes": 31,
+              "span": [
+                186.72869873046875,
+                210.9900665283203
+              ],
+              "distance": 0.1779945343732834,
+              "residual": 0.44081804829259075,
+              "key": "OP14-037",
+              "anchor": true
+            }
+          ]
+        },
+        "ST32-001": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.3236083984375,
+                0.111419677734375
+              ],
+              "votes": 26,
+              "span": [
+                188.15933227539062,
+                221.72793579101562
+              ],
+              "distance": 0.20971665531396866,
+              "residual": 0.33767494788536656,
+              "key": "ST32-001",
+              "anchor": true
+            }
+          ]
+        }
+      },
+      "ms": 455.83
+    },
+    {
+      "id": "h19",
+      "base_exact": true,
+      "projected_exact": true,
+      "base_code_errors": 0,
+      "projected_code_errors": 0,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "OP01-055": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -52.270484924316406,
+                0.5097122192382812
+              ],
+              "votes": 9,
+              "span": [
+                22.104496002197266,
+                155.5655517578125
+              ],
+              "distance": 0.20073425769805908,
+              "residual": 0.9678421020507812,
+              "key": "OP01-055_p1",
+              "anchor": false
+            }
+          ]
+        },
+        "OP10-040": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.0423431396484375,
+                0.229522705078125
+              ],
+              "votes": 16,
+              "span": [
+                144.1174774169922,
+                158.66839599609375
+              ],
+              "distance": 0.2640076279640198,
+              "residual": 0.5043625831604004,
+              "key": "OP10-040",
+              "anchor": true
+            }
+          ]
+        },
+        "OP14-037": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.154327392578125,
+                0.21782684326171875
+              ],
+              "votes": 23,
+              "span": [
+                182.0726776123047,
+                82.1864013671875
+              ],
+              "distance": 0.1897854506969452,
+              "residual": 0.669693656589674,
+              "key": "OP14-037",
+              "anchor": true
+            }
+          ]
+        },
+        "ST30-004": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.16534423828125,
+                0.2177886962890625
+              ],
+              "votes": 34,
+              "span": [
+                190.1139678955078,
+                153.16549682617188
+              ],
+              "distance": 0.1539459303021431,
+              "residual": 0.36682577694163604,
+              "key": "ST30-004",
+              "anchor": true
+            },
+            {
+              "point": [
+                0.27117919921875,
+                4.325489044189453
+              ],
+              "votes": 32,
+              "span": [
+                149.82363891601562,
+                90.48530578613281
+              ],
+              "distance": 0.16040771454572678,
+              "residual": 1.832561731338501,
+              "key": "ST30-004_p1",
+              "anchor": true
+            }
+          ]
+        },
+        "ST32-001": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -53.40428161621094,
+                1.47314453125
+              ],
+              "votes": 12,
+              "span": [
+                30.98843765258789,
+                90.59935760498047
+              ],
+              "distance": 0.1664527878165245,
+              "residual": 0.9609978993733724,
+              "key": "ST32-001",
+              "anchor": false
+            }
+          ]
+        }
+      },
+      "ms": 593.8
+    },
+    {
+      "id": "h20",
+      "base_exact": true,
+      "projected_exact": true,
+      "base_code_errors": 0,
+      "projected_code_errors": 0,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "OP06-058": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.17581939697265625,
+                -0.6295700073242188
+              ],
+              "votes": 21,
+              "span": [
+                170.1608428955078,
+                180.75009155273438
+              ],
+              "distance": 0.36989840865135193,
+              "residual": 1.020936511811756,
+              "key": "OP06-058_p1",
+              "anchor": true
+            }
+          ]
+        },
+        "OP16-051": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.409027099609375,
+                -0.5758895874023438
+              ],
+              "votes": 30,
+              "span": [
+                176.23373413085938,
+                220.50906372070312
+              ],
+              "distance": 0.2371293529868126,
+              "residual": 0.5188575744628906,
+              "key": "OP16-051",
+              "anchor": true
+            }
+          ]
+        }
+      },
+      "ms": 528.86
+    },
+    {
+      "id": "h21",
+      "base_exact": false,
+      "projected_exact": false,
+      "base_code_errors": 1,
+      "projected_code_errors": 1,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "OP16-051": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.15411376953125,
+                -0.4369049072265625
+              ],
+              "votes": 38,
+              "span": [
+                181.75437927246094,
+                220.50906372070312
+              ],
+              "distance": 0.26783959567546844,
+              "residual": 0.744097257915296,
+              "key": "OP16-051",
+              "anchor": true
+            }
+          ]
+        },
+        "OP18-059": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.526763916015625,
+                -0.07817840576171875
+              ],
+              "votes": 9,
+              "span": [
+                140.21995544433594,
+                176.73065185546875
+              ],
+              "distance": 0.3653452396392822,
+              "residual": 1.0055279201931424,
+              "key": "OP18-059",
+              "anchor": true
+            }
+          ]
+        }
+      },
+      "ms": 367.33
+    },
+    {
+      "id": "h22",
+      "base_exact": true,
+      "projected_exact": true,
+      "base_code_errors": 0,
+      "projected_code_errors": 0,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "EB02-035": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.4164886474609375,
+                -0.5666961669921875
+              ],
+              "votes": 11,
+              "span": [
+                128.5108184814453,
+                213.11329650878906
+              ],
+              "distance": 0.19375711679458618,
+              "residual": 0.7095246748490767,
+              "key": "EB02-035",
+              "anchor": true
+            }
+          ]
+        },
+        "OP18-031": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.277923583984375,
+                -0.48795318603515625
+              ],
+              "votes": 19,
+              "span": [
+                161.93922424316406,
+                82.30821228027344
+              ],
+              "distance": 0.2806233763694763,
+              "residual": 0.7682695890727796,
+              "key": "OP18-031",
+              "anchor": true
+            },
+            {
+              "point": [
+                -0.277923583984375,
+                -0.48795318603515625
+              ],
+              "votes": 19,
+              "span": [
+                161.93922424316406,
+                82.30821228027344
+              ],
+              "distance": 0.2806233763694763,
+              "residual": 0.7682695890727796,
+              "key": "OP18-031_v51d257ad4",
+              "anchor": true
+            }
+          ]
+        },
+        "OP18-038": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.3086700439453125,
+                -0.8488311767578125
+              ],
+              "votes": 24,
+              "span": [
+                181.5807647705078,
+                212.971923828125
+              ],
+              "distance": 0.2906675785779953,
+              "residual": 0.5965423583984375,
+              "key": "OP18-038",
+              "anchor": true
+            }
+          ]
+        },
+        "OP18-072": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.2816009521484375,
+                -0.6572532653808594
+              ],
+              "votes": 31,
+              "span": [
+                166.04501342773438,
+                152.5336151123047
+              ],
+              "distance": 0.2599831819534302,
+              "residual": 0.4282185954432334,
+              "key": "OP18-072",
+              "anchor": true
+            }
+          ]
+        },
+        "OP18-077": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.4611053466796875,
+                -0.6889801025390625
+              ],
+              "votes": 31,
+              "span": [
+                146.35873413085938,
+                180.09695434570312
+              ],
+              "distance": 0.21854062378406525,
+              "residual": 0.6928794614730343,
+              "key": "OP18-077",
+              "anchor": true
+            }
+          ]
+        },
+        "OP18-078": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.2417449951171875,
+                -0.6598281860351562
+              ],
+              "votes": 28,
+              "span": [
+                184.0667266845703,
+                87.15846252441406
+              ],
+              "distance": 0.2646024078130722,
+              "residual": 0.9058867863246373,
+              "key": "OP18-078",
+              "anchor": true
+            }
+          ]
+        },
+        "PRB02-005": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -88.8973159790039,
+                -1.712249755859375
+              ],
+              "votes": 5,
+              "span": [
+                4.142273902893066,
+                204.54690551757812
+              ],
+              "distance": 0.4065057039260864,
+              "residual": 0.517181396484375,
+              "key": "PRB02-005",
+              "anchor": false
+            }
+          ]
+        }
+      },
+      "ms": 1214.07
+    },
+    {
+      "id": "h23",
+      "base_exact": false,
+      "projected_exact": false,
+      "base_code_errors": 1,
+      "projected_code_errors": 1,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "OP09-051": {
+          "state": "corroborated_offsets",
+          "count": 3,
+          "proposals": [
+            {
+              "point": [
+                -51.80061340332031,
+                0.2984466552734375
+              ],
+              "votes": 11,
+              "span": [
+                19.894546508789062,
+                155.87159729003906
+              ],
+              "distance": 0.2768077552318573,
+              "residual": 0.2582432140003551,
+              "key": "OP09-051_r1",
+              "anchor": false
+            },
+            {
+              "point": [
+                -96.59396934509277,
+                -2.7141342163085938
+              ],
+              "votes": 10,
+              "span": [
+                17.136661529541016,
+                155.87159729003906
+              ],
+              "distance": 0.3032370060682297,
+              "residual": 0.36472377777099607,
+              "key": "OP09-051_r1",
+              "anchor": false
+            }
+          ]
+        },
+        "OP18-047": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -49.035919189453125,
+                -4.8656158447265625
+              ],
+              "votes": 5,
+              "span": [
+                16.61490249633789,
+                167.5146942138672
+              ],
+              "distance": 0.3302685618400574,
+              "residual": 2.3405670166015624,
+              "key": "OP18-047",
+              "anchor": false
+            }
+          ]
+        },
+        "ST25-002": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -95.60454559326172,
+                -2.0601043701171875
+              ],
+              "votes": 5,
+              "span": [
+                97.17225646972656,
+                198.90928649902344
+              ],
+              "distance": 0.3873758912086487,
+              "residual": 2.1369949340820313,
+              "key": "ST25-002",
+              "anchor": false
+            }
+          ]
+        }
+      },
+      "ms": 391.0
+    },
+    {
+      "id": "h24",
+      "base_exact": true,
+      "projected_exact": true,
+      "base_code_errors": 0,
+      "projected_code_errors": 0,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "OP17-112": {
+          "state": "corroborated_offsets",
+          "count": 3,
+          "proposals": [
+            {
+              "point": [
+                -93.51823043823242,
+                -1.0421371459960938
+              ],
+              "votes": 8,
+              "span": [
+                20.82675552368164,
+                74.8832015991211
+              ],
+              "distance": 0.2026362493634224,
+              "residual": 0.942204475402832,
+              "key": "OP17-112",
+              "anchor": false
+            },
+            {
+              "point": [
+                -43.785499572753906,
+                -4.494640350341797
+              ],
+              "votes": 7,
+              "span": [
+                10.637372016906738,
+                74.8832015991211
+              ],
+              "distance": 0.1893744021654129,
+              "residual": 0.414679936000279,
+              "key": "OP17-112",
+              "anchor": false
+            }
+          ]
+        },
+        "OP18-098": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.018035888671875,
+                0.1504974365234375
+              ],
+              "votes": 48,
+              "span": [
+                185.9442901611328,
+                223.05540466308594
+              ],
+              "distance": 0.20857246220111847,
+              "residual": 0.5084382692972819,
+              "key": "OP18-098",
+              "anchor": true
+            }
+          ]
+        },
+        "OP18-104": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.221038818359375,
+                0.17758941650390625
+              ],
+              "votes": 49,
+              "span": [
+                178.9077911376953,
+                223.7295684814453
+              ],
+              "distance": 0.18477731943130493,
+              "residual": 0.509904822524713,
+              "key": "OP18-104",
+              "anchor": true
+            }
+          ]
+        },
+        "OP18-106": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.2300262451171875,
+                0.17058563232421875
+              ],
+              "votes": 60,
+              "span": [
+                183.43133544921875,
+                221.4014434814453
+              ],
+              "distance": 0.15932411700487137,
+              "residual": 0.2999647776285807,
+              "key": "OP18-106",
+              "anchor": true
+            }
+          ]
+        },
+        "OP18-111": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.32659149169921875,
+                0.25807952880859375
+              ],
+              "votes": 54,
+              "span": [
+                186.13951110839844,
+                223.438232421875
+              ],
+              "distance": 0.19085540622472763,
+              "residual": 0.4200630187988281,
+              "key": "OP18-111",
+              "anchor": true
+            }
+          ]
+        },
+        "OP18-112": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.281341552734375,
+                0.2167510986328125
+              ],
+              "votes": 82,
+              "span": [
+                182.86898803710938,
+                221.33316040039062
+              ],
+              "distance": 0.18742388486862183,
+              "residual": 0.40229657801186164,
+              "key": "OP18-112",
+              "anchor": true
+            }
+          ]
+        },
+        "OP18-117": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.21541595458984375,
+                0.22126007080078125
+              ],
+              "votes": 61,
+              "span": [
+                159.0415802001953,
+                92.45064544677734
+              ],
+              "distance": 0.19558362662792206,
+              "residual": 0.27486707343429817,
+              "key": "OP18-117",
+              "anchor": true
+            }
+          ]
+        }
+      },
+      "ms": 1431.14
+    },
+    {
+      "id": "h25",
+      "base_exact": false,
+      "projected_exact": false,
+      "base_code_errors": 6,
+      "projected_code_errors": 6,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "EB04-058": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.2864990234375,
+                0.1812591552734375
+              ],
+              "votes": 43,
+              "span": [
+                186.74359130859375,
+                200.86631774902344
+              ],
+              "distance": 0.22627660632133484,
+              "residual": 0.36410966030386993,
+              "key": "EB04-058_p1",
+              "anchor": true
+            }
+          ]
+        },
+        "EB04-059": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.2140350341796875,
+                0.19403839111328125
+              ],
+              "votes": 69,
+              "span": [
+                181.32032775878906,
+                209.66567993164062
+              ],
+              "distance": 0.21661479771137238,
+              "residual": 0.34633946073228034,
+              "key": "EB04-059",
+              "anchor": true
+            }
+          ]
+        },
+        "OP06-115": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.0303497314453125,
+                -0.0471954345703125
+              ],
+              "votes": 17,
+              "span": [
+                163.35305786132812,
+                209.7253875732422
+              ],
+              "distance": 0.30450010299682617,
+              "residual": 0.5004761639763328,
+              "key": "OP06-115_p1",
+              "anchor": true
+            }
+          ]
+        },
+        "OP11-106": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.02442169189453125,
+                0.27022552490234375
+              ],
+              "votes": 36,
+              "span": [
+                176.88104248046875,
+                210.5211639404297
+              ],
+              "distance": 0.2283175364136696,
+              "residual": 0.5039931403266059,
+              "key": "OP11-106_p1",
+              "anchor": true
+            }
+          ]
+        },
+        "OP14-104": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.0515594482421875,
+                0.2518768310546875
+              ],
+              "votes": 53,
+              "span": [
+                177.85426330566406,
+                206.93673706054688
+              ],
+              "distance": 0.18934638798236847,
+              "residual": 0.5721005133862765,
+              "key": "OP14-104_p1",
+              "anchor": true
+            }
+          ]
+        },
+        "OP15-113": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.10100555419921875,
+                0.18616104125976562
+              ],
+              "votes": 68,
+              "span": [
+                162.0685272216797,
+                207.4701385498047
+              ],
+              "distance": 0.2453249767422676,
+              "residual": 0.5728215049294865,
+              "key": "OP15-113_v5mirror",
+              "anchor": true
+            }
+          ]
+        },
+        "OP17-112": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.02320098876953125,
+                0.21890640258789062
+              ],
+              "votes": 57,
+              "span": [
+                189.73681640625,
+                217.26551818847656
+              ],
+              "distance": 0.20540523529052734,
+              "residual": 0.48058821025647613,
+              "key": "OP17-112_p1",
+              "anchor": true
+            }
+          ]
+        },
+        "OP17-114": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.02471923828125,
+                0.44342041015625
+              ],
+              "votes": 22,
+              "span": [
+                184.0651397705078,
+                216.52862548828125
+              ],
+              "distance": 0.2110106572508812,
+              "residual": 0.4288232976740057,
+              "key": "OP17-114_p1",
+              "anchor": true
+            }
+          ]
+        }
+      },
+      "ms": 1621.59
+    },
+    {
+      "id": "h26",
+      "base_exact": false,
+      "projected_exact": false,
+      "base_code_errors": 2,
+      "projected_code_errors": 2,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "EB04-007": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -47.47752380371094,
+                -2.7320404052734375
+              ],
+              "votes": 6,
+              "span": [
+                13.21655559539795,
+                183.66571044921875
+              ],
+              "distance": 0.3405038118362427,
+              "residual": 0.9349327087402344,
+              "key": "EB04-007",
+              "anchor": false
+            }
+          ]
+        },
+        "OP14-022": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -47.814781188964844,
+                1.8227653503417969
+              ],
+              "votes": 13,
+              "span": [
+                124.59312438964844,
+                220.01193237304688
+              ],
+              "distance": 0.25163283944129944,
+              "residual": 1.058824979341947,
+              "key": "OP14-022",
+              "anchor": false
+            }
+          ]
+        },
+        "OP14-031": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.0048065185546875,
+                -0.23886489868164062
+              ],
+              "votes": 7,
+              "span": [
+                154.90252685546875,
+                161.78683471679688
+              ],
+              "distance": 0.21113672852516174,
+              "residual": 0.5752241952078683,
+              "key": "OP14-031",
+              "anchor": true
+            }
+          ]
+        },
+        "OP17-022": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -69.77410125732422,
+                -1.13726806640625
+              ],
+              "votes": 5,
+              "span": [
+                35.945369720458984,
+                216.0451202392578
+              ],
+              "distance": 0.2809866666793823,
+              "residual": 1.196209716796875,
+              "key": "OP17-022_p1",
+              "anchor": false
+            }
+          ]
+        },
+        "OP18-026": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -43.52912902832031,
+                0.749420166015625
+              ],
+              "votes": 6,
+              "span": [
+                14.611652374267578,
+                157.7460479736328
+              ],
+              "distance": 0.25709496438503265,
+              "residual": 0.9557634989420573,
+              "key": "OP18-026",
+              "anchor": false
+            }
+          ]
+        },
+        "OP18-027": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.1046295166015625,
+                -0.18431854248046875
+              ],
+              "votes": 22,
+              "span": [
+                173.51718139648438,
+                89.89669799804688
+              ],
+              "distance": 0.2782657742500305,
+              "residual": 0.3875416842373935,
+              "key": "OP18-027",
+              "anchor": true
+            }
+          ]
+        },
+        "OP18-034": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.30513763427734375,
+                -0.16816329956054688
+              ],
+              "votes": 29,
+              "span": [
+                179.3720703125,
+                151.40005493164062
+              ],
+              "distance": 0.25227901339530945,
+              "residual": 0.4825713058997845,
+              "key": "OP18-034",
+              "anchor": true
+            }
+          ]
+        }
+      },
+      "ms": 1891.9
+    },
+    {
+      "id": "h27",
+      "base_exact": true,
+      "projected_exact": true,
+      "base_code_errors": 0,
+      "projected_code_errors": 0,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "OP09-051": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.02911376953125,
+                -0.00577545166015625
+              ],
+              "votes": 67,
+              "span": [
+                184.50880432128906,
+                220.8503875732422
+              ],
+              "distance": 0.20557808876037598,
+              "residual": 0.43057752011427236,
+              "key": "OP09-051",
+              "anchor": true
+            },
+            {
+              "point": [
+                -0.05469512939453125,
+                -0.2226104736328125
+              ],
+              "votes": 74,
+              "span": [
+                185.0927734375,
+                218.74551391601562
+              ],
+              "distance": 0.19019198417663574,
+              "residual": 0.38651059124920817,
+              "key": "OP09-051_r1",
+              "anchor": true
+            }
+          ]
+        },
+        "OP09-060": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.1451416015625,
+                -0.104156494140625
+              ],
+              "votes": 26,
+              "span": [
+                181.505126953125,
+                90.64584350585938
+              ],
+              "distance": 0.24410709738731384,
+              "residual": 0.4607347341684195,
+              "key": "OP09-060",
+              "anchor": true
+            }
+          ]
+        },
+        "OP17-054": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.1526641845703125,
+                -0.14644622802734375
+              ],
+              "votes": 27,
+              "span": [
+                180.18344116210938,
+                223.41893005371094
+              ],
+              "distance": 0.29363036155700684,
+              "residual": 0.7189316926179109,
+              "key": "OP17-054",
+              "anchor": true
+            }
+          ]
+        },
+        "OP18-051": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.0279388427734375,
+                -0.22129058837890625
+              ],
+              "votes": 26,
+              "span": [
+                193.6031036376953,
+                189.38870239257812
+              ],
+              "distance": 0.3425244688987732,
+              "residual": 0.6987741910494291,
+              "key": "OP18-051",
+              "anchor": true
+            }
+          ]
+        }
+      },
+      "ms": 709.64
+    },
+    {
+      "id": "h28",
+      "base_exact": false,
+      "projected_exact": false,
+      "base_code_errors": 2,
+      "projected_code_errors": 2,
+      "corrections": 0,
+      "regressions": 0,
+      "changes": [],
+      "diagnostics": {
+        "OP05-077": {
+          "state": "corroborated_offsets",
+          "count": 3,
+          "proposals": [
+            {
+              "point": [
+                -82.23295593261719,
+                5.9438934326171875
+              ],
+              "votes": 8,
+              "span": [
+                10.446878433227539,
+                146.9774627685547
+              ],
+              "distance": 0.26859425008296967,
+              "residual": 0.25354957580566406,
+              "key": "OP05-077_r1",
+              "anchor": false
+            },
+            {
+              "point": [
+                -39.16425323486328,
+                1.1389007568359375
+              ],
+              "votes": 6,
+              "span": [
+                119.48308563232422,
+                200.13861083984375
+              ],
+              "distance": 0.26204636693000793,
+              "residual": 1.0660006205240886,
+              "key": "OP05-077_p1",
+              "anchor": false
+            }
+          ]
+        },
+        "OP09-072": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -36.57172393798828,
+                -1.1083831787109375
+              ],
+              "votes": 5,
+              "span": [
+                10.400266647338867,
+                133.73385620117188
+              ],
+              "distance": 0.25764212012290955,
+              "residual": 0.7663604736328125,
+              "key": "OP09-072_p1",
+              "anchor": false
+            }
+          ]
+        },
+        "OP10-067": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.00312042236328125,
+                -0.020965576171875
+              ],
+              "votes": 34,
+              "span": [
+                180.07310485839844,
+                206.7427520751953
+              ],
+              "distance": 0.19498736411333084,
+              "residual": 0.2369831309599035,
+              "key": "OP10-067_p1",
+              "anchor": true
+            }
+          ]
+        },
+        "OP12-071": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.029327392578125,
+                -0.004364013671875
+              ],
+              "votes": 21,
+              "span": [
+                188.36221313476562,
+                174.53257751464844
+              ],
+              "distance": 0.2113703191280365,
+              "residual": 0.3266550699869792,
+              "key": "OP12-071_pr1",
+              "anchor": true
+            },
+            {
+              "point": [
+                0.093292236328125,
+                0.0006103515625
+              ],
+              "votes": 24,
+              "span": [
+                182.8949432373047,
+                174.44052124023438
+              ],
+              "distance": 0.21942440420389175,
+              "residual": 0.3388373057047526,
+              "key": "OP12-071_pr2",
+              "anchor": true
+            },
+            {
+              "point": [
+                0.03501129150390625,
+                -0.03220367431640625
+              ],
+              "votes": 23,
+              "span": [
+                188.45559692382812,
+                174.39984130859375
+              ],
+              "distance": 0.22166547179222107,
+              "residual": 0.31429390285326086,
+              "key": "OP12-071_vc112cd117",
+              "anchor": true
+            }
+          ]
+        },
+        "OP13-076": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.080078125,
+                0.017059326171875
+              ],
+              "votes": 75,
+              "span": [
+                182.35617065429688,
+                198.7511444091797
+              ],
+              "distance": 0.1554393321275711,
+              "residual": 0.3913897705078125,
+              "key": "OP13-076",
+              "anchor": true
+            }
+          ]
+        },
+        "OP15-066": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -42.65825271606445,
+                6.309871673583984
+              ],
+              "votes": 6,
+              "span": [
+                8.143754959106445,
+                106.67064666748047
+              ],
+              "distance": 0.18377581983804703,
+              "residual": 0.5835851033528646,
+              "key": "OP15-066",
+              "anchor": false
+            }
+          ]
+        },
+        "OP15-074": {
+          "state": "corroborated_offsets",
+          "count": 3,
+          "proposals": [
+            {
+              "point": [
+                -82.4390640258789,
+                1.2905426025390625
+              ],
+              "votes": 10,
+              "span": [
+                8.999017715454102,
+                167.0191650390625
+              ],
+              "distance": 0.15831222385168076,
+              "residual": 0.8760414123535156,
+              "key": "OP15-074",
+              "anchor": false
+            },
+            {
+              "point": [
+                -41.48887634277344,
+                0.8588218688964844
+              ],
+              "votes": 8,
+              "span": [
+                9.104255676269531,
+                177.99900817871094
+              ],
+              "distance": 0.22034148126840591,
+              "residual": 0.8212661743164062,
+              "key": "OP15-074",
+              "anchor": false
+            }
+          ]
+        }
+      },
+      "ms": 2173.42
+    },
+    {
+      "id": "h31",
+      "base_exact": false,
+      "projected_exact": false,
+      "base_code_errors": 3,
+      "projected_code_errors": 2,
+      "corrections": 1,
+      "regressions": 0,
+      "changes": [
+        {
+          "code": "OP16-119",
+          "base": 1,
+          "projected": 2,
+          "expected": 2
+        }
+      ],
+      "diagnostics": {
+        "OP06-104": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.02288818359375,
+                -0.0498504638671875
+              ],
+              "votes": 76,
+              "span": [
+                183.2251739501953,
+                221.28553771972656
+              ],
+              "distance": 0.24614132195711136,
+              "residual": 0.6294578753019634,
+              "key": "OP06-104_v15fce2902",
+              "anchor": true
+            },
+            {
+              "point": [
+                0.379730224609375,
+                1.2008819580078125
+              ],
+              "votes": 13,
+              "span": [
+                111.47239685058594,
+                7.8541717529296875
+              ],
+              "distance": 0.2442118376493454,
+              "residual": 0.5559539794921875,
+              "key": "OP06-104",
+              "anchor": true
+            },
+            {
+              "point": [
+                0.5576019287109375,
+                1.116180419921875
+              ],
+              "votes": 12,
+              "span": [
+                148.7882537841797,
+                7.5810394287109375
+              ],
+              "distance": 0.2562299743294716,
+              "residual": 0.5022913614908854,
+              "key": "OP06-104_r1",
+              "anchor": true
+            }
+          ]
+        },
+        "OP06-106": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -49.82011413574219,
+                0.93402099609375
+              ],
+              "votes": 7,
+              "span": [
+                19.408666610717773,
+                183.77703857421875
+              ],
+              "distance": 0.1597808599472046,
+              "residual": 1.4446912493024553,
+              "key": "OP06-106_p1",
+              "anchor": false
+            }
+          ]
+        },
+        "OP13-042": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -80.35305404663086,
+                3.55255126953125
+              ],
+              "votes": 10,
+              "span": [
+                18.1794490814209,
+                205.4136505126953
+              ],
+              "distance": 0.21997956931591034,
+              "residual": 0.5541816711425781,
+              "key": "OP13-042_p1",
+              "anchor": false
+            }
+          ]
+        },
+        "OP15-113": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -41.070472717285156,
+                1.5117721557617188
+              ],
+              "votes": 5,
+              "span": [
+                14.588132858276367,
+                191.32308959960938
+              ],
+              "distance": 0.37426915764808655,
+              "residual": 1.0996719360351563,
+              "key": "OP15-113_p1",
+              "anchor": false
+            }
+          ]
+        },
+        "OP15-119": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.036468505859375,
+                -0.055084228515625
+              ],
+              "votes": 26,
+              "span": [
+                179.91485595703125,
+                201.17337036132812
+              ],
+              "distance": 0.31830574572086334,
+              "residual": 0.47983551025390625,
+              "key": "OP15-119_p1",
+              "anchor": true
+            }
+          ]
+        },
+        "OP16-056": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                -0.0244903564453125,
+                -0.0129241943359375
+              ],
+              "votes": 57,
+              "span": [
+                194.52212524414062,
+                223.14561462402344
+              ],
+              "distance": 0.21837349236011505,
+              "residual": 0.47981516520182294,
+              "key": "OP16-056_p1",
+              "anchor": true
+            }
+          ]
+        },
+        "OP16-119": {
+          "state": "corroborated_offsets",
+          "count": 2,
+          "proposals": [
+            {
+              "point": [
+                -35.582061767578125,
+                0.0499420166015625
+              ],
+              "votes": 7,
+              "span": [
+                8.668703079223633,
+                195.63284301757812
+              ],
+              "distance": 0.22185669839382172,
+              "residual": 0.3259222848074777,
+              "key": "OP16-119",
+              "anchor": false
+            }
+          ]
+        },
+        "PRB02-008": {
+          "state": "single_or_insufficient",
+          "count": null,
+          "proposals": [
+            {
+              "point": [
+                0.029266357421875,
+                0.0531005859375
+              ],
+              "votes": 49,
+              "span": [
+                175.56488037109375,
+                219.46578979492188
+              ],
+              "distance": 0.19156648218631744,
+              "residual": 0.384093459771604,
+              "key": "PRB02-008",
+              "anchor": true
+            }
+          ]
+        }
+      },
+      "ms": 2898.73
+    }
+  ]
+}

@@ -612,7 +612,7 @@ def verify_horizontal_counts(im, result, cards):
             item.update(qty=4, review=True, reason="Bordes de la pila revisados")
 
 
-def copies(im, q, code, concealed=None, *, recheck=None, verify_horizontal=False, right_probe=False, verify_second=False):
+def copies(im, q, code, concealed=None, *, recheck=None, verify_horizontal=False, right_probe=False, verify_second=False, evidence_sink=None):
     # Compare three strips around the leading edge and the cost icon in
     # the physical plane of the front card. Allow vertical misalignment.
     matrix = cv.getPerspectiveTransform(
@@ -633,6 +633,8 @@ def copies(im, q, code, concealed=None, *, recheck=None, verify_horizontal=False
     peaks = [
         i for i in range(19, 195) if s[i] > 0.57 and s[i] == max(s[i - 9 : i + 10])
     ]
+    if evidence_sink is not None:
+        evidence_sink.update(offsets=peaks[:],scores=[float(s[i]) for i in peaks])
     if (
         concealed is not None
         and len(peaks) >= 2
@@ -1296,4 +1298,13 @@ def finish_scan(im, result):
                                 "source_size":[im.shape[1],im.shape[0]],
                                 "frame_size":[frame.shape[1],frame.shape[0]],
                                 "clockwise_quarter_turns":int(result["rotation"])}
+    if result["mode"] == "photo" and (
+        os.getenv("DECKLENS_PHYSICAL_V9") in {"shadow","candidate"}
+        or os.getenv("DECKLENS_ROLE_V9") in {"shadow","candidate"}
+        or os.getenv("DECKLENS_LOCAL_OMISSION_V9") in {"shadow","candidate"}
+    ):
+        from geometry import library, extract
+        from physical_candidate_v9 import run as physical_candidate_v9
+
+        result = physical_candidate_v9(im, result, catalog(), CARDS, copies, library, extract)
     return result
