@@ -1,4 +1,5 @@
 const english = {
+  "¿Quieres contribuir?": "Want to contribute?",
   "Solo si compartes correcciones, guardamos en el servidor huellas visuales de la imagen y la carta, modo, predicción, cambio, fecha e identificador seudónimo. Se usan durante 90 días y se purgan al recibir nuevas aportaciones. Dos navegadores con imágenes distintas pueden generar una sugerencia pública. Puedes borrar tus aportaciones en Datos y privacidad mientras conserves los datos de este navegador.":
     "Only when you share corrections do we store visual fingerprints of the image and card, mode, prediction, change, date and a pseudonymous ID on the server. They are used for 90 days and purged on new submissions. Two browsers with different images can generate a public suggestion. You can delete contributions in Data and privacy as long as you keep your browser data.",
   "Borrar mis aportaciones": "Delete my contributions",

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330" stroke="#101c2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2" fill="#46617b" stroke="none"/>
+    </pattern>
+    <path id="spark" d="M0-19Q2-2 15 0Q2 2 0 19Q-2 2-15 0Q-2-2 0-19" fill="#ffd46a" stroke="none"/>
+    <rect id="card" width="136" height="188" rx="12"/>
+    <path id="line" d="M0 0h59" stroke-width="8"/>
+  </defs>
+  <ellipse cx="273" cy="172" rx="249" ry="127" fill="url(#dots)" stroke="none"/>
+  <use href="#spark" x="80" y="34"/>
+  <use href="#spark" x="304" y="260"/>
+  <use href="#spark" transform="translate(497 68) scale(.65)"/>
+  <g stroke="#ff915b" stroke-width="6">
+    <path d="M269 76l16-25m-2 39 21-10M61 260l-21 17m40-6-7 18"/>
+  </g>
+  <!-- A fan of cards and the crop marks of a scanner -->
+  <use href="#card" x="64" y="83" transform="rotate(-23 132 177)" fill="#ff8750"/>
+  <use href="#card" x="81" y="74" transform="rotate(-12 149 168)" fill="#ffda75"/>
+  <g transform="translate(100 61) rotate(5 68 94)">
+    <use href="#card" fill="#fff5db"/>
+    <rect x="10" y="10" width="116" height="135" rx="6" fill="#55ced0" stroke-width="3"/>
+    <path d="M11 117q14-18 29-8t29 2 29-3 27-9v44H11" stroke="none" fill="#2895b4"/>
+    <g transform="rotate(-13 68 83)">
+      <path d="M30 82Q32 37 68 37T106 82" fill="#ffcf58"/>
+      <path d="M31 68q36-8 74 0l2 15H29Z" fill="#f35a42" stroke-width="4"/>
+      <ellipse cx="68" cy="84" rx="53" ry="10" fill="#ffd65d"/>
+      <path d="M46 59l3-6m5 3 2-4m34 3 2 4M32 84l4-1m60 0 5 1" stroke-width="3"/>
+    </g>
+    <circle cx="21" cy="21" r="15" fill="#fff6e2" stroke-width="3"/>
+    <path d="M23 29V13l-6 5M14 163h59m27 0h20" stroke-width="6"/>
+  </g>
+  <path d="M29 91V63q0-9 9-9h27M224 46h24q9 0 9 9v25M29 220v24q0 9 9 9h23M257 234v26q0 9-9 9h-25" stroke="#fff9ea" stroke-width="6"/>
+  <!-- A copyable deck list -->
+  <g transform="translate(343 77) rotate(7 70 95)">
+    <rect x="14" y="12" width="145" height="188" rx="13" fill="#54cdd0"/>
+    <rect width="145" height="188" rx="13" fill="#fff7df"/>
+    <path d="M0 46V13Q0 0 13 0h119q13 0 13 13v33Z" fill="#ff8950"/>
+    <path d="M39 15h15m-7 0v18m18-18 14 18m0-18L65 33m25-18h15m-7 0v18" stroke-width="4"/>
+    <path d="M23 65l-5 5m5-5v15m4 0h-9m15-9 9 9m0-9-9 9M24 96l-8 11h13m-4-7v12m8-9 9 9m0-9-9 9m-9 16-8 11h13m-4-7v12m8-9 9 9m0-9-9 9" stroke-width="3.5"/>
+    <use href="#line" x="60" y="74"/>
+    <use href="#line" x="60" y="106"/>
+    <use href="#line" x="60" y="138"/>
+    <path d="M19 165h58" stroke="#dcbe91"/>
+    <g transform="translate(130 173) rotate(-17)">
+      <circle r="39" fill="#ffce58"/>
+      <rect x="-18" y="-19" width="26" height="31" rx="4" fill="white" stroke-width="4"/>
+      <rect x="-7" y="-9" width="26" height="31" rx="4" fill="white" stroke-width="4"/>
+    </g>
+  </g>
+  <path d="M252 157q38-19 71-9l-3-18 26 38-36 23 7-18q-30-13-65 0Z" fill="#ff8750"/>
+</svg>

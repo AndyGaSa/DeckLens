@@ -173,7 +173,7 @@ main {
   padding-top: 30px;
 }
 .hero {
-  background: #0b141f url(sea.webp) center 52% / cover no-repeat;
+  background: #101c2b url(deck-to-list.svg) right 4% center / 48% auto no-repeat;
   min-height: 364px;
   border-radius: 22px;
   position: relative;
@@ -183,19 +183,6 @@ main {
   display: flex;
   align-items: center;
   padding: 44px 5%;
-}
-.hero:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    #0b141f 0%,
-    rgba(11, 20, 31, 0.97) 29%,
-    rgba(11, 20, 31, 0.8) 44%,
-    transparent 65%
-  );
-  z-index: -1;
 }
 .hero.over {
   outline: 4px solid var(--orange);
@@ -501,7 +488,17 @@ select {
   background: white;
   min-width: 0;
 }
+.contribute a {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contribute a:hover {
+  color: #ac410c;
+}
 footer {
+  flex-wrap: wrap;
   margin-top: 50px;
   border-top: 1px solid var(--line);
   padding: 24px 0 30px;
@@ -857,9 +854,20 @@ dialog:has(.zoom) {
   max-height: none;
   cursor: zoom-out;
 }
+@media (max-width: 1080px) {
+  .hero p {
+    max-width: 390px;
+  }
+}
+@media (min-width: 621px) and (max-width: 780px) {
+  .hero .actions button {
+    padding: 0 12px;
+  }
+}
 @media (max-width: 980px) {
   .hero {
-    background-position: 62% center;
+    background-position: right center;
+    background-size: 45% auto;
   }
   .hero p {
     max-width: 350px;
@@ -897,14 +905,6 @@ dialog:has(.zoom) {
   .actions button {
     padding: 0 14px;
   }
-  .hero:before {
-    background: linear-gradient(
-      90deg,
-      #0b141f 0%,
-      #0b141fe6 40%,
-      transparent 85%
-    );
-  }
 }
 @media (max-width: 780px) {
   .grid {
@@ -918,6 +918,7 @@ dialog:has(.zoom) {
   }
   .hero {
     padding: 30px 4%;
+    background-size: min(42%, calc(100% - 355px)) auto;
     min-height: 320px;
   }
   .hero h1 {
@@ -925,6 +926,7 @@ dialog:has(.zoom) {
   }
   .hero p {
     font-size: 14px;
+    max-width: 310px;
   }
   .actions button {
     font-size: 14px;
@@ -980,17 +982,14 @@ dialog:has(.zoom) {
   }
   .hero {
     border-radius: 15px;
-    background-size: auto 290px;
-    background-position: 80% -20px;
+    background-size: auto 184px;
+    background-position: center 8px;
     align-items: end;
     min-height: 440px;
-    padding: 23px 20px;
+    padding: 202px 20px 23px;
   }
   .hero > div {
     width: 100%;
-  }
-  .hero:before {
-    background: linear-gradient(0deg, #0b141f 0%, #0b141f 41%, transparent 70%);
   }
   .hero h1 {
     font-size: clamp(29px, 9vw, 45px);
@@ -1000,8 +999,8 @@ dialog:has(.zoom) {
     font-size: 10px;
   }
   .hero p {
-    max-width: none;
     font-size: 14px;
+    max-width: 310px;
   }
   .actions {
     gap: 8px;
@@ -1116,7 +1115,7 @@ dialog:has(.zoom) {
 }
 @media (max-width: 380px) {
   .hero {
-    padding: 16px 13px;
+    padding: 199px 13px 16px;
   }
   .actions button {
     font-size: 12px;
