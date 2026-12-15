@@ -1,0 +1,167 @@
+prioridad,print_id,tipo,mae,ssim,phash_hamming,codex_recon_ok,nota
+P0_sin_datos_EN404,EB02-041_pr2,en92_codex_vs_oracle,,,,,EN 404 hoy
+P0_sin_datos_EN404,OP07-116_pr1,en92_codex_vs_oracle,,,,,EN 404 hoy
+P1_arte_distinto,P-053,en92_codex_vs_oracle,112.68783068783068,0.07324689954376937,33,True,
+P1_arte_distinto,P-050,en92_codex_vs_oracle,112.65824425008098,0.09043830597307946,35,True,
+P1_arte_distinto,P-003,en92_codex_vs_oracle,85.5672335600907,0.15538766142439053,28,True,
+P1_arte_distinto,P-074,en92_codex_vs_oracle,79.3616996004751,0.19145061629895074,30,True,
+P1_arte_distinto,P-073,en92_codex_vs_oracle,78.86181297915992,0.1774497427649361,35,True,
+P1_arte_distinto,P-001,en92_codex_vs_oracle,77.59924954108628,0.2070354677150664,26,True,
+P1_arte_distinto,P-022,en92_codex_vs_oracle,76.09661483641075,0.16705161466945842,23,True,
+P1_arte_distinto,P-105,en92_codex_vs_oracle,75.39940071266602,0.20353281391152855,28,True,
+P1_arte_distinto,P-047,en92_codex_vs_oracle,73.37104524349422,0.178260972427931,33,True,
+P1_arte_distinto,P-011,en92_codex_vs_oracle,68.89338624338625,0.10115219366691741,26,True,
+P1_arte_distinto,P-069,en92_codex_vs_oracle,68.09144260878955,0.31204823189633163,25,True,
+P1_arte_distinto,P-075,en92_codex_vs_oracle,66.80068567109383,0.26391008897666396,19,True,
+P1_arte_distinto,P-102,en92_codex_vs_oracle,64.13153547133139,0.24251372865564927,23,True,
+P1_arte_distinto,P-008,en92_codex_vs_oracle,64.0947629845589,0.22984124426548938,28,True,
+P1_arte_distinto,P-055,en92_codex_vs_oracle,63.94013605442177,0.14800092895026326,26,True,
+P1_arte_distinto,OP03-081_p1,en92_codex_vs_oracle,61.162439261418854,0.26117207861801217,21,True,
+P1_arte_distinto,P-041,en92_codex_vs_oracle,59.730909189072456,0.21599002031217565,27,True,
+P1_arte_distinto,ST18-002,en92_codex_vs_oracle,57.1300615484289,0.3096180863403771,23,True,
+P1_arte_distinto,P-036,en92_codex_vs_oracle,55.46189396393478,0.341668733080061,20,True,
+P1_arte_distinto,P-104,en92_codex_vs_oracle,47.44099449303531,0.4975791565220477,25,True,
+P1_arte_distinto,P-045,en92_codex_vs_oracle,47.121871288197816,0.60681412021099,21,True,
+P1_arte_distinto,OP03-070,en92_codex_vs_oracle,42.36222870100421,0.453464749423185,26,True,
+P1_arte_distinto,P-085,en92_codex_vs_oracle,40.1509394233884,0.467865793709028,22,True,
+P1_arte_distinto,P-106,en92_codex_vs_oracle,40.13177842565597,0.5162539090739525,27,True,
+P1_arte_distinto,P-103,en92_codex_vs_oracle,39.82881978188101,0.4574162556517744,24,True,
+P1_arte_distinto,P-082,en92_codex_vs_oracle,38.67952164992981,0.6711147265390669,14,True,
+P1_arte_distinto,P-063,en92_codex_vs_oracle,34.68158406219631,0.6731013666960192,11,True,
+P1_arte_distinto,P-111,en92_codex_vs_oracle,29.751203973652952,0.7311423782761156,16,True,
+P1_arte_distinto,P-112,en92_codex_vs_oracle,29.23435914048159,0.7343608645350198,10,True,
+P1_arte_distinto,P-072,en92_codex_vs_oracle,28.836432350718066,0.6513376918970096,10,True,
+P1_arte_distinto,P-113,en92_codex_vs_oracle,27.921137026239066,0.7328269880322273,16,True,
+P1_arte_distinto,P-009,en92_codex_vs_oracle,24.851927437641724,0.7305096859081194,6,True,
+P1_arte_distinto,P-025,en92_codex_vs_oracle,24.26242306446388,0.7902184501730064,15,True,
+P1_arte_distinto,P-007,en92_codex_vs_oracle,22.555701328150306,0.7731400588114835,11,True,
+P1_arte_distinto,P-010,en92_codex_vs_oracle,21.353007234639886,0.7478655865057342,12,True,
+P1_arte_distinto,P-093,en92_codex_vs_oracle,20.36003131411295,0.6128559630862455,0,True,
+P1_arte_distinto,P-042,en92_codex_vs_oracle,18.483786848072562,0.7936606462651666,10,True,
+P1_arte_distinto,P-024,en92_codex_vs_oracle,18.478209696577043,0.751927140823622,4,True,
+P1_arte_distinto,P-046,en92_codex_vs_oracle,15.420073426195875,0.8506762360349315,4,True,
+P1_arte_distinto,P-096,en92_codex_vs_oracle,14.121002051614296,0.86745606751054,12,True,
+P1_arte_distinto,P-061,en92_codex_vs_oracle,12.377918151387538,0.8571794232579103,0,True,
+P1_arte_distinto,P-021,en92_codex_vs_oracle,12.02437641723356,0.8702725300084185,4,True,
+P1_arte_distinto,P-012,en92_codex_vs_oracle,11.291356225029695,0.8810326489981457,7,True,
+P1_arte_distinto,P-005,en92_codex_vs_oracle,11.081767627685995,0.9044417257696686,11,True,
+P1_arte_distinto,P-037,en92_codex_vs_oracle,10.578663211316272,0.8511016732183821,2,True,
+P1_arte_distinto,P-065,en92_codex_vs_oracle,9.829845589029263,0.8921104230469042,10,True,
+P1_arte_distinto,P-013,en92_codex_vs_oracle,9.484121585141994,0.8801546117361836,10,True,
+P1_arte_distinto,P-018,en92_codex_vs_oracle,9.44625310441637,0.8813832476260758,2,True,
+P1_arte_distinto,P-023,en92_codex_vs_oracle,9.13613540654357,0.8799440248810275,7,True,
+P1_arte_distinto,P-079,en92_codex_vs_oracle,8.93884029802397,0.913301612133405,2,True,
+P1_arte_distinto,P-015,en92_codex_vs_oracle,8.92911132707051,0.8692580764801403,9,True,
+P1_arte_distinto,P-016,en92_codex_vs_oracle,8.732960803368966,0.8808005591665798,2,True,
+P1_arte_distinto,P-089,en92_codex_vs_oracle,8.718221574344023,0.901851083558412,4,True,
+P1_arte_distinto,P-019,en92_codex_vs_oracle,8.164345103120613,0.8878085178920689,7,True,
+P1_arte_distinto,OP03-094_p3,en92_codex_vs_oracle,7.658341431810819,0.9586307621622402,7,True,
+P1_arte_distinto,P-083,en92_codex_vs_oracle,7.412250296944174,0.9318804088510094,2,True,
+P1_arte_distinto,P-070,en92_codex_vs_oracle,7.152143397041356,0.931390034529905,2,True,
+P1_arte_distinto,P-020,en92_codex_vs_oracle,6.929678220494547,0.8992024686963851,4,True,
+P1_arte_distinto,P-078,en92_codex_vs_oracle,6.919916855631142,0.9246697562876905,2,True,
+P1_arte_distinto,P-002,en92_codex_vs_oracle,6.486000431918799,0.9208208242084558,5,True,
+P1_arte_distinto,P-056,en92_codex_vs_oracle,6.023712342079689,0.9516434985009111,0,True,
+P1_arte_distinto,P-077,en92_codex_vs_oracle,5.371455566353526,0.946386260627985,6,True,
+P1_arte_distinto,P-081,en92_codex_vs_oracle,5.200604686318972,0.9527397333012763,0,True,
+P1_arte_distinto,ST14-016,en92_codex_vs_oracle,5.193850556095454,0.9583196807332454,2,True,
+P1_arte_distinto,P-048,en92_codex_vs_oracle,5.058422416585682,0.9538681060057416,2,True,
+P1_arte_distinto,P-097,en92_codex_vs_oracle,5.029440665154951,0.9458944180592536,3,True,
+P2_solo_oracle,EB05-034_p1,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,OP13-043_p1_jp,ausente_en_dot,,,,,fuente Oracle=jp
+P2_solo_oracle,OP16-022_p1,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,OP16-026_p1,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,OP16-032_p1,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,OP16-034_p1,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,OP16-041_p1,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,OP16-048_p1,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,OP16-055_p1,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,OP16-056_p1,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,OP18-093_p1,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,P-004,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,P-006,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,P-014,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,P-017,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,P-027,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,P-028,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,P-029,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,P-030,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,P-031,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,P-032,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,P-033,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,P-034,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,P-035,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,P-049,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,P-051,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,P-052,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,P-090,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,P-101,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,P-115,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,ST14-004,ausente_en_dot,,,,,fuente Oracle=en
+P2_solo_oracle,ST21-003_p3,ausente_en_dot,,,,,fuente Oracle=en
+P2_visible,P-043,en92_codex_vs_oracle,4.668237771298996,0.9667885961126125,0,True,
+P2_visible,P-054,en92_codex_vs_oracle,4.520521541950114,0.9572255355905543,0,True,
+P2_visible,P-099,en92_codex_vs_oracle,4.377259475218659,0.9617580888056151,0,True,
+P2_visible,P-092,en92_codex_vs_oracle,4.318432134758665,0.9664003838450386,0,True,
+P2_visible,P-098,en92_codex_vs_oracle,4.259696577043516,0.9614303341075866,2,True,
+P2_visible,P-039,en92_codex_vs_oracle,4.2439855307202246,0.9672408739201611,0,True,
+P2_visible,P-091,en92_codex_vs_oracle,4.224694957348018,0.9726852200242195,0,True,
+P2_visible,P-100,en92_codex_vs_oracle,3.9013497462477056,0.969301799906186,0,True,
+P2_visible,P-076,en92_codex_vs_oracle,3.8836302775078284,0.9683071420440627,0,True,
+P2_visible,P-071,en92_codex_vs_oracle,3.7963556851311955,0.9730825507595481,0,True,
+P2_visible,P-088,en92_codex_vs_oracle,3.7209102688694524,0.9711637273043533,0,True,
+P2_visible,P-062,en92_codex_vs_oracle,3.666650469711694,0.9770431379023639,2,True,
+P2_visible,P-119,en92_codex_vs_oracle,3.4570402764280317,0.9687290158061858,3,True,
+P2_visible,OP14-060,en92_codex_vs_oracle,3.390854119425548,0.9692808902389438,2,True,
+P2_visible,P-117,en92_codex_vs_oracle,3.3261526832955406,0.9460371836896752,2,True,
+P2_visible,OP09-058,en92_codex_vs_oracle,3.2354227405247813,0.9721734296339998,4,True,
+P2_visible,P-068,en92_codex_vs_oracle,2.9511877766979806,0.9762103498596201,0,True,
+P2_visible,P-107,en92_codex_vs_oracle,2.8723356009070296,0.980778846710113,0,True,
+P2_visible,P-059,en92_codex_vs_oracle,2.6871234207968904,0.9691883276838142,0,True,
+P2_visible,P-057,en92_codex_vs_oracle,2.651068999028183,0.9747639006406792,2,True,
+P2_visible,P-026,en92_codex_vs_oracle,2.5500269949249543,0.9838792272182846,0,True,
+P2_visible,P-060,en92_codex_vs_oracle,2.2431486880466474,0.9725073545387457,0,True,
+P2_visible,P-058,en92_codex_vs_oracle,2.035034013605442,0.9835045539459056,2,True,
+P3_casi_identico,OP04-056_p2,en92_codex_vs_oracle,0.0034067595292085087,0.9999959264467444,0,False,
+P4_outlier_arch_invisible,OP14-053,dot_vs_oracle,0.09819673901306554,0.9994968277285587,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,EB05-053,dot_vs_oracle,0.0912752402548321,0.9991848853898656,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,OP17-027,dot_vs_oracle,0.08077961343267466,0.9993697850405767,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,OP14-096,dot_vs_oracle,0.06805960479429868,0.9997947167919615,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,OP11-080,dot_vs_oracle,0.05926465824425008,0.9997550464897782,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,OP06-016,dot_vs_oracle,0.05621963070942663,0.9995948619545137,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,OP15-096,dot_vs_oracle,0.05369290573372206,0.9997901726579489,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,OP11-042,dot_vs_oracle,0.05301803260986934,0.9996366085293853,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,EB01-031,dot_vs_oracle,0.04952488932080769,0.999635956680251,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,OP18-107,dot_vs_oracle,0.04855307202245978,0.9995870520481893,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,OP05-044,dot_vs_oracle,0.04604254400172768,0.9996908983266531,2,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,OP13-052,dot_vs_oracle,0.04452003023431595,0.9997992967865178,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,ST13-009,dot_vs_oracle,0.04322967282150956,0.9997495794427033,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,OP05-054,dot_vs_oracle,0.042236259583198356,0.9996293337166472,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,OP11-113,dot_vs_oracle,0.04175574991901523,0.9996103049243293,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,OP16-079,dot_vs_oracle,0.03815462693013713,0.9997211959579654,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,ST13-010,dot_vs_oracle,0.037960263470467555,0.9998232452075687,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,OP13-001,dot_vs_oracle,0.03744735989633949,0.9996654489606831,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,EB04-041,dot_vs_oracle,0.03693985530720224,0.9997107088196394,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,ST22-017,dot_vs_oracle,0.03637836086815679,0.9998357598249047,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,OP01-016_p10,dot_vs_oracle,0.03546053341971709,0.9996863637929426,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,OP07-063,dot_vs_oracle,0.0352877659000108,0.9997806898639059,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,EB01-008,dot_vs_oracle,0.03528236691501998,0.9998379556145066,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,OP15-095,dot_vs_oracle,0.03518518518518519,0.9998621650728895,0,,"maximo diff arch, sigue invisible"
+P4_outlier_arch_invisible,OP08-050,dot_vs_oracle,0.03452111003131411,0.9997203744842902,0,,"maximo diff arch, sigue invisible"
+P4_phash_1_2bits,OP05-044,dot_vs_oracle,0.04604254400172768,0.9996908983266531,2,,
+P4_phash_1_2bits,OP11-099,dot_vs_oracle,0.029327286470143613,0.9998871610711912,2,,
+P4_phash_1_2bits,OP10-039,dot_vs_oracle,0.015289925494007126,0.9999620429466214,2,,
+P4_phash_1_2bits,OP09-004_p3,dot_vs_oracle,0.015073966094374258,0.9999295802039748,2,,
+P4_phash_1_2bits,OP18-034_p1,dot_vs_oracle,0.01123528776590001,0.9999335028764601,2,,
+P4_phash_1_2bits,OP16-095,dot_vs_oracle,0.00950761256883706,0.9999824881157839,1,,
+P4_phash_1_2bits,OP17-108,dot_vs_oracle,0.009129683619479538,0.9999717594246587,2,,
+P4_phash_1_2bits,OP01-014,dot_vs_oracle,0.00910268869452543,0.9999827611408953,2,,
+P4_phash_1_2bits,ST05-008_vd20497bdd,dot_vs_oracle,0.007445200302343159,0.9999574541040238,2,,
+P4_phash_1_2bits,ST32-003,dot_vs_oracle,0.0064085951841053885,0.9999707457169434,2,,
+P4_phash_1_2bits,OP12-063,dot_vs_oracle,0.006311413454270597,0.9999795353305784,2,,
+P4_phash_1_2bits,OP16-058,dot_vs_oracle,0.0057607169852067815,0.9999810319394147,2,,
+P4_phash_1_2bits,P-055_p2,dot_vs_oracle,0.004950869236583522,0.9999935576634265,2,,
+P4_phash_1_2bits,OP09-034_p1,dot_vs_oracle,0.004146420472951085,0.9999914631203423,2,,
+P4_phash_1_2bits,OP14-114,dot_vs_oracle,0.003892668178382464,0.9999677633383995,2,,
+P4_phash_1_2bits,EB03-017,dot_vs_oracle,0.003887269193391642,0.999984939255219,1,,
+P4_phash_1_2bits,ST06-009,dot_vs_oracle,0.0014523269625310441,0.9999979813264889,2,,
