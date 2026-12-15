@@ -82,6 +82,18 @@ class DigitalV8(unittest.TestCase):
         self.assertEqual(after["items"],before["items"])
         self.assertNotIn("leader",after["digitalQuantityV8"]["projection"])
 
+    def test_candidate_applies_only_old_projected_rows(self):
+        img,scan,c=sample("circle")
+        expected=inspect(img,scan,c)["projection"]
+        before=deepcopy(scan)
+        with patch.dict(os.environ,{"DECKLENS_DIGITAL_QUANTITY_V8":"candidate"},clear=True):
+            result=apply(img,scan,c)
+        self.assertEqual(result["digitalQuantityV8"]["applied"],expected)
+        self.assertEqual([r["id"] for r in result["items"]],
+                         [r["id"] for r in before["items"]])
+        self.assertEqual({r["id"]:r["qty"] for r in result["items"]},
+                         {r["id"]:r["qty"] for r in before["items"]}|expected)
+
     def test_photos_and_sparse_single_badge_abstain(self):
         img,scan,c=sample("circle")
         scan["mode"]="photo"

@@ -12,3 +12,8 @@ locales presentan original, detecciones, correspondencias SIFT aceptadas y
 rechazadas, y cantidades; en Git se publica el generador y los metadatos,
 no las fotos, recortes ni trazas crudas. Las cinco omisiones de test se
 cuentan pero no se atribuyen sin evidencia adicional ni se usan para ajustar.
+
+**Fase 4 (en paralelo):** [proyección V8 ejecutada](tools/recognition-v9/digital/README.md).
+`DECKLENS_DIGITAL_QUANTITY_V8=candidate` dio **40/53 reales** a través
+del escáner, igual a la proyección congelada en 53/53, sin regresiones.
+No crea líderes ni cartas. No activado por defecto.

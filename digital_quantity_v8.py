@@ -229,10 +229,27 @@ def inspect(image, scan, cards):
 
 
 def apply(image,scan,cards):
-    if os.getenv("DECKLENS_DIGITAL_QUANTITY_V8","off")=="shadow" and scan.get("mode")=="digital":
-        try:
-            scan["digitalQuantityV8"]=inspect(image,scan,cards)
-        except (ValueError,TypeError,cv.error) as error:
-            scan["digitalQuantityV8"]=dict(state="invalid_input",projection={},
-                                           error=type(error).__name__)
+    mode=os.getenv("DECKLENS_DIGITAL_QUANTITY_V8","off")
+    if mode not in {"shadow","candidate"} or scan.get("mode")!="digital":
+        return scan
+    try:
+        diagnostic=inspect(image,scan,cards)
+    except (ValueError,TypeError,cv.error) as error:
+        scan["digitalQuantityV8"]=dict(state="invalid_input",projection={},
+                                       error=type(error).__name__)
+        return scan
+    scan["digitalQuantityV8"]=diagnostic
+    if mode=="candidate":
+        counts=Counter(r["id"] for r in scan["items"] if not r.get("excluded"))
+        applied={}
+        for row in scan["items"]:
+            code=row["id"]
+            qty=diagnostic["projection"].get(code)
+            if (type(qty) is not int or qty<1 or qty>allowed_copies(code)
+                or row.get("excluded") or row.get("die") or row.get("rawQty") is not None
+                or counts[code]!=1 or cards.get(code,{}).get("kind") not in KINDS):
+                continue
+            row.update(qty=qty, priorQty=row["qty"], review=True)
+            applied[code]=qty
+        diagnostic["applied"]=applied
     return scan

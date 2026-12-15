@@ -1252,7 +1252,7 @@ def finish_scan(im, result):
         from digital_quantity_v7 import apply as apply_digital_quantity_v7
 
         result = apply_digital_quantity_v7(im, result, catalog())
-    if os.getenv("DECKLENS_DIGITAL_QUANTITY_V8") == "shadow":
+    if os.getenv("DECKLENS_DIGITAL_QUANTITY_V8") in {"shadow","candidate"}:
         from digital_quantity_v8 import apply as apply_digital_quantity_v8
 
         result = apply_digital_quantity_v8(im, result, catalog())
