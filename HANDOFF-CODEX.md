@@ -17,3 +17,12 @@ cuentan pero no se atribuyen sin evidencia adicional ni se usan para ajustar.
 `DECKLENS_DIGITAL_QUANTITY_V8=candidate` dio **40/53 reales** a través
 del escáner, igual a la proyección congelada en 53/53, sin regresiones.
 No crea líderes ni cartas. No activado por defecto.
+
+**Fase 2:** [recuperación localizada](tools/recognition-v9/omission/README.md).
+Recortes y búsqueda exacta local con varios preprocesados, reutilizando
+los quads. En nueve fotos de desarrollo, h21 recupera dos copias y una
+lista exacta; se conserva el veto de color y las exclusiones previas.
+h07 queda sin verificación de identidad pese a localizar la zona.
+En h26 se verifica la pose y el diseño de un líder visible confundido
+con un evento de arte parecido. Ninguna regla usa publicaciones, códigos
+de referencia esperados o totales para rellenar.

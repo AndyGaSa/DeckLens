@@ -1,0 +1,36 @@
+{
+  "commit": "ef17e8a2ea4a676e46f2d5932b8aea058d1ac527",
+  "flags": {
+    "DECKLENS_STABLE_SPAN_RETRY_V51": "1",
+    "DECKLENS_DIGITAL_QUANTITY_V7": "candidate",
+    "DECKLENS_DIGITAL_QUANTITY_V8": "shadow",
+    "DECKLENS_DIGITAL_PROMO_V8": "shadow"
+  },
+  "opencv": "4.12.0",
+  "index_lock_sha256": "311e2fab3fe9f670f8d35fde28b1203961ac92d58ee68d763615fabab6837bb5",
+  "images_manifest_sha256": "36b91e60319460364094e2545e3ce0e412a7b49ca19202fec5d21449d0b31961",
+  "shadow_engine_sha256": "16f90f2e0dec815f105a997cdd452ff3381aa31c158b1ebafcdc2aff9a526e28",
+  "peak_rss_kib": 1936500,
+  "scope": "selected authorized historical/known physical development only; no configured holdouts",
+  "cases": 9,
+  "totals": {
+    "base_exact": 3,
+    "shadow_exact": 3,
+    "base_abs": 19,
+    "shadow_abs": 18,
+    "code_improvements": 1,
+    "code_regressions": 1,
+    "base_omissions": 4,
+    "shadow_omissions": 3,
+    "base_extras": 1,
+    "shadow_extras": 2
+  },
+  "decision_reasons": {
+    "no_local_geometric_match": 22,
+    "local_exact_SIFT": 2
+  },
+  "inference_sha256": "fbfa4061e473bdf5ec5385c270a09c2f7ee3846caaeb3adb95ece5a54d19484f",
+  "truth_inventory_sha256": "90f8a0e84e1e267e9edc4f0242a8fed91708b99f9b51957f4c5b73f81b132936",
+  "incremental_median_ms": 3403.2046530001026,
+  "incremental_max_ms": 6166.674018000094
+}

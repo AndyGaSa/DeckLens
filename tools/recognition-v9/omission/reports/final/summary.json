@@ -1,0 +1,38 @@
+{
+  "commit": "ef17e8a2ea4a676e46f2d5932b8aea058d1ac527",
+  "flags": {
+    "DECKLENS_STABLE_SPAN_RETRY_V51": "1",
+    "DECKLENS_DIGITAL_QUANTITY_V7": "candidate",
+    "DECKLENS_DIGITAL_QUANTITY_V8": "shadow",
+    "DECKLENS_DIGITAL_PROMO_V8": "shadow"
+  },
+  "opencv": "4.12.0",
+  "index_lock_sha256": "311e2fab3fe9f670f8d35fde28b1203961ac92d58ee68d763615fabab6837bb5",
+  "images_manifest_sha256": "36b91e60319460364094e2545e3ce0e412a7b49ca19202fec5d21449d0b31961",
+  "shadow_engine_sha256": "5c54e066a4208b324f3345db29b139f4bf2623361e2cb502f6b94bafc4278f3f",
+  "reused_baseline_sha256": "fbfa4061e473bdf5ec5385c270a09c2f7ee3846caaeb3adb95ece5a54d19484f",
+  "peak_rss_kib": 694436,
+  "scope": "selected authorized historical/known physical development only; no configured holdouts",
+  "cases": 9,
+  "totals": {
+    "base_exact": 3,
+    "shadow_exact": 4,
+    "base_abs": 19,
+    "shadow_abs": 17,
+    "code_improvements": 1,
+    "code_regressions": 0,
+    "base_omissions": 4,
+    "shadow_omissions": 3,
+    "base_extras": 1,
+    "shadow_extras": 1
+  },
+  "decision_reasons": {
+    "no_local_geometric_match": 22,
+    "prior_excluded_code": 1,
+    "local_exact_SIFT": 1
+  },
+  "inference_sha256": "94a05e85e4a017d2749754f20466e3783965ccd035e9c4019ea57015f4bdafbf",
+  "truth_inventory_sha256": "90f8a0e84e1e267e9edc4f0242a8fed91708b99f9b51957f4c5b73f81b132936",
+  "incremental_median_ms": 2433.1247449999864,
+  "incremental_max_ms": 4644.123409999793
+}
