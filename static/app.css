@@ -1159,3 +1159,28 @@ dialog:has(.zoom) {
     gap: 4px;
   }
 }
+#learning:not(:empty) {
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 10px 0;
+}
+#changes label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: 14px;
+}
+#changes input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+#applyHint {
+  margin-bottom: 12px;
+}
+.line small.learnHint {
+  color: var(--ink);
+  font-weight: 700;
+  white-space: normal;
+}

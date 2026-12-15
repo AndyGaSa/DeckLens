@@ -96,3 +96,15 @@ The app is intended for a trusted single user. It has no accounts, authenticatio
 Code is MIT licensed. Third-party images, post text, models, data and fonts remain under their respective terms. No tournament photos, card images, model weights or FAISS indexes are included in the source archive. The decorative ship is an original AI-generated illustration. Inter and Space Grotesk have licenses under static/. Review redistribution and provider terms before public deployment. This is an independent fan project.
 
 [OPTCG API](https://optcgapi.com/) · [Bandai](https://en.onepiece-cardgame.com/) · [GumGum](https://gumgum.gg/) · [ONNX Model Zoo](https://github.com/onnx/models) · [FxTwitter](https://github.com/FixTweet/FxTwitter) · [VxTwitter](https://github.com/dylanpdx/BetterTwitFix)
+
+### Learning from corrections
+
+After a fresh upload or X import, edit a detected card code or quantity. Choose **Share corrections**, review the selected rows, then explicitly confirm. Saving, exporting and scanning alone never submit labels. Gallery examples, added cards and removed rows are excluded. Re-scan if a ticket expires (30 minutes, up to 4,096 pending regions per process, lost on restart).
+
+The server rectifies the detected region and extracts 256-bit DCT fingerprints of the art, surrounding context and source. This is incremental nearest-neighbor learning alongside the existing scanner. MobileNet weights stay fixed. For the same mode and predicted code, it checks up to 256 recent cases. A close personal match can suggest a correction on the next scan. A community suggestion needs agreement among close matches from at least two browser IDs and visually distinct sources. Browser IDs are not verified people. Counts require the same original count, unchanged code and similar surroundings. When both fields change, only the code is suggested. All suggestions require confirmation. Coverage and accuracy on unseen decks remain unmeasured.
+
+Keep cache/learning-v1.sqlite3 on the persistent Docker volume. Use one worker. Override DECKLENS_LEARNING_DB for isolated tests. The main database holds at most 4,096 cases with a 2,048-page limit (8 MiB with default pages), plus temporary journal space. Cases older than 90 days are ignored and pruned on the next submission. The store contains pseudonymous browser hashes, fingerprints, mode, original and edited codes and counts, and timestamps. Treat fingerprints as potentially linkable. Learning stores no image files. Public X caching is separate.
+
+Use **Data and privacy** to erase contributions before clearing browser storage. The random key in localStorage is needed for deletion. Serve over HTTPS and keep X-DeckLens-Key out of logs. Limit requests at the reverse proxy. The 100 contributions per browser per hour check can be bypassed by resetting browser storage.
+
+Run tests/learning_browser.py only against a disposable localhost instance on port 3027 with BASE_URL=http://127.0.0.1:3027/ and a separate temporary database configured on the server. It submits a synthetic edit and tests removal.

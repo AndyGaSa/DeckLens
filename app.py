@@ -9,16 +9,17 @@ from copy import deepcopy
 from functools import lru_cache
 from pathlib import Path
 from threading import Lock, Semaphore
-from typing import Literal
+from typing import Annotated, Literal
 
 import cv2 as cv
 import numpy as np
-from fastapi import BackgroundTasks, FastAPI, HTTPException, UploadFile
+from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, Field
 
+import learning
 import sources as src
 import vision as v
 from examples import examples
@@ -198,7 +199,7 @@ def _public_scan(path: Path, _mtime: int, _size: int):
     im = cv.imread(str(path))
     if im is None:
         raise HTTPException(422, "No se pudo descargar ninguna foto de X.")
-    return v.analyze(im, "auto")
+    return learning.describe(im, v.analyze(im, "auto"))
 
 
 def scan_public_photo(path):
@@ -208,10 +209,28 @@ def scan_public_photo(path):
         return deepcopy(_public_scan(path, st.st_mtime_ns, st.st_size))
 
 
+LearningKey = Annotated[str | None, Header(alias="X-DeckLens-Key")]
+
+
+@app.post("/api/learning")
+def teach(body: learning.Submission, key: LearningKey = None):
+    return learning.contribute(body, key)
+
+
+@app.post("/api/learning/forget")
+def forget(key: LearningKey = None):
+    return learning.forget(key)
+
+
 @app.post("/api/scan")
-def scan(file: UploadFile, mode: Literal["auto", "digital", "photo"] = "auto"):
+def scan(
+    file: UploadFile,
+    mode: Literal["auto", "digital", "photo"] = "auto",
+    key: LearningKey = None,
+):
     with scan_slot():
-        return _scan_upload(file, mode)
+        result = _scan_upload(file, mode)
+    return learning.offer(result, key)
 
 
 def _scan_upload(file, mode):
@@ -230,17 +249,28 @@ def _scan_upload(file, mode):
             422,
             "Usa una imagen JPG, PNG o WebP de entre 75 px por lado y 26 megapíxeles.",
         )
-    return v.analyze(im, mode)
+    return learning.describe(im, v.analyze(im, mode))
 
 
 @app.post("/api/read")
-def read(link: Link):
+def import_post(link: Link, key: LearningKey = None):
+    return read(link, interactive=True, key=key)
+
+
+def read(link: Link, *, interactive=False, key=None):
     data = post(link)
     results = []
     for p in data["photos"]:
         res = scan_public_photo(src.POSTS / p["file"])
         results.append(dict(**res, file=p["file"]))
-    return select_builds(data, results)
+    best = select_builds(data, results)
+    for scan in [best, *best["alternatives"]]:
+        if interactive:
+            learning.offer(scan, key)
+        else:
+            for item in scan["items"]:
+                item.pop("_features", None)
+    return best
 
 
 def select_builds(data, results):

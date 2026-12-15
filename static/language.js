@@ -1,4 +1,28 @@
 const english = {
+  "Solo si compartes correcciones, guardamos en el servidor huellas visuales de la imagen y la carta, modo, predicción, cambio, fecha e identificador seudónimo. Se usan durante 90 días y se purgan al recibir nuevas aportaciones. Dos navegadores con imágenes distintas pueden generar una sugerencia pública. Puedes borrar tus aportaciones en Datos y privacidad mientras conserves los datos de este navegador.":
+    "Only when you share corrections do we store visual fingerprints of the image and card, mode, prediction, change, date and a pseudonymous ID on the server. They are used for 90 days and purged on new submissions. Two browsers with different images can generate a public suggestion. You can delete contributions in Data and privacy as long as you keep your browser data.",
+  "Borrar mis aportaciones": "Delete my contributions",
+  "¿Borrar todas las aportaciones de este navegador?":
+    "Delete all contributions from this browser?",
+  "Aportaciones borradas": "Contributions deleted",
+  "Tu corrección": "Your correction",
+  Comunidad: "Community",
+  "Si corriges un código o cantidad, podrás compartir el cambio para mejorar futuras sugerencias.":
+    "If you edit a code or quantity, you can share your change to improve future suggestions.",
+  "Compartir correcciones": "Share corrections",
+  "Acepto y comparto": "I agree and share",
+  "Gracias por enseñar a DeckLens": "Thanks for teaching DeckLens",
+  "Usar sugerencia": "Use suggestion",
+  "Confirma el envío desde este navegador.":
+    "Confirm submission from this browser.",
+  "El escaneo ha caducado. Vuelve a analizar la imagen.":
+    "Scan expired. Scan the image again.",
+  "Revisa los códigos y las cantidades.": "Check codes and quantities.",
+  "Límite de aportaciones alcanzado. Inténtalo más tarde.":
+    "Contribution limit reached. Try again later.",
+  "No se pudieron guardar las correcciones.": "Could not save corrections.",
+  "Falta la clave del navegador.": "Browser key missing.",
+  "No se pudieron borrar las correcciones.": "Could not delete corrections.",
   "1. Sube una imagen o pega un enlace de X.":
     "1. Upload an image or paste an X link.",
   "El escáner busca las cartas en la foto, incluso con el mazo girado. En capturas digitales intenta leer también los códigos y las cantidades.":

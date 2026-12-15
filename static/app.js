@@ -40,7 +40,13 @@ const esc = (s) =>
       ],
   );
 const get = (k) => JSON.parse(localStorage.getItem("dl." + k) || "[]");
-const put = (k, v) => localStorage.setItem("dl." + k, JSON.stringify(v));
+const put = (k, v) =>
+  localStorage.setItem(
+    "dl." + k,
+    JSON.stringify(v, (key, value) =>
+      ["ticket", "suggestion"].includes(key) ? undefined : value,
+    ),
+  );
 let cards,
   feed,
   records = [],
@@ -116,16 +122,20 @@ function toast(s) {
   timer = setTimeout(() => ($("#toast").style.display = "none"), 4200);
 }
 async function api(url, body) {
+  const secret = /^(scan\?|read$|learning(?:\/forget)?$)/.test(url)
+    ? learningKey()
+    : null;
+  const auth = secret ? { "X-DeckLens-Key": secret } : {};
   const res = await fetch(
     "/api/" + url,
     body
       ? {
           method: "POST",
           ...(body instanceof FormData
-            ? { body }
+            ? { body, headers: auth }
             : {
                 body: JSON.stringify(body),
-                headers: { "Content-Type": "application/json" },
+                headers: { ...auth, "Content-Type": "application/json" },
               }),
         }
       : {},
@@ -162,11 +172,31 @@ $("#help").onclick = () =>
     tr("Cómo funciona"),
     `<p><b>${tr("1. Sube una imagen o pega un enlace de X.")}</b> ${tr("El escáner busca las cartas en la foto, incluso con el mazo girado. En capturas digitales intenta leer también los códigos y las cantidades.")}</p><p><b>${tr("2. Revisa las copias.")}</b> ${tr("Pulsa una carta para corregirla o quitarla. Las cartas de otro color quedan apartadas si se detecta un líder. Los dados, reflejos, premios y cartas tapadas pueden requerir corrección.")}</p><p><b>${tr("3. Copia o descarga.")}</b> ${tr("El TXT combina artes del mismo código y coloca el líder primero. También puedes guardar tu lista en este navegador.")}</p>`,
   );
-$("#about").onclick = () =>
+$("#about").onclick = () => {
   dialog(
     tr("Datos y privacidad"),
-    `<p>${tr("El servidor que ejecuta DeckLens procesa tu foto en memoria con OpenCV, MobileNetV2 y FAISS. No la envía a un servicio de IA. Los mazos que guardas permanecen en este navegador.")}</p><p>${tr("Los enlaces públicos se consultan a través de FxTwitter o VxTwitter y las imágenes de X se almacenan en el servidor. El catálogo procede de OPTCG API y Bandai. Listas del metajuego de")} <a href="https://gumgum.gg" target="_blank" rel="noopener"><b>GumGum.gg ↗</b></a>.</p><p>${tr("Proyecto de aficionados sin afiliación oficial. Las ilustraciones y fotografías pertenecen a sus titulares. Las listas de ejemplo tienen una transcripción manual separada del análisis automático.")}</p>`,
+    `<p>${tr("El servidor que ejecuta DeckLens procesa tu foto en memoria con OpenCV, MobileNetV2 y FAISS. No la envía a un servicio de IA. Los mazos que guardas permanecen en este navegador.")}</p><p>${tr("Los enlaces públicos se consultan a través de FxTwitter o VxTwitter y las imágenes de X se almacenan en el servidor. El catálogo procede de OPTCG API y Bandai. Listas del metajuego de")} <a href="https://gumgum.gg" target="_blank" rel="noopener"><b>GumGum.gg ↗</b></a>.</p><p>${tr("Proyecto de aficionados sin afiliación oficial. Las ilustraciones y fotografías pertenecen a sus titulares. Las listas de ejemplo tienen una transcripción manual separada del análisis automático.")}</p><p>${privacy()}</p>${learningKey() ? `<button class="ghost" id="forget">${tr("Borrar mis aportaciones")}</button>` : ""}`,
   );
+  if ($("#forget"))
+    $("#forget").onclick = async (e) => {
+      if (!confirm(tr("¿Borrar todas las aportaciones de este navegador?")))
+        return;
+      e.target.disabled = true;
+      try {
+        await api("learning/forget", {});
+        localStorage.removeItem("dl.learnKey");
+        for (const b of [deck, ...builds])
+          for (const item of [...(b?.items || []), ...(b?.scan?.items || [])])
+            delete item.suggestion;
+        modal.close();
+        if ($("#learning")) update();
+        toast(tr("Aportaciones borradas"));
+      } catch (error) {
+        e.target.disabled = false;
+        toast(error.message);
+      }
+    };
+};
 function hero() {
   return `<section class="hero"><div>
 <div class="eyebrow">One Piece Card Game</div>
@@ -443,7 +473,7 @@ function editor() {
  ${ref ? `<div class="tabs"><button class="${!d.raw ? "on" : ""}" data-a="transcribed">${tr("Revisión manual")}</button><button class="${d.raw ? "on" : ""}" data-a="raw">${tr("Lectura automática")}</button></div>` : ""}
  <div class="between"><h2>${tr("Lista del mazo")}</h2><button class="smallbtn" data-a="add">${icon("plus")}${tr("Añadir")}</button></div>
  <div id="status"></div><div class="tools"><button class="primary" data-a="copy">${icon("copy")}${tr("Copiar")}</button><button data-a="download">${icon("download")}TXT</button><button data-a="save">${icon("bookmark")}${tr("Guardar")}</button>${d.savedId ? btn("delete", "trash", tr("Eliminar lista")) : ""}</div>
- <div id="list"></div></section></div>`;
+ <div id="learning"></div><div id="list"></div></section></div>`;
   if (src) {
     const image = new Image();
     image.onload = () => {
@@ -498,7 +528,93 @@ function draw() {
     $("#canvas").append(pin);
   });
 }
+
+function learningKey() {
+  try {
+    return localStorage.getItem("dl.learnKey");
+  } catch {
+    return null;
+  }
+}
+function privacy() {
+  return tr(
+    "Solo si compartes correcciones, guardamos en el servidor huellas visuales de la imagen y la carta, modo, predicción, cambio, fecha e identificador seudónimo. Se usan durante 90 días y se purgan al recibir nuevas aportaciones. Dos navegadores con imágenes distintas pueden generar una sugerencia pública. Puedes borrar tus aportaciones en Datos y privacidad mientras conserves los datos de este navegador.",
+  );
+}
+function hint(c) {
+  const h = c?.suggestion;
+  if (!h) return "";
+  return (
+    tr(h.scope === "personal" ? "Tu corrección" : "Comunidad") +
+    " · " +
+    esc(h.code || h.qty + "×")
+  );
+}
+function learningControls() {
+  const panel = $("#learning");
+  panel.replaceChildren();
+  if (!deck.raw || !deck.items.some((c) => c.ticket)) return;
+  const originals = new Map(deck.scan.items.map((c) => [c.ticket, c]));
+  const fixes = deck.items.filter((c) => {
+    const old = c.ticket && originals.get(c.ticket);
+    return old && !c.excluded && (c.id !== old.id || c.qty !== old.qty);
+  });
+  if (!fixes.length) {
+    panel.textContent = tr(
+      "Si corriges un código o cantidad, podrás compartir el cambio para mejorar futuras sugerencias.",
+    );
+    return;
+  }
+  panel.innerHTML = `<button class="ghost" id="teach">${tr("Compartir correcciones")} (${fixes.length})</button>`;
+  $("#teach").onclick = () => {
+    dialog(
+      tr("Compartir correcciones"),
+      `<p>${privacy()}</p><div id="changes">${fixes
+        .map((c) => {
+          const old = originals.get(c.ticket);
+          return `<label><input type="checkbox" checked> ${old.qty}× ${esc(old.id)} → ${c.qty}× ${esc(c.id)}</label>`;
+        })
+        .join(
+          "",
+        )}</div><p role="alert" id="learnError"></p><button class="primary" id="sendFix">${tr("Acepto y comparto")}</button>`,
+    );
+    const send = $("#sendFix");
+    const boxes = [...$("#changes").querySelectorAll("input")];
+    $("#changes").onchange = () =>
+      (send.disabled = !boxes.some((b) => b.checked));
+    send.onclick = async () => {
+      const corrections = fixes.flatMap((c, i) =>
+        boxes[i].checked ? [{ ticket: c.ticket, code: c.id, qty: c.qty }] : [],
+      );
+      send.disabled = true;
+      boxes.forEach((b) => (b.disabled = true));
+      try {
+        if (!learningKey()) {
+          const key = Array.from(
+            crypto.getRandomValues(new Uint8Array(32)),
+            (v) => v.toString(16).padStart(2, "0"),
+          ).join("");
+          localStorage.setItem("dl.learnKey", key);
+        }
+        await api("learning", { consent: true, corrections });
+        const used = new Set(corrections.map((c) => c.ticket));
+        for (const b of [deck, ...builds])
+          for (const c of [...(b?.items || []), ...(b?.scan?.items || [])])
+            if (used.has(c.ticket)) delete c.ticket;
+        if ($("#sendFix") === send) modal.close();
+        if ($("#learning")) update();
+        toast(tr("Gracias por enseñar a DeckLens"));
+      } catch (error) {
+        send.disabled = false;
+        boxes.forEach((b) => (b.disabled = false));
+        if ($("#sendFix") === send)
+          $("#learnError").textContent = error.message;
+      }
+    };
+  };
+}
 function update() {
+  learningControls();
   const { items } = deck,
     obj = counts(items),
     main = total(obj),
@@ -516,7 +632,7 @@ function update() {
   const line = (
     { id, qty, excluded, review, key, reason, die },
     i,
-  ) => `<div class="line ${excluded ? "excluded" : ""}"><button data-edit="${i}"><img alt="" src="/card/${esc(key || card(id).key)}"><span>${esc(card(id).name)}<small>${dots(id)} ${esc(id)} ${leader(id) ? tr("· Líder") : ""} ${review ? tr("· Revisar") : ""} ${die ? tr("· Dado") : ""} ${esc(tr(reason || ""))}</small></span></button>
+  ) => `<div class="line ${excluded ? "excluded" : ""}"><button data-edit="${i}"><img alt="" src="/card/${esc(key || card(id).key)}"><span>${esc(card(id).name)}<small>${dots(id)} ${esc(id)} ${leader(id) ? tr("· Líder") : ""} ${review ? tr("· Revisar") : ""} ${die ? tr("· Dado") : ""} ${esc(tr(reason || ""))}</small>${hint(items[i]) ? `<small class="learnHint">${hint(items[i])}</small>` : ""}</span></button>
  ${excluded ? '<button data-restore="' + i + `" class="smallbtn">${tr("Incluir")}</button>` : `<div class="step"><button aria-label="${tr("Restar")}" data-delta="-1" data-index="${i}">−</button><b>${qty}</b><button aria-label="${tr("Sumar")}" data-delta="1" data-index="${i}">+</button></div>`}${btn("exclude", "close", tr("Quitar")).replace("data-a", 'data-index="' + i + '" data-a')}</div>`;
   const indexed = items.map((c, i) => [c, i]);
   $("#list").innerHTML =
@@ -599,7 +715,7 @@ function edit(i, initial) {
   let selected = initial || c?.id;
   dialog(
     c ? tr("Corregir carta") : tr("Añadir carta"),
-    `<input type="search" placeholder="${tr("Nombre o código, p. ej. OP09-042")}" aria-label="${tr("Buscar carta")}" id="find"><div id="results"></div><div class="between"><input type="number" aria-label="${tr("Copias")}" style="width:80px" min="1" max="50" value="${c?.qty || 1}" id="qty"><button class="primary" id="confirm">${tr("Confirmar")}</button></div>`,
+    `${hint(c) ? `<button class="ghost" id="applyHint">${tr("Usar sugerencia")} · ${hint(c)}</button>` : ""}<input type="search" placeholder="${tr("Nombre o código, p. ej. OP09-042")}" aria-label="${tr("Buscar carta")}" id="find"><div id="results"></div><div class="between"><input type="number" aria-label="${tr("Copias")}" style="width:80px" min="1" max="50" value="${c?.qty || 1}" id="qty"><button class="primary" id="confirm">${tr("Confirmar")}</button></div>`,
   );
   function search() {
     const q = $("#find").value.toLowerCase().trim();
@@ -642,6 +758,13 @@ function edit(i, initial) {
       search();
     }
   };
+  if ($("#applyHint"))
+    $("#applyHint").onclick = () => {
+      selected = c.suggestion.code || c.id;
+      $("#qty").value = c.suggestion.qty || c.qty;
+      $("#find").value = "";
+      search();
+    };
   $("#find").oninput = search;
   search();
   $("#confirm").onclick = () => {
@@ -656,6 +779,7 @@ function edit(i, initial) {
       reason: "",
       excluded: false,
     };
+    delete item.suggestion;
     if (c) deck.items[i] = item;
     else deck.items.push(item);
     modal.close();
@@ -790,6 +914,7 @@ root.onclick = async (e) => {
   if (ds.suggest) return edit(-1, ds.suggest);
   if (a === "add") return edit(-1);
   if (ds.delta) {
+    delete c.suggestion;
     c.qty = Math.min(50, Math.max(1, c.qty + Number(ds.delta)));
     c.review = false;
   }
