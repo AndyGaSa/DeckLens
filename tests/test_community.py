@@ -5,7 +5,7 @@ from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
 
-from fastapi import BackgroundTasks
+from fastapi import BackgroundTasks, HTTPException
 
 import app
 import community
@@ -83,3 +83,41 @@ class CommunityTests(unittest.TestCase):
         with community.database() as db:
             db.execute("UPDATE posts SET created=0")
         self.assertEqual(community.feed(), [])
+
+    def test_owner_revision_defaults_for_everyone_and_keeps_raw(self):
+        owner, other = "a" * 64, "b" * 64
+        catalog = {**CARDS, "OP18-093": {"kind":"Character"}}
+        self.assertTrue(community.publish(build(), catalog, owner)["canReview"])
+        self.assertFalse(community.publish(build(), catalog, other)["canReview"])
+        original = list(CARDS)
+        groups = [{"code": c, "qty": 1 if c == LEADER else 4, "index": i}
+                  for i, c in enumerate(original[:-2])]
+        groups.append({"code": "OP18-093", "qty": 6})
+        groups.append({"code": original[-1], "qty": 1})
+        groups[1]["qty"] = 3
+        self.assertEqual(sum(r["qty"] for r in groups), 51)
+        review = community.Review(post_id=PID, file=PID+"-0.jpg", version=0, groups=groups)
+        with self.assertRaises(HTTPException) as denied:
+            community.save_review(review, other, catalog)
+        self.assertEqual(denied.exception.status_code, 403)
+        invalid = deepcopy(groups); invalid[-2]["code"] = original[-2]
+        with self.assertRaises(HTTPException) as invalid_deck:
+            community.save_review(community.Review(post_id=PID, file=PID+"-0.jpg", version=0, groups=invalid), owner, catalog)
+        self.assertEqual(invalid_deck.exception.status_code, 422)
+        community.save_review(review, owner, catalog)
+        fresh = community.lookup(PID)
+        self.assertFalse(fresh["canReview"])
+        entry = community.feed()[0]
+        self.assertEqual(entry["manual"]["deck"]["OP18-093"], 6)
+        self.assertNotIn("OP18-093", entry["deck"])
+        self.assertNotIn("owner", json.dumps(entry))
+        with self.assertRaises(HTTPException) as stale:
+            community.save_review(review, owner, catalog)
+        self.assertEqual(stale.exception.status_code, 409)
+
+    def test_existing_unowned_row_can_be_claimed_only_by_sharing(self):
+        owner = "a" * 64
+        self.assertFalse(community.publish(build(), CARDS)["canReview"])
+        self.assertFalse(community.lookup(PID, owner)["canReview"])
+        self.assertTrue(community.publish(build(), CARDS, owner)["canReview"])
+        self.assertFalse(community.publish(build(), CARDS, "b"*64)["canReview"])

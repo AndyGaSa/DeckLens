@@ -150,3 +150,21 @@ The gallery shows at most 40 recent posts; storage caps at 80 and entries
 expire after 90 days. Operators can remove any entry by deleting its ID
 from the posts table in cache/community-v1.sqlite3. Public-media caching
 for a scan is separate and also applies to the scan-only choice.
+
+### Shared manual revisions
+
+After sharing an X import, use **Save public review** once the list has one
+leader and 50 cards. It stores only the review groups and counts for that
+public post and image; the original automatic reading stays available.
+Others see the manual revision by default from Tournaments or when pasting
+the same link. A revision is labeled as a community review, not as verified
+by the original poster. Ordinary edits and local saves do not publish.
+Quantity validation permits more than four for Sleeptids (OP18-093);
+it is not a full deck legality check.
+
+Only the browser that shared a community post can save its public review.
+A separate random browser key grants that permission; only its hash is
+stored on the server. Keep `X-DeckLens-Publisher` out of logs. Old unclaimed
+entries get an owner on their first explicit re-share. Clearing browser
+data loses editing permission. There is one public revision per build,
+with version checks so an old tab cannot overwrite a newer revision.

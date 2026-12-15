@@ -1,5 +1,7 @@
-"""Small public gallery of eligible X imports; no uploader identity or labels."""
+"""Public X imports and their explicitly shared, browser-owned revisions."""
 
+import hashlib
+import hmac
 import json
 import logging
 import re
@@ -8,6 +10,10 @@ import time
 from contextlib import closing, contextmanager
 from pathlib import Path
 
+from fastapi import HTTPException
+from pydantic import BaseModel, Field
+
+from right_stacks import allowed_copies
 from sources import EXAMPLES
 
 DB = Path("cache/community-v1.sqlite3")
@@ -22,7 +28,13 @@ log = logging.getLogger(__name__)
 def database():
     with closing(sqlite3.connect(DB, timeout=.5)) as db, db:
         db.execute("""CREATE TABLE IF NOT EXISTS posts
-            (id TEXT PRIMARY KEY, created INTEGER NOT NULL, entries TEXT NOT NULL)""")
+            (id TEXT PRIMARY KEY, created INTEGER NOT NULL, entries TEXT NOT NULL, owner BLOB)""")
+        if not any(row[1] == "owner" for row in db.execute("PRAGMA table_info(posts)")):
+            try:
+                db.execute("ALTER TABLE posts ADD COLUMN owner BLOB")
+            except sqlite3.OperationalError as e:
+                if "duplicate column name" not in str(e):
+                    raise
         yield db
 
 
@@ -71,11 +83,88 @@ def snapshots(result, catalog):
     return entries
 
 
-def publish(result, catalog):
+def publisher(secret):
+    if not secret or not re.fullmatch(r"[a-f0-9]{64}", secret):
+        return None
+    return hashlib.sha256(secret.encode()).digest()
+
+
+def same_owner(first, second):
+    return bool(first and second and hmac.compare_digest(first, second))
+
+
+def lookup(pid, secret=None):
+    if not DB.exists():
+        return None
+    try:
+        with database() as db:
+            row = db.execute("SELECT entries,owner FROM posts WHERE id=? AND created>?",
+                             (pid, time.time() - DAYS)).fetchone()
+        if row:
+            return {"status": "existing", "entries": json.loads(row[0]),
+                    "canReview": same_owner(row[1], publisher(secret))}
+    except (sqlite3.Error, OSError, ValueError):
+        log.warning("Community revision lookup unavailable")
+    return None
+
+
+class ReviewedGroup(BaseModel):
+    code: str = Field(pattern=r"^[A-Z0-9]{1,8}-[0-9]{3}$")
+    qty: int = Field(ge=1, le=50, strict=True)
+    index: int | None = Field(default=None, ge=0, le=160, strict=True)
+
+
+class Review(BaseModel):
+    post_id: str = Field(pattern=r"^[0-9]{10,22}$")
+    file: str = Field(pattern=r"^[0-9]{10,22}-[0-3]\.jpg$")
+    version: int = Field(ge=0, le=10000, strict=True)
+    groups: list[ReviewedGroup] = Field(min_length=1, max_length=51)
+
+
+def save_review(body, secret, catalog):
+    owner = publisher(secret)
+    if not owner or not DB.exists():
+        raise HTTPException(403, "Abre el enlace desde el navegador que lo compartió.")
+    try:
+        with database() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT entries,owner FROM posts WHERE id=? AND created>?",
+                             (body.post_id, time.time() - DAYS)).fetchone()
+            if not row or not same_owner(row[1], owner):
+                raise HTTPException(403, "Abre el enlace desde el navegador que lo compartió.")
+            entries = json.loads(row[0])
+            entry = next((e for e in entries if e["file"] == body.file), None)
+            if entry is None:
+                raise HTTPException(404, "El mazo ya no está en Torneos.")
+            if entry.get("manual", {}).get("version", 0) != body.version:
+                raise HTTPException(409, "La revisión cambió. Vuelve a abrir el mazo.")
+            counts, seen = {}, set()
+            for group in body.groups:
+                if group.code not in catalog or (group.index is not None and
+                        (group.index >= len(entry["items"]) or group.index in seen)):
+                    raise HTTPException(422, "Revisa las cartas antes de publicar.")
+                if group.index is not None:
+                    seen.add(group.index)
+                counts[group.code] = counts.get(group.code, 0) + group.qty
+            leaders = [code for code in counts if catalog[code]["kind"] == "Leader"]
+            if (len(leaders) != 1 or counts[leaders[0]] != 1 or sum(counts.values()) != 51
+                    or any(qty > allowed_copies(code) for code, qty in counts.items())):
+                raise HTTPException(422, "La revisión pública necesita un líder y 50 cartas con cantidades válidas.")
+            entry["manual"] = {"groups": [g.model_dump() for g in body.groups],
+                               "deck": counts, "leader": leaders[0], "version": body.version + 1}
+            updated = json.dumps(entries, separators=(",", ":"), ensure_ascii=False)
+            db.execute("UPDATE posts SET entries=? WHERE id=?", (updated, body.post_id))
+        return {"entries": entries, "canReview": True}
+    except (sqlite3.Error, OSError, ValueError) as e:
+        raise HTTPException(503, "No se pudo guardar la revisión pública.") from e
+
+
+def publish(result, catalog, secret=None):
     entries = snapshots(result, catalog)
+    pid = result["post"]["id"]
     if not entries:
-        return {"status": "ineligible", "entries": []}
-    pid = entries[0]["post"]["id"]
+        return lookup(pid, secret) or {"status": "ineligible", "entries": []}
+    owner = publisher(secret)
     if pid in {x.rsplit("/", 1)[1] for x in EXAMPLES}:
         return {"status": "curated", "entries": []}
     now = int(time.time())
@@ -86,16 +175,21 @@ def publish(result, catalog):
         with database() as db:
             db.execute("BEGIN IMMEDIATE")
             db.execute("DELETE FROM posts WHERE created<=?", (now - DAYS,))
-            previous = db.execute("SELECT entries FROM posts WHERE id=?", (pid,)).fetchone()
+            previous = db.execute("SELECT entries,owner FROM posts WHERE id=?", (pid,)).fetchone()
             if previous:
-                return {"status": "existing", "entries": json.loads(previous[0])}
+                existing_owner = previous[1]
+                if existing_owner is None and owner:
+                    db.execute("UPDATE posts SET owner=? WHERE id=? AND owner IS NULL", (owner, pid))
+                    existing_owner = owner
+                return {"status": "existing", "entries": json.loads(previous[0]),
+                        "canReview": same_owner(existing_owner, owner)}
             if db.execute("SELECT COUNT(*) FROM posts WHERE created>?", (now - 86400,)).fetchone()[0] >= MAX_PER_DAY:
                 return {"status": "unavailable", "entries": []}
-            db.execute("INSERT INTO posts VALUES(?,?,?)", (pid, now, payload))
+            db.execute("INSERT INTO posts (id,created,entries,owner) VALUES(?,?,?,?)", (pid, now, payload, owner))
             db.execute("""DELETE FROM posts WHERE id IN
                 (SELECT id FROM posts ORDER BY created DESC,rowid DESC LIMIT -1 OFFSET ?)""",
                 (MAX_POSTS,))
-        return {"status": "added", "entries": entries}
+        return {"status": "added", "entries": entries, "canReview": owner is not None}
     except (sqlite3.Error, OSError):
         log.warning("Community gallery write unavailable")
         return {"status": "unavailable", "entries": []}

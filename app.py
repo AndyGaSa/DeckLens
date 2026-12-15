@@ -315,20 +315,33 @@ class ImportLink(Link):
     share_public: bool = False
 
 
+PublisherKey = Annotated[str | None, Header(alias="X-DeckLens-Publisher")]
+
+
+@app.post("/api/community/review")
+def save_public_review(body: community.Review, publisher: PublisherKey = None):
+    return community.save_review(body, publisher, v.catalog())
+
+
 @app.post("/api/read")
-def import_post(link: ImportLink, key: LearningKey = None):
-    return read(link, interactive=True, key=key, share_public=link.share_public)
+def import_post(link: ImportLink, key: LearningKey = None, publisher: PublisherKey = None):
+    return read(link, interactive=True, key=key, share_public=link.share_public, publisher=publisher)
 
 
-def read(link: Link, *, interactive=False, key=None, share_public=False):
+def read(link: Link, *, interactive=False, key=None, share_public=False, publisher=None):
     data = post(link)
     results = []
     for p in data["photos"]:
         res = scan_public_photo(src.POSTS / p["file"])
         results.append(dict(**res, file=p["file"]))
     best = select_builds(data, results)
-    if interactive and share_public:
-        best["shared"] = community.publish(best, v.catalog())
+    if interactive:
+        if share_public:
+            best["shared"] = community.publish(best, v.catalog(), publisher)
+        else:
+            published = community.lookup(data["id"], publisher)
+            if published:
+                best["shared"] = published
     for scan in [best, *best["alternatives"]]:
         if interactive:
             learning.record_scan(scan)

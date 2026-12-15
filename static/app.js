@@ -1,4 +1,4 @@
-import { tr, locale, initLanguage } from "./language.js?v=community-v1";
+import { tr, locale, initLanguage } from "./language.js?v=community-reviews";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -126,6 +126,10 @@ async function api(url, body) {
     ? learningKey()
     : null;
   const auth = secret ? { "X-DeckLens-Key": secret } : {};
+  if (url === "read" || url === "community/review") {
+    const key = publicKey(url === "read" && body?.share_public);
+    if (key) auth["X-DeckLens-Publisher"] = key;
+  }
   const res = await fetch(
     "/api/" + url,
     body
@@ -212,7 +216,8 @@ function hero() {
 <div class="hint">${tr("O arrastra aquí una imagen · JPG, PNG o WebP")}</div>${demo() ? `<button class="demo" data-a="demo">${tr("Probar con un ejemplo")} ${icon("arrow")}</button>` : ""}</div></section>`;
 }
 function tile(d, i) {
-  const id = d.leader,
+  const list = d.manual?.deck || d.deck;
+  const id = d.manual?.leader || d.leader,
     name = card(id).name,
     photo = d.file && d.scan?.mode !== "digital",
     win = d.place === "Ganador";
@@ -229,7 +234,7 @@ function tile(d, i) {
   return `<article class="tile" data-i="${i}" tabindex="0" role="link" aria-label="Abrir ${esc(name)}">
  <div class="cover">${cover}<div class="badges"><span class="badge ${win ? "win" : ""}">${win ? icon("cup") : ""}${esc(tr(d.place))}</span>${d.file ? `<span class="badge type">${icon(photo ? "image" : "grid")}${photo ? tr("Foto") : tr("Captura")}</span>` : ""}</div></div>
  <div class="details"><div class="between"><h3 class="row">${esc(name)} ${dots(id)}</h3>${btn("quick", "copy", tr("Copiar lista TXT"))}</div>
- <div class="gray">${esc(tr(d.event))}${total(d.deck) !== 50 ? " · " + total(d.deck) + "/50" : ""}</div>
+ <div class="gray">${esc(tr(d.manual ? "Revisión manual de la comunidad" : d.event))}${total(list) !== 50 ? " · " + total(list) + "/50" : ""}</div>
  <div class="profile">${d.file ? icon("x") + " @" : ""}${esc(d.savedId ? tr("Guardado") : d.author || tr("Anónimo"))}<span class="spacer"></span><small>${date(d.post?.date || d.date)}</small>${icon("arrow")}</div></div></article>`;
 }
 function gallery(list) {
@@ -290,7 +295,7 @@ function tournaments() {
         (d) =>
           (!r || d.place === $("#rank").value) &&
           (!f || d.scan?.mode === (f === 1 ? "photo" : "digital")) &&
-          [d.author, d.event, tr(d.event), d.leader, card(d.leader).name]
+          [d.author, d.event, tr(d.event), d.manual?.leader || d.leader, card(d.manual?.leader || d.leader).name]
             .join(" ")
             .toLowerCase()
             .includes(q),
@@ -327,10 +332,56 @@ function route() {
   else if (h === "#lista" && deck) editor();
   else home();
 }
+function publicKey(create = false) {
+  try {
+    let key = localStorage.getItem("dl.publisherKey");
+    if (!key && create) {
+      key = Array.from(crypto.getRandomValues(new Uint8Array(32)),
+        (v) => v.toString(16).padStart(2, "0")).join("");
+      localStorage.setItem("dl.publisherKey", key);
+    }
+    return key;
+  } catch {
+    return null;
+  }
+}
+function mergePublic(data) {
+  if (!data?.entries?.length) return;
+  if (data.canReview && publicKey()) {
+    const own = [data.entries[0].post.id, ...get("publicOwned")];
+    put("publicOwned", [...new Set(own)].slice(0, 120));
+  }
+  for (const entry of data.entries) {
+    const i = feed.posts.findIndex((other) => other.file === entry.file);
+    if (i < 0) feed.posts.push(entry);
+    else if (feed.posts[i].community) feed.posts[i] = entry;
+  }
+}
+function publicDeck(entry, live) {
+  if (!entry.community || entry.publicView) return entry;
+  const original = entry.items.map((c, publicIndex) => {
+    const current = live?.items.find((l) => c.id === l.id && c.qty === l.qty
+      && c.quad && JSON.stringify(c.quad) === JSON.stringify(l.quad));
+    return { ...current, ...c, publicIndex };
+  });
+  const corrected = entry.manual?.groups.map((g) => {
+    const group = original[g.index];
+    return { ...group, publicIndex: g.index, id: g.code, qty: g.qty,
+      key: card(g.code).key, excluded: false, review: false, suggestion: undefined };
+  });
+  return { ...entry, publicView: true,
+    event: entry.manual ? "Revisión manual de la comunidad" : entry.event,
+    leader: entry.manual?.leader || entry.leader,
+    raw: !corrected, items: structuredClone(corrected || original),
+    scan: { ...entry.scan, items: original },
+    deck: entry.manual?.deck || entry.deck, reference: entry.manual?.deck,
+    reviewedItems: corrected };
+}
 let builds = [];
 function openDeck(d, group) {
+  d = publicDeck(d);
   builds =
-    group ||
+    (group ||
     (d.post
       ? [...feed.posts, ...get("imported")]
           .filter((x) => x.post?.id === d.post.id)
@@ -338,7 +389,7 @@ function openDeck(d, group) {
             (x, i, entries) =>
               entries.findIndex((y) => y.file === x.file) === i,
           )
-      : []);
+      : [])).map((b) => publicDeck(b));
   deck = structuredClone(d);
   deck.items = deck.items || fromList(deck.deck);
   deck.rotation = deck.rotation ?? deck.scan?.rotation ?? 0;
@@ -387,19 +438,21 @@ async function analyze(file, url, mode = "auto", sharePublic = false) {
     } else data = await api("read", { url, share_public: sharePublic });
     if (seq !== id) return;
     const { post: p, alternatives = [], shared, ...primary } = data;
-    if (shared?.entries?.length) {
-      const known = new Set(feed.posts.map((entry) => entry.file));
-      feed.posts.push(...shared.entries.filter((entry) => !known.has(entry.file)));
-    }
+    mergePublic(shared);
     if (shared?.status === "added") toast(tr("Enlace añadido a Torneos."));
     if (shared?.status === "ineligible" || shared?.status === "unavailable")
       toast(tr("Escaneo disponible. El enlace no se añadió a Torneos."));
     const scans = [primary, ...alternatives].sort((a, b) =>
       (a.file || "").localeCompare(b.file || ""),
     );
-    const builds = scans.map((scan, i) =>
-      makeBuild(scan, p, file, i, scans.length),
-    );
+    const builds = scans.map((scan, i) => {
+      const build = makeBuild(scan, p, file, i, scans.length);
+      const entry = shared?.entries.find((d) => d.file === scan.file);
+      return entry ? publicDeck(entry, build) : build;
+    });
+    for (const entry of shared?.entries || []) {
+      if (!builds.some((b) => b.file === entry.file)) builds.push(publicDeck(entry));
+    }
     const imports = builds.filter((x) => x.post && !x.reference);
     if (imports.length) {
       try {
@@ -499,7 +552,7 @@ function editor() {
  ${ref ? `<div class="tabs"><button class="${!d.raw ? "on" : ""}" data-a="transcribed">${tr("Revisión manual")}</button><button class="${d.raw ? "on" : ""}" data-a="raw">${tr("Lectura automática")}</button></div>` : ""}
  <div class="between"><h2>${tr("Lista del mazo")}</h2><button class="smallbtn" data-a="add">${icon("plus")}${tr("Añadir")}</button></div>
  <div id="status"></div><div class="tools"><button class="primary" data-a="copy">${icon("copy")}${tr("Copiar")}</button><button data-a="download">${icon("download")}TXT</button><button data-a="save">${icon("bookmark")}${tr("Guardar")}</button>${d.savedId ? btn("delete", "trash", tr("Eliminar lista")) : ""}</div>
- <div id="learning"></div><div id="list"></div></section></div>`;
+ <div id="learning"></div><div id="publicReview"></div><div id="list"></div></section></div>`;
   if (src) {
     const image = new Image();
     image.onload = () => {
@@ -642,8 +695,41 @@ function learningControls() {
     };
   };
 }
+function updatePublicReview() {
+  const panel = $("#publicReview");
+  if (!panel) return;
+  panel.replaceChildren();
+  if (!deck.community || !publicKey() || !get("publicOwned").includes(deck.post.id)) return;
+  const current = deck;
+  const obj = counts(current.items);
+  const legal = complete(obj) && Object.keys(obj).every((code) => obj[code] <= 4 || code === "OP18-093");
+  panel.innerHTML = `<button class="ghost" id="publishReview"${legal ? "" : " disabled"}>${tr("Guardar revisión pública")}</button><p class="small">${tr(legal ? "Tu revisión será la vista por defecto de este enlace en Torneos." : "Completa un líder y 50 cartas para guardar la revisión pública.")}</p>`;
+  $("#publishReview").onclick = async (e) => {
+    const b = e.target;
+    b.disabled = true;
+    try {
+      const data = await api("community/review", {
+        post_id: current.post.id, file: current.file,
+        version: current.manual?.version ?? 0,
+        groups: current.items.filter((c) => !c.excluded).map((c) => ({
+          code: c.id, qty: c.qty, index: c.publicIndex ?? null,
+        })),
+      });
+      mergePublic(data);
+      if (deck === current) {
+        const updated = data.entries.find((x) => x.file === current.file);
+        if (updated) openDeck(updated);
+        toast(tr("Revisión publicada en Torneos."));
+      }
+    } catch (error) {
+      b.disabled = false;
+      toast(error.message);
+    }
+  };
+}
 function update() {
   learningControls();
+  updatePublicReview();
   const { items } = deck,
     obj = counts(items),
     main = total(obj),
@@ -1026,7 +1112,7 @@ root.onclick = async (e) => {
     ds = b?.dataset || {};
   if (el) {
     const d = records[el.dataset.i];
-    if (a === "quick") return clip(d.deck);
+    if (a === "quick") return clip(d.manual?.deck || d.deck);
     return openDeck(d);
   }
   if (!b) return;
@@ -1083,7 +1169,7 @@ root.onclick = async (e) => {
     deck.raw = a === "raw";
     deck.items = deck.raw
       ? structuredClone(deck.scan.items)
-      : fromList(deck.reference || deck.deck);
+      : deck.reviewedItems ? structuredClone(deck.reviewedItems) : fromList(deck.reference || deck.deck);
     deck.rotation = deck.scan.rotation;
     editor();
     return;

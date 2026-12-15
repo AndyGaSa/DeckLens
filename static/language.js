@@ -1,4 +1,18 @@
 const english = {
+  "Revisión manual de la comunidad": "Community manual review",
+  "Guardar revisión pública": "Save public review",
+  "Tu revisión será la vista por defecto de este enlace en Torneos.":
+    "Your review will be the default view for this link in Tournaments.",
+  "Completa un líder y 50 cartas para guardar la revisión pública.":
+    "Complete one leader and 50 cards to save the public review.",
+  "Revisión publicada en Torneos.": "Review published in Tournaments.",
+  "Abre el enlace desde el navegador que lo compartió.": "Open the link from the browser that shared it.",
+  "El mazo ya no está en Torneos.": "This deck is no longer in Tournaments.",
+  "La revisión cambió. Vuelve a abrir el mazo.": "The review changed. Open the deck again.",
+  "Revisa las cartas antes de publicar.": "Check the cards before publishing.",
+  "La revisión pública necesita un líder y 50 cartas con cantidades válidas.":
+    "A public review needs one leader and 50 cards with valid quantities.",
+  "No se pudo guardar la revisión pública.": "Could not save the public review.",
   "Copias visibles hacia la derecha": "Copies visible on the right",
   "Otra copia visible en la foto": "Another visible copy in the photo",
   "Analizar y compartir": "Scan and share",
