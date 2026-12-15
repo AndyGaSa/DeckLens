@@ -15,4 +15,8 @@ El índice de 5.544 pasó 21→22/34 exactas, cero empeoramientos por código.
 La única mejora (P-048) usó una impresión antigua; no es prueba de las
 artes nuevas. Continúa la ampliación del benchmark.
 
-**Fase 3 en curso:** [147 enlaces históricos verificados y controles digitales separados](tools/recognition-v6/phase3/README.md). La curación de fotos y capturas originales con etiquetas independientes continúa.
+**Fase 3 cerrada:** [53 casos principales, 19 nuevos, 5 ciegos](tools/recognition-v6/phase3/README.md).
+Recuperé 147 enlaces históricos. Excluidos del mínimo: editorial y renders.
+La muestra ciega nueva es digital. En los 14 nuevos de desarrollo, 1 exacto;
+las 12 capturas digitales siguen fallando principalmente en cantidades.
+No se escanearon los ciegos ni se reutilizó la pareja de fase 1.

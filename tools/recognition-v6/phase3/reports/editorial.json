@@ -1,0 +1,34 @@
+{
+  "scope": "Editorial linked-source diagnostics only; not independently registered.",
+  "history_sha256": "4294e7c60f7900458fa911766e137d7dc021c1499b60484d238ad7bb8604a848",
+  "seed": "decklens-v6-genuine-benchmark-1",
+  "historical": 34,
+  "verified_new": 0,
+  "total": 34,
+  "blind_new": 2,
+  "group_components": 5,
+  "rejected": {
+    "hard_duplicate_post_or_image": 3
+  },
+  "by_domain": {
+    "photo": 9
+  },
+  "clears_50_total": false,
+  "clears_50_new": false,
+  "clears_100_total": false,
+  "editorial_original_photos": 9,
+  "by_visibility": {
+    "registered_only": 9
+  },
+  "by_source_tier": {
+    "editorial_linked_source": 9
+  },
+  "input_locks": {
+    "new_development-images": "a2c45e0ce834c1da84d0181eb69fe041a0196dcd364a4de84b82469dfca597b7",
+    "blind-images": "5767e6a014bbe64c1a004a38bae87e53710264029ebaa2b8ef96db7251e69672"
+  },
+  "sealed_label_locks": {
+    "new_development-labels.private": "fc4357552d00a73c8e1796f04bd6d12b0d81dbfcd30319dee308bbc48543ec4e",
+    "blind-labels.private": "58f92d2b64ad54f167b155f88c5a1eac6e576ffa39e028353bca7f8a427f04e9"
+  }
+}

@@ -1,0 +1,15 @@
+arm,case,domain,visibility,exact,scanner_errors,missing,extras,wrong_qty,absolute_error
+v6-catalog,new-001,digital,visible,0,0,0,0,15,34
+v6-catalog,new-002,digital,visible,0,0,0,0,15,34
+v6-catalog,new-003,digital,visible,0,0,0,0,12,36
+v6-catalog,new-004,digital,visible,0,0,0,0,13,36
+v6-catalog,new-005,digital,visible,0,0,0,0,15,35
+v6-catalog,new-006,digital,visible,0,0,0,0,14,36
+v6-catalog,new-007,digital,visible,0,0,0,0,13,37
+v6-catalog,new-010,digital,visible,0,0,0,0,14,36
+v6-catalog,new-011,digital,visible,0,0,0,0,14,36
+v6-catalog,new-012,digital,visible,0,0,0,0,13,34
+v6-catalog,new-013,digital,visible,0,0,0,0,15,34
+v6-catalog,new-017,digital,registered_only,0,0,1,0,1,3
+v6-catalog,new-018,photo,registered_only,0,0,1,0,1,4
+v6-catalog,new-019,photo,registered_only,1,0,0,0,0,0

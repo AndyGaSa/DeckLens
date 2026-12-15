@@ -1,0 +1,22 @@
+{
+  "photos": 14,
+  "official_posts": 10,
+  "event_groups": 6,
+  "complete_external_code_lists": 14,
+  "registration_backed": 2,
+  "editorial_linked_source_not_registration": 12,
+  "duplicate_labels_checked_for_confirmation": 2,
+  "paired_editorial_vs_registration_differences": 0,
+  "flag_counts": {
+    "overlap": 14,
+    "mixed-art": 14,
+    "reflections": 9,
+    "non-deck-DON": 1,
+    "phone": 1,
+    "rotated-piles": 1
+  },
+  "frozen_34_duplicate_post_or_exact_photo": 0,
+  "frozen_distinct_photo_assets_compared": 37,
+  "holdouts_opened": false,
+  "review_scope": "verified physical medium, not all codes or individual copy visibility; data not eligible for training or formal holdout"
+}

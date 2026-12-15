@@ -1,0 +1,35 @@
+{
+  "scope": "Supplemental renders only; NOT genuine originals or evidence of real-world photo performance.",
+  "history_sha256": "4294e7c60f7900458fa911766e137d7dc021c1499b60484d238ad7bb8604a848",
+  "seed": "decklens-v6-genuine-benchmark-1",
+  "historical": 34,
+  "verified_new": 0,
+  "total": 34,
+  "blind_new": 11,
+  "group_components": 6,
+  "rejected": {
+    "supplemental_overlap_with_genuine_intake": 1,
+    "near_duplicate_requires_review": 5
+  },
+  "by_domain": {
+    "digital": 36
+  },
+  "clears_50_total": false,
+  "clears_50_new": false,
+  "clears_100_total": false,
+  "supplemental_rendered": 36,
+  "by_visibility": {
+    "visible": 36
+  },
+  "by_source_tier": {
+    "published_compiled_tournament_list": 36
+  },
+  "input_locks": {
+    "new_development-images": "2539588c64274105773053d927766fd49f11a3433658de234509ce6fa654a1c0",
+    "blind-images": "4d840fd899f408a4cdf07cd4b429cf03c6b17c0e2dde877cf0729ef4daa17875"
+  },
+  "sealed_label_locks": {
+    "new_development-labels.private": "62b68af6c6b32645f274f597349d6098645a3559738ba31d2b81a3cc93856e43",
+    "blind-labels.private": "fdbd359fd7976999f950da8fa7a5f8ef12563ce97f8c22126596cd5541394665"
+  }
+}

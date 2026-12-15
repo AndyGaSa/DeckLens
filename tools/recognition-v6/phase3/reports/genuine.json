@@ -1,0 +1,38 @@
+{
+  "scope": "Historical 34 retained separately; new intake only; no scanner evaluated.",
+  "history_sha256": "4294e7c60f7900458fa911766e137d7dc021c1499b60484d238ad7bb8604a848",
+  "seed": "decklens-v6-genuine-benchmark-1",
+  "historical": 34,
+  "verified_new": 19,
+  "total": 53,
+  "blind_new": 5,
+  "group_components": 8,
+  "rejected": {
+    "hard_duplicate_post_or_image": 8,
+    "same_player_and_registered_list": 1
+  },
+  "by_domain": {
+    "digital": 17,
+    "photo": 2
+  },
+  "clears_50_total": true,
+  "clears_50_new": false,
+  "clears_100_total": false,
+  "by_visibility": {
+    "visible": 16,
+    "registered_only": 3
+  },
+  "by_source_tier": {
+    "independently_crosschecked_structured_list": 16,
+    "published_tournament_list": 1,
+    "official_registration": 2
+  },
+  "input_locks": {
+    "new_development-images": "ea340bed7ec23e0770c4b9d9e08c6ca7732f2743e4e31d76128251b90b66ac08",
+    "blind-images": "0d58f0ebbfe7de87bce27ab264c0f198ca88ea992808d080b5347f756d5f5c7e"
+  },
+  "sealed_label_locks": {
+    "new_development-labels.private": "e21eec9d0795263a0751266f453a91f984bf2fa42fde53c274298c287201b289",
+    "blind-labels.private": "1c7851bdb2629999b7cb09d42cef8a485887ed3f1cc8bea31d557473c1ccc417"
+  }
+}

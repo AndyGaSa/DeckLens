@@ -1,0 +1,68 @@
+{
+  "scope": "No model selection on blind; exact/quantities use registered list; scanner errors separate",
+  "arms": {
+    "v6-catalog": {
+      "all": {
+        "cases": 14,
+        "exact": 1,
+        "scanner_errors": 0,
+        "missing": 2,
+        "extras": 0,
+        "wrong_qty": 155,
+        "absolute_error": 395
+      },
+      "digital": {
+        "cases": 12,
+        "exact": 0,
+        "scanner_errors": 0,
+        "missing": 1,
+        "extras": 0,
+        "wrong_qty": 154,
+        "absolute_error": 391
+      },
+      "visible": {
+        "cases": 11,
+        "exact": 0,
+        "scanner_errors": 0,
+        "missing": 0,
+        "extras": 0,
+        "wrong_qty": 153,
+        "absolute_error": 388
+      },
+      "registered_only": {
+        "cases": 3,
+        "exact": 1,
+        "scanner_errors": 0,
+        "missing": 2,
+        "extras": 0,
+        "wrong_qty": 2,
+        "absolute_error": 7
+      },
+      "photo": {
+        "cases": 2,
+        "exact": 1,
+        "scanner_errors": 0,
+        "missing": 1,
+        "extras": 0,
+        "wrong_qty": 1,
+        "absolute_error": 4
+      }
+    }
+  },
+  "input_sha256": "ea340bed7ec23e0770c4b9d9e08c6ca7732f2743e4e31d76128251b90b66ac08",
+  "labels_sha256": "e21eec9d0795263a0751266f453a91f984bf2fa42fde53c274298c287201b289",
+  "receipts": {
+    "v6-catalog": {
+      "input_sha256": "ea340bed7ec23e0770c4b9d9e08c6ca7732f2743e4e31d76128251b90b66ac08",
+      "index_lock_sha256": "311e2fab3fe9f670f8d35fde28b1203961ac92d58ee68d763615fabab6837bb5",
+      "commit": "c698d666f0192ebdd1e7b3b35bcab2b2a8d77db4",
+      "opencv": "4.12.0",
+      "numpy": "2.2.6",
+      "rss_kib": 1600728,
+      "flags": {
+        "DECKLENS_STABLE_SPAN_RETRY_V51": "1"
+      },
+      "predictions_sha256": "944194585ed4053f83fae47999e7804fbf2123f91632b6eb8e9053830bfe46f9"
+    }
+  }
+}
