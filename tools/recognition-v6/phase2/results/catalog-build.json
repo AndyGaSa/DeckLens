@@ -1,0 +1,594 @@
+{
+  "base_indexed": 5480,
+  "candidate_indexed": 5544,
+  "old_prefix_unchanged": true,
+  "platform": "linux",
+  "added": [
+    {
+      "key": "EB01-003_pr4",
+      "code": "EB01-003",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/646720_200w.jpg",
+      "sha256": "3a0dc96102fbe11037aa2d3d582d8a79003f3f243a0b70d8bd99d872cc114e58",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "5cefb1974e6cdd82854511ec59c459898ca7327e393e3578d829ac01863b0026",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "EB01-023_pr1",
+      "code": "EB01-023",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/648086_200w.jpg",
+      "sha256": "b4de4ed46301c87edf839ac6d32e6216c0138042a98aaedc6fde42cfe4fb6fa8",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "35b5e0323843cbd68a356ae43e75a6a0053680766e804943025f557dd86bf521",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "EB01-043_pr4",
+      "code": "EB01-043",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/619195_200w.jpg",
+      "sha256": "521f025a81d1098ecccb5f162c7cc7a86ad36d2be402c3b7b01041825050d43a",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "2f46ecf19bc462c54da3de4fdfe8d787e20af96eef446ba4d9f39da63798470b",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "OP02-022_pr1",
+      "code": "OP02-022",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/588168_200w.jpg",
+      "sha256": "6e745e130db9d8287026e1fc66b1d15a580f7e2313a52c71ea8958b9aec7d7fd",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "1479516c1416045e6ab2ef8115f47e98245a8abdfe08a4a2c468239c57f9ee9d",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "OP02-034_pr1",
+      "code": "OP02-034",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/588172_200w.jpg",
+      "sha256": "adcfc66747a7158510b21f7aa327c3a031990898dc790b66ce3025cfd8e54f55",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "8f250c9c457e3bb3baa1469b6e95b9a9203afd4cb4772b20c3917d911db8ae31",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "OP03-088_pr3",
+      "code": "OP03-088",
+      "url": "https://product-images.tcgplayer.com/fit-in/400x400/537445.jpg",
+      "sha256": "596618d88d438eef7db6aaea8e53d8037ff4a0a09205cb5c0e861e2bad9a146c",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "b345f3fed54b6ddf1d07e6cfa559d2cfd78a785c7a4c78dc5d1531fc56b0c04b",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "OP03-112_pr2",
+      "code": "OP03-112",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/649634_200w.jpg",
+      "sha256": "628af092626c571e9c1d860d61f967153349400a93d31b4de256fbad9f43c8a3",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "6643f29d18beac4a4a2fdca4ee24c1a896e0f10caf08f19d12c74777086c3516",
+      "sift_descriptors": 145
+    },
+    {
+      "key": "OP03-112_pr3",
+      "code": "OP03-112",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/583735_200w.jpg",
+      "sha256": "bcad989349f8966b9890fd1685d9db9c7e0b988270008f4105f7f2857fefcaab",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "00b4e1467be153504912d8e3e438722b1283f6955be069b99029da04d426f789",
+      "sift_descriptors": 164
+    },
+    {
+      "key": "OP05-036_pr1",
+      "code": "OP05-036",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/539174_200w.jpg",
+      "sha256": "5bd8d9dd75bac35be4a38914ec78e4da6d3498bf9042d7b66af5b7f21d38fa84",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "5feaa7a69442635996dc740f6c1cb0ad0f68da6602723d45ab74e970632d2553",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "OP05-037_pr1",
+      "code": "OP05-037",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/655965_200w.jpg",
+      "sha256": "a306eb2301982f928b15aaa1fba2de781954d2c7fde5bdcbf2e294f02f5afe4f",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "150dfb85a4eb3e9eaf09fdbfd97f2a58ac248dbd5b2ca681c329805318ee90a6",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "OP05-106_pr2",
+      "code": "OP05-106",
+      "url": "https://product-images.tcgplayer.com/fit-in/400x400/548434.jpg",
+      "sha256": "698e5f3ffb5024da518a288d2b735bb2e0d06c1c118d6484145e223b159ef9a1",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "4b81b250cd64c395f7c503a5bff86e96e747c5bf8ba017bf4ac3dd03d1ed9438",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "OP06-076_pr1",
+      "code": "OP06-076",
+      "url": "https://product-images.tcgplayer.com/fit-in/400x400/607978.jpg",
+      "sha256": "62a0a437ad91f91bbdcf73d71bb29b0f782d7a000d89b2f50035b96d59e80fc7",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "0b17a9297197b227a15b05995d807224142d838b86f4379b91948525a2668b0f",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "OP06-093_pr1",
+      "code": "OP06-093",
+      "url": "https://product-images.tcgplayer.com/fit-in/400x400/565271.jpg",
+      "sha256": "596162c2fed9e1e592736baca35680caea25717001b98d522856e970a4781202",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "7bdff6a12347a5064c44ac6f6262f4b382a5cd86cf33d47d921e7fd05a2ee9e9",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "OP07-040_pr3",
+      "code": "OP07-040",
+      "url": "https://product-images.tcgplayer.com/fit-in/400x400/648089.jpg",
+      "sha256": "8236697f25b9ed6de6bdef94aff20c09d3b50076ed4bab94a2439f6823f04742",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "9d82fb759c4bd572df73c4d701e8ae604aae918865e4125ee65407a4fdbc1a9c",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "OP07-047_pr7",
+      "code": "OP07-047",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/646725_200w.jpg",
+      "sha256": "890faa2322162818580ddd2f7c8fcf158e72e4853a313b9fb208d3df55d4c87b",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "2a806e0b2be946f6ebe0899e9d80df33b631e6f0b4b17fc618c067f06a913477",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "OP07-080_pr1",
+      "code": "OP07-080",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/607979_200w.jpg",
+      "sha256": "4c26f89e2612c3c2720b080d6b820ee14a61f2db7ba7a2181db37fc93701ad65",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "07ccf457273a6eee0d8c85440558e6169f3eba1a65983e72df93bf5f7b34139e",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "OP07-080_pr2",
+      "code": "OP07-080",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/607975_200w.jpg",
+      "sha256": "12e818b126aa4d9b7f0a9898e33e522603ab422c1d099b8faaac5f56475da469",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "f78b3ebe1f6b31fd5e588172f8d1ad0123ca73097e94a8dd541e56a9f869fc8d",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "OP07-109_pr4",
+      "code": "OP07-109",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/619591_200w.jpg",
+      "sha256": "56d694dba0b67156c6eb12cdd5a9491e190f2e1db694504bd8375153e772fc0b",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "e15701b414d346d852a23aa8a6fced6198a5e818087b10eba3a80d4149445917",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "OP09-002_pr2",
+      "code": "OP09-002",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/636543_200w.jpg",
+      "sha256": "60ce1f9d43b5e72b3d67944272b45a908318305e81c5f790a1b363933a05dff7",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "c6ca9715bd83dd62c04c575258a1e1bebaffddf4c90bf9a88a26e8f400edb0a0",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "OP09-011_pr2",
+      "code": "OP09-011",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/622594_200w.jpg",
+      "sha256": "39fef15e9463b917bf9e3223a179fc368aaffeedb8bb7134577f92c8b38f11e5",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "0c43c8d9c0cc48440902459e7944724ad7779e0681f60a4d6eee447700555be9",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "OP12-028_pr1",
+      "code": "OP12-028",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/668186_200w.jpg",
+      "sha256": "d1644d4596695d794a39b0d90ac8e0fdbff94e04b8042e1db29cf9dfae43600c",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "b54efc2b451bf477bbe9870887a401da4ad02aa38104eb0fad8d8e984b7d4146",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "OP12-093_pr1",
+      "code": "OP12-093",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/668188_200w.jpg",
+      "sha256": "280ec9ff26cd4079eeb37d4b290a365aaf9d8a5afca524567b366111cb66df3a",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "e3809b99199fff3e8fc92a3a9295754541dba2123dec46e4877f4f8cf2eaee06",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "OP12-112_pr1",
+      "code": "OP12-112",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/668189_200w.jpg",
+      "sha256": "4c010114373b89389f0d99fcd7fdc1fb160f4b5ea41100c3f38808c648bb3d6a",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "fe9a909b43308189d8c4529fb4fc1eedfe9669513d9dd4b2a00f5c4a5ddf4bfe",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "OP12-112_pr2",
+      "code": "OP12-112",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/668168_200w.jpg",
+      "sha256": "a6249535277047ffeeec3bab88206a069dea21c11f9697de9b0c2df47f18ad38",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "4d4ef30e671a84ea70a2507fc514fa53f6f2891fcc4eaafbec6ca0454e6e7049",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-003_pr2",
+      "code": "P-003",
+      "url": "https://product-images.tcgplayer.com/fit-in/400x400/544778.jpg",
+      "sha256": "3d1c6c33ce805bf55319e925b644a3da91279c0a2ceb8cdb14dabb97255c6c4a",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "5bd71a2c57b632befb2c16538187efe4ffdb237e60f609fd59b88a963592c894",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-011_pr1",
+      "code": "P-011",
+      "url": "https://product-images.tcgplayer.com/fit-in/400x400/457025.jpg",
+      "sha256": "f77c7d2fea27d8e5b9f993863e47a4e1e4f9d0e25c2aa93f42dbc3b6e5e5fee6",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "0202109d849b34b15a3619941444bdc953cb9fc60e6fd2b69585f79578a10cd6",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-027_pr2",
+      "code": "P-027",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/509462_200w.jpg",
+      "sha256": "e261118bc3a3dec6450e7c715c36ad71cebdc5651af48e24bc024daf086c3f2d",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "9168cd0161a1cdf414663c59fe13dc35327f6797eea5a213b78423eadc9aa3a9",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-029_pr2",
+      "code": "P-029",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/455820_200w.jpg",
+      "sha256": "2d26ca4b0f3553972bedec51a8336539e487ff4c01d1ad2dfa88a2f342edcf94",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "9b4a24a4290ac753928b544e8cffe7844c5f7ebb3cf3ef0d1e37f598164d690f",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-030_pr1",
+      "code": "P-030",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/648103_200w.jpg",
+      "sha256": "0c3711f4f8d94a2c8aeb560a590f2057b26a5a71badc3f738d0df3dacaf742c4",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "05f397547a9a2aa7a9716f419a85124ddc0253654e590b978431c944efcc4bf1",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-030_pr2",
+      "code": "P-030",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/455823_200w.jpg",
+      "sha256": "09beb4f781961f8247b336356fe738e3684b1b52b788435937889e144b922ce2",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "19c80605738394612e5b82744ef18384b488b3f3ab55174d3c5f14722b50fab5",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-031_pr1",
+      "code": "P-031",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/455824_200w.jpg",
+      "sha256": "7f8e21f28671a95358ce0cff2927c8ce9b4d722bd560d047a63bf4b4adc06493",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "4c01abcae94e6968a8a9c2a6ab7d51dd98b47e906ae643964d457ba7bdacd751",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-033_pr2",
+      "code": "P-033",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/509463_200w.jpg",
+      "sha256": "bc64344e322191b391efaf0096cafb8bde1c8f6230e1b1d8a1e429eb32dfe1aa",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "1bed509d2f8d3f73a020a329aa89f7c68154f5f983ba5960a82c1abe2f16eb69",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-036_pr1",
+      "code": "P-036",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/515361_200w.jpg",
+      "sha256": "817589c3043fe1570a20929543a1875b7a25dac6cc34d57af0f6cb95f55c21d0",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "03940b78a1026c4113910444ea49028412e6ce7f929d78ce776069c13a64b416",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-038_pr2",
+      "code": "P-038",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/579984_200w.jpg",
+      "sha256": "3f4ef527a5729f785cf74e10b9e1a04adc336cb42e622d05cd33b4f4dbcd59fc",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "46515fb49ef7440e36440df62bf51ccf7a4769eb010862f4429c2eb84d6f963a",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-041_pr8",
+      "code": "P-041",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/520773_200w.jpg",
+      "sha256": "4b7249b8429614008deefa2ce2cd2330cd42513fde8c6ee8762242d67a47e5ca",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "cd1c8529a9e681c22937113058c70fd12941a39f28678b4e076fbdaf493152a1",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-042_pr1",
+      "code": "P-042",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/579985_200w.jpg",
+      "sha256": "7ebb7b4558ae70d8818bb727bf2be930c2de184f06f5a5e4f0d029c5e2d878af",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "5d4b725843896fcc2346c06059fc4b1a5954a92d73d279cde3c801db89904a03",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-046_pr2",
+      "code": "P-046",
+      "url": "https://product-images.tcgplayer.com/fit-in/400x400/579987.jpg",
+      "sha256": "403496f09432bfaec54ebee384c73adf08f5e05704416583244b0014db2d3f04",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "b58526549364d0c3bd2050ee3c7be272ba482bd8062309882079110b469c8de4",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-052_pr1",
+      "code": "P-052",
+      "url": "https://product-images.tcgplayer.com/fit-in/400x400/546713.jpg",
+      "sha256": "c97dc19c6c3fe006be084983f7ebc5b55c44c06fbf0d2e2ed8ccae323472a8db",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "45eb060ec8b1f4d7eb2aa00942ae579407c35707e8a2398027d08dc4bd9147eb",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-065_pr1",
+      "code": "P-065",
+      "url": "https://product-images.tcgplayer.com/fit-in/400x400/583766.jpg",
+      "sha256": "e797f2ab46117d5b98b4ec0be5ef6ef768905adfe5f6c017dbbcfa4e1b11f998",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "2bd574f0b99b6f518135bedfc5c46fdb7fe7ea30b1eb3d66436247c2ab1329f0",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-067",
+      "code": "P-067",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/552051_200w.jpg",
+      "sha256": "5ef23b783addb487169f51c7a06f2a86ae03e20ff45ca8330891f824db1833c5",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "b34527bcec7e12489e163035e9ef1fd9be9ad892dcae9e8adbcc88d678e54f39",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-069_pr3",
+      "code": "P-069",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/583768_200w.jpg",
+      "sha256": "e7c9a0b27aaeab3e3a353dcb9a8332ab2b96a6893d79ad91fa7c312dd19726c0",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "3474163f21c63bd97304493d5fd32d507490ea8277bd67726176c7a7ed03579f",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-071_pr1",
+      "code": "P-071",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/577143_200w.jpg",
+      "sha256": "d888a9bbfb79d4f7a36cb22e69d599113abc9e01043bcbeb19840beec49e6faa",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "c9ab9fe3c55a15d3857257a205cc4c326c92039887142424afbb26f36a3a31f6",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-080",
+      "code": "P-080",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/580056_200w.jpg",
+      "sha256": "65f0aea4ccf9d762c91aad8e1f1e1547c56c46a0fe35ae07165d7518277f22e9",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "db8b2969eff360fd2e602a0131e47fbd9b9caf9c76c678363a087cff3f6aaf3e",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-082_pr1",
+      "code": "P-082",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/630420_200w.jpg",
+      "sha256": "ed8a3966e71f3c201db7e8342e7e8128063b57083db34d2a5842ddbc9cdef929",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "795b840f8a8a9d35f4ca5a85fe86d84480755aed19d44c088349188185d0501c",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-083_pr1",
+      "code": "P-083",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/649625_200w.jpg",
+      "sha256": "185ab89c22f6f2b84e11da06539b34228e2b0a5804c80a5b1865f8915098c48c",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "13669c8ec95a6fda087d3ec94b26e634a1362fe1419741e86070f5cf3ca9477c",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-083_pr2",
+      "code": "P-083",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/619202_200w.jpg",
+      "sha256": "ab7b89eb20c2929ed13c9e60864caa5cce67bad6dd235caf042740673472e710",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "9b4eee9c7b2b061c6df0a5bc5bb73083432ffde212a7a098534dc9cfdd96d4a4",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-085_pr5",
+      "code": "P-085",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/646729_200w.jpg",
+      "sha256": "a7256c8ef46c719740b7fb1823699b8d02ca1f902c65341f15fe6906606ccd8e",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "ca058a4b3f1378f40d9071b9ce2c5c58250fea9f9cb493e902c687335cf8dc0c",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-092_pr1",
+      "code": "P-092",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/649246_200w.jpg",
+      "sha256": "273954d147fbce92149609580f2b91a13b2d8e7dd1e12e9c54cc88c1cc1f3cdf",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "af601fadbbcbc8af150e4c68a0e25f2285956042607eb5d7983020d44301013c",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-104_pr2",
+      "code": "P-104",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/668177_200w.jpg",
+      "sha256": "e3fa749f7081fdd56ecfc9ead575e606d1cb2f79d5194b870a06265ad7db4a3c",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "ca397e9b3f68ee5cac1309e16fdfe5e66dd6741316365c184b6710a1ef80777e",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-114_v6jp",
+      "code": "P-114",
+      "url": "https://files.bandai-tcg-plus.com/card_image/OP-JA/P/P-114_sample.png",
+      "sha256": "b1cd6f3d61d67fc0323e4fa5ae9adccd3f56278ac2558fd313ee0b83efba0998",
+      "evidence": "official_exact_print",
+      "normalized_jpg_sha256": "738e081f888e794d3c7a90b8afd8c2f7fcb18407473e4e047e781015fe343461",
+      "sift_descriptors": 159
+    },
+    {
+      "key": "P-138",
+      "code": "P-138",
+      "url": "https://product-images.tcgplayer.com/fit-in/400x400/690674.jpg",
+      "sha256": "432c3ffbfd7c229561e2f6b41e1857ed086ee8fd08588789c8d21d111e0a63e2",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "733268e779a596b1cd577ca84759ec21220daf1532b1c732dd6262639b69cfda",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "P-142",
+      "code": "P-142",
+      "url": "https://product-images.tcgplayer.com/fit-in/400x400/690675.jpg",
+      "sha256": "723481b0d74d0406808ec52f9c29c5b49faab1691e9bfc6f08c5e700fc7fa1c3",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "fcac6e6207b20fccbd113a34aa5e7d16ee3d3037f45ce2a143dc823d36bc1b41",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "ST01-007_pr2",
+      "code": "ST01-007",
+      "url": "https://product-images.tcgplayer.com/fit-in/400x400/497000.jpg",
+      "sha256": "f6fbcb3d00ccf3e7bc72e80472af81eb5b56a0204fbeba9ecc69badc5990fda6",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "a3c5da4fa221820a6bd7896c3e5c9ef6b60210a10e5ebd43828695f9752d743e",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "ST01-007_pr4",
+      "code": "ST01-007",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/610801_200w.jpg",
+      "sha256": "61611bf2927b270e4c368e9d77c1fb75cec2fc601657894dc653757592e2dde2",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "1b3d089f2aa36f8d6eaa290a155d27a14609d335a85b44e50a2a30457a918786",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "ST01-010_pr1",
+      "code": "ST01-010",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/485268_200w.jpg",
+      "sha256": "bee4e279bbbdaa7c0475cb4923a35cc317a61973d8e168e43fc92dce614c0e9a",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "da3ea19ce9d2a15f82cc405d03ffc08c573069d892c2ee6a14ed1e520ba0a749",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "ST01-011_pr5",
+      "code": "ST01-011",
+      "url": "https://product-images.tcgplayer.com/fit-in/400x400/503244.jpg",
+      "sha256": "86ffd625065fcc0d528c19df318d561d268c31d77efef15ffd024a57a1ce9218",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "f21ef4bc62359b17f8feeebc02a13a520005ffd4549e647761a71f41f9a7d10c",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "ST01-012_pr1",
+      "code": "ST01-012",
+      "url": "https://product-images.tcgplayer.com/fit-in/400x400/580050.jpg",
+      "sha256": "ba9838cba9065436b30ed2ce0417f3a1cb908096553197646eff05ccc11e38b5",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "e034df641cb826ea86656d2056081821562ec18e8fca670ba62cec1f73d4011e",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "ST02-008_pr1",
+      "code": "ST02-008",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/539200_200w.jpg",
+      "sha256": "1cb471490ecc05b9df1177cee4280c0a2ec52593d56eed69c497bf58bead7523",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "61867444b91646b08d4ce93316eef9284b805569edf22cfc41649aeacec64485",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "ST02-008_pr3",
+      "code": "ST02-008",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/539199_200w.jpg",
+      "sha256": "4a1f859a5d350b6085faa54c6ef86e5702b6333335c68eee97eaddc5e350de74",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "123130f863148df3ce331ae10e15b8dfa715e578c4f4ba6a4d22965828896134",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "ST02-013_pr2",
+      "code": "ST02-013",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/519816_200w.jpg",
+      "sha256": "4ae5881791bb5b30b737a1f79f89c4dc1b35c10152c723bf30d98dc5f7e5c377",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "789035008c8f1b42028f4096a1ea328bd93d53f1280ed96197501f6cf4dfd579",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "ST03-014_pr5",
+      "code": "ST03-014",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/483185_200w.jpg",
+      "sha256": "6617fab6a0a42a1d43090b4a394e9073dc82cf0b766a9e2322678fcd4e3c3bae",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "19da9c1203c01c51203dfe301e16450dd34cd1eebff1a29757adcaa46c68b1a9",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "ST04-010_pr1",
+      "code": "ST04-010",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/525332_200w.jpg",
+      "sha256": "c3cefdc56a482d41c4ef49ad7ef4ba3c47334e3dc24403720c5623591c8eff00",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "14a1ad06e456df0d53f8299d5b98adaeaff0df487e2d1c384fa5f71d4cf097e3",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "ST13-002_pr1",
+      "code": "ST13-002",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/566953_200w.jpg",
+      "sha256": "d7e0ca2dae3c2bd02756a4d635a0c554e08462a5a932d34d8c4dadd7af71d88f",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "e7c29ded16701fae01e449693274fae62eca231e4d7148c76e86dd6eeaa18faf",
+      "sift_descriptors": 165
+    },
+    {
+      "key": "ST15-005_pr3",
+      "code": "ST15-005",
+      "url": "https://tcgplayer-cdn.tcgplayer.com/product/649676_200w.jpg",
+      "sha256": "e042fff5d82eee72e0707c5c26d2731e6947ba01903a1f8ab43e152771c53cc1",
+      "evidence": "verified_equivalent_print",
+      "normalized_jpg_sha256": "95ce571084c682558466e727bf2185a0d82c274e03f60b7c7421cdfc88e905c5",
+      "sift_descriptors": 165
+    }
+  ],
+  "assets": {
+    "catalog.json": "bf72ba759bb5d9ba96153fae616781e6aa3d1396d0f3172839c88b97c20d8096",
+    "index.npz": "9b296c73807f46fb1a745c0606c9fe308c358e4e3043cdeffad46ec3854b7f38",
+    "points.npz": "144dedce29b43b9a9a613a3b2a2bd3fd1a2501fe409a15a7ecd0ac96d916cbc6",
+    "local.ivf": "1cdbb149587059b2e05c0d420122ddf08220876f9d79b59dd9e914409a5c796f",
+    "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f"
+  },
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "faiss": "1.13.2"
+}
