@@ -1,0 +1,8 @@
+{
+  "scope": "historical QA on public X links; not a new experiment",
+  "initial_commit": "ab2c3d2a84ac791f94480d729cbf196db4f0abb9",
+  "initial": {"processed": 147, "scanned": 120, "distinct_photos": 160, "errors": 27, "x_errors": 14, "scanner_errors": 13, "independent_exact": 2, "independent_n": 16, "curated_exact": 8, "curated_n": 8, "median_seconds": 10.9},
+  "stability_retest": {"processed": 37, "nonempty": 32, "distinct_photos": 59, "errors": 0, "independent_exact": 2, "independent_n": 17, "curated_exact": 11, "curated_n": 11, "median_seconds": 13.5},
+  "codex_reference_reported_by_owner": {"commit":"743fffe45eea95a78176c25b9c96233667c23ff0","independent_exact":11,"independent_n":17,"code_count_errors":17,"previous_code_count_errors":51,"curated_exact":11,"curated_n":11,"nami_exact":2,"nami_n":3},
+  "notes": "The first JSON/JSONL is recovered in tools/launch-qa. The 37-case retest is summarized from the user's received files. The Codex result is the supplied historical baseline and should not be equated to an independently rebuilt cache."
+}

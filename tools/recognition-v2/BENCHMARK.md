@@ -54,3 +54,30 @@ muestra 4 Oven y 3 Miss Doublefinger; la ficha secundaria invierte esas dos
 cantidades, así que se usa el texto visible de la publicación oficial.
 Para comprobar la separación frente al conjunto anterior y evaluarlos juntos,
 concatena los dos archivos como una sola lista JSON antes de `freeze`.
+
+### Snapshot seguro para Muse
+
+`snapshot_public_qa.py` copia únicamente los archivos del índice, el arte y los
+nombres de imágenes públicas declaradas. Nunca copies todo el volumen de
+producción, porque también puede contener SQLite con correcciones o analítica.
+
+```sh
+python tools/recognition-v2/snapshot_public_qa.py --source "$ORACLE_CACHE" \
+  --manifest "$MANIFEST" --out "$ASSETS"
+```
+
+Para medir el modelo sintético sobre observaciones reales sin cambiar nada:
+usar en el candidato `--candidate-setting DECKLENS_COUNT_V2=shadow` y
+`--candidate-setting DECKLENS_COUNT_V2_WEIGHTS=/ruta/quantity-v2.npz`; luego
+`python tools/recognition-v2/score_shadow.py --after "$OUTPUT/after.json" --photos "$ASSETS/posts" --weights /ruta/quantity-v2.npz`.
+Es una comparación por código con un solo grupo detectado; puede quedar una
+pila de ese código fuera de la foto o del detector. No equivale a etiquetas
+verdaderas de regiones individuales ni autoriza un despliegue.
+
+Si no se conservan las fotos del manifiesto, se pueden intentar recuperar
+solo las imágenes seleccionadas desde X, sin cuenta, con
+`python tools/recognition-v2/fetch_public_photos.py --manifest "$MANIFEST" --out "$PUBLIC_PHOTOS"`,
+usando una carpeta nueva. El comando notifica las fotos ausentes y sale
+con error si la descarga fue parcial. No copia los textos de los posts.
+Un descargado posterior puede cambiar los hashes JPEG; la corrida sigue
+siendo un A/B reproducible, pero no es el snapshot de la corrida anterior.

@@ -1,0 +1,45 @@
+{
+  "cached_catalog_codes": 2970,
+  "cached_catalog_prints": 5444,
+  "cached_prints_by_kind": {
+    "Character": 4355,
+    "Event": 651,
+    "Leader": 358,
+    "Stage": 80
+  },
+  "catalog_codes": 2979,
+  "catalog_prints": 5568,
+  "fully_indexed_catalog_codes": 2970,
+  "fully_indexed_catalog_prints": 5444,
+  "local_print_counts_by_claimed_locale": {
+    "EN": [
+      3,
+      0,
+      0
+    ],
+    "JP": [
+      1,
+      0,
+      0
+    ],
+    "UNKNOWN": [
+      5545,
+      5425,
+      5425
+    ]
+  },
+  "official_reference_coverage": {
+    "EN": {
+      "status": "no official HTML supplied; absolute coverage unknown"
+    },
+    "JP": {
+      "status": "no official HTML supplied; absolute coverage unknown"
+    }
+  },
+  "status": {
+    "geometry_index_present": true,
+    "geometry_points_present": true,
+    "mobilenet_index_present": true,
+    "regional_JP_templates": 5
+  }
+}
