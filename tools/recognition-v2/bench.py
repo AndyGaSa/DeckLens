@@ -274,12 +274,19 @@ def worker(repo, cache, photos, manifest, lock, split, out, *, trace):
                     oriented=np.ascontiguousarray(np.rot90(image,-result["rotation"]))
                     for item in items:
                         evidence=None
+                        diagnostic_error=None
                         if trace and describe_region is not None and item.get("quad") is not None:
-                            evidence=describe_region(oriented,item)
+                            try:
+                                evidence=describe_region(oriented,item)
+                            except (ArithmeticError, ValueError, cv.error) as error:
+                                # Diagnostic problems must not alter evaluation accuracy.
+                                diagnostic_error=type(error).__name__
                         rec={k:item.get(k) for k in ("id","qty","quad","excluded","matches","review","reason",
-                                                    "rawQty","priorQty","regionalScore","die")}
+                                                    "rawQty","priorQty","regionalScore","die","quantityV2")}
                         rec["decision_reason"]=item.get("reason") or "base_scanner_no_explicit_reason"
                         rec["edge_and_cost_evidence"]=evidence
+                        if diagnostic_error:
+                            rec["diagnostic_error"]=diagnostic_error
                         by_code.setdefault(item["id"],[]).append(rec)
                     per_code=[{"expected_code":k if k in truth else None,
                                "detected_code":k if actual[k]>0 else None,
@@ -351,8 +358,19 @@ def settings(values):
         name, sep, value=v.partition("=")
         if not sep or not re.fullmatch(r"DECKLENS_[A-Z0-9_]+",name):
             raise ValueError("settings must have form DECKLENS_NAME=value")
-        out[name]=value
+        out[name]=str(absolute(value)) if name=="DECKLENS_COUNT_V2_WEIGHTS" else value
     return out
+
+
+def describe_settings(config):
+    report=dict(config)
+    name="DECKLENS_COUNT_V2_WEIGHTS"
+    if name in config:
+        path=Path(config[name])
+        if not path.is_file():
+            raise ValueError("specified quantity weights are missing")
+        report[name]={"filename":path.name,"sha256":sha(path),"size_bytes":path.stat().st_size}
+    return report
 
 
 def run_pair(a):
@@ -365,19 +383,24 @@ def run_pair(a):
     out.mkdir(parents=True,exist_ok=True)
     base_environment={k:v for k,v in os.environ.items() if not k.startswith("DECKLENS_")}
     base_environment.update(dict(zip(BASE_SETTINGS,("1","1","1","0"))))
-    for role, repo, config in (("before",a.baseline,a.baseline_setting),("after",a.candidate,a.candidate_setting)):
+    configs = {role:settings(values) for role,values in
+               (("before",a.baseline_setting),("after",a.candidate_setting))}
+    signatures = {role:describe_settings(config) for role,config in configs.items()}
+    for role, repo in (("before",a.baseline),("after",a.candidate)):
         destination=out/(role+".json")
-        env=base_environment | settings(config)
+        env=base_environment | configs[role]
         cmd=[sys.executable,str(Path(__file__).resolve()),"_worker",
             *map(str,(repo,a.cache,a.photos,a.manifest,a.lock,a.split,destination))]
         if a.trace:
             cmd.append("--trace")
         subprocess.run(cmd,env=env,check=True,timeout=a.timeout)
         verify_inputs(expected,a.manifest,a.cache,a.photos)
+        if any(describe_settings(config)!=signatures[role] for role,config in configs.items()):
+            raise ValueError("quantity model changed during comparison")
     before,after=(read(out/(role+".json")) for role in ("before","after"))
     summary=compare_pair(before,after)
     summary.update(baseline_commit=commits[0], candidate_commit=commits[1],
-                   feature_settings={"before":settings(a.baseline_setting),"after":settings(a.candidate_setting)},
+                   feature_settings=signatures,
                    cached_local_index=True)
     write(out/"comparison.json",summary)
     print(json.dumps({k:summary[k] for k in ("before","after")},ensure_ascii=False))

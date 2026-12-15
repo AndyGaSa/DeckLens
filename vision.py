@@ -711,7 +711,13 @@ def copies(im, q, code, concealed=None, *, recheck=None, verify_horizontal=False
                 min((max(s[i], scores[-1][i]) for i in run), default=0),
                 last)
     if verify_horizontal:
-        return horizontal_evidence(s, scores, peaks, g)
+        value = horizontal_evidence(s, scores, peaks, g)
+        if value is None and os.getenv("DECKLENS_ALT_PRINT_REPEAT") == "1":
+            from alternate_repeat import fourth_copy
+
+            if fourth_copy(g, s, peaks, CARDS, code):
+                return 4
+        return value
     if recheck is not None:
         # Only overturn a quantity on the original pixels when a second
         # strip confirms it. A weak, irregular peak may just be a sleeve.

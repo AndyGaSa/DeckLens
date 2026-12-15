@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from bench import ASSETS, compare_pair, lock_inputs, score, validate_manifest, verify_inputs, write
+from bench import ASSETS, compare_pair, describe_settings, lock_inputs, score, validate_manifest, verify_inputs, write
 from bench_manifest import post_ids
 
 
@@ -67,6 +67,20 @@ class BenchmarkTest(unittest.TestCase):
         self.assertEqual(compare_pair(doc,copy.deepcopy(doc))["changes"],[])
         with self.assertRaises(ValueError):
             compare_pair(doc,dict(doc,lock={"a":"y"}))
+
+    def test_quantity_weights_fingerprinted_without_absolute_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"weights.npz"
+            config={"DECKLENS_COUNT_V2_WEIGHTS":str(p)}
+            with self.assertRaises(ValueError):
+                describe_settings(config)
+            p.write_bytes(b"fixture")
+            sig=describe_settings(config)["DECKLENS_COUNT_V2_WEIGHTS"]
+            self.assertEqual(sig["filename"],"weights.npz")
+            self.assertEqual(sig["size_bytes"],7)
+            self.assertNotIn(tmp,str(sig))
+            p.write_bytes(b"different")
+            self.assertNotEqual(sig,describe_settings(config)["DECKLENS_COUNT_V2_WEIGHTS"])
 
     def test_archived_qa_link_count(self):
         qa=Path(__file__).resolve().parents[1]/"launch-qa"/"links.txt"

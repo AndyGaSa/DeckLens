@@ -1,0 +1,40 @@
+[
+  {
+    "id": "2089059392796623107/0/kevin-zagreb",
+    "url": "https://x.com/theXeto/status/2089059392796623107",
+    "image": "2089059392796623107-0.jpg",
+    "leader_image": null,
+    "split": "test",
+    "exposed": false,
+    "variant_groups": [
+      "xpost:2089059392796623107",
+      "zagreb-2026-kevin-le"
+    ],
+    "licence": "public-post-reference",
+    "player": "Kevin Le",
+    "source": {
+      "reference": "https://www.shufflephase.com/decks/op16-teach-zagreb-regional-winner",
+      "match": "Source link matches Kevin Le's report; first photo is the spread, its front display contains prizes."
+    },
+    "variant": "",
+    "expected": {
+      "OP16-080": 1,
+      "OP09-093": 4,
+      "OP16-119": 4,
+      "OP16-108": 4,
+      "OP09-086": 4,
+      "OP15-113": 1,
+      "OP16-106": 1,
+      "EB04-058": 4,
+      "OP16-104": 4,
+      "OP12-112": 4,
+      "OP16-109": 4,
+      "OP16-110": 4,
+      "OP16-103": 1,
+      "OP09-096": 3,
+      "EB04-059": 2,
+      "OP16-116": 2,
+      "OP09-099": 4
+    }
+  }
+]

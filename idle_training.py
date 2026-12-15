@@ -87,10 +87,10 @@ def scanner_version():
     for name in ("vision.py", "right_stacks.py", "refine.py", "geometry.py",
                  "strips.py", "glare.py", "repeated.py", "print_runs.py",
                  "regional.py", "deck_rules.py", "requirements.txt",
-                 "separate_regions.py", "microprint_repeat.py",
+                 "separate_regions.py", "microprint_repeat.py", "alternate_repeat.py",
                  "quantity_integration_v2.py", "quantity_model_v2.py"):
         digest.update(Path(__file__).with_name(name).read_bytes())
-    for name in ("DECKLENS_SEPARATE_REGIONS", "DECKLENS_MICROPRINT_REPEAT", "DECKLENS_COUNT_V2"):
+    for name in ("DECKLENS_SEPARATE_REGIONS", "DECKLENS_MICROPRINT_REPEAT", "DECKLENS_ALT_PRINT_REPEAT", "DECKLENS_COUNT_V2"):
         digest.update((name + "=" + os.getenv(name, "")).encode())
     if os.getenv("DECKLENS_COUNT_V2") in {"shadow", "fuse"}:
         path = os.getenv("DECKLENS_COUNT_V2_WEIGHTS")

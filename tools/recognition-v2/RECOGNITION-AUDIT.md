@@ -96,3 +96,17 @@ subset; Aichi recovered ST32-001 at 0.842 and kept its existing Luffy
 leader (23 geometric matches), while Miyagi recovered EB05-028 at
 0.853 but was not yet exact. Template availability changes a replay;
 report both sets separately.
+
+## Comprobación adicional de ilustraciones alternativas (v2)
+
+`DECKLENS_ALT_PRINT_REPEAT=1` habilita un verificador fuera de producción:
+dos coincidencias fuertes con separación regular proponen un desplazamiento
+más; se exige un borde continuo y al menos cinco regiones estrechas del
+arte impreso con un desplazamiento coherente contra una edición local del
+mismo código. Opera solo sobre un código ya identificado en una foto, nunca
+usa la lista real ni el total de 50. En la foto de Toronto, un Pudding con arte
+distinto queda debajo de las tres ilustraciones promocionales; comprobando
+los píxeles originales se recuperó la cuarta copia. Junto al conteo de Senor
+Pink, el chequeo focalizado corrigió los dos códigos restantes de esa foto.
+La aceptación para todos los mazos depende del A/B con el mismo índice y de
+probar fotos no usadas para ajustar estas evidencias.
