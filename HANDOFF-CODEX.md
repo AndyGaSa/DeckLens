@@ -23,3 +23,9 @@ con multiplicador explícito; nada se activa por defecto.
 exactamente las mismas salidas (22/34 exactos); las dos fotos nuevas
 también quedan idénticas. Candidato `88ded18` fijado en el
 [recibo](tools/recognition-v7/reports/freeze.json) antes de abrir los cinco.
+
+**Fase 4 cerrada:** [única prueba ciega](tools/recognition-v7/BLIND.md).
+V6 0/5 → V7 **5/5** exactas; 70 errores de cantidad → 0.
+Sin omisiones, extras ni fallos en ambos brazos. Mejora independiente para
+las píldoras, no evidencia general sobre otras interfaces. Sin reajustes
+sobre el ciego. Los discos y la CNN no participan en el candidato.

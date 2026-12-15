@@ -1,0 +1,101 @@
+{
+  "scope": "No model selection on blind; exact/quantities use registered list; scanner errors separate",
+  "arms": {
+    "v6": {
+      "all": {
+        "cases": 5,
+        "exact": 0,
+        "scanner_errors": 0,
+        "missing": 0,
+        "extras": 0,
+        "wrong_qty": 70,
+        "absolute_error": 176
+      },
+      "digital": {
+        "cases": 5,
+        "exact": 0,
+        "scanner_errors": 0,
+        "missing": 0,
+        "extras": 0,
+        "wrong_qty": 70,
+        "absolute_error": 176
+      },
+      "visible": {
+        "cases": 5,
+        "exact": 0,
+        "scanner_errors": 0,
+        "missing": 0,
+        "extras": 0,
+        "wrong_qty": 70,
+        "absolute_error": 176
+      }
+    },
+    "v7": {
+      "all": {
+        "cases": 5,
+        "exact": 5,
+        "scanner_errors": 0,
+        "missing": 0,
+        "extras": 0,
+        "wrong_qty": 0,
+        "absolute_error": 0
+      },
+      "digital": {
+        "cases": 5,
+        "exact": 5,
+        "scanner_errors": 0,
+        "missing": 0,
+        "extras": 0,
+        "wrong_qty": 0,
+        "absolute_error": 0
+      },
+      "visible": {
+        "cases": 5,
+        "exact": 5,
+        "scanner_errors": 0,
+        "missing": 0,
+        "extras": 0,
+        "wrong_qty": 0,
+        "absolute_error": 0
+      }
+    }
+  },
+  "input_sha256": "0d58f0ebbfe7de87bce27ab264c0f198ca88ea992808d080b5347f756d5f5c7e",
+  "labels_sha256": "1c7851bdb2629999b7cb09d42cef8a485887ed3f1cc8bea31d557473c1ccc417",
+  "receipts": {
+    "v6": {
+      "input_sha256": "0d58f0ebbfe7de87bce27ab264c0f198ca88ea992808d080b5347f756d5f5c7e",
+      "index_lock_sha256": "311e2fab3fe9f670f8d35fde28b1203961ac92d58ee68d763615fabab6837bb5",
+      "commit": "2a1ee7bff7206c97f7509b71af64c639a521fcec",
+      "opencv": "4.12.0",
+      "numpy": "2.2.6",
+      "rss_kib": 1602168,
+      "flags": {
+        "DECKLENS_STABLE_SPAN_RETRY_V51": "1"
+      },
+      "predictions_sha256": "1ada2e8b5edb837b84dd2b7ad562e8085c797a205fe34d1ee9f9c5d56e0363ce",
+      "cpu_affinity": 2,
+      "median_seconds": 6.295144496000148,
+      "p95_nearest_rank_seconds": 12.35096737699996
+    },
+    "v7": {
+      "input_sha256": "0d58f0ebbfe7de87bce27ab264c0f198ca88ea992808d080b5347f756d5f5c7e",
+      "index_lock_sha256": "311e2fab3fe9f670f8d35fde28b1203961ac92d58ee68d763615fabab6837bb5",
+      "commit": "88ded188108e81ce663f458c20a71d2ae34b9141",
+      "opencv": "4.12.0",
+      "numpy": "2.2.6",
+      "rss_kib": 1595488,
+      "flags": {
+        "DECKLENS_STABLE_SPAN_RETRY_V51": "1",
+        "DECKLENS_DIGITAL_QUANTITY_V7": "candidate"
+      },
+      "predictions_sha256": "5c9db38d923449e04e183286afc2e02cda174fbfa17dfc8c7709fef95591b9f7",
+      "cpu_affinity": 2,
+      "median_seconds": 6.422997945000134,
+      "p95_nearest_rank_seconds": 12.368956658999878
+    }
+  },
+  "scoring_arm_runs": 1,
+  "prediction_commitment_git_sha": "f876c429f70eb2b34865592cb97280e065c5e2f3",
+  "conditional_scope": "All five improve under the gold-pill-only candidate; not an estimate for other layouts."
+}

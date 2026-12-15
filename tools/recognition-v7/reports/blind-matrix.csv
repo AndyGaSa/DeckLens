@@ -1,0 +1,11 @@
+arm,case,domain,visibility,exact,scanner_errors,missing,extras,wrong_qty,absolute_error
+v6,sealed-01,digital,visible,0,0,0,0,15,35
+v6,sealed-02,digital,visible,0,0,0,0,13,36
+v6,sealed-03,digital,visible,0,0,0,0,13,36
+v6,sealed-04,digital,visible,0,0,0,0,14,35
+v6,sealed-05,digital,visible,0,0,0,0,15,34
+v7,sealed-01,digital,visible,1,0,0,0,0,0
+v7,sealed-02,digital,visible,1,0,0,0,0,0
+v7,sealed-03,digital,visible,1,0,0,0,0,0
+v7,sealed-04,digital,visible,1,0,0,0,0,0
+v7,sealed-05,digital,visible,1,0,0,0,0,0

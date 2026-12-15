@@ -20,3 +20,21 @@ permite ajustar este candidato con los resultados.
    listas del conjunto ciego.
 4. Si el resultado no confirma la mejora, no recalibrar contra este
    conjunto. Queda agotado como reserva para este candidato.
+
+## Resultado sellado
+
+[Predicciones comprometidas antes de puntuar](reports/blind-prediction-commitments.json) ·
+[Resumen](reports/blind-summary.json) · [Matriz anónima](reports/blind-matrix.csv).
+
+| Medida en los cinco originales reservados | V6 | V7 |
+|---|---:|---:|
+| Listas exactas | 0/5 | **5/5** |
+| Cantidades incorrectas | 70 | **0** |
+| Error absoluto en copias | 176 | **0** |
+| Omisiones, extras, errores de escaneo | 0 | 0 |
+
+Los cinco responden al lector de multiplicador explícito en píldora,
+único autorizado a escribir cantidades. Es evidencia independiente de
+esa interfaz, **no** de otros estilos digitales ni fotos. Cada brazo se
+ejecutó una vez, con las huellas comprometidas antes de puntuar, y no
+se modificó el candidato después.
