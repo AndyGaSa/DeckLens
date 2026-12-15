@@ -1,0 +1,38 @@
+{
+  "cases": 5,
+  "input_domain": "explicit development subset of old known 53",
+  "upload_200": 25,
+  "invalid_upload_422": 2,
+  "all_off_no_diagnostics": true,
+  "bare_http_response_matches_main": {
+    "off": 5,
+    "unknown": 5,
+    "shadow": 5
+  },
+  "candidate_exact": {
+    "off": 0,
+    "combined": 3
+  },
+  "any_code_regression_decks": 0,
+  "candidate_membership_or_quantity_changed": 5,
+  "shadow_evidence_present": 5,
+  "peak_rss_kib": {
+    "main": 1741624,
+    "release": 2036928
+  },
+  "seconds_median_uncorrected_for_warmup": {
+    "off": 4.103,
+    "unknown": 3.476,
+    "shadow": 5.566,
+    "combined": 5.124
+  },
+  "timing_context": "shared CPU with unrelated work; not an ARM/production timing or a performance comparison",
+  "platform": "x86_64",
+  "python": "3.12.16",
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "private_receipt_sha256": {
+    "control": "3f8d840664ff99a1b6086361f545ab8a3ad6cba15ab18f9ac32c30bc16da9650",
+    "release": "6d15df7a11f966e86c92683341e829d5e7edd56f885afcbfb4f6793ec9f506a8"
+  }
+}

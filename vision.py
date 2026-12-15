@@ -1,6 +1,7 @@
 """Local card retrieval. No uploads to model providers."""
 
 import json
+import os
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -1210,4 +1211,22 @@ def finish_scan(im, result):
         frame = np.rot90(im, -result["rotation"])
         recover(frame, result["items"], catalog(), copies)
         check_print_runs(im, result, catalog())
-    return apply_copy_limits(result)
+    result = apply_copy_limits(result)
+    if result["mode"] == "digital":
+        if os.getenv("DECKLENS_DIGITAL_QUANTITY_V7") in {"shadow", "candidate"}:
+            from digital_quantity_v7 import apply as gold_quantities
+
+            result = gold_quantities(im, result, catalog())
+        if os.getenv("DECKLENS_DIGITAL_QUANTITY_V8") in {"shadow", "candidate"}:
+            from digital_quantity_v8 import apply as explicit_quantities
+
+            result = explicit_quantities(im, result, catalog())
+    if result["mode"] == "photo" and any(
+        os.getenv(flag) in {"shadow", "candidate"}
+        for flag in ("DECKLENS_PHYSICAL_V9", "DECKLENS_ROLE_V9", "DECKLENS_LOCAL_OMISSION_V9")
+    ):
+        from geometry import library, extract
+        from physical_candidate_v9 import run
+
+        result = run(im, result, catalog(), CARDS, copies, library, extract)
+    return result
