@@ -9,6 +9,8 @@ from threading import Lock
 import cv2 as cv
 import numpy as np
 
+from deck_rules import allowed_copies, apply_copy_limits
+
 cv.setNumThreads(2)
 ROOT = Path("cache")
 CARDS = ROOT / "cards"
@@ -556,7 +558,7 @@ def verify_horizontal_counts(im, result, cards):
     for item, q in zip(all_items, boxes):
         if item["excluded"] or item.get("die") or item["qty"] not in (1, 3):
             continue
-        if item.get("reason") or item["id"] == "OP18-093" or cards.get(item["id"], {}).get("kind") == "Leader":
+        if item.get("reason") or allowed_copies(item["id"]) > 4 or cards.get(item["id"], {}).get("kind") == "Leader":
             continue
         u = q[1] - q[0]
         if abs(u[1]) > np.linalg.norm(u) * .15 or not cv.isContourConvex(q):
@@ -637,7 +639,7 @@ def copies(im, q, code, concealed=None, *, recheck=None, verify_horizontal=False
             break
         count += 1
         prev = i
-        if count >= 4 and code != "OP18-093":
+        if count >= allowed_copies(code):
             break
     if (
         count == 3
@@ -1094,7 +1096,7 @@ def recover_repeated_stack(previous, current):
             )
 
 
-def analyze(im, mode="auto"):
+def _scan_with_refinement(im, mode="auto"):
     result = _analyze(im, mode)
     if max(im.shape[:2]) > 1350:
         from refine import refine
@@ -1192,3 +1194,8 @@ def analyze(im, mode="auto"):
         elif max(im.shape[:2]) < 1200:
             recover_sheet(frame, result["items"])
     return result
+
+
+
+def analyze(im, mode="auto"):
+    return apply_copy_limits(_scan_with_refinement(im, mode))

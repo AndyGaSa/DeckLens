@@ -4,12 +4,9 @@ import cv2 as cv
 import numpy as np
 
 
-UNLIMITED = {"OP18-093"}  # Sleeptids card text allows more than four.
+from deck_rules import allowed_copies
+
 FRONT = np.float32([[15, 15], [225, 15], [225, 309], [15, 309]])
-
-
-def allowed_copies(code):
-    return 50 if code in UNLIMITED else 4
 
 
 def sleeve_count(tile, limit, stop):

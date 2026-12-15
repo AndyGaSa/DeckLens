@@ -26,6 +26,7 @@ import learning
 import sources as src
 import vision as v
 from examples import examples
+from deck_rules import allowed_copies
 
 @asynccontextmanager
 async def lifespan(_app):
@@ -52,7 +53,8 @@ def home():
 @app.get("/api/catalog")
 def catalog():
     return {
-        k: {field: c[field] for field in ("name", "kind", "color", "key", "cost")}
+        k: {**{field: c[field] for field in ("name", "kind", "color", "key", "cost")},
+            "copyLimit": 1 if c["kind"] == "Leader" else allowed_copies(k)}
         for k, c in v.catalog().items()
     }
 

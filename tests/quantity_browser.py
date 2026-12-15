@@ -15,6 +15,9 @@ photo = img.getvalue()
 stussy, galdino, mohji = "OP09-113", "OP09-089", "OP09-053"
 entries = {code: {"name": name, "kind": "Character", "key": code, "color": "Purple"}
            for code, name in [(stussy,"Stussy"),(galdino,"Galdino"),(mohji,"Mohji and Cabaji")]}
+prisoner = "OP16-042"
+entries[prisoner] = {"name":"Prisoner of Impel Down", "kind":"Character", "key":prisoner,
+                     "color":"Blue", "copyLimit":50}
 rows = []
 for i, (code, qty) in enumerate([(stussy, 1), (stussy, 1), (galdino, 3), (mohji, 3)]):
     x = 0.07 + 0.21 * i
@@ -58,7 +61,17 @@ with sync_playwright() as pw:
         page.click('[data-quantity="2"]')
         page.click("#qtyUp")
         assert page.input_value("#groupQty") == "4"
+        assert page.locator("#qtyUp").is_disabled()
+        page.fill("#groupQty", "5")
+        assert page.locator("#confirmQty").is_disabled()
+        page.fill("#groupQty", "4")
         page.click("#confirmQty")
+        page.locator('[data-delta="1"][data-index="2"]').click()
+        assert page.locator('[data-quantity="2"]').inner_text().endswith("4")
+        page.click('[data-edit="3"]')
+        page.locator('[data-id="' + galdino + '"]').click()
+        assert page.locator("#confirm").is_disabled()
+        page.keyboard.press("Escape")
         page.click('[data-quantity="3"]')
         page.click("#qtyDown")
         assert page.input_value("#groupQty") == "2"
@@ -74,6 +87,15 @@ with sync_playwright() as pw:
         page.wait_for_selector("#sendFix", state="hidden")
         assert sent[-1]["consent"]
         assert [(r["qty"], r["verified"]) for r in sent[-1]["corrections"]] == [(1, True), (4, True), (2, True)]
+        page.click('[data-a="add"]')
+        page.fill("#find", prisoner)
+        page.click('[data-id="' + prisoner + '"]')
+        page.fill("#qty", "7")
+        page.click("#confirm")
+        assert "7" in page.locator('#list .line').last.inner_text()
+        with page.expect_download() as downloading:
+            page.click('[data-a="download"]')
+        assert f"7x{prisoner}" in downloading.value.path().read_text().splitlines()
         page.close()
     assert len(sent) == 2 and not errors, errors
     browser.close()

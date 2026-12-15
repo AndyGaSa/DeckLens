@@ -13,7 +13,7 @@ from pathlib import Path
 from fastapi import HTTPException
 from pydantic import BaseModel, Field
 
-from right_stacks import allowed_copies
+from deck_rules import allowed_copies
 from sources import EXAMPLES
 
 DB = Path("cache/community-v1.sqlite3")
@@ -64,6 +64,8 @@ def snapshots(result, catalog):
         leads = [code for code in cards if catalog[code]["kind"] == "Leader"]
         main = sum(n for code, n in cards.items() if code not in leads)
         if len(leads) != 1 or cards[leads[0]] != 1 or not 35 <= main <= 55 or len(cards) < 9:
+            continue
+        if any(qty > allowed_copies(code) for code, qty in cards.items()):
             continue
         signature = tuple(sorted(cards.items()))
         if signature in seen_decks:

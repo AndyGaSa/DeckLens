@@ -159,7 +159,7 @@ review groups and counts for that public post and image; the original automatic
 reading stays available. A partial edit does not replace the last valid
 public revision. Others see the revision by default from Tournaments or when
 pasting the same link. **Scan only** never publishes edits.
-Quantity validation permits more than four for Sleeptids (OP18-093);
+Copy limits are applied by card code across alternate prints. Deck-construction exceptions confirmed by card text include Pacifista (OP01-075), Prisoner of Impel Down (OP16-042) and Sleeptids (OP18-093);
 it is not a full deck legality check.
 
 Only the browser that shared a community post can save its public review.

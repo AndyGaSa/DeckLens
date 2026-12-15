@@ -1,4 +1,4 @@
-import { tr, locale, initLanguage } from "./language.js?v=quality-bench";
+import { tr, locale, initLanguage } from "./language.js?v=copy-limit";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -59,6 +59,36 @@ const card = (id) =>
   cards[id] || { name: id || tr("Sin líder"), color: "", key: id };
 const art = (id) => "/card/" + encodeURIComponent(card(id).key);
 const leader = (id) => card(id).kind === "Leader";
+// Backend supplies the limit from the same rule used by scanning and publishing.
+// The verified exceptions below are also available on offline/older catalogs.
+const copyLimit = (id) => card(id).copyLimit ??
+  (leader(id) ? 1 : ["OP01-075", "OP16-042", "OP18-093"].includes(id) ? 50 : 4);
+const validLimits = (obj) =>
+  Object.entries(obj).every(([id, n]) => n <= copyLimit(id));
+const remainingCopies = (id, except) => copyLimit(id) - deck.items
+  .filter(c => c !== except && !c.excluded && c.id === id)
+  .reduce((n, c) => n + c.qty, 0);
+function limitLoadedItems(items) {
+  // Old saved scans may predate the rule; preserve excess groups for review.
+  const used = {};
+  for (const c of [...items].sort((a,b) => Number(Boolean(a.review)) - Number(Boolean(b.review)) ||
+      (b.matches || 0) - (a.matches || 0))) {
+    if (c.excluded) continue;
+    const available = copyLimit(c.id) - (used[c.id] || 0);
+    if (c.qty > available) {
+      c.rawQty = c.rawQty ?? c.qty;
+      c.review = true;
+      c.reason = "Límite de copias por código";
+      if (available > 0) c.qty = available;
+      else c.excluded = true;
+    }
+    if (!c.excluded) used[c.id] = (used[c.id] || 0) + c.qty;
+  }
+}
+function copyLimitNotice() {
+  toast(tr("Esta carta ya alcanza el máximo de copias."));
+}
+
 const dots = (id) =>
   '<span class="dots">' +
   (card(id).color || "")
@@ -102,7 +132,7 @@ const total = (obj) =>
   rows(obj).reduce((n, [id, q]) => n + (leader(id) ? 0 : q), 0);
 const complete = (obj) => {
   const leaders = Object.keys(obj).filter(leader);
-  return total(obj) === 50 && leaders.length === 1 && obj[leaders[0]] === 1;
+  return total(obj) === 50 && leaders.length === 1 && obj[leaders[0]] === 1 && validLimits(obj);
 };
 const fromList = (obj) => rows(obj).map(([id, qty]) => ({ id, qty }));
 const btn = (a, k, t) =>
@@ -446,6 +476,7 @@ function openDeck(d, group) {
       : [])).map((b) => publicDeck(b));
   deck = structuredClone(d);
   deck.items = deck.items || fromList(deck.deck);
+  limitLoadedItems(deck.items);
   deck.rotation = deck.rotation ?? deck.scan?.rotation ?? 0;
   if (location.hash !== "#lista") location.hash = "lista";
   else route();
@@ -773,7 +804,7 @@ function queuePublicReview() {
   const current = deck;
   if (!ownsPublicReview(current)) return;
   const obj = counts(current.items);
-  const legal = complete(obj) && Object.keys(obj).every((code) => obj[code] <= 4 || code === "OP18-093");
+  const legal = complete(obj);
   const state = reviewQueues.get(current.file) || {};
   reviewQueues.set(current.file, state);
   clearTimeout(state.timer);
@@ -836,7 +867,7 @@ function update() {
     review = items.filter((c) => c.review && !c.excluded).length;
   $("#name").textContent = card(id).name || tr("Revisar mazo");
   const over = Object.keys(obj).filter(
-    (k) => !leader(k) && obj[k] > 4 && k !== "OP18-093",
+    (k) => !leader(k) && obj[k] > copyLimit(k),
   );
   $("#status").innerHTML =
     `<div class="row"><span class="tag ${main === 50 ? "ok" : "warn"}">${main}${tr("/50 cartas")}</span><span class="tag ${leads.length === 1 && obj[id] === 1 ? "ok" : "warn"}">${leads.reduce((n, k) => n + obj[k], 0)}${tr(" líder")}</span>${review ? '<span class="tag warn">' + review + ` ${tr("por revisar")}</span>` : ""}</div>
@@ -1001,6 +1032,7 @@ function editQuantity(i) {
   const totalHere = deck.items
     .filter((other) => other.id === c.id && !other.excluded)
     .reduce((n, other) => n + other.qty, 0);
+  const maxHere = remainingCopies(c.id, c);
   dialog(tr("Corregir cantidad"), `
     <p>${esc(card(c.id).name)} · ${esc(c.id)}</p>
     <p>${tr("Copias de este grupo")}: ${c.qty} · ${tr("Copias en toda la lista")}: ${totalHere}</p>
@@ -1008,19 +1040,19 @@ function editQuantity(i) {
     ${c.suggestion?.qty ? `<button class="ghost" id="useCount">${tr("Usar sugerencia")} · ${c.suggestion.qty}×</button>` : ""}
     <div class="between quantity-actions"><div class="quantity-stepper">
       <button type="button" id="qtyDown" aria-label="${tr("Restar")}">↓</button>
-      <input type="number" aria-label="${tr("Copias de este grupo")}" min="1" max="50" inputmode="numeric" value="${c.qty}" id="groupQty">
+      <input type="number" aria-label="${tr("Copias de este grupo")}" min="1" max="${maxHere}" inputmode="numeric" value="${c.qty}" id="groupQty">
       <button type="button" id="qtyUp" aria-label="${tr("Sumar")}">↑</button>
     </div><button class="primary" id="confirmQty">${tr("Confirmar")}</button></div>`);
   const input = $("#groupQty");
   input.oninput = () => {
     $("#confirmQty").disabled = !input.checkValidity() || !input.value;
     $("#qtyDown").disabled = input.value !== "" && Number(input.value) <= 1;
-    $("#qtyUp").disabled = input.value !== "" && Number(input.value) >= 50;
+    $("#qtyUp").disabled = input.value !== "" && Number(input.value) >= maxHere;
   };
   function step(delta) {
     const current = Number(input.value);
     const base = input.value && Number.isInteger(current) ? current : c.qty;
-    input.value = Math.max(1, Math.min(50, base + delta));
+    input.value = Math.max(1, Math.min(maxHere, base + delta));
     input.oninput();
   }
   $("#qtyDown").onclick = () => step(-1);
@@ -1033,7 +1065,7 @@ function editQuantity(i) {
   $("#confirmQty").onclick = () => {
     if (!input.checkValidity() || !input.value) return;
     const qty = Number(input.value);
-    if (!Number.isInteger(qty) || qty < 1 || qty > 50) return;
+    if (!Number.isInteger(qty) || qty < 1 || qty > remainingCopies(c.id, c)) return;
     c.qty = qty;
     c.quantityVerified = Boolean(c.verifyQuantity && qty <= 4);
     delete c.suggestion;
@@ -1082,7 +1114,9 @@ function edit(i, initial) {
             "</small></span></button>",
         )
         .join("") || `<p>${tr("Sin resultados en el catálogo.")}</p>`;
-    $("#confirm").disabled = !selected || !ids.includes(selected);
+    const input = $("#qty");
+    input.max = selected ? remainingCopies(selected, c) : 0;
+    $("#confirm").disabled = !selected || !ids.includes(selected) || !input.value || !input.checkValidity();
   }
   $("#results").onclick = (e) => {
     const el = e.target.closest("[data-id]");
@@ -1099,10 +1133,11 @@ function edit(i, initial) {
       search();
     };
   $("#find").oninput = search;
+  $("#qty").oninput = search;
   search();
   $("#confirm").onclick = () => {
     const qty = Number($("#qty").value);
-    if (!selected || !Number.isInteger(qty) || qty < 1 || qty > 50) return;
+    if (!selected || !Number.isInteger(qty) || qty < 1 || qty > remainingCopies(selected, c)) return copyLimitNotice();
     const item = {
       ...c,
       id: selected,
@@ -1122,6 +1157,7 @@ function edit(i, initial) {
   };
 }
 async function clip(obj) {
+  if (!validLimits(obj)) return copyLimitNotice();
   try {
     await navigator.clipboard.writeText(txt(obj));
     if (visitEvents.has("results")) visitStage("exports");
@@ -1256,22 +1292,29 @@ root.onclick = async (e) => {
   if (ds.suggest) return edit(-1, ds.suggest);
   if (a === "add") return edit(-1);
   if (ds.delta) {
+    const next = Math.max(1, c.qty + Number(ds.delta));
+    if (next > remainingCopies(c.id, c)) return copyLimitNotice();
     delete c.suggestion;
     delete c.quantityVerified;
-    c.qty = Math.min(50, Math.max(1, c.qty + Number(ds.delta)));
+    c.qty = next;
     c.review = false;
   }
   if (a === "exclude") {
     if (c.excluded) deck.items.splice(i, 1);
     else c.excluded = true;
   }
-  if (ds.restore !== undefined) deck.items[ds.restore].excluded = false;
+  if (ds.restore !== undefined) {
+    const item = deck.items[ds.restore];
+    if (item.qty > remainingCopies(item.id, item)) return copyLimitNotice();
+    item.excluded = false;
+  }
   if (ds.delta || a === "exclude" || ds.restore !== undefined) queuePublicReview();
   if (a === "raw" || a === "transcribed") {
     deck.raw = a === "raw";
     deck.items = deck.raw
       ? structuredClone(deck.scan.items)
       : deck.reviewedItems ? structuredClone(deck.reviewedItems) : fromList(deck.reference || deck.deck);
+    limitLoadedItems(deck.items);
     deck.rotation = deck.scan.rotation;
     editor();
     return;
@@ -1326,6 +1369,7 @@ root.onclick = async (e) => {
   }
   if (a === "copy") return clip(obj);
   if (a === "download") {
+    if (!validLimits(obj)) return copyLimitNotice();
     if (!complete(obj))
       toast(tr("TXT parcial. Comprueba que haya un líder y 50 cartas."));
     const link = document.createElement("a");

@@ -19,7 +19,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import quantity
-from right_stacks import allowed_copies
+from deck_rules import allowed_copies
 
 ROOT = Path("cache")
 DB = ROOT / "idle-training-v1.sqlite3"

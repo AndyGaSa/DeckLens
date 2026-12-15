@@ -285,6 +285,8 @@ const english = {
     "Partial TXT. Check for one leader and 50 other cards.",
   "Ilustración repetida en la cuadrícula": "Repeated artwork in grid",
   "Posible solapamiento": "Possible overlap",
+  "Límite de copias por código": "Copy limit for this card number",
+  "Esta carta ya alcanza el máximo de copias.": "This card has reached its copy limit.",
   "Líder adicional": "Extra leader",
   "Líder incompatible con el mazo": "Leader incompatible with this deck",
   "Color distinto al líder": "Color outside leader colors",

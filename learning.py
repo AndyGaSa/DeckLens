@@ -22,6 +22,7 @@ from pydantic import BaseModel, Field
 
 from vision import catalog
 import quantity
+from deck_rules import allowed_copies
 
 DB = Path(os.getenv("DECKLENS_LEARNING_DB", "cache/learning-v1.sqlite3"))
 LIMIT = 4096
@@ -83,7 +84,7 @@ def describe(image, scan):
     h, w = gray.shape
     source = fingerprint(gray)
     for item in scan["items"]:
-        if item["excluded"] or item.get("quad") is None:
+        if item["excluded"] or item.get("quad") is None or "rawQty" in item:
             continue
         q = np.float32(item["quad"]) * np.float32([w, h])
         if abs(cv.contourArea(q)) < 400:
@@ -263,6 +264,7 @@ def contribute(submission, secret):
             entry = catalog().get(fix.code)
             if (
                 not entry
+                or fix.qty > allowed_copies(fix.code)
                 or (entry["kind"] == "Leader" and fix.qty != 1)
                 or ((code, qty) == (fix.code, fix.qty) and not verified)
                 or fix.ticket in updates
