@@ -238,9 +238,10 @@ def worker(repo, cache, photos, manifest, lock, split, out, *, trace):
             catalogue = vision.catalog()
             results=[]
             worker_started=time.monotonic()
-            for row in validate_manifest(read(manifest),lock["images"]):
-                if split != "all" and split != row["split"]:
-                    continue
+            selected = [r for r in validate_manifest(read(manifest),lock["images"])
+                        if split == "all" or split == r["split"]]
+            for i, row in enumerate(selected, 1):
+                print(f"{out.stem}: {i}/{len(selected)}", file=sys.stderr, flush=True)
                 start=time.monotonic()
                 filenames=[fn for fn in (row["image"],row.get("leader_image")) if fn]
                 report = {"id":row["id"], "image":row["image"], "split":row["split"]}
@@ -271,7 +272,8 @@ def worker(repo, cache, photos, manifest, lock, split, out, *, trace):
                     actual=counts(items)
                     truth=row["expected"]
                     by_code={}
-                    oriented=np.ascontiguousarray(np.rot90(image,-result["rotation"]))
+                    oriented=(cv.cvtColor(np.ascontiguousarray(np.rot90(image,-result["rotation"])),
+                                          cv.COLOR_BGR2GRAY) if trace and describe_region is not None else None)
                     for item in items:
                         evidence=None
                         diagnostic_error=None

@@ -22,8 +22,16 @@ def describe_region(frame, item):
     mat = cv.getPerspectiveTransform(q, target)
     gray = cv.cvtColor(frame, cv.COLOR_BGR2GRAY) if frame.ndim == 3 else frame
     tile = cv.warpPerspective(gray, mat, (280,328))
-    # Coverage mask keeps a clipped/out-of-frame edge from voting.
-    mask = cv.warpPerspective(np.full(gray.shape, 255, np.uint8), mat, (280,328))
+    # Compute the visible footprint in the tiny diagnostic plane. Avoid
+    # allocating/warping a full-resolution mask for each detected card.
+    boundary = cv.perspectiveTransform(
+        np.float32([[[0,0],[w-1,0],[w-1,h-1],[0,h-1]]]), mat
+    )[0]
+    if np.isfinite(boundary).all() and np.abs(boundary).max() < 5000 and cv.isContourConvex(boundary):
+        mask = np.zeros(tile.shape, np.uint8)
+        cv.fillConvexPoly(mask, np.round(boundary).astype(np.int32), 255)
+    else:
+        mask = cv.warpPerspective(np.full(gray.shape, 255, np.uint8), mat, (280,328))
     gx = np.abs(cv.Sobel(tile, cv.CV_32F, 1, 0, ksize=3, scale=.25))
     gy = np.abs(cv.Sobel(tile, cv.CV_32F, 0, 1, ksize=3, scale=.25))
 
@@ -35,27 +43,28 @@ def describe_region(frame, item):
             for g,m in zip(bands, checks)
         ])
         continuity = np.mean(np.stack([np.mean(m > 252, axis=0) for m in checks]),axis=0)
+        average = support.mean(axis=0)
         return [[i+1, round(float(x),1), round(float(continuity[i]),3)]
-                for i,x in enumerate(np.mean(support,axis=0))
+                for i,x in enumerate(average)
                 if x >= 8 and continuity[i] >= .75
-                and x >= np.mean(support,axis=0)[max(i-3,0):i+4].max()]
+                and x >= average[max(i-3,0):i+4].max()]
 
     def icon(dx,dy):
         ref = tile[85:106,84:105]
         if ref.std() < 8 or mask[85:106,84:105].min() < 250:
             return []
-        obs = []
-        for off in range(7,70):
-            ncc = []
-            for nudge in range(-4,5,2):
-                x = 84 + dx*off + dy*nudge
-                y = 85 + dy*off + dx*nudge
-                if mask[y:y+21,x:x+21].min() < 250:
-                    continue
-                patch=tile[y:y+21,x:x+21]
-                ncc.append(float(cv.matchTemplate(patch,ref,cv.TM_CCOEFF_NORMED)[0,0]))
-            obs.append(max(ncc,default=-1))
-        return [[i+7,round(x,3)] for i,x in enumerate(obs)
+        xs = [84 + dx * off + dy * nudge for off in (7,69) for nudge in (-4,4)]
+        ys = [85 + dy * off + dx * nudge for off in (7,69) for nudge in (-4,4)]
+        l,r,t,b = min(xs),max(xs)+21,min(ys),max(ys)+21
+        patches = tile[t:b,l:r]
+        valid = (mask[t:b,l:r] > 250).astype(np.float32)
+        complete = cv.matchTemplate(valid,np.ones((21,21),np.float32),cv.TM_CCORR) > 440.5
+        match = cv.matchTemplate(patches, ref, cv.TM_CCOEFF_NORMED)
+        match[~complete] = -1
+        obs = match[::2,:].max(axis=0) if dx else match[:,::2].max(axis=1)
+        if dx + dy < 0:
+            obs = obs[::-1]
+        return [[i+7,round(float(x),3)] for i,x in enumerate(obs)
                 if x >= .4 and x >= max(obs[max(0,i-3):i+4])]
 
     return {
