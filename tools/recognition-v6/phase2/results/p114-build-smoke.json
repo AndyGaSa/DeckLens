@@ -1,0 +1,27 @@
+{
+  "base_indexed": 5480,
+  "candidate_indexed": 5481,
+  "old_prefix_unchanged": true,
+  "platform": "linux",
+  "added": [
+    {
+      "key": "P-114_v6jp",
+      "code": "P-114",
+      "url": "https://files.bandai-tcg-plus.com/card_image/OP-JA/P/P-114_sample.png",
+      "sha256": "b1cd6f3d61d67fc0323e4fa5ae9adccd3f56278ac2558fd313ee0b83efba0998",
+      "evidence": "official_exact_print",
+      "normalized_jpg_sha256": "738e081f888e794d3c7a90b8afd8c2f7fcb18407473e4e047e781015fe343461",
+      "sift_descriptors": 159
+    }
+  ],
+  "assets": {
+    "catalog.json": "6f0b1b1a97da0358ae146efa608c3780a00eec471e858c02f56f8d5c57a0dfb4",
+    "index.npz": "7b6dd1a20d814d82962d7f12cc7adc6a34261733a2ded09aedc606021916b0bb",
+    "points.npz": "be8e813018f913c054bcdf1851d606fcf1aa9356f14718887dda1a03c02d799d",
+    "local.ivf": "9cdf2d2c30c2136ef636f42b60be7fad139008c9d5d9bf7368c06f951c2127b3",
+    "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f"
+  },
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "faiss": "1.13.2"
+}
