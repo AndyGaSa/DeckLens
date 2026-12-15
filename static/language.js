@@ -1,4 +1,5 @@
 const english = {
+  "Copias visibles hacia la derecha": "Copies visible on the right",
   "Otra copia visible en la foto": "Another visible copy in the photo",
   "Analizar y compartir": "Scan and share",
   "Solo analizar": "Scan only",

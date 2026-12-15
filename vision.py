@@ -543,7 +543,7 @@ def verify_horizontal_counts(im, result):
                 break
 
 
-def copies(im, q, code, concealed=None, *, recheck=None, verify_horizontal=False):
+def copies(im, q, code, concealed=None, *, recheck=None, verify_horizontal=False, right_probe=False):
     # Compare three strips around the leading edge and the cost icon in
     # the physical plane of the front card. Allow vertical misalignment.
     matrix = cv.getPerspectiveTransform(
@@ -629,6 +629,20 @@ def copies(im, q, code, concealed=None, *, recheck=None, verify_horizontal=False
             and extension(tile, *peaks[:2]) < 0.54
         ):
             count = 3
+    if right_probe:
+        # Count only a run of strong printed matches. Geometry can then
+        # independently restore edges where the adjacent artwork differs.
+        right = [i for i in peaks if max(s[i], scores[-1][i]) >= .72]
+        run = []
+        last = 0
+        for i in right:
+            if not 21 <= i - last <= 77:
+                break
+            run.append(i)
+            last = i
+        return (len(run) + 1,
+                min((max(s[i], scores[-1][i]) for i in run), default=0),
+                last)
     if verify_horizontal:
         return horizontal_evidence(s, scores, peaks, g)
     if recheck is not None:
@@ -1036,9 +1050,17 @@ def analyze(im, mode="auto"):
             if len(existing) >= 8:
                 recover_visible_copies(frame, existing, catalog())
             verify_horizontal_counts(im, result)
+            from right_stacks import check_right_stacks
+
+            if len(existing) >= 6:
+                check_right_stacks(im, result, catalog())
         return result
     if len(result["items"]) < 5:
         return result
+    if result["mode"] == "photo" and max(im.shape[:2]) >= 1150:
+        from right_stacks import check_right_stacks
+
+        check_right_stacks(im, result, catalog())
 
     def support(r):
         active = [c for c in r["items"] if not c["excluded"]]
@@ -1097,6 +1119,10 @@ def analyze(im, mode="auto"):
     ):
         recover_repeated_stack(result, alternate)
         result = alternate
+        if result["mode"] == "photo" and max(im.shape[:2]) >= 1150:
+            from right_stacks import check_right_stacks
+
+            check_right_stacks(im, result, catalog())
     if sum(c["qty"] for c in result["items"] if not c["excluded"]) < 50:
         frame = np.ascontiguousarray(np.rot90(im, -result["rotation"]))
         if result["mode"] == "photo":
