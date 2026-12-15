@@ -1,0 +1,237 @@
+{
+  "arms": {
+    "all": {
+      "digital_only": {
+        "cases": 53,
+        "exact": 40,
+        "scanner_errors": 0,
+        "missing": 10,
+        "extra": 2,
+        "qty": 19,
+        "abs_error": 57
+      },
+      "combined": {
+        "cases": 53,
+        "exact": 45,
+        "scanner_errors": 0,
+        "missing": 8,
+        "extra": 1,
+        "qty": 15,
+        "abs_error": 44
+      }
+    },
+    "historical34_development": {
+      "digital_only": {
+        "cases": 31,
+        "exact": 22,
+        "scanner_errors": 0,
+        "missing": 3,
+        "extra": 1,
+        "qty": 14,
+        "abs_error": 31
+      },
+      "combined": {
+        "cases": 31,
+        "exact": 27,
+        "scanner_errors": 0,
+        "missing": 1,
+        "extra": 0,
+        "qty": 10,
+        "abs_error": 18
+      }
+    },
+    "historical34_test": {
+      "digital_only": {
+        "cases": 2,
+        "exact": 0,
+        "scanner_errors": 0,
+        "missing": 5,
+        "extra": 1,
+        "qty": 4,
+        "abs_error": 21
+      },
+      "combined": {
+        "cases": 2,
+        "exact": 0,
+        "scanner_errors": 0,
+        "missing": 5,
+        "extra": 1,
+        "qty": 4,
+        "abs_error": 21
+      }
+    },
+    "historical34_validation": {
+      "digital_only": {
+        "cases": 1,
+        "exact": 1,
+        "scanner_errors": 0,
+        "missing": 0,
+        "extra": 0,
+        "qty": 0,
+        "abs_error": 0
+      },
+      "combined": {
+        "cases": 1,
+        "exact": 1,
+        "scanner_errors": 0,
+        "missing": 0,
+        "extra": 0,
+        "qty": 0,
+        "abs_error": 0
+      }
+    },
+    "development_digital": {
+      "digital_only": {
+        "cases": 12,
+        "exact": 11,
+        "scanner_errors": 0,
+        "missing": 1,
+        "extra": 0,
+        "qty": 0,
+        "abs_error": 1
+      },
+      "combined": {
+        "cases": 12,
+        "exact": 11,
+        "scanner_errors": 0,
+        "missing": 1,
+        "extra": 0,
+        "qty": 0,
+        "abs_error": 1
+      }
+    },
+    "development_photo": {
+      "digital_only": {
+        "cases": 2,
+        "exact": 1,
+        "scanner_errors": 0,
+        "missing": 1,
+        "extra": 0,
+        "qty": 1,
+        "abs_error": 4
+      },
+      "combined": {
+        "cases": 2,
+        "exact": 1,
+        "scanner_errors": 0,
+        "missing": 1,
+        "extra": 0,
+        "qty": 1,
+        "abs_error": 4
+      }
+    },
+    "retired_blind_digital": {
+      "digital_only": {
+        "cases": 5,
+        "exact": 5,
+        "scanner_errors": 0,
+        "missing": 0,
+        "extra": 0,
+        "qty": 0,
+        "abs_error": 0
+      },
+      "combined": {
+        "cases": 5,
+        "exact": 5,
+        "scanner_errors": 0,
+        "missing": 0,
+        "extra": 0,
+        "qty": 0,
+        "abs_error": 0
+      }
+    }
+  },
+  "exact_losses": 0,
+  "individual_code_regressions": 0,
+  "min_exact_required": 43,
+  "ambitious_exact_required": 45,
+  "passes_minimum": true,
+  "passes_ambition": true,
+  "receipts": {
+    "digital_only": {
+      "commit": "e640d8f548d9d307394f2321b7d8e6cc9d7cd3bd",
+      "index_lock_sha256": "311e2fab3fe9f670f8d35fde28b1203961ac92d58ee68d763615fabab6837bb5",
+      "flags": {
+        "DECKLENS_STABLE_SPAN_RETRY_V51": "1",
+        "DECKLENS_DIGITAL_QUANTITY_V7": "candidate",
+        "DECKLENS_DIGITAL_QUANTITY_V8": "candidate"
+      },
+      "numpy": "2.2.6",
+      "opencv": "4.12.0",
+      "cpu_affinity": 2,
+      "manifest_sha256": "36b91e60319460364094e2545e3ce0e412a7b49ca19202fec5d21449d0b31961",
+      "peak_rss_kib": 2113548,
+      "shards": [
+        {
+          "image_subset_sha256": "ba845d652f730bc4b719cd708b49be2168dd12c78880903f195930ae3d57c674",
+          "prediction_sha256": "20fa2de1c6efb24bf42a110e644a5ca1952a76024c21737c47c605acbf039c9b",
+          "cases": 17
+        },
+        {
+          "image_subset_sha256": "a7e9defaa654ade3256174f6f8a73dfcc27ce2862e3e9574c4eecac7c695c47a",
+          "prediction_sha256": "185988e9c8d1ea5d1e340c63fde4cde098f2993888ce0fc03b59c4c09e2d2397",
+          "cases": 17
+        },
+        {
+          "image_subset_sha256": "0eaf75b91dfa3d1ea4cca5e962c473b673428121a555a18cffd8bc704ed07bf2",
+          "prediction_sha256": "d5e68ac26ac51c0c7340c3e2b3cb9c0004b28fef62fcd2e9a13da4f038b8452c",
+          "cases": 19
+        }
+      ],
+      "median_s": 7.384,
+      "p95_nearest_rank_s": 17.062
+    },
+    "combined": {
+      "commit": "38af25b8df8d066b2ffc3af22a9eecbd5cc33008",
+      "index_lock_sha256": "311e2fab3fe9f670f8d35fde28b1203961ac92d58ee68d763615fabab6837bb5",
+      "flags": {
+        "DECKLENS_STABLE_SPAN_RETRY_V51": "1",
+        "DECKLENS_DIGITAL_QUANTITY_V7": "candidate",
+        "DECKLENS_DIGITAL_QUANTITY_V8": "candidate",
+        "DECKLENS_PHYSICAL_V9": "candidate",
+        "DECKLENS_ROLE_V9": "candidate",
+        "DECKLENS_LOCAL_OMISSION_V9": "candidate"
+      },
+      "numpy": "2.2.6",
+      "opencv": "4.12.0",
+      "cpu_affinity": 2,
+      "manifest_sha256": "36b91e60319460364094e2545e3ce0e412a7b49ca19202fec5d21449d0b31961",
+      "peak_rss_kib": 2113044,
+      "shards": [
+        {
+          "image_subset_sha256": "ba845d652f730bc4b719cd708b49be2168dd12c78880903f195930ae3d57c674",
+          "prediction_sha256": "bb2e9885001350fa497095dc361661773d87d314131015f1eb3e30eb0bab2b18",
+          "cases": 17
+        },
+        {
+          "image_subset_sha256": "a7e9defaa654ade3256174f6f8a73dfcc27ce2862e3e9574c4eecac7c695c47a",
+          "prediction_sha256": "5e121e783645a2acdd0a158b7cd95d1e11b99070517777d9c0e864b3d0c94cd4",
+          "cases": 17
+        },
+        {
+          "image_subset_sha256": "0eaf75b91dfa3d1ea4cca5e962c473b673428121a555a18cffd8bc704ed07bf2",
+          "prediction_sha256": "e18deb72ca23d88277d31467d413f9ae2d5496390e1b482319c65fba1bd6eec5",
+          "cases": 19
+        }
+      ],
+      "median_s": 8.236,
+      "p95_nearest_rank_s": 17.174
+    }
+  },
+  "truth_commitment": "90f8a0e84e1e267e9edc4f0242a8fed91708b99f9b51957f4c5b73f81b132936",
+  "prediction_commitments": {
+    "digital_only": "5300eeb036021dfb0245682c312807d44936bfdcf421bc050136331d54459037",
+    "combined": "20baddbee70585822b5c4b348242c3f4915d7cdac206f8ae22cca7f608da240b"
+  },
+  "reserved44_scanned": false,
+  "timing_caveat": "Separate process batches can share the cloud host; this is not ARM64 production.",
+  "published_candidate_equivalent": {
+    "commit": "7c676e29f3d49ea73bca4f44ca871232c9a9ba78",
+    "tree": "7928895f6fc068b1e749d09229bec107b1a37a94",
+    "note": "GitHub connector published the identical tree before scoring."
+  },
+  "published_digital_reference": {
+    "commit": "160d6916f855b85960f839a5085a65a53bb54fcf",
+    "note": "Tested scanner code is unchanged in the documentation checkpoint."
+  }
+}

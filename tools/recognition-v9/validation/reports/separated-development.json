@@ -1,0 +1,29 @@
+{
+  "scope": "same-code pairs in frozen 25 historical development photos; inspection only; no change in counts",
+  "observations": [
+    {
+      "alias": "h10",
+      "code": "OP13-027",
+      "estimated": [
+        1,
+        2
+      ],
+      "registered": 3,
+      "overlap_fraction": 0.0,
+      "center_distance_card_widths": 1.578,
+      "geometry": "separate"
+    },
+    {
+      "alias": "h25",
+      "code": "OP14-118",
+      "estimated": [
+        3,
+        1
+      ],
+      "registered": 3,
+      "overlap_fraction": 1.0,
+      "center_distance_card_widths": 0.531,
+      "geometry": "potential_double_observation"
+    }
+  ]
+}

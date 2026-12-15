@@ -43,3 +43,13 @@ almacenamiento compartido, probé también la descarga desde los originales
 públicos: reproduce el directorio byte por byte y detiene cualquier
 discrepancia de SHA-256. Solo código e instrucciones en GitHub. Ningún
 escaneo ARM64 ni acceso a Oracle efectuado.
+
+**Fase 5:** [53 escaneos reales y matriz final](tools/recognition-v9/validation/README.md).
+Combinado **45/53 (84,9 %)**, frente a 40/53 con V8 digital ejecutable
+y 39/53 de salida V8. Se cumplió la meta ambiciosa: **cero pérdidas de
+listas exactas y cero regresiones por código**. Omisiones 10→8, extras
+2→1, cantidades erróneas 19→15 frente al brazo digital. Cuatro de las
+cinco fotos prioritarias quedan exactas; h07 sigue sin evidencia de arte
+suficiente. Las cinco mejoras completas están en desarrollo; el banco de
+44 casos nuevos sigue cerrado. El candidato permanece local y apagado
+por defecto. Sin merge, despliegue, producción ni Oracle.
