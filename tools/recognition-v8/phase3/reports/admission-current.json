@@ -1,0 +1,73 @@
+{
+  "training_performed": false,
+  "qa_only_prior": {
+    "v7_verified_stacks": 62,
+    "photos": 4,
+    "events": 2,
+    "permitted_for_training": false
+  },
+  "allowed_real_stacks": 0,
+  "groups": 0,
+  "by_partition": {
+    "development": {
+      "stacks": 0,
+      "photos": 0,
+      "events": 0,
+      "count_class": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      },
+      "flags": {},
+      "layout": {}
+    },
+    "evaluation": {
+      "stacks": 0,
+      "photos": 0,
+      "events": 0,
+      "count_class": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      },
+      "flags": {},
+      "layout": {}
+    }
+  },
+  "target_stacks": 500,
+  "quotas": {
+    "development": {
+      "1": 100,
+      "2": 100,
+      "3": 100,
+      "4": 100
+    },
+    "evaluation": {
+      "1": 25,
+      "2": 25,
+      "3": 25,
+      "4": 25
+    }
+  },
+  "deficits": {
+    "development": {
+      "1": 100,
+      "2": 100,
+      "3": 100,
+      "4": 100
+    },
+    "evaluation": {
+      "1": 25,
+      "2": 25,
+      "3": 25,
+      "4": 25
+    }
+  },
+  "remaining_total": 500,
+  "meets_numeric_gate": false,
+  "rejects_by_reason": {},
+  "group_seed": "decklens-v8-stacks-v1",
+  "guardrails": "No protected media read. Development/evaluation fully group-disjoint. Not model authorization."
+}

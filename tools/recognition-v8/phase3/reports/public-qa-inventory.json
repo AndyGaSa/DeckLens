@@ -1,0 +1,21 @@
+{
+  "v7_verified_count_regions": {
+    "photos": 4,
+    "event_groups": 2,
+    "regions": 62,
+    "visible_quantity_distribution": {"1": 9, "2": 8, "3": 10, "4": 34, "9": 1},
+    "overlapping": 53,
+    "standalone": 9,
+    "permission_scope": "public QA only; no training authorization",
+    "geometry": "coarse reviewed rectangles; not exact front-face quadrilaterals"
+  },
+  "v8_additional_official_photo_registration_joins": {
+    "eligible_to_consider_for_qa_only": 4,
+    "event_groups": 2,
+    "stack_region_count": null,
+    "main_fit_credit": 0,
+    "warning": "Not individually verified as V8 training stacks; preliminary link and registry joins only."
+  },
+  "consented_and_fully_reviewed_training_regions": 0,
+  "existing_collection_or_production_touched": false
+}
