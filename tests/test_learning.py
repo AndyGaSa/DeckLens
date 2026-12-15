@@ -102,3 +102,14 @@ class Learning(unittest.TestCase):
             )
             db.execute("UPDATE samples SET created=0")
         self.assertNotIn("suggestion", self.scan(B))
+
+    def test_stats(self):
+        self.assertEqual(l.stats(), {"scans": 0, "corrections": 0})
+        l.record_scan({"items": []})
+        l.record_scan({"items": [{"excluded": True}]})
+        item = self.scan()
+        l.record_scan({"items": [item]})
+        self.submit(item)
+        self.assertEqual(l.stats(), {"scans": 1, "corrections": 1})
+        l.forget(A)
+        self.assertEqual(l.stats(), {"scans": 1, "corrections": 0})

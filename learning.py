@@ -252,3 +252,41 @@ def forget(secret):
         except sqlite3.Error as exc:
             raise HTTPException(503, "No se pudieron borrar las correcciones.") from exc
     return {"deleted": True}
+
+
+def record_scan(scan):
+    """Count successful interactive builds without recording their contents."""
+    if not any(not c["excluded"] for c in scan["items"]):
+        return
+    try:
+        with lock, database() as db:
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS totals (id INTEGER PRIMARY KEY, scans INTEGER)"
+            )
+            db.execute(
+                "INSERT INTO totals VALUES(1,1) ON CONFLICT(id) DO UPDATE SET scans=scans+1"
+            )
+    except sqlite3.Error:
+        log.warning("Scan counter unavailable")
+
+
+def stats():
+    if not DB.exists():
+        return {"scans": 0, "corrections": 0}
+    try:
+        with database() as db:
+            has_totals = db.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='totals'"
+            ).fetchone()
+            scans = (
+                db.execute("SELECT COALESCE(SUM(scans),0) FROM totals").fetchone()[0]
+                if has_totals
+                else 0
+            )
+            active = db.execute(
+                "SELECT COUNT(*) FROM samples WHERE created>=?",
+                (time.time() - LIFETIME,),
+            ).fetchone()[0]
+            return {"scans": scans, "corrections": active}
+    except sqlite3.Error:
+        return None

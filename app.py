@@ -14,7 +14,7 @@ from typing import Annotated, Literal
 import cv2 as cv
 import numpy as np
 from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, Field
@@ -41,6 +41,56 @@ def catalog():
         k: {field: c[field] for field in ("name", "kind", "color", "key", "cost")}
         for k, c in v.catalog().items()
     }
+
+
+art_slots = Semaphore(3)
+
+
+@lru_cache(maxsize=24)
+def full_art(code):
+    if not art_slots.acquire(timeout=0.25):
+        raise HTTPException(503)
+    try:
+        for url in (
+            f"https://en.onepiece-cardgame.com/images/cardlist/card/{code}.png",
+            f"https://optcgapi.com/media/static/Card_Images/{code}.jpg",
+        ):
+            try:
+                content = subprocess.check_output(
+                    [
+                        "curl",
+                        "-fs",
+                        "--max-filesize",
+                        "1500000",
+                        "--max-time",
+                        "5",
+                        url,
+                    ],
+                    timeout=6,
+                )
+                with Image.open(io.BytesIO(content), formats=("JPEG", "PNG")) as im:
+                    if 300 <= im.width <= 2000 and 400 <= im.height <= 3000:
+                        return content, Image.MIME[im.format]
+            except (
+                OSError,
+                ValueError,
+                Image.DecompressionBombError,
+                subprocess.SubprocessError,
+            ):
+                continue
+        raise HTTPException(404)
+    finally:
+        art_slots.release()
+
+
+@app.get("/art/{code}")
+def artwork(code: str):
+    if not re.fullmatch(r"[A-Z0-9]+-[0-9]{3}", code) or code not in v.catalog():
+        raise HTTPException(404)
+    data, mime = full_art(code)
+    return Response(
+        data, media_type=mime, headers={"Cache-Control": "public,max-age=86400"}
+    )
 
 
 @app.get("/card/{key}")
@@ -121,6 +171,11 @@ def enrich(d, tasks):
         file=p["file"],
         scan=scan,
     )
+
+
+@app.get("/api/stats")
+def stats():
+    return learning.stats()
 
 
 @app.get("/api/feed")
@@ -230,6 +285,7 @@ def scan(
 ):
     with scan_slot():
         result = _scan_upload(file, mode)
+    learning.record_scan(result)
     return learning.offer(result, key)
 
 
@@ -266,6 +322,7 @@ def read(link: Link, *, interactive=False, key=None):
     best = select_builds(data, results)
     for scan in [best, *best["alternatives"]]:
         if interactive:
+            learning.record_scan(scan)
             learning.offer(scan, key)
         else:
             for item in scan["items"]:

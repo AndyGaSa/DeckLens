@@ -1,4 +1,18 @@
 const english = {
+  "Al ampliar una carta, el servidor consulta su código en Bandai u OPTCG API. Contamos los escaneos con resultados sin guardar el contenido del mazo en el contador.":
+    "When you open a card, the server looks up its code on Bandai or OPTCG API. The scan counter records successful scans without storing deck contents.",
+  "Probar con un ejemplo": "Try an example",
+  "escaneos con resultados": "scans with results",
+  "correcciones activas": "active corrections",
+  "Ver carta": "View card",
+  "Tu imagen": "Your image",
+  "Carta identificada": "Identified card",
+  "Cargando carta…": "Loading card…",
+  "Pulsa la carta para ampliar.": "Tap the card to zoom in.",
+  "Solo está disponible la miniatura local.":
+    "Only the local thumbnail is available.",
+  "Solo carta": "Card only",
+  "Comparar con foto": "Compare with photo",
   "¿Quieres contribuir?": "Want to contribute?",
   "Solo si compartes correcciones, guardamos en el servidor huellas visuales de la imagen y la carta, modo, predicción, cambio, fecha e identificador seudónimo. Se usan durante 90 días y se purgan al recibir nuevas aportaciones. Dos navegadores con imágenes distintas pueden generar una sugerencia pública. Puedes borrar tus aportaciones en Datos y privacidad mientras conserves los datos de este navegador.":
     "Only when you share corrections do we store visual fingerprints of the image and card, mode, prediction, change, date and a pseudonymous ID on the server. They are used for 90 days and purged on new submissions. Two browsers with different images can generate a public suggestion. You can delete contributions in Data and privacy as long as you keep your browser data.",
@@ -29,8 +43,8 @@ const english = {
   "El escáner busca las cartas en la foto, incluso con el mazo girado. En capturas digitales intenta leer también los códigos y las cantidades.":
     "DeckLens looks for cards even when the deck is sideways. For screenshots, it also tries to read card codes and quantities.",
   "2. Revisa las copias.": "2. Check the counts.",
-  "Pulsa una carta para corregirla o quitarla. Las cartas de otro color quedan apartadas si se detecta un líder. Los dados, reflejos, premios y cartas tapadas pueden requerir corrección.":
-    "Tap a card to correct or remove it. When a leader is found, cards of other colors are set aside. Double-check dice, glare, prizes and hidden cards.",
+  "Pulsa la imagen para ampliar la carta o el nombre para corregirla. Las cartas de otro color quedan apartadas si se detecta un líder. Los dados, reflejos, premios y cartas tapadas pueden requerir corrección.":
+    "Tap the image to enlarge the card or its name to edit it. When a leader is found, cards of other colors are set aside. Double-check dice, glare, prizes and hidden cards.",
   "3. Copia o descarga.": "3. Copy or download.",
   "El TXT combina artes del mismo código y coloca el líder primero. También puedes guardar tu lista en este navegador.":
     "Your TXT file combines prints with the same code and lists the leader first. You can also save the deck in this browser.",
@@ -101,8 +115,8 @@ const english = {
     "At this resolution, some cards or copies may be missed.",
   "por revisar": "to review",
   "Revisa las copias de": "Check the number of copies of",
-  "Comprueba las cantidades, los premios y las cartas tapadas. Pulsa una carta para corregirla.":
-    "Check counts, prizes and hidden cards. Tap a card to edit it.",
+  "Comprueba las cantidades, los premios y las cartas tapadas. Pulsa la imagen para ampliar o el nombre para editar.":
+    "Check counts, prizes and hidden cards. Tap the image to enlarge or the name to edit.",
   "Lista parcial. Confirma las cantidades antes de importarla.":
     "Partial list. Check the counts before importing.",
   "/50 cartas": "/50 cards",

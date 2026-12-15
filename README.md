@@ -108,3 +108,9 @@ Keep cache/learning-v1.sqlite3 on the persistent Docker volume. Use one worker. 
 Use **Data and privacy** to erase contributions before clearing browser storage. The random key in localStorage is needed for deletion. Serve over HTTPS and keep X-DeckLens-Key out of logs. Limit requests at the reverse proxy. The 100 contributions per browser per hour check can be bypassed by resetting browser storage.
 
 Run tests/learning_browser.py only against a disposable localhost instance on port 3027 with BASE_URL=http://127.0.0.1:3027/ and a separate temporary database configured on the server. It submits a synthetic edit and tests removal.
+
+### Demo, card reader and community stats
+
+**Try an example** opens a cached automatic reading from the seeded examples. It does not submit a new scan. Select a thumbnail for the English base print or a photo marker for a side-by-side comparison with the detected region. Tap the card to zoom and scroll to read effects. Select the name to edit. The original crop may show alternate artwork. Bandai and OPTCG API receive the requested card code from the server on cache misses. The server caches at most 24 full-size images in memory and keeps the local thumbnail available offline.
+
+The home page fetches aggregate counts from /api/stats. Each interactive upload or X build with at least one included detection increments the scan counter from deployment onward, including repeated scans. Gallery views and CLI benchmarks are excluded. Active corrections are unexpired stored cases, which can decrease after deletion or expiration. Neither counter measures accuracy or unique players. Set BASE_URL to your running seeded instance to run python tests/reader.py.

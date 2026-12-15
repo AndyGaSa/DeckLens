@@ -170,12 +170,12 @@ modal.onclick = (e) => {
 $("#help").onclick = () =>
   dialog(
     tr("Cómo funciona"),
-    `<p><b>${tr("1. Sube una imagen o pega un enlace de X.")}</b> ${tr("El escáner busca las cartas en la foto, incluso con el mazo girado. En capturas digitales intenta leer también los códigos y las cantidades.")}</p><p><b>${tr("2. Revisa las copias.")}</b> ${tr("Pulsa una carta para corregirla o quitarla. Las cartas de otro color quedan apartadas si se detecta un líder. Los dados, reflejos, premios y cartas tapadas pueden requerir corrección.")}</p><p><b>${tr("3. Copia o descarga.")}</b> ${tr("El TXT combina artes del mismo código y coloca el líder primero. También puedes guardar tu lista en este navegador.")}</p>`,
+    `<p><b>${tr("1. Sube una imagen o pega un enlace de X.")}</b> ${tr("El escáner busca las cartas en la foto, incluso con el mazo girado. En capturas digitales intenta leer también los códigos y las cantidades.")}</p><p><b>${tr("2. Revisa las copias.")}</b> ${tr("Pulsa la imagen para ampliar la carta o el nombre para corregirla. Las cartas de otro color quedan apartadas si se detecta un líder. Los dados, reflejos, premios y cartas tapadas pueden requerir corrección.")}</p><p><b>${tr("3. Copia o descarga.")}</b> ${tr("El TXT combina artes del mismo código y coloca el líder primero. También puedes guardar tu lista en este navegador.")}</p>`,
   );
 $("#about").onclick = () => {
   dialog(
     tr("Datos y privacidad"),
-    `<p>${tr("El servidor que ejecuta DeckLens procesa tu foto en memoria con OpenCV, MobileNetV2 y FAISS. No la envía a un servicio de IA. Los mazos que guardas permanecen en este navegador.")}</p><p>${tr("Los enlaces públicos se consultan a través de FxTwitter o VxTwitter y las imágenes de X se almacenan en el servidor. El catálogo procede de OPTCG API y Bandai. Listas del metajuego de")} <a href="https://gumgum.gg" target="_blank" rel="noopener"><b>GumGum.gg ↗</b></a>.</p><p>${tr("Proyecto de aficionados sin afiliación oficial. Las ilustraciones y fotografías pertenecen a sus titulares. Las listas de ejemplo tienen una transcripción manual separada del análisis automático.")}</p><p>${privacy()}</p>${learningKey() ? `<button class="ghost" id="forget">${tr("Borrar mis aportaciones")}</button>` : ""}`,
+    `<p>${tr("Al ampliar una carta, el servidor consulta su código en Bandai u OPTCG API. Contamos los escaneos con resultados sin guardar el contenido del mazo en el contador.")}</p><p>${tr("El servidor que ejecuta DeckLens procesa tu foto en memoria con OpenCV, MobileNetV2 y FAISS. No la envía a un servicio de IA. Los mazos que guardas permanecen en este navegador.")}</p><p>${tr("Los enlaces públicos se consultan a través de FxTwitter o VxTwitter y las imágenes de X se almacenan en el servidor. El catálogo procede de OPTCG API y Bandai. Listas del metajuego de")} <a href="https://gumgum.gg" target="_blank" rel="noopener"><b>GumGum.gg ↗</b></a>.</p><p>${tr("Proyecto de aficionados sin afiliación oficial. Las ilustraciones y fotografías pertenecen a sus titulares. Las listas de ejemplo tienen una transcripción manual separada del análisis automático.")}</p><p>${privacy()}</p>${learningKey() ? `<button class="ghost" id="forget">${tr("Borrar mis aportaciones")}</button>` : ""}`,
   );
   if ($("#forget"))
     $("#forget").onclick = async (e) => {
@@ -197,13 +197,19 @@ $("#about").onclick = () => {
       }
     };
 };
+function demo() {
+  const examples = feed.posts.filter(
+    (d) => d.scan?.items?.some((c) => c.quad) && d.file && d.scan_key,
+  );
+  return examples.find((d) => d.scan.mode === "photo") || examples[0];
+}
 function hero() {
   return `<section class="hero"><div>
 <div class="eyebrow">One Piece Card Game</div>
 <h1>${tr("Tu mazo, en")} <em>TXT.</em></h1>
 <p>${tr("Convierte una foto o captura de tu mazo en una lista para importar al simulador.")}</p>
 <div class="actions"><button class="primary" data-a="upload">${icon("upload")}${tr("Subir imagen")}</button><button class="ghost" data-a="link">${icon("x")}${tr("Pegar enlace de X")}</button></div>
-<div class="hint">${tr("O arrastra aquí una imagen · JPG, PNG o WebP")}</div></div></section>`;
+<div class="hint">${tr("O arrastra aquí una imagen · JPG, PNG o WebP")}</div>${demo() ? `<button class="demo" data-a="demo">${tr("Probar con un ejemplo")} ${icon("arrow")}</button>` : ""}</div></section>`;
 }
 function tile(d, i) {
   const id = d.leader,
@@ -235,12 +241,20 @@ function gallery(list) {
 function home() {
   root.innerHTML =
     hero() +
+    '<div id="community"></div>' +
     `<div class="between title"><h2 class="row">${icon("cup")}${tr("Mazos de torneo")}</h2><a class="more" href="#torneos">${tr("Ver todos")} ${icon("arrow")}</a></div>` +
     gallery(
       [...feed.posts]
         .sort((a, b) => (b.place === "Ganador") - (a.place === "Ganador"))
         .slice(0, 3),
     );
+  const target = $("#community");
+  api("stats")
+    .then((data) => {
+      if (!data || !target.isConnected) return;
+      target.innerHTML = `<span><b>${data.scans.toLocaleString(locale())}</b> ${tr("escaneos con resultados")}</span><span><b>${data.corrections.toLocaleString(locale())}</b> ${tr("correcciones activas")}</span>`;
+    })
+    .catch(() => {});
 }
 function metaDecks() {
   return feed.meta.map((m) => ({
@@ -524,7 +538,7 @@ function draw() {
     pin.style.top = Math.min(94, Math.max(0, y * 100)) + "%";
     pin.textContent = c.excluded ? "×" : c.qty;
     pin.title = card(c.id).name;
-    pin.onclick = () => edit(i);
+    pin.onclick = () => previewCard(i, true);
     $("#canvas").append(pin);
   });
 }
@@ -628,11 +642,11 @@ function update() {
   $("#status").innerHTML =
     `<div class="row"><span class="tag ${main === 50 ? "ok" : "warn"}">${main}${tr("/50 cartas")}</span><span class="tag ${leads.length === 1 && obj[id] === 1 ? "ok" : "warn"}">${leads.reduce((n, k) => n + obj[k], 0)}${tr(" líder")}</span>${review ? '<span class="tag warn">' + review + ` ${tr("por revisar")}</span>` : ""}</div>
  ${over.length ? `<p>${tr("Revisa las copias de")} ` + over.join(", ") + "</p>" : ""}
- ${deck.raw ? `<p>${tr("Comprueba las cantidades, los premios y las cartas tapadas. Pulsa una carta para corregirla.")}</p>` : main !== 50 ? `<p>${tr("Lista parcial. Confirma las cantidades antes de importarla.")}</p>` : ""}`;
+ ${deck.raw ? `<p>${tr("Comprueba las cantidades, los premios y las cartas tapadas. Pulsa la imagen para ampliar o el nombre para editar.")}</p>` : main !== 50 ? `<p>${tr("Lista parcial. Confirma las cantidades antes de importarla.")}</p>` : ""}`;
   const line = (
     { id, qty, excluded, review, key, reason, die },
     i,
-  ) => `<div class="line ${excluded ? "excluded" : ""}"><button data-edit="${i}"><img alt="" src="/card/${esc(key || card(id).key)}"><span>${esc(card(id).name)}<small>${dots(id)} ${esc(id)} ${leader(id) ? tr("· Líder") : ""} ${review ? tr("· Revisar") : ""} ${die ? tr("· Dado") : ""} ${esc(tr(reason || ""))}</small>${hint(items[i]) ? `<small class="learnHint">${hint(items[i])}</small>` : ""}</span></button>
+  ) => `<div class="line ${excluded ? "excluded" : ""}"><button class="cardThumb" data-preview="${i}" aria-label="${tr("Ver carta")} · ${esc(card(id).name)}"><img alt="" src="/card/${esc(key || card(id).key)}"></button><button data-edit="${i}"><span>${esc(card(id).name)}<small>${dots(id)} ${esc(id)} ${leader(id) ? tr("· Líder") : ""} ${review ? tr("· Revisar") : ""} ${die ? tr("· Dado") : ""} ${esc(tr(reason || ""))}</small>${hint(items[i]) ? `<small class="learnHint">${hint(items[i])}</small>` : ""}</span></button>
  ${excluded ? '<button data-restore="' + i + `" class="smallbtn">${tr("Incluir")}</button>` : `<div class="step"><button aria-label="${tr("Restar")}" data-delta="-1" data-index="${i}">−</button><b>${qty}</b><button aria-label="${tr("Sumar")}" data-delta="1" data-index="${i}">+</button></div>`}${btn("exclude", "close", tr("Quitar")).replace("data-a", 'data-index="' + i + '" data-a')}</div>`;
   const indexed = items.map((c, i) => [c, i]);
   $("#list").innerHTML =
@@ -654,7 +668,7 @@ function update() {
     $("#fanview").innerHTML = items
       .map(
         (c, i) =>
-          '<button data-edit="' +
+          '<button data-preview="' +
           i +
           '"><img alt="' +
           esc(c.id) +
@@ -709,6 +723,74 @@ function update() {
  }</section>`
     : "";
   draw();
+}
+function previewCard(i, compare = false) {
+  const c = deck.items[i],
+    info = card(c.id),
+    name = info.name + " · " + c.id;
+  const source = $("#canvas canvas");
+  const canCompare = source && c.quad;
+  dialog(
+    name,
+    `<div class="cardViewer">
+    <div class="pair">
+      ${canCompare ? `<figure hidden><figcaption>${tr("Tu imagen")}</figcaption><canvas></canvas></figure>` : ""}
+      <figure><figcaption hidden>${tr("Carta identificada")}</figcaption><button class="bigCard" aria-label="${tr("Ampliar")}" aria-pressed="false"><img src="${art(c.id)}" alt="${esc(name)}"></button></figure>
+    </div>
+    <div class="small" role="status">${tr("Cargando carta…")}</div>
+    <div class="viewerActions">${canCompare ? `<button id="compareCard"></button>` : ""}<button id="fixCard">${tr("Corregir carta")}</button></div></div>`,
+  );
+  const viewer = $(".cardViewer"),
+    pair = viewer.querySelector(".pair"),
+    big = viewer.querySelector(".bigCard"),
+    img = big.querySelector("img"),
+    status = viewer.querySelector("[role=status]");
+  const hd = new Image();
+  hd.referrerPolicy = "no-referrer";
+  hd.onload = () => {
+    img.referrerPolicy = "no-referrer";
+    img.src = hd.src;
+    if (big.classList.contains("magnified")) img.onload = () => zoom(true);
+    status.textContent = tr("Pulsa la carta para ampliar.");
+  };
+  hd.onerror = () => {
+    status.textContent = tr("Solo está disponible la miniatura local.");
+  };
+  hd.src = "/art/" + encodeURIComponent(c.id);
+  function zoom(active) {
+    big.classList.toggle("magnified", active);
+    big.setAttribute("aria-pressed", String(active));
+    big.scrollLeft = (big.scrollWidth - big.clientWidth) / 2;
+    big.scrollTop = active ? big.scrollHeight - big.clientHeight : 0;
+  }
+  big.onclick = () => zoom(!big.classList.contains("magnified"));
+  if (canCompare) {
+    const crop = pair.querySelector("canvas");
+    const xs = c.quad.map((p) => p[0] * source.width),
+      ys = c.quad.map((p) => p[1] * source.height);
+    const x = Math.min(...xs),
+      y = Math.min(...ys);
+    crop.width = Math.max(...xs) - x;
+    crop.height = Math.max(...ys) - y;
+    crop.getContext("2d").drawImage(source, -x, -y);
+    const toggle = $("#compareCard");
+    function showPair() {
+      zoom(false);
+      pair.classList.toggle("comparing", compare);
+      pair.querySelector("figure").hidden = !compare;
+      big.previousElementSibling.hidden = !compare;
+      toggle.textContent = tr(compare ? "Solo carta" : "Comparar con foto");
+    }
+    toggle.onclick = () => {
+      compare = !compare;
+      showPair();
+    };
+    showPair();
+  }
+  $("#fixCard").onclick = () => {
+    modal.close();
+    edit(i);
+  };
 }
 function edit(i, initial) {
   const c = deck.items[i];
@@ -902,7 +984,12 @@ root.onclick = async (e) => {
     b.disabled = false;
     return;
   }
+  if (a === "demo") {
+    const d = demo();
+    return openDeck({ ...d, raw: true, items: structuredClone(d.scan.items) });
+  }
   if (!deck) return;
+  if (ds.preview !== undefined) return previewCard(Number(ds.preview));
   const i = Number(ds.index),
     c = deck.items[i],
     obj = counts(deck.items);

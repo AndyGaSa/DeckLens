@@ -633,7 +633,7 @@ dialog form .primary {
   border-top: 1px solid #eef0f3;
   padding: 8px 0;
 }
-.line > button:first-child,
+.line > [data-edit],
 #results button {
   padding: 0;
   justify-content: start;
@@ -645,7 +645,7 @@ dialog form .primary {
   white-space: normal;
   overflow-wrap: anywhere;
 }
-.line > button:first-child:hover {
+.line > [data-edit]:hover {
   color: #bd4a14;
 }
 .line img,
@@ -1080,7 +1080,7 @@ dialog:has(.zoom) {
     padding: 9px 5px;
     font-size: 12px;
   }
-  .line > button:first-child {
+  .line > [data-edit] {
     font-size: 13px;
   }
   .line small {
@@ -1182,4 +1182,112 @@ dialog:has(.zoom) {
   color: var(--ink);
   font-weight: 700;
   white-space: normal;
+}
+.demo {
+  background: none;
+  border: 0;
+  color: #ffab79;
+  padding: 10px 0 0;
+  font-size: 14px;
+}
+.demo:hover {
+  background: transparent;
+  text-decoration: underline;
+}
+#community:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--gray);
+}
+#community b {
+  color: var(--ink);
+}
+.cardThumb,
+.bigCard {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.cardThumb {
+  min-width: 40px;
+}
+.cardThumb img {
+  display: block;
+  margin: auto;
+}
+.cardThumb:hover img {
+  outline: 2px solid var(--orange);
+}
+dialog:has(.cardViewer) {
+  width: min(96vw, 540px);
+  padding: 14px;
+  max-height: 96dvh;
+}
+dialog:has(.comparing) {
+  width: min(96vw, 900px);
+}
+dialog:has(.cardViewer) h2 {
+  font-size: 18px;
+}
+dialog:has(.cardViewer) .between {
+  margin-bottom: 10px;
+}
+.pair {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+}
+.pair figure {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.pair figcaption {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.bigCard,
+.pair canvas {
+  width: 100%;
+  max-height: calc(95dvh - 180px);
+  object-fit: contain;
+}
+.bigCard {
+  overflow: auto;
+  max-height: max(230px, calc(95dvh - 180px));
+}
+.bigCard img {
+  display: block;
+  width: 100%;
+  max-height: max(230px, calc(95dvh - 180px));
+  object-fit: contain;
+}
+.bigCard.magnified {
+  cursor: zoom-out;
+}
+.magnified img {
+  width: 180%;
+  min-width: 540px;
+  max-width: none;
+  max-height: none;
+}
+.cardViewer .small {
+  text-align: center;
+  margin: 8px 0;
+}
+.viewerActions {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.viewerActions button {
+  font-size: 13px;
+  padding: 8px;
 }
