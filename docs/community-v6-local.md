@@ -55,10 +55,11 @@ to the same frozen read-only index. Create the fixture with the helper:
 Browse to `http://127.0.0.1:8766/`, choose the fixture and scan. Change code
 and amount, leave consent off, and download the TXT. Run again to get a new
 ticket for sharing. No remote browser access/tunnel is supported.
-Optional Playwright scenario: `python tests/community_local_browser.py
-/tmp/decklens-v6-fixture.png`. UI syntax was checked, but Chromium's binary
-was absent in this runner; the real scanner and consent flow were verified
-by HTTP, not graphical automation.
+Playwright scenario: `python tests/community_local_browser.py
+/tmp/decklens-v6-fixture.png --browser /path/to/chrome-headless-shell`.
+Chrome for Testing 160.0.8195.19 verified scanning, changing a card and quantity,
+and downloading the exact corrected TXT; the local storage directory stayed
+empty with consent off. Consent-on and review are covered by separate HTTP tests.
 
 ## Review and exports
 

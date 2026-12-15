@@ -6,10 +6,11 @@
     "python_tests_skipped": 0,
     "actual_uvicorn_http_scanner": true,
     "node_browser_txt_helper": true,
-    "graphical_browser_test": false,
-    "graphical_blocker": "Chromium executable unavailable in runner",
+    "graphical_browser_test": true,
     "qa_export_filters_authors_and_pixels": true,
-    "training_rows": 0
+    "training_rows": 0,
+    "browser_version": "Chrome for Testing 160.0.8195.19",
+    "graphical_opt_out_left_storage_empty": true
   },
   "catalog_sha256": "fd806e2af8ffa19996f5f95ea195b0682ae91d0e1e8f6d73f108a05832ec5654",
   "index_sha256": "56e5e17abd11c2688ec5ef9918da0086bb9bc6a84147d83f1aa865e1de95aa57",

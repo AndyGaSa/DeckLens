@@ -21,9 +21,9 @@ conservar el original. Se probaron duplicados, conflictos, revisión,
 borrado y exportación. La exportación QA no contiene píxeles ni autores;
 el conjunto de entrenamiento quedó vacío por ser ficticio.
 
-La interfaz TXT se probó a través de su formateador real en Node. La
-interacción completa se probó por HTTP con el escáner real; no pudo
-verificarse gráficamente en Chromium, cuyo binario no estaba disponible.
+Chromium verificó el flujo de escaneo real, modificación de código y cantidad,
+y descarga del TXT exacto. Sin consentimiento, el almacenamiento quedó vacío.
+Las pruebas HTTP verificaron aparte los flujos con consentimiento y revisión.
 
 [V6 de reconocimiento en su rama](https://github.com/AndyGaSa/DeckLens/tree/feature/recognition-v6).
 
