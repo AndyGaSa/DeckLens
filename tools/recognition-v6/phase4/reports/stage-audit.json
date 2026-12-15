@@ -1,0 +1,17 @@
+{
+  "scope": "historical development physical only",
+  "physical_decks": 25,
+  "quantity_errors": 14,
+  "missing_codes": 3,
+  "extra_codes": 1,
+  "evidence_patterns": {
+    "final_correct": 381,
+    "already_wrong_at_first_read_unchanged": 12,
+    "partially_recovered": 1,
+    "lost_after_first_read": 1
+  },
+  "sum_abs_quantity_error": 20,
+  "training_items_admitted": 0,
+  "validation_or_blind_used": 0,
+  "trace_sha256": "16512e151f37c150cd14dc63a579b89b25d0f6e79aa92b5642c468285354a116"
+}

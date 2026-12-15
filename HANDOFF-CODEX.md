@@ -20,3 +20,8 @@ Recuperé 147 enlaces históricos. Excluidos del mínimo: editorial y renders.
 La muestra ciega nueva es digital. En los 14 nuevos de desarrollo, 1 exacto;
 las 12 capturas digitales siguen fallando principalmente en cantidades.
 No se escanearon los ciegos ni se reutilizó la pareja de fase 1.
+
+**Fase 4 cerrada:** [conteo físico y pipeline ordinal](tools/recognition-v6/phase4/README.md).
+14 errores inspeccionados; la prueba en sombra de conservar recuentos
+previos no cambió ninguna salida final en 25 fotos de desarrollo. No había
+ejemplos reales con autorización documentada: no se entrenó. Sigue el OCR.

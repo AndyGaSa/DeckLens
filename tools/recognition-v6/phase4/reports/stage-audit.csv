@@ -1,0 +1,15 @@
+case,code,first_read,final,registered_expected,absolute_final_error,pattern,changing_stages,active_regions,has_dice,annotation_status
+case-04,OP18-088,1,1,2,1,already_wrong_at_first_read_unchanged,,1,False,needs_separate_visibility_review
+case-15,ST32-002,1,1,4,3,already_wrong_at_first_read_unchanged,,1,False,needs_separate_visibility_review
+case-23,OP09-060,4,4,3,1,already_wrong_at_first_read_unchanged,,1,False,needs_separate_visibility_review
+case-25,EB04-058,3,3,4,1,already_wrong_at_first_read_unchanged,,1,False,needs_separate_visibility_review
+case-25,OP06-115,1,1,4,3,already_wrong_at_first_read_unchanged,,1,False,needs_separate_visibility_review
+case-25,OP14-104,3,3,4,1,already_wrong_at_first_read_unchanged,,1,False,needs_separate_visibility_review
+case-25,OP14-118,5,4,3,1,partially_recovered,finish_scan:4,2,False,needs_separate_visibility_review
+case-25,OP17-112,1,1,4,3,already_wrong_at_first_read_unchanged,,1,False,needs_separate_visibility_review
+case-25,OP17-114,3,3,4,1,already_wrong_at_first_read_unchanged,,1,False,needs_separate_visibility_review
+case-28,OP10-067,1,1,2,1,already_wrong_at_first_read_unchanged,,1,False,needs_separate_visibility_review
+case-28,OP12-071,3,3,4,1,already_wrong_at_first_read_unchanged,,1,False,needs_separate_visibility_review
+case-31,OP15-119,3,3,2,1,already_wrong_at_first_read_unchanged,,1,False,needs_separate_visibility_review
+case-31,OP16-056,3,2,3,1,lost_after_first_read,check_right_stacks:2,1,False,needs_separate_visibility_review
+case-31,OP16-119,1,1,2,1,already_wrong_at_first_read_unchanged,,1,False,needs_separate_visibility_review

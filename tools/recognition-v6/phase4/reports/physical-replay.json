@@ -1,0 +1,26 @@
+{
+  "scope": "development physical only; do not activate or tune on validation/test",
+  "cases": 25,
+  "totals": {
+    "base": {
+      "exact": 16,
+      "absolute": 31,
+      "quantity": 14,
+      "missing": 3,
+      "extra": 1
+    },
+    "counterfactual": {
+      "exact": 16,
+      "absolute": 31,
+      "quantity": 14,
+      "missing": 3,
+      "extra": 1
+    }
+  },
+  "regressions": 0,
+  "improvements": 0,
+  "counts_changed": 0,
+  "validation_or_blind_used": 0,
+  "raw_trace_sha256": "9aae3a09e3319fcd6ba47ff2c63731fb82a68b9f63a31f6a4d22843ef18e985f",
+  "rss_kib": 1946356
+}

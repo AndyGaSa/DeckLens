@@ -1,0 +1,41 @@
+{
+  "photo_sha256": "eae23d31dcf40877c9be0784f8807a92a71ce3e08af4be2cd7de0c40823452b3",
+  "events": [
+    {
+      "stage": "recover_visible_copies",
+      "before": {
+        "OP16-056": 3
+      },
+      "after": {
+        "OP16-056": 3
+      }
+    },
+    {
+      "stage": "verify_horizontal_counts",
+      "before": {
+        "OP16-056": 3
+      },
+      "after": {
+        "OP16-056": 2
+      }
+    },
+    {
+      "stage": "check_right_stacks",
+      "before": {
+        "OP16-056": 2
+      },
+      "after": {
+        "OP16-056": 2
+      }
+    }
+  ],
+  "mode": "photo",
+  "result": {
+    "OP16-056": 2
+  },
+  "trace_code": "OP16-056",
+  "flags": {
+    "DECKLENS_STABLE_SPAN_RETRY_V51": "1"
+  },
+  "catalog_sha256": "bf72ba759bb5d9ba96153fae616781e6aa3d1396d0f3172839c88b97c20d8096"
+}
