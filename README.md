@@ -1,6 +1,6 @@
 # DeckLens
 
-A local One Piece TCG photo-to-decklist scanner. Upload a tabletop photo or a deck-builder screenshot, or paste a public X post. Review suggested cards against the original, edit quantities and export a plain-text list with the leader first. The interface is in Spanish.
+A local One Piece TCG photo-to-decklist scanner. Upload a tabletop photo or a deck-builder screenshot, or paste a public X post. Review suggested cards against the original, edit quantities and export a plain-text list with the leader first. Use the ES / EN selector to switch between Spanish (default) and English. Your choice is saved in this browser. Switching languages keeps edits and filters intact. Card codes, original posts and simulator TXT content stay unchanged.
 
 ## Run locally
 
@@ -30,6 +30,12 @@ docker run --rm -p 127.0.0.1:3000:3000 -v decklens-data:/app/cache decklens
 3. **Copiar** and **TXT** combine duplicate codes and put the leader first. Exports without exactly one leader and 50 main cards are named with a `-parcial` suffix. **Guardar** stores a list in the browser. Refreshing the page discards an unsaved scan.
 4. **Torneos** has X examples, imported posts and a GumGum view. Example pages distinguish **Revisión manual** from **Lectura automática**. Manually entered estimates are never passed to the pixel scanner. Imported scans open in automatic mode.
 
+## Resource limits
+
+Run one Uvicorn worker on a small CPU server. Each process admits one active image analysis and up to two waiting for a slot. The slot is acquired before decoding pixels. When the queue is full or a wait exceeds 45 seconds the API returns HTTP 429. Multipart uploads may already have been buffered by the web framework, so also set request size and rate limits on the reverse proxy.
+
+Repeated X imports reuse up to 64 public photo results in memory per process. The key includes the local file path, modification time and size. Replacing a file or restarting the process invalidates the corresponding entries. Uploaded images and their results are excluded from this cache. User edits and leader selection are applied to independent copies.
+
 ## Implementation
 
 - `prepare.py` indexes public card art from OPTCG API and Bandai. It downloads the ONNX Model Zoo MobileNetV2 model with a SHA-256 check. The initial model is pretrained. There is no custom model training or paid API.
@@ -51,6 +57,7 @@ python stress.py --edge 1024 --quality 65 --output stress-1024.json
 # Optional UI regression test with Chromium installed and a running server
 python -m pip install playwright
 python tests/browser.py
+python tests/language.py
 ```
 
 The ten public development posts have 26 images and 11 decklists. SStorm shared two different Franky lists in a single post. The 177 expected codes count each code once per deck, including its leader. The reference lists in `examples.py` are human transcriptions, including inferred hidden copies. They can contain mistakes. The separate Buggy photo is represented by the tentative `Buggy-manual.txt` only and is excluded from the measurements.

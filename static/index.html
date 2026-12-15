@@ -15,21 +15,34 @@
           ><img alt="" src="/static/mark.svg" />DeckLens</a
         >
         <div id="navlinks">
-          <a href="#inicio" data-icon="scan">Escáner</a
-          ><a href="#torneos" data-icon="cup">Torneos</a
-          ><a href="#guardados" data-icon="bookmark">Guardados</a>
+          <a href="#inicio" data-icon="scan"><span data-label>Escáner</span></a
+          ><a href="#torneos" data-icon="cup"><span data-label>Torneos</span></a
+          ><a href="#guardados" data-icon="bookmark"
+            ><span data-label>Guardados</span></a
+          >
         </div>
-        <button class="subtle help" id="help" data-icon="help">
-          Cómo funciona
-        </button>
+        <div class="row language-tools">
+          <select id="language" aria-label="Idioma">
+            <option value="es" lang="es">ES</option>
+            <option value="en" lang="en">EN</option>
+          </select>
+          <button class="subtle help" id="help" data-icon="help">
+            <span data-label>Cómo funciona</span>
+          </button>
+        </div>
       </nav>
     </header>
     <main id="root" aria-live="polite">
-      <div class="loading">Cargando catálogo…</div>
+      <div class="loading"><span data-label>Cargando catálogo…</span></div>
     </main>
     <footer>
-      <span>DeckLens · Proyecto independiente de One Piece TCG</span
-      ><button class="subtle" id="about">Datos y privacidad</button>
+      <span
+        ><span data-label
+          >DeckLens · Proyecto independiente de One Piece TCG</span
+        ></span
+      ><button class="subtle" id="about">
+        <span data-label>Datos y privacidad</span>
+      </button>
     </footer>
     <input
       hidden

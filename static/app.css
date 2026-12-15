@@ -1,8 +1,10 @@
 @font-face {
+  font-display: swap;
   font-family: Space;
   src: url(space-grotesk.woff2);
 }
 @font-face {
+  font-display: swap;
   font-family: Inter;
   src: url(inter.woff2);
 }
@@ -171,7 +173,7 @@ main {
   padding-top: 30px;
 }
 .hero {
-  background: #0b141f url(sea.png) center 52% / cover no-repeat;
+  background: #0b141f url(sea.webp) center 52% / cover no-repeat;
   min-height: 364px;
   border-radius: 22px;
   position: relative;
@@ -1136,5 +1138,24 @@ dialog:has(.zoom) {
   main,
   footer {
     width: 94vw;
+  }
+}
+
+#language {
+  cursor: pointer;
+  padding: 8px 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+@media (max-width: 720px) {
+  .language-tools .help span {
+    display: none;
+  }
+  .language-tools .help {
+    gap: 0;
+    padding: 6px;
+  }
+  .language-tools {
+    gap: 4px;
   }
 }

@@ -4,6 +4,9 @@ import io
 import json
 import re
 import subprocess
+from contextlib import contextmanager
+from copy import deepcopy
+from functools import lru_cache
 from pathlib import Path
 from threading import Semaphore
 from typing import Literal
@@ -22,6 +25,7 @@ from examples import examples
 
 app = FastAPI(title="DeckLens")
 workers = Semaphore(1)
+capacity = Semaphore(3)
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 
@@ -131,17 +135,46 @@ def profile(handle: str):
         )
 
 
-def inference(im, mode):
-    if not workers.acquire(timeout=45):
-        raise HTTPException(429, "Hay otro análisis en curso.")
+@contextmanager
+def scan_slot():
+    """Limit decoded images to one per process, with two waiting requests."""
+    busy = "Hay otro análisis en curso."
+    if not capacity.acquire(blocking=False):
+        raise HTTPException(429, busy)
     try:
-        return v.analyze(im, mode)
+        if not workers.acquire(timeout=45):
+            raise HTTPException(429, busy)
+        try:
+            yield
+        finally:
+            workers.release()
     finally:
-        workers.release()
+        capacity.release()
+
+
+@lru_cache(maxsize=64)
+def _public_scan(path: Path, _mtime: int, _size: int):
+    """Cache only public image results, never uploads or decoded pixels."""
+    im = cv.imread(str(path))
+    if im is None:
+        raise HTTPException(422, "No se pudo descargar ninguna foto de X.")
+    return v.analyze(im, "auto")
+
+
+def scan_public_photo(path):
+    with scan_slot():
+        st = path.stat()
+        # select_builds may attach another image's leader to the result.
+        return deepcopy(_public_scan(path, st.st_mtime_ns, st.st_size))
 
 
 @app.post("/api/scan")
 def scan(file: UploadFile, mode: Literal["auto", "digital", "photo"] = "auto"):
+    with scan_slot():
+        return _scan_upload(file, mode)
+
+
+def _scan_upload(file, mode):
     raw = file.file.read(21000001)
     if len(raw) > 21000000:
         raise HTTPException(413, "El archivo supera 21 MB.")
@@ -157,7 +190,7 @@ def scan(file: UploadFile, mode: Literal["auto", "digital", "photo"] = "auto"):
             422,
             "Usa una imagen JPG, PNG o WebP de entre 75 px por lado y 26 megapíxeles.",
         )
-    return inference(im, mode)
+    return v.analyze(im, mode)
 
 
 @app.post("/api/read")
@@ -165,8 +198,7 @@ def read(link: Link):
     data = post(link)
     results = []
     for p in data["photos"]:
-        im = cv.imread(str(src.POSTS / p["file"]))
-        res = inference(im, "auto")
+        res = scan_public_photo(src.POSTS / p["file"])
         results.append(dict(**res, file=p["file"]))
     return select_builds(data, results)
 

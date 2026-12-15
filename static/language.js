@@ -1,0 +1,248 @@
+const english = {
+  "1. Sube una imagen o pega un enlace de X.":
+    "1. Upload an image or paste an X link.",
+  "El escáner busca las cartas en la foto, incluso con el mazo girado. En capturas digitales intenta leer también los códigos y las cantidades.":
+    "DeckLens looks for cards even when the deck is sideways. For screenshots, it also tries to read card codes and quantities.",
+  "2. Revisa las copias.": "2. Check the counts.",
+  "Pulsa una carta para corregirla o quitarla. Las cartas de otro color quedan apartadas si se detecta un líder. Los dados, reflejos, premios y cartas tapadas pueden requerir corrección.":
+    "Tap a card to correct or remove it. When a leader is found, cards of other colors are set aside. Double-check dice, glare, prizes and hidden cards.",
+  "3. Copia o descarga.": "3. Copy or download.",
+  "El TXT combina artes del mismo código y coloca el líder primero. También puedes guardar tu lista en este navegador.":
+    "Your TXT file combines prints with the same code and lists the leader first. You can also save the deck in this browser.",
+  "El servidor que ejecuta DeckLens procesa tu foto en memoria con OpenCV, MobileNetV2 y FAISS. No la envía a un servicio de IA. Los mazos que guardas permanecen en este navegador.":
+    "The DeckLens server processes your photo in memory with OpenCV, MobileNetV2 and FAISS. It does not send it to an AI service. Saved decks stay in this browser.",
+  "Los enlaces públicos se consultan a través de FxTwitter o VxTwitter y las imágenes de X se almacenan en el servidor. El catálogo procede de OPTCG API y Bandai. Listas del metajuego de":
+    "Public posts are retrieved through FxTwitter or VxTwitter. Images from X are cached on the server. Card data comes from OPTCG API and Bandai. Metagame lists from",
+  "Proyecto de aficionados sin afiliación oficial. Las ilustraciones y fotografías pertenecen a sus titulares. Las listas de ejemplo tienen una transcripción manual separada del análisis automático.":
+    "This is an unofficial fan project. Artwork and photos belong to their owners. Each example has a manual transcription separate from the automatic scan.",
+  "Tu mazo, en": "Your deck in",
+  "Convierte una foto o captura de tu mazo en una lista para importar al simulador.":
+    "Turn a photo or screenshot of your deck into a list you can import into the simulator.",
+  "Subir imagen": "Upload image",
+  "Pegar enlace de X": "Paste X link",
+  "O arrastra aquí una imagen · JPG, PNG o WebP":
+    "Or drop an image here · JPG, PNG or WebP",
+  "Mazo de": "Deck by",
+  "No hay mazos para esta búsqueda.": "No decks match your search.",
+  "Mazos de torneo": "Tournament decks",
+  "Ver todos": "View all",
+  Formato: "Format",
+  "Todos los formatos": "All formats",
+  Fotos: "Photos",
+  Capturas: "Screenshots",
+  Torneos: "Tournaments",
+  "Importar de X": "Import from X",
+  "Buscar líder, jugador o evento…": "Search by leader, player or event…",
+  "Buscar mazos": "Search decks",
+  Resultado: "Result",
+  "Todos los resultados": "All results",
+  Ganador: "Winner",
+  Construcción: "Deck build",
+  Guardados: "Saved",
+  "Tus listas se guardan en este navegador.":
+    "Your decks are saved in this browser.",
+  "Aún no hay mazos guardados": "No saved decks yet",
+  "Escanear un mazo": "Scan a deck",
+  "Usa un post público. Se analizarán todas las imágenes. Si hay varios mazos, podrás elegir cada uno por separado.":
+    "Paste a public post. All images will be scanned. If it contains several decks, you can open each one separately.",
+  "Enlace de la publicación": "Post URL",
+  "https://x.com/usuario/status/…": "https://x.com/username/status/…",
+  "Analizar publicación": "Scan post",
+  "La lectura de X depende de servicios públicos. Si falla, sube la captura.":
+    "Importing from X depends on public services. If it fails, upload a screenshot.",
+  "Comparando con": "Matching against",
+  "imágenes de referencia…": "reference images…",
+  Cancelar: "Cancel",
+  Mazo: "Deck",
+  "Mazos de la publicación": "Decks in this post",
+  "Pulsa otra foto para analizarla por separado.":
+    "Tap another photo to scan it separately.",
+  "Tipo de imagen": "Image type",
+  Automático: "Auto",
+  "Foto de mesa": "Tabletop photo",
+  "Captura digital": "Screenshot",
+  Reanalizar: "Scan again",
+  Ampliar: "Zoom",
+  "Publicación de @": "Post by @",
+  "Revisión manual": "Manual review",
+  "Lectura automática": "Automatic scan",
+  Volver: "Back",
+  "Nuevo escaneo": "New scan",
+  "Lista del mazo": "Decklist",
+  Añadir: "Add",
+  Copiar: "Copy",
+  Guardar: "Save",
+  "Con esta resolución pueden perderse cartas o copias.":
+    "At this resolution, some cards or copies may be missed.",
+  "por revisar": "to review",
+  "Revisa las copias de": "Check the number of copies of",
+  "Comprueba las cantidades, los premios y las cartas tapadas. Pulsa una carta para corregirla.":
+    "Check counts, prizes and hidden cards. Tap a card to edit it.",
+  "Lista parcial. Confirma las cantidades antes de importarla.":
+    "Partial list. Check the counts before importing.",
+  "/50 cartas": "/50 cards",
+  líder: "leader",
+  Incluir: "Restore",
+  Restar: "Decrease",
+  Sumar: "Increase",
+  "No se han localizado cartas. Prueba otro encuadre o añade cartas del catálogo.":
+    "No cards found. Try a different crop or add cards from the catalog.",
+  Apartadas: "Set aside",
+  "Frecuentes en esas listas y ausentes aquí":
+    "Common in those lists and missing here",
+  "Comparar con GumGum": "Compare with GumGum",
+  "Consultar lista": "View list",
+  "Nombre o código, p. ej. OP09-042": "Name or code, e.g. OP09-042",
+  "Buscar carta": "Find a card",
+  Copias: "Copies",
+  Confirmar: "Confirm",
+  "Sin resultados en el catálogo.": "No matches in the catalog.",
+  "Consulta las publicaciones de un perfil público. X puede limitar el acceso al historial. Los enlaces individuales funcionan por separado.":
+    "Check posts from a public profile. X may restrict access to the timeline. You can still paste individual links.",
+  "Usuario de X": "X username",
+  "@usuario": "@username",
+  "Consultar perfil": "Check profile",
+  Ampliación: "Enlarged image",
+  Escáner: "Scan",
+  "Cómo funciona": "How it works",
+  "Datos y privacidad": "Data and privacy",
+  "DeckLens · Proyecto independiente de One Piece TCG":
+    "DeckLens · Independent One Piece TCG project",
+  "Cargando catálogo…": "Loading catalog…",
+  "Sin líder": "No leader",
+  "No se pudo completar la operación.": "Request failed. Please try again.",
+  Cerrar: "Close",
+  Foto: "Photo",
+  Captura: "Screenshot",
+  "Copiar lista TXT": "Copy TXT list",
+  Anónimo: "Anonymous",
+  "Publicaciones de X": "X posts",
+  "Ejemplos revisados e importaciones de este navegador.":
+    "Reviewed examples and posts imported in this browser.",
+  "Listas públicas recientes de GumGum.gg.":
+    "Recent public decks from GumGum.gg.",
+  "Consultar perfiles": "Check profiles",
+  Actualizar: "Refresh",
+  "Este ejemplo no está en la galería local.":
+    "This example is not in the local gallery.",
+  "Leyendo las fotos de X": "Reading photos from X",
+  "Buscando cartas": "Looking for cards",
+  "No hay espacio en el navegador para el historial. Puedes descargar el TXT.":
+    "Browser storage is full. You can still download the TXT file.",
+  Importado: "Imported",
+  "Mi escaneo": "My scan",
+  "Foto del mazo": "Deck photo",
+  "Girar imagen": "Rotate image",
+  "Eliminar lista": "Delete list",
+  "Prueba el enlace de X para buscar la imagen original.":
+    "Try an X link to get the original image.",
+  "Si tienes una foto de mayor resolución, súbela para comparar.":
+    "Upload a higher-resolution photo to compare.",
+  "Subir otra imagen": "Upload another image",
+  "Revisar mazo": "Review deck",
+  "· Líder": "· Leader",
+  "· Revisar": "· Review",
+  "· Dado": "· Die",
+  Quitar: "Remove",
+  "Hay una lista idéntica.": "An identical list was found.",
+  "La más parecida comparte ": "The closest match shares ",
+  " cartas.": " cards.",
+  "Corregir carta": "Edit card",
+  "Añadir carta": "Add card",
+  "Lista copiada · ": "List copied · ",
+  " cartas + ": " cards + ",
+  " líder": " leader",
+  "Copiar lista": "Copy decklist",
+  Guardado: "Saved",
+  "Mi mazo": "My deck",
+  "Guardado en este navegador": "Saved in this browser",
+  "Perfiles de X": "X profiles",
+  "Consultando…": "Checking…",
+  "Publicaciones disponibles": "Available posts",
+  "No hay resultados públicos.": "No public results.",
+  " En caché…": " Cached results…",
+  "Analizar ": "Scan ",
+  "Meta actualizado": "Metagame updated",
+  "Imagen del mazo": "Deck image",
+  "¿Eliminar esta lista guardada?": "Delete this saved deck?",
+  "TXT parcial. Comprueba que haya un líder y 50 cartas.":
+    "Partial TXT. Check for one leader and 50 other cards.",
+  "Ilustración repetida en la cuadrícula": "Repeated artwork in grid",
+  "Posible solapamiento": "Possible overlap",
+  "Líder adicional": "Extra leader",
+  "Líder incompatible con el mazo": "Leader incompatible with this deck",
+  "Color distinto al líder": "Color outside leader colors",
+  "Pila en la imagen original": "Stack in the original image",
+  "Líder a escala original": "Leader at original scale",
+  "Coincidencia de color bajo reflejo": "Color match under glare",
+  "Bordes de la pila revisados": "Stack edges rechecked",
+  "Pila al final de la fila": "Stack at end of row",
+  "Parcialmente tapada": "Partially covered",
+  "Pila vertical": "Vertical stack",
+  "Otra foto del post": "Another photo in the post",
+  "GumGum no responde. Se conserva la última copia.":
+    "GumGum is unavailable. Showing the last snapshot.",
+  "No se pudo leer X.": "Could not read X.",
+  "X ha limitado el perfil. Puedes pegar enlaces de publicaciones individuales.":
+    "X restricted this profile. Paste individual post links instead.",
+  "Hay otro análisis en curso.":
+    "Another scan is running. Please try again shortly.",
+  "El archivo supera 21 MB.": "File exceeds 21 MB.",
+  "Usa una imagen JPG, PNG o WebP de entre 75 px por lado y 26 megapíxeles.":
+    "Choose a JPG, PNG or WebP of at least 75 px per side and up to 26 megapixels.",
+  "Usa un enlace de publicación de x.com o twitter.com.":
+    "Enter a post link from x.com or twitter.com.",
+  "No se pudo leer el post público. Prueba subiendo la foto.":
+    "Could not read the public post. Try uploading the photo.",
+  "No se pudo descargar ninguna foto de X.":
+    "Could not download any photos from X.",
+  "Regional de París": "Paris Regional",
+  "Treasure Cup de Montreal": "Montreal Treasure Cup",
+  "Treasure Cup de París": "Paris Treasure Cup",
+  "Luffy RP · Evento sin confirmar": "RP Luffy · Unconfirmed event",
+  "Luffy con Alvida · Japón": "Luffy with Alvida · Japan",
+  "Analizar imagen": "Scan image",
+  "listas del mismo líder en la muestra.":
+    "lists with the same leader in this sample.",
+};
+let language = "es";
+try {
+  if (localStorage.getItem("dl.language") === "en") language = "en";
+} catch {
+  /* use the default when storage is disabled */
+}
+
+export const locale = () => (language === "en" ? "en-GB" : "es-ES");
+export const tr = (text) =>
+  language === "en" && Object.hasOwn(english, text) ? english[text] : text;
+
+export function initLanguage(render) {
+  const picker = document.querySelector("#language");
+  const labels = Array.from(document.querySelectorAll("[data-label]"), (el) => [
+    el,
+    el.textContent.trim(),
+  ]);
+  function apply() {
+    document.documentElement.lang = language;
+    picker.value = language;
+    picker.setAttribute(
+      "aria-label",
+      language === "en" ? "Language" : "Idioma",
+    );
+    for (const [el, label] of labels) el.textContent = tr(label);
+    document
+      .querySelector("#help")
+      .setAttribute("aria-label", tr("Cómo funciona"));
+  }
+  apply();
+  picker.onchange = () => {
+    language = picker.value;
+    try {
+      localStorage.setItem("dl.language", language);
+    } catch {
+      /* session only */
+    }
+    apply();
+    render();
+  };
+}
