@@ -541,12 +541,16 @@ def second_print_has_edge(signal, witnesses, peaks, gray):
 def verify_horizontal_counts(im, result, cards):
     if result["mode"] != "photo" or max(im.shape[:2]) < 1600:
         return
+    all_items = [c for c in result["items"] if c.get("quad") is not None]
+    if not all_items:
+        # Large photos with no card geometry (e.g. a standings screenshot)
+        # have no stacks to refine. Do not lose the rest of the X post.
+        return
     from right_stacks import FRONT, sleeve_count
 
     frame = np.ascontiguousarray(np.rot90(im, -result["rotation"]))
     h, w = frame.shape[:2]
     frame_size = np.float32([w, h])
-    all_items = [c for c in result["items"] if c.get("quad") is not None]
     boxes = np.float32([item["quad"] for item in all_items]) * frame_size
     flipped = None
     for item, q in zip(all_items, boxes):
