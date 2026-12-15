@@ -1,0 +1,29 @@
+[
+  {
+    "image": "2127114237482828104-1.jpg",
+    "player_group": "ninja1k1",
+    "domain": "digital",
+    "source": "https://d.bandai-tcg-plus.com/open/tournament/single/01M8V9RDZ1GMQ0NKSY3NEVB5EE",
+    "public_post": "https://x.com/Ninja1k1/status/2127114237482828104",
+    "image_sha256": "a479eb1167fe57192cbcfc38b66c179c41e2e99b24b33f4fd81a420e20be6e17",
+    "review": "Complete digital capture; separate physical photograph is of prizes only.",
+    "split": "test",
+    "purpose": "reserved_unscored_before_tuning",
+    "no_train": true,
+    "scored": false
+  },
+  {
+    "image": "2129926925384900873-0.jpg",
+    "image_sha256": "03f6a4c0882d5dc4ca56e0fd97432b3993403f3dbb2ddbcb4a3e560fa5acd10c",
+    "split": "test",
+    "status": "unscored_public_photo_opaque_piles_not_individually_count_verified",
+    "player_group": "nuewbii",
+    "source": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M9B27XQ929G82DPC95RHG9YM",
+    "public_post": "https://x.com/nuewbii/status/2129926925384900873",
+    "domain": "photo",
+    "review": "Physical overview. Reference is registered-list truth, not a fully confirmed visual count of opaque piles.",
+    "purpose": "reserved_unscored_before_tuning",
+    "no_train": true,
+    "scored": false
+  }
+]

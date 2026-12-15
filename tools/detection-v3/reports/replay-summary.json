@@ -1,0 +1,39 @@
+{
+  "info": {
+    "output_changes": 0,
+    "shadow_photos": 27,
+    "raw_proposals": 168,
+    "cases": 34,
+    "A_scanned": 34,
+    "A_exact": 19,
+    "B_scanned": 34,
+    "B_exact": 19
+  },
+  "counts": {
+    "classified": 12,
+    "top1_expected_missing": 0,
+    "top1_outside_reference": 12,
+    "top1_code_already_present": 0,
+    "omitted_codes": 12,
+    "omitted_top1_unverified": 0,
+    "omitted_top3_unverified": 0,
+    "omitted_top5_unverified": 0,
+    "omitted_top10_unverified": 0,
+    "omitted_corroborated": 0
+  },
+  "proposal_gates": {
+    "protected_baseline": 156,
+    "non_playable_or_leader": 2,
+    "color_not_verified": 7,
+    "insufficient_visual": 3
+  },
+  "timing": {
+    "n": 27,
+    "median_ms": 138.04791799998384,
+    "p95_ms": 194.45453259999113,
+    "a_peak_rss_kib": 2110608,
+    "b_peak_rss_kib": 273492,
+    "a_wall_s": 289.87192446299997,
+    "b_wall_s": 4.819157367999992
+  }
+}

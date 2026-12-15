@@ -1,0 +1,139 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:">
+<title>DeckLens V3 · etiquetas locales</title>
+<h1>Anotación local · cuatro esquinas</h1>
+<p>Usa un JPEG orientado, sin EXIF ni datos personales, con consentimiento explícito. Pulsa las esquinas superior izquierda, superior derecha, inferior derecha, inferior izquierda. Marca una región física por carta; si solo se ve parte e inferir las esquinas no es fiable, marca como no verificada. La foto no sale de este navegador.</p>
+<input type="file" id="photo" accept="image/jpeg"> <output id="digest"></output>
+<p><label>Propuestas opcionales (JSON de esta foto) <input id="proposals" type="file" accept="application/json"></label></p>
+<p><canvas id="canvas" style="max-width:100%;height:auto"></canvas></p>
+<form id="f">
+<label>Rol <select name="role"><option>main</option><option>leader</option><option>don</option><option>prize</option><option>unknown</option></select></label>
+<label>Presentación <select name="layout"><option>individual</option><option>stack</option></select></label>
+<label><input name="partial" type="checkbox">Parcialmente oculta</label>
+<label><input name="verified" type="checkbox">Una persona verificó visualmente la región</label>
+<label>Cantidad visible (si se distingue) <input name="qty" type="number" min="1"></label>
+<label>Código (si se confirma) <input name="code" placeholder="OP01-001"></label>
+<button>Añadir región</button>
+<button type="button" id="reset">Limpiar selección</button>
+<button type="button" id="undo">Borrar última región</button>
+</form>
+<ul id="regions"></ul>
+<form id="save">
+<label>Grupo de jugador <input name="player_group" pattern="[A-Za-z0-9_\-]+" required></label>
+<label>Grupo de fotografía <input name="photo_group" pattern="[A-Za-z0-9_\-]+" required></label>
+<label>Familia de variantes <input name="variant_group" pattern="[A-Za-z0-9_\-]+" required></label>
+<label>Ref. de consentimiento <input name="consent_ref" pattern="[A-Za-z0-9_\-]+" required></label>
+<label>Subconjunto <select name="split"><option>train</option><option>val</option><option>test</option></select></label>
+<label><input type="checkbox" name="complete">Revisé que la foto está etiquetada en su totalidad</label>
+<label><input type="checkbox" required>Permiso explícito documentado para guardar la imagen y entrenar localmente</label>
+<button>Descargar anotación JSONL</button></form>
+<p><output id="message" aria-live="polite"></output></p>
+<script>
+const $=id=>document.getElementById(id);
+const canvas=$("canvas"), ctx=canvas.getContext("2d");
+let pic, hash, draft=[], rows=[], generation=0, dirty=false, editing=null, dragging=-1, dragClick=false;
+canvas.style.touchAction="none";
+function draw(){
+ if(!pic)return;
+ ctx.drawImage(pic,0,0,canvas.width,canvas.height);
+ for(const [pts,color] of [...rows.map(r=>[r.quad,r.visually_verified?"#36ff48":"#ff9936"]),[draft,"#ff3366"]]){
+   ctx.beginPath();ctx.lineWidth=3;ctx.strokeStyle=color;
+   pts.forEach(([x,y],i)=>{if(!i)ctx.moveTo(x*canvas.width,y*canvas.height);else ctx.lineTo(x*canvas.width,y*canvas.height);
+     ctx.strokeRect(x*canvas.width-2,y*canvas.height-2,4,4)});
+   if(pts.length===4)ctx.closePath();
+   ctx.stroke();
+ }
+ $("regions").replaceChildren(...rows.map((r,i)=>{
+   const li=document.createElement("li"), button=document.createElement("button"), edit=document.createElement("button");
+   edit.textContent="Ajustar región "+(i+1);
+   edit.onclick=()=>{ const f=$("f").elements; editing=i; draft=r.quad.map(p=>p.slice()); f.role.value=r.role;f.layout.value=r.layout;
+     f.partial.checked=r.visibility==="partial";f.verified.checked=false;f.qty.value=r.visible_quantity||"";
+     f.code.value=r.card_code||"";$("message").value="Arrastra las esquinas y guarda tras verificar.";draw(); };
+   button.textContent="Borrar región "+(i+1);
+   button.onclick=()=>{rows.splice(i,1);editing=null;draft=[];dirty=true;draw()};
+   li.append((i+1)+": "+r.role+" · "+r.layout+" · "+r.visibility+" · "+(r.visually_verified?"verificada":"no verificada")+" ",edit,button);
+   return li;
+ }));
+}
+$("photo").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(dirty&&!confirm("¿Descartar las anotaciones no descargadas?")){e.target.value="";return}
+ const current=++generation;
+ pic=null;hash=null;rows=[];draft=[];editing=null;dirty=false;canvas.width=1;canvas.height=1;
+ HTMLFormElement.prototype.reset.call($("save"));HTMLFormElement.prototype.reset.call($("f"));$("regions").replaceChildren();$("digest").value="";
+ try{
+   const bytes=new Uint8Array(await file.arrayBuffer());
+   if(bytes[0]!==255||bytes[1]!==216)throw Error("Elige un JPEG.");
+   const decoded=await createImageBitmap(file);
+   const digest=await crypto.subtle.digest("SHA-256",bytes);
+   if(current!==generation)return;
+   hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
+   pic=decoded;canvas.width=Math.min(1800,pic.width);canvas.height=Math.round(canvas.width*pic.height/pic.width);
+   $("digest").value="Nombre de la copia local: "+hash+".jpg";draw();
+ }catch(err){$("message").value=err.message}
+};
+function point(e) {
+ const r=canvas.getBoundingClientRect();
+ return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))];
+}
+canvas.onpointerdown=e=>{
+ if(!pic||!draft.length)return;
+ const r=canvas.getBoundingClientRect(), p=point(e);
+ dragging=draft.findIndex(q=>Math.hypot((q[0]-p[0])*r.width,(q[1]-p[1])*r.height)<12);
+ if(dragging>=0){dragClick=false;canvas.setPointerCapture(e.pointerId);}
+};
+canvas.onpointermove=e=>{
+ if(dragging<0)return;
+ draft[dragging]=point(e);$("f").elements.verified.checked=false;dragClick=true;dirty=true;draw();
+};
+canvas.onpointerup=canvas.onpointercancel=()=>{dragging=-1;};
+canvas.onclick=e=>{
+ if(dragClick){dragClick=false;return;}
+ if(!pic||draft.length===4)return;
+ draft.push(point(e));dirty=true;draw();
+};
+function usable(quad) {
+ return Array.isArray(quad)&&quad.length===4&&quad.every((a,i)=>{
+   if(!Array.isArray(a)||a.length!==2||a.some(v=>!Number.isFinite(v)||v<0||v>1))return false;
+   const b=quad[(i+1)%4], c=quad[(i+2)%4];
+   return Array.isArray(b)&&b.length===2&&Array.isArray(c)&&c.length===2&&
+     (b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])>1e-8;
+ });
+}
+$("proposals").onchange=async e=>{
+ const file=e.target.files[0]; if(!file||!hash)return;
+ const current=generation;
+ try {
+   const doc=JSON.parse(await file.text());
+   if(current!==generation)return;
+   if(doc.sha256!==hash||!Array.isArray(doc.quads)||doc.quads.length>200||!doc.quads.every(usable))
+      throw Error("Propuestas inválidas o no corresponden a este SHA.");
+   rows.push(...doc.quads.map(quad=>({quad,role:"unknown",layout:"individual",visibility:"full",
+     visually_verified:false,visible_quantity:null,card_code:null,origin:"detector_proposal"})));
+   dirty=true;draw();$("message").value="Propuestas importadas sin verificar.";
+ }catch(err){$("message").value=err.message}finally{e.target.value="";}
+};
+$("f").onsubmit=e=>{
+ e.preventDefault();
+ if(!usable(draft)){ $("message").value="Dibuja un cuadrilátero convexo en sentido horario.";return }
+ const f=e.currentTarget.elements;
+ const row={quad:draft,role:f.role.value,layout:f.layout.value,visibility:f.partial.checked?"partial":"full",
+   visually_verified:f.verified.checked,visible_quantity:f.qty.value?Number(f.qty.value):null,
+   card_code:f.code.value.trim().toUpperCase()||null,origin:editing===null?"manual":rows[editing]?.origin||"manual"};
+ if(editing===null)rows.push(row);else rows[editing]=row;
+ editing=null;
+ draft=[];f.verified.checked=false;f.partial.checked=false;f.qty.value="";f.code.value="";dirty=true;draw();
+};
+$("reset").onclick=()=>{draft=[];editing=null;draw()};
+$("undo").onclick=()=>{rows.pop();editing=null;draft=[];dirty=true;draw()};
+$("save").onsubmit=e=>{
+ e.preventDefault();
+ if(!hash||!rows.length||draft.length){$("message").value="Falta una región o hay un dibujo sin guardar.";return}
+ const doc=Object.fromEntries(new FormData(e.currentTarget));
+ doc.reviewed_complete=Boolean(doc.complete);delete doc.complete;
+ Object.assign(doc,{origin:"real",sha256:hash,regions:rows});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(doc)+"\n"],{type:"application/x-ndjson"}));
+ a.download=hash+".jsonl";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);dirty=false;
+};
+</script></html>

@@ -298,7 +298,8 @@ def worker(repo, cache, photos, manifest, lock, split, out, *, trace):
                                                     for event in stages]} for k in sorted(actual.keys() | truth.keys() | by_code.keys())]
                     results.append(dict(report,status="scanned",mode=result["mode"],
                         rotation=result["rotation"],seconds=elapsed,expected=truth,detected=dict(actual),
-                        differences=errors(actual,truth),per_code=per_code,estimator_calls=stack[:]))
+                        differences=errors(actual,truth),per_code=per_code,estimator_calls=stack[:],
+                        **({k:result[k] for k in ("quadV3","quadV3Meta") if k in result})))
                 except Exception as e:
                     # Expose class only: exception text could contain environment paths.
                     results.append(dict(report,status="scanner_error",error_type=type(e).__name__,

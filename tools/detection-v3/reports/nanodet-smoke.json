@@ -1,0 +1,23 @@
+{
+  "model": "nanodet",
+  "mode": "random_weights_zero_input_graph_only_not_accuracy",
+  "size": 320,
+  "torch": "2.6.0+cpu",
+  "onnx": "1.17.0",
+  "ort": "1.20.1",
+  "pytorch_shape": [
+    1,
+    2125,
+    33
+  ],
+  "onnx_shape": [
+    1,
+    2125,
+    33
+  ],
+  "params": 4163661,
+  "hash": "846914dbf7fc50ff3e8c7e8fc2ebe2a76a28c959f703186735b2a55ee5e379b6",
+  "onnx_bytes": 4693357,
+  "median_onnx_ms_x86": 11.100993500008371,
+  "threads": 2
+}

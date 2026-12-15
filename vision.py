@@ -1247,4 +1247,21 @@ def finish_scan(im, result):
         check_print_runs(im, result, catalog())
     from quantity_integration_v2 import apply
 
-    return apply_copy_limits(apply(im, result, catalog))
+    result = apply_copy_limits(apply(im, result, catalog))
+    if os.getenv("DECKLENS_QUAD_V3") == "shadow" and result["mode"] == "photo":
+        from quad_verify import verify
+        from time import perf_counter
+
+        started = perf_counter()
+        frame = np.ascontiguousarray(np.rot90(im, -result["rotation"]))
+        try:
+            result["quadV3"] = verify(frame, result["items"], catalog(), identify, warp,
+                                      ocr=os.getenv("DECKLENS_QUAD_V3_OCR") == "1")
+        except (ValueError, ArithmeticError, cv.error) as error:
+            result["quadV3"] = {"diagnostic_error":type(error).__name__}
+        result["quadV3Meta"] = {"duration_seconds":perf_counter()-started,
+                                "coordinate_system":"normalized_rotated",
+                                "source_size":[im.shape[1],im.shape[0]],
+                                "frame_size":[frame.shape[1],frame.shape[0]],
+                                "clockwise_quarter_turns":int(result["rotation"])}
+    return result

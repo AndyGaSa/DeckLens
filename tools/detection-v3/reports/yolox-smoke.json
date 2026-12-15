@@ -1,0 +1,23 @@
+{
+  "model": "yolox",
+  "mode": "random_weights_zero_input_graph_only_not_accuracy",
+  "size": 416,
+  "torch": "2.6.0+cpu",
+  "onnx": "1.17.0",
+  "ort": "1.20.1",
+  "pytorch_shape": [
+    1,
+    3549,
+    6
+  ],
+  "onnx_shape": [
+    1,
+    3549,
+    6
+  ],
+  "params": 896754,
+  "hash": "9188806d9fb1c6ec05b2c01fa87be4a9bd6a7547869a64a5240e3d1c76ff6dd3",
+  "onnx_bytes": 3626913,
+  "median_onnx_ms_x86": 17.498563500055297,
+  "threads": 2
+}
