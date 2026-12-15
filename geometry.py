@@ -8,6 +8,7 @@ import faiss
 import numpy as np
 
 from vision import CARDS, ROOT
+from omission_trace import emit, sink
 
 
 def extract(g, n):
@@ -84,9 +85,20 @@ def locate(im, enhance=0, *, constrained=False):
     owners = data["owners"][idx[ii, jj]]
     order = np.argsort(owners)
     hits = []
+    tracing = sink.get() is not None
+    if tracing:
+        emit("geometry_search", enhance=enhance, constrained=constrained, features=len(pts))
     recover_separate = os.getenv("DECKLENS_SEPARATE_REGIONS") == "1" and not constrained
     for group in np.split(order, np.where(np.diff(owners[order]))[0] + 1):
+        if not len(group):
+            continue
+        key = str(data["keys"][owners[group[0]]])
+        def record(gate, **fields):
+            if tracing:
+                emit("geometry", key=key, gate=gate, votes=len(group),
+                     enhance=enhance, constrained=constrained, **fields)
         if len(group) < 4:
+            record("min_correspondences")
             continue
         source = data["points"][idx[ii[group], jj[group]]]
         target = pts[ii[group]]
@@ -94,6 +106,7 @@ def locate(im, enhance=0, *, constrained=False):
             source, target, ransacReprojThreshold=6, maxIters=500
         )
         if a is None:
+            record("affine_failed")
             continue
         inside = mask.ravel() > 0
         n = len(np.unique(source[inside].round(), axis=0))
@@ -101,6 +114,7 @@ def locate(im, enhance=0, *, constrained=False):
             n < (6 if enhance else 4)
             or np.linalg.norm(np.ptp(source[inside], axis=0)) < 52
         ):
+            record("inliers_or_span", inliers=n)
             continue
         if n >= 7:
             full, m = cv.estimateAffine2D(source, target, ransacReprojThreshold=6)
@@ -117,8 +131,11 @@ def locate(im, enhance=0, *, constrained=False):
         )
         side = np.linalg.norm(quad[0] - quad[1])
         if side < 0.036 * max(w, h) or side > min(w, h) * 1.25:
+            if tracing:
+                record("size", inliers=n, quad=(quad/[w,h]).tolist())
             continue
-        key = str(data["keys"][owners[group[0]]])
+        if tracing:
+            record("fit", inliers=n, quad=(quad/[w,h]).tolist())
         hits.append((n, key, quad))
         if recover_separate and n >= 9:
             from separate_regions import separate_region
@@ -142,4 +159,11 @@ def locate(im, enhance=0, *, constrained=False):
             for _, _, r in result
         ):
             result.append((n, key, q))
+            gate = "proposal" if len(result) <= 70 else "proposal_cap"
+        else:
+            gate = "overlap"
+        if tracing:
+            emit("geometry_selection", key=key, gate=gate, inliers=n,
+                 quad=(q/[w,h]).tolist(), enhance=enhance,
+                 constrained=constrained)
     return result[:70]

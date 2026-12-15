@@ -13,6 +13,8 @@ import numpy as np
 from deck_rules import allowed_copies, apply_copy_limits
 
 cv.setNumThreads(2)
+from omission_trace import emit, sink
+
 ROOT = Path("cache")
 CARDS = ROOT / "cards"
 LOCK = Lock()
@@ -86,7 +88,7 @@ def library():
     return lib["vectors"], lib["keys"]
 
 
-def identify(images):
+def identify(images, *, diagnostics=None):
     vectors, keys = library()
     out = []
     for i in range(0, len(images), 16):
@@ -98,6 +100,14 @@ def identify(images):
                 result.setdefault(k.split("_")[0], (k, round(float(row[j]), 3)))
                 if len(result) == 6:
                     break
+            if diagnostics is not None:
+                ranked = {}
+                for j in np.argsort(-row):
+                    key = str(keys[j])
+                    ranked.setdefault(key.split("_")[0], (key, round(float(row[j]), 3)))
+                    if len(ranked) == 10:
+                        break
+                diagnostics.append(list(ranked.values()))
             out.append(list(result.values()))
     return out
 
@@ -955,7 +965,9 @@ def _analyze(im, mode="auto"):
         and sum(b[0] == "red" for b in badges) < len(hits) / 2
     ):
         labels = codes(im, hits)
-    matches = identify([warp(im, q) for _, _, q in hits])
+    ranks = [] if sink.get() is not None else None
+    tiles = [warp(im, q) for _, _, q in hits]
+    matches = identify(tiles) if ranks is None else identify(tiles, diagnostics=ranks)
     result = []
     dice = [die(im, q) for _, _, q in hits] if not digital else []
     use_dice = sum(bool(x) for x in dice) >= 3
@@ -968,6 +980,11 @@ def _analyze(im, mode="auto"):
         code = key.split("_")[0]
         if label and n < 7:
             code = label
+        if ranks is not None:
+            emit("candidate_region", key=key, code=code, ranked=ranks[i],
+                 quad=(q/[w,h]).tolist(), inliers=n, rotation=rotation,
+                 gate="classified" if code in cards else "catalog_rejected",
+                 confidence_gate="not_applied", shape=[h,w])
         if code not in cards:
             continue
         leader = cards[code]["kind"] == "Leader"
@@ -1211,7 +1228,12 @@ def _scan_with_refinement(im, mode="auto"):
 
 
 def analyze(im, mode="auto"):
-    return finish_scan(im, _scan_with_refinement(im, mode))
+    result = finish_scan(im, _scan_with_refinement(im, mode))
+    if sink.get() is not None:
+        for item in result["items"]:
+            emit("final", **{k: item.get(k) for k in
+                             ("id","qty","quad","excluded","matches","reason","regionalScore")})
+    return result
 
 
 def finish_scan(im, result):
