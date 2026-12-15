@@ -77,6 +77,8 @@ def post(url):
         try:
             info = json.loads(read(f"https://{host}/{author}/status/{pid}"))
             t = info.get("tweet", info)
+            if t.get("author", {}).get("protected") or t.get("protected"):
+                continue
             links = [p["url"] for p in t.get("media", {}).get("photos", [])] or t.get(
                 "mediaURLs", []
             )

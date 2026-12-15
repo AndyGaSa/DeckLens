@@ -19,6 +19,7 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, Field
 
+import community
 import learning
 import sources as src
 import vision as v
@@ -189,6 +190,8 @@ def feed(tasks: BackgroundTasks):
             except (IndexError, ValueError):
                 continue
     meta = src.meta() if Path("cache/meta.json").exists() else []
+    known = {str(d["post"]["id"]) for d in posts if d.get("post", {}).get("id")}
+    posts.extend(d for d in community.feed() if d["post"]["id"] not in known)
     return {"posts": posts, "meta": meta, "prints": len(v.library()[1])}
 
 
@@ -308,18 +311,24 @@ def _scan_upload(file, mode):
     return learning.describe(im, v.analyze(im, mode))
 
 
+class ImportLink(Link):
+    share_public: bool = False
+
+
 @app.post("/api/read")
-def import_post(link: Link, key: LearningKey = None):
-    return read(link, interactive=True, key=key)
+def import_post(link: ImportLink, key: LearningKey = None):
+    return read(link, interactive=True, key=key, share_public=link.share_public)
 
 
-def read(link: Link, *, interactive=False, key=None):
+def read(link: Link, *, interactive=False, key=None, share_public=False):
     data = post(link)
     results = []
     for p in data["photos"]:
         res = scan_public_photo(src.POSTS / p["file"])
         results.append(dict(**res, file=p["file"]))
     best = select_builds(data, results)
+    if interactive and share_public:
+        best["shared"] = community.publish(best, v.catalog())
     for scan in [best, *best["alternatives"]]:
         if interactive:
             learning.record_scan(scan)

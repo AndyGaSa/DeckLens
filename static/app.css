@@ -1291,3 +1291,37 @@ dialog:has(.cardViewer) .between {
   font-size: 13px;
   padding: 8px;
 }
+
+.quantity-actions {
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.quantity-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.quantity-stepper button {
+  min-width: 46px;
+  min-height: 46px;
+  font-size: 19px;
+  touch-action: manipulation;
+}
+.quantity-stepper input {
+  width: 58px;
+  min-height: 46px;
+  padding-inline: 5px;
+  text-align: center;
+  appearance: textfield;
+}
+.quantity-stepper input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.share-public {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 0;
+}
+.share-public input { width: auto; margin: 4px 0 0; }

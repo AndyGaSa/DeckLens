@@ -1,4 +1,15 @@
 const english = {
+  "Otra copia visible en la foto": "Another visible copy in the photo",
+  "Analizar y compartir": "Scan and share",
+  "Solo analizar": "Scan only",
+  "Añadir el enlace público a Torneos para todos si se reconoce un mazo.":
+    "Add the public link to Tournaments for everyone if a deck is recognized.",
+  "Importación de X sin verificar": "Unverified X import",
+  "Enlace añadido a Torneos.": "Link added to Tournaments.",
+  "Escaneo disponible. El enlace no se añadió a Torneos.":
+    "Scan available. The link was not added to Tournaments.",
+  "Ejemplos revisados, aportes públicos e importaciones de este navegador.":
+    "Reviewed examples, public contributions and imports from this browser.",
   "Corregir cantidad": "Correct quantity",
   "Copias de este grupo": "Copies in this group",
   "Copias en toda la lista": "Copies in the whole deck",

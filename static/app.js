@@ -1,4 +1,4 @@
-import { tr, locale, initLanguage } from "./language.js?v=quantity-v2";
+import { tr, locale, initLanguage } from "./language.js?v=community-v1";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -268,8 +268,8 @@ function metaDecks() {
 function tournaments() {
   root.innerHTML = `<div class="between"><h1>${tr("Torneos")}</h1><button class="primary" data-a="link">${icon("x")}${tr("Importar de X")}</button></div>
  <div class="tabs">${["X", "GumGum"].map((t) => '<button data-tab="' + t + '" class="' + (tab === t ? "on" : "") + '">' + (t === "X" ? tr("Publicaciones de X") : "Meta · GumGum") + "</button>").join("")}</div>
- <div class="between"><span class="gray">${tab === "X" ? tr("Ejemplos revisados e importaciones de este navegador.") : tr("Listas públicas recientes de GumGum.gg.")}</span><button class="smallbtn" data-a="${tab === "X" ? "profiles" : "refresh"}">${icon("rotate")}${tab === "X" ? tr("Consultar perfiles") : tr("Actualizar")}</button></div>
- <div class="filters"><input id="query" type="search" placeholder="${tr("Buscar líder, jugador o evento…")}" aria-label="${tr("Buscar mazos")}"><select id="rank" aria-label="${tr("Resultado")}"><option>${tr("Todos los resultados")}</option><option value="Ganador">${tr("Ganador")}</option><option>Top 8</option><option>Top 32</option><option>Top 64</option><option value="Construcción">${tr("Construcción")}</option></select>${tab === "X" ? `<select id="kind" aria-label="${tr("Formato")}"><option>${tr("Todos los formatos")}</option><option>${tr("Fotos")}</option><option>${tr("Capturas")}</option></select>` : ""}</div>
+ <div class="between"><span class="gray">${tab === "X" ? tr("Ejemplos revisados, aportes públicos e importaciones de este navegador.") : tr("Listas públicas recientes de GumGum.gg.")}</span><button class="smallbtn" data-a="${tab === "X" ? "profiles" : "refresh"}">${icon("rotate")}${tab === "X" ? tr("Consultar perfiles") : tr("Actualizar")}</button></div>
+ <div class="filters"><input id="query" type="search" placeholder="${tr("Buscar líder, jugador o evento…")}" aria-label="${tr("Buscar mazos")}"><select id="rank" aria-label="${tr("Resultado")}"><option>${tr("Todos los resultados")}</option><option value="Ganador">${tr("Ganador")}</option><option>Top 8</option><option>Top 32</option><option>Top 64</option><option value="Comunidad">${tr("Comunidad")}</option><option value="Construcción">${tr("Construcción")}</option></select>${tab === "X" ? `<select id="kind" aria-label="${tr("Formato")}"><option>${tr("Todos los formatos")}</option><option>${tr("Fotos")}</option><option>${tr("Capturas")}</option></select>` : ""}</div>
  <div id="gallery"></div>`;
   function filter() {
     let list =
@@ -348,14 +348,19 @@ function openDeck(d, group) {
 function linkDialog(value = "") {
   dialog(
     tr("Importar de X"),
-    `<p>${tr("Usa un post público. Se analizarán todas las imágenes. Si hay varios mazos, podrás elegir cada uno por separado.")}</p><form><label for="url">${tr("Enlace de la publicación")}</label><input id="url" required type="url" value="${esc(value)}" placeholder="${tr("https://x.com/usuario/status/…")}"><button class="primary">${tr("Analizar publicación")}</button></form><small>${tr("La lectura de X depende de servicios públicos. Si falla, sube la captura.")}</small>`,
+    `<p>${tr("Usa un post público. Se analizarán todas las imágenes. Si hay varios mazos, podrás elegir cada uno por separado.")}</p><form><label for="url">${tr("Enlace de la publicación")}</label><input id="url" required type="url" value="${esc(value)}" placeholder="${tr("https://x.com/usuario/status/…")}"><label class="share-public"><input type="checkbox" id="sharePublic" checked> <span>${tr("Añadir el enlace público a Torneos para todos si se reconoce un mazo.")}</span></label><button class="primary" id="analyzePost">${tr("Analizar publicación")}</button></form><small>${tr("La lectura de X depende de servicios públicos. Si falla, sube la captura.")}</small>`,
   );
   $("#url").focus();
+  $("#sharePublic").onchange = () => {
+    $("#analyzePost").textContent = tr($("#sharePublic").checked ? "Analizar y compartir" : "Solo analizar");
+  };
+  $("#sharePublic").onchange();
   modal.querySelector("form").onsubmit = (e) => {
     e.preventDefault();
     const url = $("#url").value.trim();
+    const sharePublic = $("#sharePublic").checked;
     modal.close();
-    analyze(null, url);
+    analyze(null, url, "auto", sharePublic);
   };
 }
 let loadingLink;
@@ -368,7 +373,7 @@ function showProgress(url) {
     feed.prints +
     ` ${tr("imágenes de referencia…")}</p><button data-a="cancel">${tr("Cancelar")}</button></div>`;
 }
-async function analyze(file, url, mode = "auto") {
+async function analyze(file, url, mode = "auto", sharePublic = false) {
   const id = ++seq;
   showProgress(url);
   window.scrollTo(0, 0);
@@ -379,9 +384,16 @@ async function analyze(file, url, mode = "auto") {
       const form = new FormData();
       form.append("file", file);
       data = await api("scan?mode=" + mode, form);
-    } else data = await api("read", { url });
+    } else data = await api("read", { url, share_public: sharePublic });
     if (seq !== id) return;
-    const { post: p, alternatives = [], ...primary } = data;
+    const { post: p, alternatives = [], shared, ...primary } = data;
+    if (shared?.entries?.length) {
+      const known = new Set(feed.posts.map((entry) => entry.file));
+      feed.posts.push(...shared.entries.filter((entry) => !known.has(entry.file)));
+    }
+    if (shared?.status === "added") toast(tr("Enlace añadido a Torneos."));
+    if (shared?.status === "ineligible" || shared?.status === "unavailable")
+      toast(tr("Escaneo disponible. El enlace no se añadió a Torneos."));
     const scans = [primary, ...alternatives].sort((a, b) =>
       (a.file || "").localeCompare(b.file || ""),
     );
@@ -481,7 +493,7 @@ function editor() {
  ${d.upload ? `<div class="row"><select id="mode" aria-label="${tr("Tipo de imagen")}"><option value="auto">${tr("Automático")}</option><option value="photo">${tr("Foto de mesa")}</option><option value="digital">${tr("Captura digital")}</option></select><button data-a="rescan">${tr("Reanalizar")}</button></div>` : ""}</div>`
      : '<div class="panel fanview" id="fanview"></div>'
  }
- ${d.post ? `<details class="panel"><summary>${tr("Publicación de @")}${esc(d.author)}</summary><p style="white-space:pre-line">${esc(d.post.text)}</p></details>` : ""}
+ ${d.post?.text ? `<details class="panel"><summary>${tr("Publicación de @")}${esc(d.author)}</summary><p style="white-space:pre-line">${esc(d.post.text)}</p></details>` : ""}
  <div id="compare"></div></section>
  <section class="panel deck">
  ${ref ? `<div class="tabs"><button class="${!d.raw ? "on" : ""}" data-a="transcribed">${tr("Revisión manual")}</button><button class="${d.raw ? "on" : ""}" data-a="raw">${tr("Lectura automática")}</button></div>` : ""}
@@ -810,9 +822,26 @@ function editQuantity(i) {
     <p>${tr("Copias de este grupo")}: ${c.qty} · ${tr("Copias en toda la lista")}: ${totalHere}</p>
     <p>${tr("Cambia solo el grupo que tocaste. Las otras copias se mantienen.")}</p>
     ${c.suggestion?.qty ? `<button class="ghost" id="useCount">${tr("Usar sugerencia")} · ${c.suggestion.qty}×</button>` : ""}
-    <div class="between"><input type="number" aria-label="${tr("Copias de este grupo")}" min="1" max="50" value="${c.qty}" id="groupQty"><button class="primary" id="confirmQty">${tr("Confirmar")}</button></div>`);
+    <div class="between quantity-actions"><div class="quantity-stepper">
+      <button type="button" id="qtyDown" aria-label="${tr("Restar")}">↓</button>
+      <input type="number" aria-label="${tr("Copias de este grupo")}" min="1" max="50" inputmode="numeric" value="${c.qty}" id="groupQty">
+      <button type="button" id="qtyUp" aria-label="${tr("Sumar")}">↑</button>
+    </div><button class="primary" id="confirmQty">${tr("Confirmar")}</button></div>`);
   const input = $("#groupQty");
-  input.oninput = () => $("#confirmQty").disabled = !input.checkValidity() || !input.value;
+  input.oninput = () => {
+    $("#confirmQty").disabled = !input.checkValidity() || !input.value;
+    $("#qtyDown").disabled = input.value !== "" && Number(input.value) <= 1;
+    $("#qtyUp").disabled = input.value !== "" && Number(input.value) >= 50;
+  };
+  function step(delta) {
+    const current = Number(input.value);
+    const base = input.value && Number.isInteger(current) ? current : c.qty;
+    input.value = Math.max(1, Math.min(50, base + delta));
+    input.oninput();
+  }
+  $("#qtyDown").onclick = () => step(-1);
+  $("#qtyUp").onclick = () => step(1);
+  input.oninput();
   if ($("#useCount")) $("#useCount").onclick = () => {
     input.value = c.suggestion.qty;
     input.oninput();

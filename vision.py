@@ -494,7 +494,56 @@ def covered_bottom(tile, a, b):
     return abs(found[0] - found[1]) <= 4
 
 
-def copies(im, q, code, concealed=None, *, recheck=None):
+def horizontal_evidence(signal, witnesses, peaks, gray):
+    """Distinguish a repeated print from a border-only peak in a fanned pile."""
+    if len(peaks) == 1:
+        a = peaks[0]
+        if 28 <= a <= 64 and signal[a] >= .92 and witnesses[-1][a] >= .94:
+            region = slice(round(1.63 * a), round(2.65 * a))
+            if np.max(signal[region]) < .50 and not np.any(
+                (witnesses[-1][region] > .60) & (witnesses[0][region] > .51)
+            ):
+                return 2
+    if len(peaks) == 2:
+        a, b = peaks
+        spacing = b - a
+        if not (27 <= a <= 59 and 24 <= spacing <= 57 and .57 <= spacing / a <= 1.48):
+            return None
+        if min(signal[peaks]) < .64 or min(witnesses[-1][peaks]) < .63:
+            return None
+        expected = b + spacing
+        joins = np.minimum(witnesses[0][expected-9:expected+10], witnesses[-1][expected-9:expected+10])
+        # Foil can wipe out a bright region. Check that the repeat still has
+        # a physical vertical boundary close to both printed witnesses.
+        if len(joins) and joins.max() >= .46:
+            edges = np.abs(np.diff(gray[83:326, 290-expected-13:290-expected+14].astype(float), axis=1))
+            if edges.size and np.sort(edges, axis=0)[24:-24].mean(axis=0).max() >= 16:
+                return 4
+    return None
+
+
+def verify_horizontal_counts(im, result):
+    if result["mode"] != "photo" or max(im.shape[:2]) < 1600:
+        return
+    frame = np.ascontiguousarray(np.rot90(im, -result["rotation"]))
+    for item in result["items"]:
+        if item["excluded"] or item.get("die") or item["qty"] != 3 or item.get("quad") is None:
+            continue
+        if item.get("reason") or item["id"] == "OP18-093":
+            continue
+        q = np.float32(item["quad"]) * np.float32(frame.shape[:2][::-1])
+        if abs(q[0, 1] - q[1, 1]) > np.linalg.norm(q[0] - q[1]) * .15:
+            continue
+        u = q[1] - q[0]
+        votes = [copies(frame, q + np.float32([[d, 0, 0, d]]).T * u,
+                       item["id"], verify_horizontal=True) for d in (0, -.009, .009)]
+        for expected in (2, 4):
+            if votes.count(expected) >= 2:
+                item.update(qty=expected, review=True, reason="Bordes de la pila revisados")
+                break
+
+
+def copies(im, q, code, concealed=None, *, recheck=None, verify_horizontal=False):
     # Compare three strips around the leading edge and the cost icon in
     # the physical plane of the front card. Allow vertical misalignment.
     matrix = cv.getPerspectiveTransform(
@@ -580,6 +629,8 @@ def copies(im, q, code, concealed=None, *, recheck=None):
             and extension(tile, *peaks[:2]) < 0.54
         ):
             count = 3
+    if verify_horizontal:
+        return horizontal_evidence(s, scores, peaks, g)
     if recheck is not None:
         # Only overturn a quantity on the original pixels when a second
         # strip confirms it. A weak, irregular peak may just be a sleeve.
@@ -977,6 +1028,14 @@ def analyze(im, mode="auto"):
         from refine import refine
 
         refine(im, result)
+        if result["mode"] == "photo":
+            from repeated import recover_visible_copies
+
+            frame = np.ascontiguousarray(np.rot90(im, -result["rotation"]))
+            existing = result["items"]
+            if len(existing) >= 8:
+                recover_visible_copies(frame, existing, catalog())
+            verify_horizontal_counts(im, result)
         return result
     if len(result["items"]) < 5:
         return result

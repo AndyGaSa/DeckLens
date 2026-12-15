@@ -135,3 +135,18 @@ adjustments; otherwise the base scanner remains in use. Suggestions do not
 alter the export without confirmation. Deleting contributions invalidates
 the in-memory calibrator. Synthetic tests verify this gate, not accuracy on
 new real-world decks.
+
+### Public X contributions to Tournaments
+
+**Scan and share** is the default when pasting a public X/Twitter link; clear
+the checkbox for **Scan only**. Local uploads never enter the public gallery.
+Imports are listed only if the scan has a plausible leader and enough cards
+to represent a deck. These are labeled as unverified, not official results.
+The app deduplicates by public post ID. It stores a link and automatic deck
+snapshot on the cache volume, not the submitter's identity, full post text,
+corrections, or training features. The snapshot references eligible images
+from the existing public X cache. It does not train on unverified counts.
+The gallery shows at most 40 recent posts; storage caps at 80 and entries
+expire after 90 days. Operators can remove any entry by deleting its ID
+from the posts table in cache/community-v1.sqlite3. Public-media caching
+for a scan is separate and also applies to the scan-only choice.

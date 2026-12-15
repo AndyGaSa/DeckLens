@@ -48,12 +48,20 @@ with sync_playwright() as pw:
         page.click("#fixQuantity")
         assert ("este grupo" if lang == "es" else "this group") in page.inner_text("dialog")
         assert ("toda la lista" if lang == "es" else "whole deck") + ": 2" in page.inner_text("dialog")
+        assert page.locator("#qtyDown").is_disabled()
+        page.click("#qtyUp")
+        assert page.input_value("#groupQty") == "2"
+        assert not page.locator("#groupQty").evaluate("(el) => el === document.activeElement")
+        page.click("#qtyDown")
+        assert page.input_value("#groupQty") == "1"
         page.click("#confirmQty")  # Verified baseline also contributes, if explicitly shared.
         page.click('[data-quantity="2"]')
-        page.fill("#groupQty", "4")
+        page.click("#qtyUp")
+        assert page.input_value("#groupQty") == "4"
         page.click("#confirmQty")
         page.click('[data-quantity="3"]')
-        page.fill("#groupQty", "2")
+        page.click("#qtyDown")
+        assert page.input_value("#groupQty") == "2"
         page.click("#confirmQty")
         assert not sent or len(sent) == 1
         with page.expect_download() as downloading:
