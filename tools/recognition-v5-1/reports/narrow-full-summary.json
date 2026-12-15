@@ -1,0 +1,235 @@
+{
+  "scope": "historical 34 only; seven changed cases inspected first; no promotion or holdout open",
+  "all": {
+    "v4": {
+      "exact": 19,
+      "quantity": 26,
+      "missing": 12,
+      "extra": 2,
+      "abs_error": 81
+    },
+    "v5_corrected": {
+      "exact": 21,
+      "quantity": 23,
+      "missing": 9,
+      "extra": 2,
+      "abs_error": 71
+    },
+    "candidate": {
+      "exact": 21,
+      "quantity": 24,
+      "missing": 8,
+      "extra": 2,
+      "abs_error": 70
+    }
+  },
+  "changed_seven": {
+    "v4": {
+      "exact": 0,
+      "quantity": 13,
+      "missing": 5,
+      "extra": 0,
+      "abs_error": 32
+    },
+    "v5_corrected": {
+      "exact": 2,
+      "quantity": 10,
+      "missing": 2,
+      "extra": 0,
+      "abs_error": 22
+    },
+    "candidate": {
+      "exact": 2,
+      "quantity": 11,
+      "missing": 1,
+      "extra": 0,
+      "abs_error": 21
+    }
+  },
+  "code_regressions": 0,
+  "lost_required_recoveries": 0,
+  "benefits_lost": [],
+  "gates": {
+    "exact_21": true,
+    "zero_code_regressions": true,
+    "retains_four_recoveries": true
+  },
+  "eligible_to_propose_independent_evaluation": true,
+  "splits": {
+    "development": {
+      "v4": {
+        "exact": 19,
+        "quantity": 17,
+        "missing": 7,
+        "extra": 1,
+        "abs_error": 45
+      },
+      "v5_corrected": {
+        "exact": 21,
+        "quantity": 14,
+        "missing": 4,
+        "extra": 1,
+        "abs_error": 35
+      },
+      "candidate": {
+        "exact": 21,
+        "quantity": 15,
+        "missing": 3,
+        "extra": 1,
+        "abs_error": 34
+      }
+    },
+    "validation": {
+      "v4": {
+        "exact": 0,
+        "quantity": 5,
+        "missing": 0,
+        "extra": 0,
+        "abs_error": 15
+      },
+      "v5_corrected": {
+        "exact": 0,
+        "quantity": 5,
+        "missing": 0,
+        "extra": 0,
+        "abs_error": 15
+      },
+      "candidate": {
+        "exact": 0,
+        "quantity": 5,
+        "missing": 0,
+        "extra": 0,
+        "abs_error": 15
+      }
+    },
+    "test": {
+      "v4": {
+        "exact": 0,
+        "quantity": 4,
+        "missing": 5,
+        "extra": 1,
+        "abs_error": 21
+      },
+      "v5_corrected": {
+        "exact": 0,
+        "quantity": 4,
+        "missing": 5,
+        "extra": 1,
+        "abs_error": 21
+      },
+      "candidate": {
+        "exact": 0,
+        "quantity": 4,
+        "missing": 5,
+        "extra": 1,
+        "abs_error": 21
+      }
+    }
+  },
+  "exact_flips_against_v4": {
+    "v5_corrected": {
+      "gained": 2,
+      "lost": 0
+    },
+    "candidate": {
+      "gained": 2,
+      "lost": 0
+    }
+  },
+  "candidate_sidecar_sha256": null,
+  "trace_sha256": {
+    "base": "9d621f27d3ce448c9eba98ba91439946ff4b85c399a047114769eae79c083905",
+    "corrected": "06be77bd98507699b9168608b02efe63c3a8ebfab5eb96e529292cf9c89cf702",
+    "candidate": "662f353c914cfed19348824636978f81040fbb6977d1361d161e0723e9887321"
+  },
+  "manifest_sha256": "4294e7c60f7900458fa911766e137d7dc021c1499b60484d238ad7bb8604a848",
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "asset_sha256": {
+    "base": {
+      "catalog.json": "cce7fb8e70533faafe19c42438dca81fa4851c66cc781eff8dbd9a335eb2ed21",
+      "index.npz": "a94d396d4bdca3aea290ba283c375062f1e99a70a62ce113e665260f1dd86196",
+      "points.npz": "4a672988ac0b48c7097563a371b06c267963a76632391714312d5610646d9354",
+      "local.ivf": "b9a41899706df2003d3a215b61c6e378617ea0f47b0e2f28bb392fc3420c58e5",
+      "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f"
+    },
+    "corrected": {
+      "catalog.json": "fd806e2af8ffa19996f5f95ea195b0682ae91d0e1e8f6d73f108a05832ec5654",
+      "index.npz": "56e5e17abd11c2688ec5ef9918da0086bb9bc6a84147d83f1aa865e1de95aa57",
+      "points.npz": "2336ea82e7cc0d5d25209a32805b485a07ed8b02af14ef748ce326f72abcabd0",
+      "local.ivf": "feaf07658c7691bff97552cb8813e3c6eab35ae48b6748097aead30201130356",
+      "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f"
+    },
+    "candidate": {
+      "catalog.json": "fd806e2af8ffa19996f5f95ea195b0682ae91d0e1e8f6d73f108a05832ec5654",
+      "index.npz": "56e5e17abd11c2688ec5ef9918da0086bb9bc6a84147d83f1aa865e1de95aa57",
+      "points.npz": "2336ea82e7cc0d5d25209a32805b485a07ed8b02af14ef748ce326f72abcabd0",
+      "local.ivf": "feaf07658c7691bff97552cb8813e3c6eab35ae48b6748097aead30201130356",
+      "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f"
+    }
+  },
+  "catalog_lock_sha256": {
+    "base": "074faf1fd117863583508b0e54b1ad7accb156e30fc149a25d71656a4d5980ff",
+    "corrected": "8868f9ddaf393bd34ea39af5f24b6ed8a7a6c3add3e3865f87d44776ef2ee2d6",
+    "candidate": "8868f9ddaf393bd34ea39af5f24b6ed8a7a6c3add3e3865f87d44776ef2ee2d6"
+  },
+  "performance_status": "operator-attested serial/no competing scanner",
+  "performance": {
+    "base": {
+      "median_seconds": 7.424917892499991,
+      "p95_seconds": 15.789725849200032,
+      "rss_kib": 2107908
+    },
+    "corrected": {
+      "median_seconds": 7.0074811220000015,
+      "p95_seconds": 16.385093031549985,
+      "rss_kib": 2108412
+    },
+    "candidate": {
+      "median_seconds": 6.5017675789999885,
+      "p95_seconds": 15.476992627200126,
+      "rss_kib": 2106056
+    }
+  },
+  "performance_receipt": {
+    "trace_sha256": {
+      "base": "9d621f27d3ce448c9eba98ba91439946ff4b85c399a047114769eae79c083905",
+      "corrected": "06be77bd98507699b9168608b02efe63c3a8ebfab5eb96e529292cf9c89cf702",
+      "candidate": "662f353c914cfed19348824636978f81040fbb6977d1361d161e0723e9887321"
+    },
+    "serialized": true,
+    "no_competing_scans": true,
+    "preview_trace_sha256": {
+      "base": "9d0f923ba23476c92625ad4794a98d43c8b7ba8656dacafa1915a1409607e532",
+      "corrected": "7547b952831a213f13bbcbc53db86b9cb1c927cb7ded4e7ad5090750eb9ec2fa",
+      "candidate": "4da2a5151d6fe7124d43f1076114ccfdff9f2d5bc8df539b011e7bfc7fa592e7"
+    },
+    "candidate_sidecar_sha256": null,
+    "architecture": "x86_64",
+    "python": "3.12.16",
+    "arms": {
+      "base": {
+        "commit": "dbbfe49342182d30c1cd1948d01bd0189be34fa4",
+        "flags": {}
+      },
+      "corrected": {
+        "commit": "e7d3a0de5c3493d1ef66f142fdb913d1c84c0ec7",
+        "flags": {}
+      },
+      "candidate": {
+        "commit": "1e145757fab0f3149d3d6c0e850eed527b146dee",
+        "flags": {
+          "DECKLENS_STABLE_SPAN_RETRY_V51": "1"
+        }
+      }
+    }
+  },
+  "versions": {
+    "opencv": "4.12.0",
+    "numpy": "2.2.6",
+    "faiss": "1.13.2",
+    "python": "3.12.16"
+  },
+  "candidate_geometry_sha256": "e6c37497f134ff652f6b5c2ebb2764b1e2432fe00a6ef26eaca570fbbc5e4764",
+  "holdouts_read": 0
+}

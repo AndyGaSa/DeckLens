@@ -1,3 +1,4 @@
+import importlib.util
 import os
 from pathlib import Path
 import tempfile
@@ -6,7 +7,14 @@ from unittest.mock import patch
 
 import numpy as np
 from additive_sift_v51 import eligible_additions, load, matches
-import geometry
+# This is the separate, unselected experimental geometry, not the
+# bounded-retry geometry installed in the V5.1 branch.
+spec = importlib.util.spec_from_file_location(
+    "additive_geometry_preview",
+    Path(__file__).resolve().parents[1] / "tools/recognition-v5-1/alternatives/additive_geometry.py",
+)
+geometry = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(geometry)
 
 
 class DeltaTests(unittest.TestCase):

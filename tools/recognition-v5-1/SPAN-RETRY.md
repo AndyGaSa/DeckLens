@@ -38,3 +38,14 @@ sin el flag. La opción de orden global fue sólo diagnóstica: equivale a
 
 La cantidad esperada no llega al detector. Los dos reservados siguen
 cerrados. La decisión final depende del benchmark histórico completo.
+
+## Resultado histórico
+
+El reintento pasó los tres criterios en los 34 casos: 21 exactas,
+cuatro recuperaciones conservadas y ningún código peor que V4. Frente a
+V5 corregido el único cambio fue OP18-088 (0→1 de 2). La omisión ahora
+figura como cantidad parcial: por eso las omisiones bajan en uno y el
+número de cantidades erróneas sube en uno, mientras el error absoluto
+baja 71→70. No se resuelve aún la segunda copia.
+
+[Decisión y tablas completas](reports/FULL-QA.md).
