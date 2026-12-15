@@ -1,4 +1,4 @@
-import { tr, locale, initLanguage } from "./language.js?v=copy-limit-2";
+import { tr, locale, initLanguage } from "./language.js?v=front10";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -634,7 +634,7 @@ function editor() {
  <div class="workspace"><section>
  ${
    src
-     ? `<div class="panel visual"><div class="between"><b>${d.scan?.mode === "digital" ? tr("Captura digital") : tr("Foto del mazo")}</b><div class="row">${btn("rotate", "rotate", tr("Girar imagen"))}<button class="smallbtn" data-a="zoom">${icon("eye")}${tr("Ampliar")}</button></div></div><div id="canvas"></div><div id="resolution"></div>
+     ? `<div class="panel visual"><div class="between"><b>${d.scan?.mode === "digital" ? tr("Captura digital") : tr("Foto del mazo")}</b><div class="row">${btn("rotate", "rotate", tr("Girar imagen"))}<button class="smallbtn" data-a="zoom">${icon("eye")}${tr("Ampliar")}</button></div></div><div id="canvas"></div><div id="resolution"></div><button class="smallbtn" data-a="pick-front">${tr("Buscar en la foto")}</button>
  ${d.post ? `<div class="thumbs">${d.post.photos.map((p, i) => '<button data-photo="' + i + `" title="${tr("Analizar imagen")} ` + (i + 1) + '"><img alt="" src="/photo/' + p.file + '?small=true"></button>').join("")}</div><p class="small">${tr("Pulsa otra foto para analizarla por separado.")}</p>` : ""}
  ${d.upload ? `<div class="row"><select id="mode" aria-label="${tr("Tipo de imagen")}"><option value="auto">${tr("Automático")}</option><option value="photo">${tr("Foto de mesa")}</option><option value="digital">${tr("Captura digital")}</option></select><button data-a="rescan">${tr("Reanalizar")}</button></div>` : ""}</div>`
      : '<div class="panel fanview" id="fanview"></div>'
@@ -1077,7 +1077,83 @@ function editQuantity(i) {
     update();
   };
 }
-function edit(i, initial) {
+// Pick opposite corners on the same rotated frame the player sees.
+// Transfer only one normalized card face, never the full photo.
+function pickFront() {
+  const source = $("#canvas canvas"), owner = deck;
+  if (!source) return;
+  dialog(tr("Buscar en la foto"), `
+    <p id="pickStep" role="status"></p>
+    <canvas id="pickFront" style="display:block;width:100%;cursor:crosshair"></canvas>
+    <div class="between"><button class="ghost" id="pickReset">${tr("Reiniciar")}</button>
+    <button class="primary" id="pickGo" disabled>${tr("Buscar carta")}</button></div>`);
+  const view = $("#pickFront"), step = $("#pickStep"), go = $("#pickGo");
+  view.width = source.width;
+  view.height = source.height;
+  const ctx = view.getContext("2d");
+  let start, box, pending = false;
+  function reset() {
+    start = box = null;
+    go.disabled = true;
+    ctx.drawImage(source, 0, 0);
+    step.textContent = tr("Toca una esquina de la carta que falta.");
+  }
+  reset();
+  $("#pickReset").onclick = reset;
+  view.onclick = (event) => {
+    if (pending) return;
+    const rect = view.getBoundingClientRect();
+    const x = (event.clientX - rect.left) * view.width / rect.width;
+    const y = (event.clientY - rect.top) * view.height / rect.height;
+    if (!start || box) {
+      reset();
+      start = [x, y];
+      ctx.fillStyle = "#ffb623";
+      const r = 5 * view.width / rect.width;
+      ctx.fillRect(x-r, y-r, 2*r, 2*r);
+      step.textContent = tr("Toca la esquina opuesta de la misma carta.");
+      return;
+    }
+    const w = Math.abs(start[0]-x), h = Math.abs(start[1]-y);
+    if (Math.min(w,h) < 24 || w/h < 0.4 || w/h > 1.1) {
+      step.textContent = tr("Ajusta la segunda esquina para incluir una carta vertical.");
+      return;
+    }
+    box = [Math.min(x,start[0]), Math.min(y,start[1]), w, h];
+    ctx.drawImage(source, 0, 0);
+    ctx.fillStyle = "rgba(0,0,0,.62)";
+    ctx.fillRect(0,0,view.width,view.height);
+    ctx.drawImage(source,...box,...box);
+    step.textContent = tr("Solo se enviará el recorte para buscar coincidencias.");
+    go.disabled = false;
+  };
+  go.onclick = async () => {
+    if (!box || pending) return;
+    pending = go.disabled = $("#pickReset").disabled = true;
+    step.textContent = tr("Buscando coincidencias…");
+    const crop = document.createElement("canvas");
+    crop.width = 210;
+    crop.height = 294;
+    crop.getContext("2d").drawImage(source,...box,0,0,210,294);
+    const active = () => modal.open && deck === owner && view.isConnected;
+    try {
+      const file = await new Promise(resolve => crop.toBlob(resolve, "image/jpeg", .95));
+      if (!active()) return;
+      const body = new FormData();
+      body.append("file", file, "front.jpg");
+      const result = await api("card-crop", body);
+      if (!active()) return;
+      modal.close();
+      edit(-1, undefined, result.choices.filter(id => Object.hasOwn(cards,id)));
+    } catch {
+      if (!active()) return;
+      pending = go.disabled = $("#pickReset").disabled = false;
+      step.textContent = tr("No se pudo buscar. Vuelve a intentarlo.");
+    }
+  };
+}
+
+function edit(i, initial, ranked = []) {
   const c = deck.items[i];
   let selected = initial || c?.id;
   dialog(
@@ -1094,8 +1170,9 @@ function edit(i, initial) {
           ...new Set(
             [
               selected,
+              ...ranked,
               ...(c?.choices || []),
-              ...Object.keys(cards).slice(0, 8),
+              ...(ranked.length ? [] : Object.keys(cards).slice(0, 8)),
             ].filter(Boolean),
           ),
         ];
@@ -1292,6 +1369,7 @@ root.onclick = async (e) => {
   if (ds.edit !== undefined) return edit(Number(ds.edit));
   if (ds.quantity !== undefined) return editQuantity(Number(ds.quantity));
   if (ds.suggest) return edit(-1, ds.suggest);
+  if (a === "pick-front") return pickFront();
   if (a === "add") return edit(-1);
   if (ds.delta) {
     const next = Math.max(1, c.qty + Number(ds.delta));

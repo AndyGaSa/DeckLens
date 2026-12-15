@@ -1,4 +1,12 @@
 const english = {
+  "Buscar en la foto": "Find in photo",
+  "Reiniciar": "Reset",
+  "Toca una esquina de la carta que falta.": "Tap one corner of the missing card.",
+  "Toca la esquina opuesta de la misma carta.": "Tap the opposite corner of the same card.",
+  "Ajusta la segunda esquina para incluir una carta vertical.": "Adjust the second corner to frame one upright card.",
+  "Solo se enviará el recorte para buscar coincidencias.": "Only the crop will be sent to find matches.",
+  "Buscando coincidencias…": "Finding matches…",
+  "No se pudo buscar. Vuelve a intentarlo.": "Search failed. Please try again.",
   "Costes y bordes repetidos": "Repeated cost icons and edges",
   "Ilustración japonesa": "Japanese print",
   "Estoy sumando una copia separada que no se detectó.": "I am adding a separate copy that was missed.",

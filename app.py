@@ -324,6 +324,24 @@ def forget(key: LearningKey = None):
     return learning.forget(key)
 
 
+@app.post("/api/card-crop")
+def card_crop(file: UploadFile):
+    """Rank one user-selected front. Never add, count or store a card."""
+    with scan_slot():
+        raw = file.file.read(256001)
+        if len(raw) > 256000:
+            raise HTTPException(413, "Recorte demasiado grande.")
+        try:
+            with Image.open(io.BytesIO(raw), formats=("JPEG",)) as image:
+                if image.size != (210, 294):
+                    raise HTTPException(422, "Dimensiones incorrectas.")
+                front = cv.cvtColor(np.asarray(image.convert("RGB")), cv.COLOR_RGB2BGR)
+        except (OSError, ValueError, Image.DecompressionBombError) as error:
+            raise HTTPException(422, "JPEG inválido.") from error
+        matches = v.identify([front])[0]
+        return {"choices": [key.split("_")[0] for key, _ in matches]}
+
+
 @app.post("/api/scan")
 def scan(
     file: UploadFile,
