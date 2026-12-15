@@ -1,0 +1,222 @@
+{
+  "code": "743fffe+release-digital-v7",
+  "assets": {
+    "catalog.json": "bf72ba759bb5d9ba96153fae616781e6aa3d1396d0f3172839c88b97c20d8096",
+    "index.npz": "9b296c73807f46fb1a745c0606c9fe308c358e4e3043cdeffad46ec3854b7f38",
+    "points.npz": "144dedce29b43b9a9a613a3b2a2bd3fd1a2501fe409a15a7ecd0ac96d916cbc6",
+    "local.ivf": "1cdbb149587059b2e05c0d420122ddf08220876f9d79b59dd9e914409a5c796f",
+    "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f"
+  },
+  "manifest_sha256": "fb793cd3dbd411d2d4f9c21686357e115de9cde0dcb17d75f1fcb10a9a9abe1e",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "rss_kib": 1604032,
+  "validated_projection_parity": true,
+  "base_p50_ms": 7642.21,
+  "base_p95_ms": 10436.119,
+  "shadow_p50_ms": 7370.265,
+  "shadow_p95_ms": 9884.574,
+  "cases": [
+    {
+      "domain": "digital",
+      "detected_mode": "digital",
+      "base_ms": 8862.318,
+      "shadow_ms": 8595.823,
+      "reader_proposals": 15,
+      "base_exact": false,
+      "candidate_changes": 15,
+      "candidate_exact": true,
+      "codes_improved": 15,
+      "codes_regressed": 0
+    },
+    {
+      "domain": "digital",
+      "detected_mode": "digital",
+      "base_ms": 8711.537,
+      "shadow_ms": 8654.672,
+      "reader_proposals": 15,
+      "base_exact": false,
+      "candidate_changes": 15,
+      "candidate_exact": true,
+      "codes_improved": 15,
+      "codes_regressed": 0
+    },
+    {
+      "domain": "digital",
+      "detected_mode": "digital",
+      "base_ms": 7924.248,
+      "shadow_ms": 8511.667,
+      "reader_proposals": 12,
+      "base_exact": false,
+      "candidate_changes": 12,
+      "candidate_exact": true,
+      "codes_improved": 12,
+      "codes_regressed": 0
+    },
+    {
+      "domain": "digital",
+      "detected_mode": "digital",
+      "base_ms": 9784.672,
+      "shadow_ms": 10101.293,
+      "reader_proposals": 13,
+      "base_exact": false,
+      "candidate_changes": 13,
+      "candidate_exact": true,
+      "codes_improved": 13,
+      "codes_regressed": 0
+    },
+    {
+      "domain": "digital",
+      "detected_mode": "digital",
+      "base_ms": 11645.949,
+      "shadow_ms": 9767.879,
+      "reader_proposals": 15,
+      "base_exact": false,
+      "candidate_changes": 15,
+      "candidate_exact": true,
+      "codes_improved": 15,
+      "codes_regressed": 0
+    },
+    {
+      "domain": "digital",
+      "detected_mode": "digital",
+      "base_ms": 8677.124,
+      "shadow_ms": 8831.153,
+      "reader_proposals": 14,
+      "base_exact": false,
+      "candidate_changes": 14,
+      "candidate_exact": true,
+      "codes_improved": 14,
+      "codes_regressed": 0
+    },
+    {
+      "domain": "digital",
+      "detected_mode": "digital",
+      "base_ms": 8278.323,
+      "shadow_ms": 8113.895,
+      "reader_proposals": 13,
+      "base_exact": false,
+      "candidate_changes": 13,
+      "candidate_exact": true,
+      "codes_improved": 13,
+      "codes_regressed": 0
+    },
+    {
+      "domain": "digital",
+      "detected_mode": "digital",
+      "base_ms": 5217.022,
+      "shadow_ms": 4999.247,
+      "reader_proposals": 14,
+      "base_exact": false,
+      "candidate_changes": 14,
+      "candidate_exact": true,
+      "codes_improved": 14,
+      "codes_regressed": 0
+    },
+    {
+      "domain": "digital",
+      "detected_mode": "digital",
+      "base_ms": 4981.824,
+      "shadow_ms": 5107.643,
+      "reader_proposals": 14,
+      "base_exact": false,
+      "candidate_changes": 14,
+      "candidate_exact": true,
+      "codes_improved": 14,
+      "codes_regressed": 0
+    },
+    {
+      "domain": "digital",
+      "detected_mode": "digital",
+      "base_ms": 5608.253,
+      "shadow_ms": 5006.803,
+      "reader_proposals": 13,
+      "base_exact": false,
+      "candidate_changes": 13,
+      "candidate_exact": true,
+      "codes_improved": 13,
+      "codes_regressed": 0
+    },
+    {
+      "domain": "digital",
+      "detected_mode": "digital",
+      "base_ms": 5344.913,
+      "shadow_ms": 5441.536,
+      "reader_proposals": 15,
+      "base_exact": false,
+      "candidate_changes": 15,
+      "candidate_exact": true,
+      "codes_improved": 15,
+      "codes_regressed": 0
+    },
+    {
+      "domain": "digital",
+      "detected_mode": "digital",
+      "base_ms": 2971.057,
+      "shadow_ms": 2848.781,
+      "reader_proposals": 0,
+      "base_exact": false,
+      "candidate_changes": 0,
+      "candidate_exact": false,
+      "codes_improved": 0,
+      "codes_regressed": 0
+    },
+    {
+      "domain": "photo",
+      "detected_mode": "photo",
+      "base_ms": 7360.172,
+      "shadow_ms": 6626.635,
+      "reader_proposals": 0,
+      "base_exact": false,
+      "candidate_changes": 0,
+      "candidate_exact": false,
+      "codes_improved": 0,
+      "codes_regressed": 0
+    },
+    {
+      "domain": "photo",
+      "detected_mode": "photo",
+      "base_ms": 1732.264,
+      "shadow_ms": 1706.708,
+      "reader_proposals": 0,
+      "base_exact": true,
+      "candidate_changes": 0,
+      "candidate_exact": true,
+      "codes_improved": 0,
+      "codes_regressed": 0
+    }
+  ],
+  "domain_totals": {
+    "digital": {
+      "cases": 12,
+      "baseline_exact": 0,
+      "candidate_exact": 11,
+      "proposals": 153,
+      "adjusted": 153,
+      "improved_code_deck": 153,
+      "regressed_code_deck": 0
+    },
+    "photo": {
+      "cases": 2,
+      "baseline_exact": 1,
+      "candidate_exact": 1,
+      "proposals": 0,
+      "adjusted": 0,
+      "improved_code_deck": 0,
+      "regressed_code_deck": 0
+    }
+  },
+  "schema_compatibility": {
+    "shadow_scans_equal_to_off_after_removing_diagnostics": 14,
+    "quantity_only_mutation_in_candidate": true,
+    "new_or_removed_regions": 0,
+    "assets_unchanged": true,
+    "off_and_shadow_live_service_usage": false,
+    "production_checked": false,
+    "oracle_checked": false,
+    "blind_cases_reopened": false
+  },
+  "timing_caveat": "Single sequential off/shadow sample per case with other cloud QA active; no latency delta claim."
+}

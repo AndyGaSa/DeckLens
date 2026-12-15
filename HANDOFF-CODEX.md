@@ -32,3 +32,18 @@ Only the eventual three-case shadow run needs Oracle. No merge, service
 changes or deployment have been made. The V7 blind result was across a
 different scanner parent; consult [its report](https://github.com/AndyGaSa/DeckLens/blob/2222f39d3a5e0e90ae9e8c8b21906c97bd134caf/tools/recognition-v7/BLIND.md)
 for independent evidence from that branch, not from this main-based port.
+
+## Local release-port evidence
+
+[Anonymized smoke receipt](tools/digital-release/local-smoke.json): actual
+main-based `vision.analyze` on 14 known development inputs, with frozen
+5,544-image local catalogue. Off and shadow matched on all 14 after
+stripping diagnostics; gold-pill projections matched frozen V7 exactly on
+those same regions. Local candidate: **0/12 → 11/12 digital lists exact**,
+153 amount corrections and no code-deck regressions. The dark-disc capture
+had zero proposals; the two photos had zero proposals and kept 1/2 exact.
+No case was added to the independent test. Peak process RSS 1,604,032 KiB.
+One off→shadow measured sequence per case (p50 7.64→7.37 s, p95 10.44→9.88 s);
+cold starts and other host QA make those timings unsuitable for a performance
+delta claim. All 71 local tests passed. ARM64 and the deployed catalog remain
+unverified.
