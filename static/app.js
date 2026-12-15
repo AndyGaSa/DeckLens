@@ -1,4 +1,4 @@
-import { tr, locale, initLanguage } from "./language.js?v=idle-metrics";
+import { tr, locale, initLanguage } from "./language.js?v=quality-bench";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -354,7 +354,7 @@ function activityView() {
       <div class="activity-table"><table><caption>${tr("Actividad de los últimos 14 días")}</caption><thead><tr><th scope="col">${tr("Día")}</th>${fields.map(([,label]) => `<th scope="col">${tr(label)}</th>`).join("")}</tr></thead><tbody>${available.slice().reverse().map(d => `<tr><th scope="row">${esc(date(d.day))}</th>${fields.map(([k]) => `<td>${num(d[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     if (data.worker) {
       const w = data.worker;
-      panel.insertAdjacentHTML("beforeend", `<section class="panel activity-worker"><h2>${tr("Aprendizaje en segundo plano")}</h2><p>${tr("Fuentes verificadas")}: ${num(w.verified)} · ${tr("Enlaces pendientes")}: ${num(w.pending)}</p><p>${tr("Ejemplos utilizables")}: ${num(w.samples)} · ${tr("Ajuste validado")}: ${tr(w.promoted ? "Sí" : "Todavía no")}</p><p class="small">${w.enabled ? tr("Activado en ratos libres") : tr("Desactivado")}${w.last_run ? " · " + tr("Último ciclo") + ": " + esc(new Date(w.last_run * 1000).toLocaleString(locale())) : ""}${w.source_available === false ? " · " + tr("X no respondió en la última comprobación") : ""}</p></section>`);
+      panel.insertAdjacentHTML("beforeend", `<section class="panel activity-worker"><h2>${tr("Aprendizaje en segundo plano")}</h2><p>${tr("Fuentes verificadas")}: ${num(w.verified)} · ${tr("Enlaces pendientes")}: ${num(w.pending)}</p><p>${tr("Ejemplos utilizables")}: ${num(w.samples)} · ${tr("Ajuste validado")}: ${tr(w.promoted ? "Sí" : "Todavía no")}</p><p class="small">${w.enabled ? tr("Activado en ratos libres") : tr("Desactivado")}${w.last_run ? " · " + tr("Último ciclo") + ": " + esc(new Date(w.last_run * 1000).toLocaleString(locale())) : ""}${w.source_available === false ? " · " + tr("X no respondió en la última comprobación") : ""}</p>${w.quality?.photos ? `<h3>${tr("Pruebas con fotos de referencia")}</h3><p>${num(w.quality.exact)}/${num(w.quality.photos)} ${tr("listas exactas")}. ${tr("Códigos omitidos")}: ${num(w.quality.missing_codes)} · ${tr("Códigos de más")}: ${num(w.quality.extra_codes)} · ${tr("Cantidades erróneas")}: ${num(w.quality.wrong_counts)}.</p><p class="small">${tr("Son fotos conocidas, no una prueba con mazos nuevos.")}</p>` : ""}</section>`);
     }
   }).catch((e) => { if (panel.isConnected) panel.textContent = e.message; });
 }

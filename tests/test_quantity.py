@@ -32,6 +32,17 @@ class QuantityCalibration(unittest.TestCase):
         self.assertIsNone(train([replace(c, source=cases[0].source) for c in cases]))
         self.assertIsNone(train([replace(c, code="same card") for c in cases]))
 
+    def test_additional_groups_in_one_photo_do_not_inflate_photo_requirements(self):
+        original = self.cases()
+        extra = [replace(c, code=c.code+"-other") for c in original]
+        model = train(original + extra)
+        self.assertIsNotNone(model)
+        base = train(original)
+        self.assertIsNotNone(base)
+        self.assertGreater(len(model.labels), len(base.labels))
+        few_photos = original[:16]
+        self.assertIsNone(train(few_photos + [replace(c,code=c.code+"-other") for c in few_photos]))
+
     def test_rectified_repeat_changes_measurements(self):
         rng = np.random.default_rng(42)
         single = np.full((300, 360), 20, np.uint8)

@@ -93,3 +93,17 @@ class IdleAndActivityTests(unittest.TestCase):
         self.assertEqual(w.profile_order(["foo/status/1", "DogXwisdom/status/2",
                          "sson/status/3", "sstorm_tcg/status/4", "dogxwisdom/status/5"]),
                          ["dogxwisdom", "sstorm_tcg", "foo", "sson"])
+
+    def test_quality_distinguishes_detection_and_quantity_and_drops_stale_build(self):
+        items = [{"id": IDS[0], "qty": 1, "excluded":False},
+                 {"id": IDS[1], "qty": 3, "excluded":False},
+                 {"id": IDS[3], "qty": 1, "excluded":False},
+                 {"id": IDS[2], "qty": 4, "excluded":True}]
+        truth = {IDS[0]: 1, IDS[1]: 4, IDS[2]: 4}
+        self.assertEqual(w.score_scan({"items":items}, truth), (0,1,1,1))
+        self.assertEqual(w.score_scan({"items":[{"id":k,"qty":n,"excluded":False} for k,n in truth.items()]}, truth), (1,0,0,0))
+        with w.database() as db:
+            db.execute("INSERT INTO quality VALUES(?,?,?,?,?,?)",("old","old-code",1,0,0,0))
+            db.execute("INSERT INTO quality VALUES(?,?,?,?,?,?)",("new",w.scanner_version(),0,1,1,1))
+            self.assertEqual(w.quality_snapshot(db),{"photos":1,"exact":0,
+                "missing_codes":1,"extra_codes":1,"wrong_counts":1,"reference":"curated_development"})

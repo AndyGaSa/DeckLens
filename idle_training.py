@@ -15,6 +15,7 @@ import threading
 import time
 from collections import Counter
 from contextlib import closing, contextmanager
+from functools import lru_cache
 from pathlib import Path
 
 import quantity
@@ -51,6 +52,9 @@ def database():
              features BLOB NOT NULL, time INTEGER NOT NULL, PRIMARY KEY (id,code))""")
         db.execute("""CREATE TABLE IF NOT EXISTS state
             (key TEXT PRIMARY KEY, val INTEGER NOT NULL)""")
+        db.execute("""CREATE TABLE IF NOT EXISTS quality
+            (id TEXT PRIMARY KEY, version TEXT NOT NULL, exact INTEGER NOT NULL,
+             missing INTEGER NOT NULL, extra INTEGER NOT NULL, quantities INTEGER NOT NULL)""")
         yield db
 
 
@@ -77,10 +81,40 @@ def cases():
         return []
 
 
+@lru_cache(maxsize=1)
+def scanner_version():
+    digest = hashlib.sha256()
+    for name in ("vision.py","right_stacks.py","refine.py","geometry.py","strips.py","glare.py","repeated.py","requirements.txt"):
+        digest.update(Path(__file__).with_name(name).read_bytes())
+    return digest.hexdigest()[:16]
+
+
+def score_scan(scan, truth):
+    counts = Counter()
+    for c in scan["items"]:
+        if not c["excluded"]:
+            counts[c["id"]] += c["qty"]
+    expected, actual = set(truth), set(counts)
+    missing = len(expected - actual)
+    extra = len(actual - expected)
+    wrong = sum(counts[code] != truth[code] for code in expected & actual)
+    return int(not (missing or extra or wrong)), missing, extra, wrong
+
+
+def quality_snapshot(db):
+    n, exact, missing, extra, wrong = db.execute(
+        """SELECT COUNT(*), SUM(exact), SUM(missing), SUM(extra), SUM(quantities)
+           FROM quality WHERE version=?""", (scanner_version(),)
+    ).fetchone()
+    return {"photos": n, "exact": exact or 0, "missing_codes": missing or 0,
+            "extra_codes": extra or 0, "wrong_counts": wrong or 0,
+            "reference": "curated_development"}
+
+
 def summary():
     out = {"enabled": enabled(), "verified": 0, "pending": 0, "samples": 0,
            "last_run": None, "promoted": False, "checked": 0, "source_available": None,
-           "priority_profiles": list(PRIORITY_PROFILES)}
+           "priority_profiles": list(PRIORITY_PROFILES), "quality": None}
     if not DB.exists():
         return out
     try:
@@ -91,7 +125,8 @@ def summary():
                        checked=tally.get("checked", 0), source_available=bool(source[0]) if source else None,
                        samples=db.execute("SELECT COUNT(*) FROM labels").fetchone()[0],
                        last_run=previous(db, "last_run") or None,
-                       promoted=bool(previous(db, "promoted")))
+                       promoted=bool(previous(db, "promoted")),
+                       quality=quality_snapshot(db))
     except (sqlite3.Error, OSError):
         pass
     return out
@@ -191,14 +226,23 @@ def try_seed(db, now, get_catalog):
     for example in ordered:
         pid = example["id"]
         key = "seed:" + example["scan_key"]
-        if db.execute("SELECT 1 FROM queue WHERE id=?", (key,)).fetchone():
+        processed = db.execute("SELECT 1 FROM queue WHERE id=?", (key,)).fetchone()
+        evaluate = example["extra"] is None and not db.execute(
+            "SELECT 1 FROM quality WHERE id=? AND version=?", (key, scanner_version())
+        ).fetchone()
+        if processed and not evaluate:
             continue
         photo = ROOT / "posts" / f"{pid}-{example['index']}.jpg"
         if not photo.is_file():
             continue
         scan = analyze_photo(photo)
-        out = labels_for(scan, example["deck"], get_catalog(), seed=True) if scan else []
-        store(db, key, example["author"], out, now, url=example["url"])
+        if not processed:
+            out = labels_for(scan, example["deck"], get_catalog(), seed=True) if scan else []
+            store(db, key, example["author"], out, now, url=example["url"])
+        if evaluate:
+            result = scan or {"items": []}
+            db.execute("INSERT OR REPLACE INTO quality VALUES(?,?,?,?,?,?)",
+                       (key, scanner_version(), *score_scan(result, example["deck"])))
         return True
     return False
 
@@ -262,8 +306,13 @@ def one_job():
         # their private data and any community edits are not used as labels.
         enqueue(db, (d.get("url") for d in feed() if d.get("community")), now)
         discover(db, now)
-        if not try_public(db, now, catalog):
-            try_seed(db, now, catalog)
+        cycle = previous(db, "sample_order")
+        remember(db, "sample_order", cycle + 1)
+        db.commit()
+        if cycle % 2 == 0:
+            try_seed(db, now, catalog) or try_public(db, now, catalog)
+        else:
+            try_public(db, now, catalog) or try_seed(db, now, catalog)
     # This makes the validation run in the background too, not just on a
     # later user request. The scanner uses the same held-out model gate.
     import learning

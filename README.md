@@ -200,3 +200,13 @@ contributions; the base scanner remains if no candidate passes.
 
 `cache/idle-training-v1.sqlite3` holds bounded queue state and derived
 numeric labels. Check worker status through `GET /api/activity`.
+
+The worker alternates cached, manually transcribed reference photos with
+new public candidates. It reports exact lists, missing/extra card codes,
+and count errors for known single-photo references, separately from
+validation on held-out photos. The displayed reference checks are
+versioned with the scanner; a code change does not inherit old accuracy
+numbers. No synthetic scans are added to the usage funnel. The quantity
+model can use up to four regions per photo, while evaluation splits by
+author and keeps minimums and improvement requirements on distinct
+photos. A partial region match is not evidence that the full deck was read.

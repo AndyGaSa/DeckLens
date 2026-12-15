@@ -1,4 +1,10 @@
 const english = {
+  "Pruebas con fotos de referencia": "Reference photo checks",
+  "listas exactas": "exact lists",
+  "Códigos omitidos": "Missed card codes",
+  "Códigos de más": "Extra card codes",
+  "Cantidades erróneas": "Wrong quantities",
+  "Son fotos conocidas, no una prueba con mazos nuevos.": "These are known photos, not a test on new decks.",
   "Activado en ratos libres": "Enabled while idle",
   "Desactivado": "Disabled",
   "Último ciclo": "Last run",

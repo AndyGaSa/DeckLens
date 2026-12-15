@@ -94,15 +94,24 @@ class Model:
 
 
 def train(cases):
-    # First deduplicate near-identical whole photos and bound any single author.
-    independent, authors = [], Counter()
+    # Keep several verified card regions from a single photo, but don't
+    # treat them as independent images or let an author flood the split.
+    independent, authors, panels = [], Counter(), {}
     for c in cases:
         if len(c.features) != SIZE or not 1 <= c.count <= 4 or not 1 <= c.baseline <= 4:
             continue
-        if authors[c.author] >= 8 or any(near_source(c.source, r.source) for r in independent):
+        panel = panels.get(c.source)
+        if panel is None:
+            if authors[c.author] >= 8 or any(near_source(c.source, src) for src in panels):
+                continue
+            panel = (c.author, set())
+            panels[c.source] = panel
+            authors[c.author] += 1
+        owner, codes = panel
+        if owner != c.author or c.code in codes or len(codes) >= 4:
             continue
+        codes.add(c.code)
         independent.append(c)
-        authors[c.author] += 1
     owners = sorted(authors)
     if len(owners) < 8:
         return None
@@ -110,10 +119,12 @@ def train(cases):
     holdout = [r for r in independent if r.author in held]
     held_cards = {r.code for r in holdout}
     training = [r for r in independent if r.author not in held and r.code not in held_cards]
-    if len(training) < MIN_TRAIN or len(holdout) < MIN_HOLDOUT or len({r.count for r in training}) < 2:
+    if (len({r.source for r in training}) < MIN_TRAIN or
+            len({r.source for r in holdout}) < MIN_HOLDOUT or
+            len({r.count for r in training}) < 2):
         return None
     model = Model(training)
-    improvements = 0
+    improvements = set()
     for r in holdout:
         predicted = model.predict(r.features)
         if predicted is None or abs(predicted - r.baseline) != 1:
@@ -121,5 +132,5 @@ def train(cases):
         # A proposed change must not make any held-out example worse.
         if predicted != r.count:
             return None
-        improvements += 1
-    return model if improvements >= 3 else None
+        improvements.add(r.source)
+    return model if len(improvements) >= 3 else None
