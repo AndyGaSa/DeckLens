@@ -1,0 +1,11 @@
+layout,jpeg_quality,exact,expected,actual,missing_units,extra_units,image_sha256
+mixed-separated,95,True,"{""OP05-119"": 4}","{""OP05-119"": 4}",0,0,5d8473027e641b9acbbdd48057aad655552c3e6f267a2e46c8ae0fbc7fc9d2a4
+mixed-separated,55,True,"{""OP05-119"": 4}","{""OP05-119"": 4}",0,0,3e9e8270828824e947d4c500cbd401f25dc00d623bd6a70ec7035fdb10bc8e87
+mixed-overlap-obliterated,95,False,"{""OP05-119"": 4}","{""OP05-119"": 1}",3,0,8fdef957b919a136cf0ba05669411f9c53cac06338ce8d8bc75fd4c3600315f0
+mixed-overlap-obliterated,55,False,"{""OP05-119"": 4}","{""OP05-119"": 1}",3,0,47ff1118205ba04b09b307ce797d90ac6a242bbf9f093b3c361057a8891a8aa9
+mixed-overlap-visible,95,False,"{""OP05-119"": 4}","{""OP05-119"": 4, ""OP11-080"": 4}",0,4,551b7aa70be6dd857cf3817f89045e2e0a0dccd5ffbe986f600616753bba8bfd
+mixed-overlap-visible,55,False,"{""OP05-119"": 4}","{""OP05-119"": 4, ""OP11-080"": 4}",0,4,378a7fdebdc0e0515f4bc33b5b82abeb59ccb193f63a57683f86d4f8a8b8e0e7
+same-name-negative,95,True,"{""OP05-119"": 1, ""OP09-119"": 1}","{""OP05-119"": 1, ""OP09-119"": 1}",0,0,a6f95c2d5e6dfdb73a4068cb7e0b748fcdb9e3343f158a89256f319e0797d2e6
+same-name-negative,55,True,"{""OP05-119"": 1, ""OP09-119"": 1}","{""OP05-119"": 1, ""OP09-119"": 1}",0,0,718720f6d555fbde5041c92065b71d439109a3704237726d7382af128b30b8e2
+uniform-overlap-control,95,True,"{""OP05-119"": 4}","{""OP05-119"": 4}",0,0,1e5b057431cce71e294e20038ff1df1f1ec74d441c10daa24ed269f5fb296957
+uniform-overlap-control,55,True,"{""OP05-119"": 4}","{""OP05-119"": 4}",0,0,d4c0d73a5c092676d05763f4d4dc1f22b7b445a4a5ba86d451a92913cf6fff27
