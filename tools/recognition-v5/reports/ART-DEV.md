@@ -114,3 +114,11 @@ ruta de salida. `--reverse` invierte sólo las cuatro altas. Para resultados
 comparables al desarrollo, fija los dos flags de impresión de la tabla al
 ejecutar `art_full_photo.py`, no al congelar el banco. Para los 34 históricos
 no actives esos flags ni el OCR, y conserva el manifiesto sin los reservados.
+
+Referencias primarias adicionales: [Bandai presenta OP15-113 como premio de
+julio](https://www.onepiece-cardgame.com/events/season1-area-flagship.html);
+la [ruta oficial de OP11-041 p2](https://en.onepiece-cardgame.com/images/cardlist/card/OP11-041_p2.png?261016)
+no devolvió una imagen verificable desde este entorno. Los hashes usados en
+inferencia para Nami y Zoro corresponden a los espejos del manifiesto, no a
+una descarga oficial de bytes. La prueba histórica final se enlaza en
+[CATALOG-REGRESSION.md](CATALOG-REGRESSION.md).

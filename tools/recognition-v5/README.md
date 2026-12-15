@@ -31,3 +31,33 @@ Referencias: [método V4](../recognition-v4/README.md) ·
 [diferencias V4](../recognition-v4/reports/changes.csv) ·
 [resumen V4](../recognition-v4/reports/summary.json) ·
 [reserva V3](../detection-v3/reports/holdout-reservation.json).
+
+## Regresión de un catálogo ampliado
+
+Primero usa [el generador](reports/ART-DEV.md) para crear el directorio
+`$CANDIDATE` fuera del original. A continuación usa el mismo entorno Python
+de V4 y un directorio de resultados privado ya creado. Ningún comando usa
+la web de producción.
+
+```sh
+# Punto de partida: checkout V5, las rutas absolutas y Python en PATH si se
+# usa un virtualenv. El V4 previo se obtuvo con el mismo worker y --trace.
+python tools/recognition-v2/bench.py freeze --manifest "$MANIFEST" \
+  --cache "$CANDIDATE" --photos "$PHOTOS" --lock "$OUT/catalog-lock.json"
+env -i HOME="$HOME" PATH="$PATH" OPENBLAS_NUM_THREADS=1 OMP_THREAD_LIMIT=1 \
+  MKL_NUM_THREADS=1 PYTHONHASHSEED=0 \
+  python tools/recognition-v2/bench.py _worker "$PWD" "$CANDIDATE" \
+    "$PHOTOS" "$MANIFEST" "$OUT/catalog-lock.json" all "$OUT/catalog-trace.json" --trace
+python tools/recognition-v5/compare_catalog.py --base "$BASELINE_TRACE" \
+  --candidate "$OUT/catalog-trace.json" --out "$OUT/scored" \
+  --addition cards/OP11-041_v5mirror.jpg --addition cards/OP17-103_v5pcc.jpg \
+  --addition cards/OP14-037_v5bandai.jpg --addition cards/OP15-113_v5mirror.jpg
+```
+
+Para el candidato inicial cambia sólo `OP17-103_v5pcc.jpg` por
+`OP17-103_v5mirror.jpg`, y usa el índice calculado con `--variant initial`.
+El comparador exige los mismos 34 casos y hashes de imágenes, exactamente
+las altas declaradas y ningún cambio a las artes previas, modelo o recursos
+regionales. La única variación permitida aparte de las altas son los cuatro
+archivos de índice/catálogo. Los CSV sanitizados usan identificadores
+ordinales, no nombres ni URLs de jugadores. No publiques los trazados completos.
