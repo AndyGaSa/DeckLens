@@ -2,7 +2,7 @@
 import argparse, collections, hashlib, json, os, re, signal, statistics, sys, time
 from pathlib import Path
 
-HOME = Path(__file__).resolve().parent
+HOME = Path(os.environ.get("DECKLENS_QA_HOME", Path(__file__).resolve().parent)).resolve()
 REPO = Path(os.environ.get("DECKLENS_CODE", HOME.parents[1])).resolve()
 WORK = Path(os.environ.get("DECKLENS_RUN", REPO)).resolve()
 sys.path.insert(0, str(REPO))
