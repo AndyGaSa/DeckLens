@@ -29,7 +29,7 @@ class CopyRuleTests(unittest.TestCase):
         self.assertNotIn("rawQty", a)
 
     def test_bandai_card_text_exceptions(self):
-        items = [self.item(code,8) for code in ("OP01-075","OP16-042","OP18-093")]
+        items = [self.item(code,8) for code in ("OP01-075","OP08-072","OP16-042","OP18-093")]
         for item in items:
             self.assertEqual(allowed_copies(item["id"]),50)
         self.assertEqual(allowed_copies("OP18-094"),4)

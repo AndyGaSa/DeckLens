@@ -1,4 +1,4 @@
-import { tr, locale, initLanguage } from "./language.js?v=copy-limit";
+import { tr, locale, initLanguage } from "./language.js?v=copy-limit-2";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -62,7 +62,7 @@ const leader = (id) => card(id).kind === "Leader";
 // Backend supplies the limit from the same rule used by scanning and publishing.
 // The verified exceptions below are also available on offline/older catalogs.
 const copyLimit = (id) => card(id).copyLimit ??
-  (leader(id) ? 1 : ["OP01-075", "OP16-042", "OP18-093"].includes(id) ? 50 : 4);
+  (leader(id) ? 1 : ["OP01-075", "OP08-072", "OP16-042", "OP18-093"].includes(id) ? 50 : 4);
 const validLimits = (obj) =>
   Object.entries(obj).every(([id, n]) => n <= copyLimit(id));
 const remainingCopies = (id, except) => copyLimit(id) - deck.items

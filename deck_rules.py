@@ -4,9 +4,10 @@ from collections import defaultdict
 
 # Card text overrides 5-1-2-3 in Bandai's Comprehensive Rules.
 # https://en.onepiece-cardgame.com/cardlist/?series=569101
+# https://en.onepiece-cardgame.com/cardlist/?series=569108
 # https://en.onepiece-cardgame.com/cardlist/?series=569116
 # https://en.onepiece-cardgame.com/cardlist/?series=569118
-UNLIMITED = frozenset({"OP01-075", "OP16-042", "OP18-093"})
+UNLIMITED = frozenset({"OP01-075", "OP08-072", "OP16-042", "OP18-093"})
 
 
 def allowed_copies(code):
