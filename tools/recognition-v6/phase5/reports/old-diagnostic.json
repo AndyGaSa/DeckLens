@@ -1,0 +1,230 @@
+{
+  "records": [
+    {
+      "post": "bandai-official-utrecht-2026-09-04-coliseum-second-place",
+      "image_sha256": "f7767ac214bd9b4fc132491e6b8846f12e5972cd526e18c7f3b5e7a99e4dc25c",
+      "mode": "digital",
+      "scan_ms_including_shadow": 9545.76,
+      "expected_codes": 15,
+      "base_exact": false,
+      "shadow_exact": false,
+      "baseline_errors": {
+        "OP12-071": [
+          4,
+          1
+        ],
+        "OP15-067": [
+          4,
+          1
+        ],
+        "OP15-077": [
+          4,
+          2
+        ],
+        "OP15-078": [
+          4,
+          1
+        ]
+      },
+      "shadow_errors": {
+        "OP12-071": [
+          4,
+          1
+        ],
+        "OP15-067": [
+          4,
+          1
+        ],
+        "OP15-077": [
+          4,
+          2
+        ]
+      },
+      "frozen_circular_hints": [],
+      "diagnostic": {
+        "state": "rescue_hints",
+        "grid_before": false,
+        "grid_after": true,
+        "dropped_slots": [
+          14
+        ],
+        "hints": [
+          {
+            "code": "OP15-061",
+            "quantity": 4,
+            "eligible": false
+          },
+          {
+            "code": "OP15-075",
+            "quantity": 4,
+            "eligible": false
+          },
+          {
+            "code": "OP15-076",
+            "quantity": 4,
+            "eligible": false
+          },
+          {
+            "code": "OP15-078",
+            "quantity": 4,
+            "eligible": true
+          }
+        ],
+        "projection": {
+          "OP15-078": 4
+        }
+      }
+    },
+    {
+      "post": "reddit-1wbn1t7",
+      "image_sha256": "56c53055a8a63fa1603da525399784be1869a7213076edbd2c3d36fa8094fb85",
+      "mode": "digital",
+      "scan_ms_including_shadow": 5398.78,
+      "expected_codes": 14,
+      "base_exact": false,
+      "shadow_exact": false,
+      "baseline_errors": {
+        "OP15-088": [
+          4,
+          1
+        ],
+        "OP17-080": [
+          4,
+          1
+        ],
+        "OP17-081": [
+          4,
+          1
+        ],
+        "OP17-082": [
+          4,
+          1
+        ],
+        "OP17-086": [
+          4,
+          1
+        ],
+        "OP17-087": [
+          4,
+          1
+        ],
+        "OP17-089": [
+          4,
+          1
+        ],
+        "OP17-091": [
+          2,
+          1
+        ],
+        "OP17-093": [
+          3,
+          1
+        ],
+        "OP17-094": [
+          4,
+          1
+        ],
+        "OP17-095": [
+          4,
+          1
+        ],
+        "OP17-098": [
+          2,
+          1
+        ],
+        "OP17-119": [
+          4,
+          1
+        ],
+        "ST14-017": [
+          3,
+          1
+        ]
+      },
+      "shadow_errors": {
+        "OP15-088": [
+          4,
+          1
+        ],
+        "OP17-080": [
+          4,
+          1
+        ],
+        "OP17-081": [
+          4,
+          1
+        ],
+        "OP17-082": [
+          4,
+          1
+        ],
+        "OP17-086": [
+          4,
+          1
+        ],
+        "OP17-087": [
+          4,
+          1
+        ],
+        "OP17-089": [
+          4,
+          1
+        ],
+        "OP17-091": [
+          2,
+          1
+        ],
+        "OP17-093": [
+          3,
+          1
+        ],
+        "OP17-094": [
+          4,
+          1
+        ],
+        "OP17-095": [
+          4,
+          1
+        ],
+        "OP17-098": [
+          2,
+          1
+        ],
+        "OP17-119": [
+          4,
+          1
+        ],
+        "ST14-017": [
+          3,
+          1
+        ]
+      },
+      "frozen_circular_hints": [],
+      "diagnostic": {
+        "state": "legacy_grid_abstained",
+        "grid_before": true,
+        "grid_after": true,
+        "dropped_slots": [],
+        "hints": [],
+        "projection": {}
+      }
+    }
+  ],
+  "arch": "x86_64",
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "peak_rss_kib": 1670276,
+  "assets": {
+    "catalog.json": "cce7fb8e70533faafe19c42438dca81fa4851c66cc781eff8dbd9a335eb2ed21",
+    "index.npz": "a94d396d4bdca3aea290ba283c375062f1e99a70a62ce113e665260f1dd86196",
+    "local.ivf": "b9a41899706df2003d3a215b61c6e378617ea0f47b0e2f28bb392fc3420c58e5",
+    "points.npz": "4a672988ac0b48c7097563a371b06c267963a76632391714312d5610646d9354",
+    "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f"
+  },
+  "sources": {
+    "vision.py": "d49afc800c2b53b279ecc4443ce6f8470b7d5e6e7298ffcc5c4b433b6e77776b",
+    "digital_grid_v6.py": "1407a0a948e015ef510e741694e641ea08fef7d5b34d0b28c8e6abb1179dc772",
+    "digital_corner_v4.py": "c1053c47c5e875fe743fa90cc4b65551993d8f82f7c64bede7cb9744f03b3a6f",
+    "digital_multiplier_v4.py": "7218a1e685ae8a44820482a29d015f7e9e291a5cdf59f5b7be008b4b06cef308"
+  }
+}

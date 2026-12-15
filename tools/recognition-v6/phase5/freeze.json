@@ -1,0 +1,12 @@
+{
+  "base": "47fc2f8",
+  "flag": "DECKLENS_DIGITAL_GRID_V6=shadow",
+  "scope": "immutable before new-format holdback; no held-back inputs opened by implementer",
+  "files": {
+    "digital_grid_v6.py": "1407a0a948e015ef510e741694e641ea08fef7d5b34d0b28c8e6abb1179dc772",
+    "vision.py": "d49afc800c2b53b279ecc4443ce6f8470b7d5e6e7298ffcc5c4b433b6e77776b",
+    "digital_corner_v4.py": "c1053c47c5e875fe743fa90cc4b65551993d8f82f7c64bede7cb9744f03b3a6f",
+    "digital_multiplier_v4.py": "7218a1e685ae8a44820482a29d015f7e9e291a5cdf59f5b7be008b4b06cef308"
+  },
+  "candidate_version": 2
+}

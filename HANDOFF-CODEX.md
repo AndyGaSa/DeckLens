@@ -25,3 +25,8 @@ No se escanearon los ciegos ni se reutilizó la pareja de fase 1.
 14 errores inspeccionados; la prueba en sombra de conservar recuentos
 previos no cambió ninguna salida final en 25 fotos de desarrollo. No había
 ejemplos reales con autorización documentada: no se entrenó. Sigue el OCR.
+
+**Fase 5, variante congelada:** [cuadrícula circular en sombra](tools/recognition-v6/phase5/README.md).
+La captura Bandai ya expuesta pasa de rechazo a cuadrícula aceptada
+y de 4 a 3 errores proyectados. El control rectangular no cambia.
+En curso la prueba independiente con capturas nuevas; no se modifican salidas activas.
