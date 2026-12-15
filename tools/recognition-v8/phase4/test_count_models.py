@@ -1,9 +1,12 @@
 from argparse import Namespace
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json
 
 import numpy as np
 
-from count_models import eligible, summary, score, pick, region_hash, run_train
+from count_models import eligible, summary, score, pick, region_hash, run_train, verified_input, sha, require_balanced_training
 
 
 def row(**overrides):
@@ -18,7 +21,7 @@ def row(**overrides):
 
 def permission():
     return {"receipt":dict(scope="decklens-local-training",authority_confirmed=True,
-                           provenance_ref="private-proof",sha256="b"*64)}
+                           provenance_ref="private-proof",sha256="b"*64,opt_in=True,active=True)}
 
 
 class Comparisons(unittest.TestCase):
@@ -28,6 +31,33 @@ class Comparisons(unittest.TestCase):
             self.assertEqual(eligible([r],consent,set(),"development")[0],[])
         self.assertEqual(eligible([row()],permission(),{"event"},"development")[0],[])
         self.assertEqual(len(eligible([row()],permission(),set(),"development")[0]),1)
+
+    def test_current_consent_and_phase3_bound_handoff(self):
+        grant=permission()
+        grant["receipt"]["active"]=False
+        self.assertEqual(eligible([row(layout="stack")],grant,set(),"development")[0],[])
+        self.assertEqual(len(eligible([row(layout="stack")],permission(),set(),"development")[0]),1)
+        with TemporaryDirectory() as td:
+            p=Path(td)
+            files={name:p/name for name in ("annotations","consents","withdrawals")}
+            for name,data in (("annotations",[]),("consents",{}),("withdrawals",[])):
+                files[name].write_text(json.dumps(data))
+            proof={"schema":"v8-admission-handoff-1","eligible":0,
+                   "sha256":{k:sha(v) for k,v in files.items()}}
+            receipt=p/"handoff"
+            receipt.write_text(json.dumps(proof))
+            args=Namespace(**files,admission_receipt=receipt)
+            self.assertEqual(verified_input(args),[])
+            files["withdrawals"].write_text('["revoked"]')
+            with self.assertRaisesRegex(ValueError,"admission"):
+                verified_input(args)
+
+    def test_full_balanced_gate_requires_each_quantity(self):
+        def samples(n):
+            return [dict(copies=k) for k in range(1,5) for _ in range(n)]
+        self.assertIsNone(require_balanced_training(samples(100),samples(25)))
+        with self.assertRaisesRegex(ValueError,"insufficient authorized balance"):
+            require_balanced_training(samples(100),samples(25)[:-1])
 
     def test_never_trains_without_groups(self):
         rows=[row()]

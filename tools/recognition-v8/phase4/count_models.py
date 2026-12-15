@@ -49,7 +49,10 @@ def eligible(rows,ledger,withdrawals,split):
     for r in accepted:
         if r["event_group"] in withdrawals or r["deck_group"] in withdrawals:
             exclusions["withdrawn"]=exclusions.get("withdrawn",0)+1
-        elif (r.get("layout") not in ("single","horizontal","vertical","mixed","separated")
+        elif (ledger[r["consent_ref"]].get("opt_in") is not True
+              or ledger[r["consent_ref"]].get("active") is not True):
+            exclusions["no_active_affirmative_permission"]=exclusions.get("no_active_affirmative_permission",0)+1
+        elif (r.get("layout") not in ("individual","stack","single","horizontal","vertical","mixed","separated")
               or any(not isinstance(r.get(k),str) or not OPAQUE.fullmatch(r[k])
                      for k in ("reviewer_ref","review_evidence_ref"))):
             exclusions["uncertain_region"]=exclusions.get("uncertain_region",0)+1
@@ -282,17 +285,35 @@ def run_train(args, rows, info):
     return dict(models=files,training_wall_sec=round(time.perf_counter()-started,3))
 
 
+def require_balanced_training(development,evaluation):
+    a=Counter(r["copies"] for r in development)
+    b=Counter(r["copies"] for r in evaluation)
+    if any(a[k]<100 or b[k]<25 for k in range(1,5)):
+        raise ValueError("insufficient authorized balance: need 100 development and 25 evaluation regions per quantity")
+
+
+def verified_input(args):
+    proof=json.loads(args.admission_receipt.read_text())
+    payload={k:sha(getattr(args,k)) for k in ("annotations","consents","withdrawals")}
+    if proof.get("schema")!="v8-admission-handoff-1" or proof.get("sha256")!=payload:
+        raise ValueError("Phase 3 admission, current permission or withdrawals changed; run admission again")
+    rows=json.loads(args.annotations.read_text())
+    if not isinstance(rows,list) or len(rows)!=proof.get("eligible"):
+        raise ValueError("Expected the bound approved.private.json array")
+    return rows
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action",choices=("inventory","train","evaluate"))
-    for name in ("annotations","consents","withdrawals","media","output"):
+    for name in ("annotations","consents","withdrawals","media","output","admission-receipt"):
         parser.add_argument("--"+name,type=Path,required=True)
     parser.add_argument("--models",type=Path)
     parser.add_argument("--legacy",type=Path)
     parser.add_argument("--arches",nargs="+",choices=ARCHES,default=list(ARCHES))
     args=parser.parse_args()
     cv.setNumThreads(1)
-    rows=[json.loads(line) for line in args.annotations.read_text().splitlines() if line.strip()]
+    rows=verified_input(args)
     ledger=json.loads(args.consents.read_text())
     withdrawn=set(json.loads(args.withdrawals.read_text()))
     chosen="evaluation" if args.action=="evaluate" else "development"
@@ -301,6 +322,8 @@ def main():
     payload=dict(info,action=args.action,partition=chosen,platform=platform.machine(),
                  python=platform.python_version(),opencv=cv.__version__,numpy=np.__version__)
     if args.action=="train":
+        evaluation,_=eligible(rows,ledger,withdrawn,"evaluation")
+        require_balanced_training(accepted,evaluation)
         payload.update(run_train(args,accepted,info))
     elif args.action=="evaluate":
         payload.update(run_eval(args,accepted))

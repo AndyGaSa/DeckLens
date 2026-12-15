@@ -17,12 +17,12 @@ Su evaluación usa OpenCV DNN, no PyTorch ni servicios externos.
 
 ## Datos y comparación
 
-- JSONL privado con los campos de V6: `id, photo_group, player_group,
+- JSON array privado de fase 3 con los campos de V6: `id, photo_group, player_group,
   variant_group, consent_ref, sha256, partition, origin, checked_visual,
   ambiguity, stack_kind, copies, quad`. Añade `event_group, deck_group,
   card_code, layout, reviewer_ref, review_evidence_ref`. Todos los
   identificadores son opacos. `layout`: single, horizontal, vertical,
-  mixed, separated. Documenta el área completa y excluye pilas ambiguas
+  mixed, separated; también acepta individual/stack de fase 3. Documenta el área completa y excluye pilas ambiguas
   o recortes invasivos de otro código. El cuadrilátero normalizado sigue
   siendo el de la carta frontal; no se generan etiquetas por predicción.
 - Consentimiento privado vinculado al SHA de la foto y probado por una
@@ -30,9 +30,9 @@ Su evaluación usa OpenCV DNN, no PyTorch ni servicios externos.
   alcance V6 `decklens-local-training`; la finalidad editorial no cuenta.
   Guarda el registro de retiradas fuera de Git. Si cambia, se bloquea
   la comparación con pesos anteriores hasta revisar contribuciones y
-  reentrenar. El entrenamiento exige al menos cinco fotos y dos eventos
-  independientes por cantidad; no garantiza que esas cifras basten para
-  proponer un cambio de producción.
+  reentrenar. El CLI exige 100 regiones de desarrollo y 25 de evaluación
+  por cantidad, además de cinco fotos y dos eventos independientes por
+  cantidad en desarrollo. Esto no autoriza activar el modelo.
 - Particiones disjuntas por foto, familia de variantes, jugador, evento y
   mazo. La preparación solo recibe desarrollo y evaluación autorizados;
   nunca le pases los dos conjuntos reservados del proyecto.
@@ -52,9 +52,13 @@ Su evaluación usa OpenCV DNN, no PyTorch ni servicios externos.
   extracción de JPEG y rectificación, no representan latencia de página
   ni ARM64.
 
+Ejecuta la admisión de fase 3 de nuevo cuando cambie el consentimiento
+o las retiradas. El comparador no acepta listas sin el recibo de admisión
+que compromete anotaciones, consentimientos y retiradas vigentes.
+
 Desde la raíz, tras preparar los datos privados:
 
-    BASE="--annotations /private/regions.jsonl --consents /private/consents.json --withdrawals /private/withdrawals.json --media /private/jpeg"
+    BASE="--annotations /private/admission/approved.private.json --admission-receipt /private/admission/handoff.private.json --consents /private/consents.json --withdrawals /private/withdrawals.json --media /private/jpeg"
     python tools/recognition-v8/phase4/count_models.py inventory $BASE --output /private/inventory.json
     python tools/recognition-v8/phase4/count_models.py train $BASE --models /private/version-new --output /private/training.json
     python tools/recognition-v8/phase4/count_models.py evaluate $BASE --models /private/version-new --legacy /private/legacy.json --output /private/evaluation.json

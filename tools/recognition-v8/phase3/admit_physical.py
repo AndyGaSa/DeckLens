@@ -256,6 +256,13 @@ def main():
     for name,value in (("aggregate.json",metrics(split,n,reasons,read(a.v7_qa_receipt,{}),a.seed)),
                        ("approved.private.json",split)):
         f=out/name;f.write_text(json.dumps(value,indent=2)+"\n");f.chmod(0o600)
+    handoff=out/"handoff.private.json"
+    files={"annotations":out/"approved.private.json","consents":a.consents,
+           "withdrawals":a.withdrawals}
+    commitments={k:digest(f) for k,f in files.items() if f is not None}
+    handoff.write_text(json.dumps({"schema":"v8-admission-handoff-1","eligible":len(split),
+                                   "sha256":commitments},indent=2)+"\n")
+    handoff.chmod(0o600)
     print("Approved training-eligible stacks:",len(split))
 
 
