@@ -1,0 +1,72 @@
+{
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "opencv": "4.12.0",
+    "numpy": "2.2.6",
+    "peak_rss_kib": 370124
+  },
+  "inputs_sha256": "29a5bcfdb011f9f21f4fd86908b50d3f097ed157140f402b2f3d43866a173bd6",
+  "indexes": {
+    "original_index": {
+      "index.npz": "5ae61f88875ef8359d5d10af6ed86eb2f91b19c976e6969a7b9acaa2a2fbf84f",
+      "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f",
+      "catalog.json": "cce7fb8e70533faafe19c42438dca81fa4851c66cc781eff8dbd9a335eb2ed21"
+    },
+    "expanded_index": {
+      "index.npz": "a94d396d4bdca3aea290ba283c375062f1e99a70a62ce113e665260f1dd86196",
+      "model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f",
+      "catalog.json": "cce7fb8e70533faafe19c42438dca81fa4851c66cc781eff8dbd9a335eb2ed21"
+    }
+  },
+  "conditions": {
+    "original": {
+      "stack_diagnostic_ms": {
+        "median": 6.31,
+        "p95": 10.36
+      },
+      "n": 28,
+      "abstained": 25,
+      "correct": 3,
+      "wrong": 0,
+      "flags": 26,
+      "direction_flags": 19,
+      "quantity_changed": 0,
+      "top1_changed_by_index": 0,
+      "top1_changed_by_jpeg_original": 0,
+      "top1_changed_by_jpeg_expanded": 0
+    },
+    "jpeg80": {
+      "stack_diagnostic_ms": {
+        "median": 9.73,
+        "p95": 11.3
+      },
+      "n": 28,
+      "abstained": 24,
+      "correct": 4,
+      "wrong": 0,
+      "flags": 27,
+      "direction_flags": 17,
+      "quantity_changed": 1,
+      "top1_changed_by_index": 0,
+      "top1_changed_by_jpeg_original": 0,
+      "top1_changed_by_jpeg_expanded": 0
+    },
+    "jpeg45": {
+      "stack_diagnostic_ms": {
+        "median": 7.81,
+        "p95": 9.89
+      },
+      "n": 28,
+      "abstained": 25,
+      "correct": 3,
+      "wrong": 0,
+      "flags": 27,
+      "direction_flags": 18,
+      "quantity_changed": 4,
+      "top1_changed_by_index": 0,
+      "top1_changed_by_jpeg_original": 0,
+      "top1_changed_by_jpeg_expanded": 0
+    }
+  }
+}

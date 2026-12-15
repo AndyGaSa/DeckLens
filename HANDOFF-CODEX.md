@@ -6,6 +6,7 @@ despliegue, activación de OCR ni acceso a los dos mazos reservados.
 - [Protocolo y verificación de entradas](tools/recognition-v5/README.md)
 - [Reproducción de las 100 filas de V4](tools/recognition-v5/V4-BASELINE.md)
 - [OCR circular independiente: 4 correcciones, 0 regresiones, 11 abstenciones en el positivo](tools/recognition-v5/CIRCULAR-OCR.md)
+- [Diagnóstico físico: 28 grupos, dos fotos de desarrollo](tools/recognition-v5/physical/README.md)
 - [Hashes del experimento](tools/recognition-v5/reports/freeze.json)
 - [Handoff V4 inmutable](https://github.com/AndyGaSa/DeckLens/blob/dbbfe49342182d30c1cd1948d01bd0189be34fa4/HANDOFF-CODEX.md)
 
@@ -24,7 +25,8 @@ y recursos regionales), y los hashes del código. No abrió los reservados.
    recompresión. Es replay de geometría anotada; no activar en runtime.
 3. Verificar artes oficiales en recortes y separar sus efectos de los
    cambios del índice con altas de control y distinto orden.
-4. Anotar pilas físicas de desarrollo y probar estabilidad. No cambiar
-   cantidades cuando la evidencia no alcance.
+4. Pilas físicas: 3–4 aciertos aceptados, 0 errores aceptados y 24–25
+   abstenciones sobre 28 grupos ya anotados. La discrepancia fue demasiado
+   frecuente para recomendar mostrar todas las alertas. Sin cambio activo.
 5. Integración comunitaria de ensayo en rama aparte desde `main`; ninguna
    recopilación activada en DeckLens.
