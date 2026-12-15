@@ -1,62 +1,67 @@
-# DeckLens Detection V3 · relevo para Codex
+# DeckLens Quantity V4 · relevo para Codex
 
-**Decisión: no activar la segunda pasada clásica.** En los mismos 34 mazos
-(37 fotos congeladas, catálogo ampliado de 5.476 JPG), A y B sombra
-terminaron en **19/34 listas exactas**; **12 omisiones**
-siguen abiertas, con **0 recuperadas** y **0 salidas modificadas**.
-No se tocó el contador. Rama aislada, sin merge, despliegue, recopilación ni
-API de pago. Los modelos sintéticos siguen apagados.
+**No recomiendo activar ningún cambio de conteo.** Reejecuté la base V3 y
+comparé las variantes sobre sus mismas regiones, 34 mazos / 37 fotos /
+catálogo Dot de 5.476 JPG. Se mantuvieron **19/34 exactas, 12 omisiones,
+2 extras y 26 errores de cantidad** en la configuración seleccionada.
+No se alcanzó la meta del 50%. Nada de merge, despliegue o entrenamiento.
+Los dos mazos reservados nuevos permanecen sin puntuar.
 
-## Medición
+## El conteo físico no pasa la puerta
 
-- **A:** geometría/SIFT existente. **B:** contornos, bordes y geometría,
-  propuestas independientes del código. Respeta las zonas ya aceptadas.
-  Rectifica las zonas libres y compara top 10 visual, color y OCR local
-  opcional. No deduce copias ni usa el total del mazo. El alcance sombra
-  nunca altera el listado.
-- En **27 fotos físicas** generó 168 propuestas;
-  156 tocaron regiones ya detectadas. Clasificó
-  12 libres; 12 apuntaron a códigos ajenos al
-  mazo y todos se descartaron. En 3/11 rectángulos revisados de
-  omisión hubo solapamiento espacial aproximado, no identidad confirmada.
-  El CSV separa candidatos falsos de falsos positivos realmente añadidos (0).
-  Mediana de la pasada **129 ms**, p95 **221 ms** x86.
-  RSS pico del proceso A/B: 2061/2061 MiB.
-  Corridas con trazas; no es una medición de latencia de producción.
-- **Piloto de regiones raw**, emparejamiento uno a uno a IoU ≥ 0,50,
-  3 imágenes de desarrollo (46 frentes). Revisión visual por agentes, no
-  anotaciones humanas ni test independiente. El IoU se promedia entre aciertos.
+| Brazo | Cantidades mal / 34 | Exactas | Listas exactas perdidas | Mediana extra en su dominio |
+|---|---:|---:|---:|---:|
+| Base | 26 | 19 | 0 | — |
+| A · homografía | 26 | 19 | 0 | 36,3 ms |
+| B · bordes repetidos | 34 | 14 | 5 | 58,1 ms |
+| C · franjas NCC | 33 | 13 | 6 | 71,5 ms |
+| D · coste y elementos repetidos | 26 | 19 | 0 | 49,4 ms |
+| E · agregación y duplicados | 26 | 19 | 0 | 2,2 ms |
+| Concordancia B/C/D | 26 | 19 | 0 | 188,3 ms |
+| OCR digital de cuadrícula | 26 | 19 | 0 | 12,6 ms |
+| OCR de círculo, exploratorio | 22 | 19 | 0 | 16,3 ms |
 
-| Piloto | Recall A / B | Precisión A / B | IoU medio A / B |
-|---|---:|---:|---:|
-| Total | 38/46 / 30/46 | 38/43 / 30/31 | 0.927 / 0.872 |
-| Física | 27/30 / 15/30 | 27/27 / 15/16 | 0.901 / 0.825 |
-| Digital | 11/16 / 15/16 | 11/16 / 15/15 | 0.993 / 0.919 |
+A rectificó **383 regiones** pero no puede deducir cantidad por sí sola.
+B corrigió un Galdino 2→3 y empeoró otros nueve códigos. No se fusionó
+ninguna variante: ninguna mejoró desarrollo sin regresiones. No se usa
+el total de 50 ni se fuerza un playset. La regla de copias es sólo un
+veto de plausibilidad para una nueva propuesta. RSS pico x86: **2.062 MiB**
+en el escáner base y **170 MiB** por worker de replay de cantidades; no
+son picos simultáneos de producción. La mediana extra mide postproceso
+con la imagen ya decodificada.
 
-No existe verdad humana exhaustiva de regiones de los 34 mazos; no atribuir
-el recall del piloto al lote completo. En el lote, el test heredado siguió
-sin mejorar; el holdout nuevo (Singapur físico y Alicante digital) quedó
-reservado sin puntuación y fuera de ajustes.
+**Señal útil sin validar:** el OCR de círculos superpuestos corrigió
+**4 de los 5 errores locales en una captura de validación**, sin arreglar
+la lista completa ni introducir cambios en el resto del banco. Se añadió
+tras revisar ese formato visualmente, quedó fuera de selección y no es
+prueba independiente. Próximo paso: nuevas capturas del mismo tipo con
+etiquetas verificadas y variedad de escalas; no abrir los dos holdouts
+reservados para elegir umbrales.
 
-## Modelos y datos
+## Oracle D y diagnóstico visual
 
-- **C:** YOLOX-Nano (416) y NanoDet-Plus (320) localizan una sola clase,
-  carta, sin saber su código. Código upstream Apache 2.0; permiso de los
-  pesos publicados no verificado, no se bajaron. Ambos grafos ONNX con
-  pesos aleatorios pasaron ejecución con un tensor cero en CPU x86.
-  Mediana de grafo, sin decodificador: 17.5 y
-  11.1 ms. No son métricas de precisión, ni prueba
-  ARM64. Recetas reproducibles desde cero y versiones fijadas; ningún
-  entrenamiento con imágenes.
-- Anotador local probado en Chromium: dibuja y ajusta cuatro esquinas,
-  pila/individual, parcial, DON, premio, cantidad y verificación. COCO y OBB.
-  Hay **502 propuestas sin verificar** en 31 fotos de desarrollo, ligadas al SHA,
-  preparadas para revisión privada. No confundir con 500 aportaciones reales:
-  **0 recortes con permiso de entrenamiento**. Separar conservación y
-  entrenamiento; prototipo local con retirada/caducidad, sin endpoints.
+El informe de Muse verifica **23/34 exactas, 35 errores: 22 de cantidad,
+11 omisiones y 2 extras**. Las 37 fotos coinciden por SHA, pero Oracle
+usa otro catálogo e índices ARM64; un 22 en el replay Dot no es un
+resultado de Oracle. Audité los 22 errores: 10 pilas solapadas, 6 insignias
+digitales, 3 posibles bordes falsos, 2 reflejos y 1 posible duplicado.
+Sin caso de copias separadas confirmado en esos 22. Los paneles leen
+cifras de D y marcan líneas/iconos de la traza independiente de Dot V3.
+No afirman qué voto falló en Oracle. Pedir a Muse trazas por región con
+las mismas opciones, sin reiniciar producción, antes de atribuir causas.
 
-Repetición exacta, configuración de datos y modelos:
-[README](tools/detection-v3/README.md), [anotador](tools/detection-v3/ANNOTATION.md),
-[modelos](tools/detection-v3/TEST-DETECTORS.md).
-Priorizar propuestas con bordes interrumpidos y negativos parecidos a cartas,
-sin abrir el holdout para calibrar ni ajustar ahora el contador.
+## Las 7 omisiones de desarrollo
+
+Con cuadriláteros manuales ciegos al clasificador: **top 1: 2/7;
+top 5 y top 10: 3/7**. Los siete códigos existen en el índice. Buggy y
+el líder Luffy recuperaron top 1 con el arte correcto; O-Robi, top 3.
+Los otros cuatro no entraron en top 10 y su dibujo observado difiere de
+las variantes indexadas. For Fun se verificó contra la ficha japonesa
+promocional de Bandai: el JPG indexado es otra ilustración. Un recorte
+correcto no basta si el catálogo no cubre el arte.
+
+[Reproducción](tools/recognition-v4/README.md) ·
+[Matriz](tools/recognition-v4/reports/matrix.csv) ·
+[Cambios por código](tools/recognition-v4/reports/changes.csv) ·
+[Auditoría Oracle](tools/recognition-v4/reports/oracle-d-quantity-errors.csv) ·
+[Ranking de recortes](tools/recognition-v4/reports/ranked-crops.csv).

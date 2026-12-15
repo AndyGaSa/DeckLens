@@ -1,0 +1,171 @@
+[
+  {
+    "image": "2117542300947816587-0.jpg",
+    "code": "OP17-103",
+    "quad_px": [
+      [
+        1092,
+        197
+      ],
+      [
+        1193,
+        197
+      ],
+      [
+        1197,
+        346
+      ],
+      [
+        1090,
+        351
+      ]
+    ],
+    "art_match_status": "observed_art_not_in_indexed_variants",
+    "evidence": "Frente Katakuri japonés oscuro; única miniatura canónica local visualmente distinta."
+  },
+  {
+    "image": "2126975957466829086-0.jpg",
+    "code": "ST25-004",
+    "quad_px": [
+      [
+        270,
+        231
+      ],
+      [
+        383,
+        227
+      ],
+      [
+        390,
+        384
+      ],
+      [
+        272,
+        389
+      ]
+    ],
+    "art_match_status": "matched_illustration",
+    "evidence": "Dos cabeceras a la izquierda; coincide la composición de _v46d4daf57, no necesariamente el idioma."
+  },
+  {
+    "image": "2129518712386715685-0.jpg",
+    "code": "OP15-113",
+    "quad_px": [
+      [
+        609,
+        731
+      ],
+      [
+        990,
+        721
+      ],
+      [
+        1004,
+        1240
+      ],
+      [
+        628,
+        1253
+      ]
+    ],
+    "art_match_status": "observed_art_not_in_indexed_variants",
+    "evidence": "Zoro japonés foil, distinto de las dos impresiones locales."
+  },
+  {
+    "image": "2132026197571997791-0.jpg",
+    "code": "OP13-001",
+    "quad_px": [
+      [
+        42,
+        130
+      ],
+      [
+        189,
+        127
+      ],
+      [
+        196,
+        338
+      ],
+      [
+        47,
+        340
+      ]
+    ],
+    "art_match_status": "matched_illustration",
+    "evidence": "Líder Luffy boca abierta a izquierda; coincide con p1."
+  },
+  {
+    "image": "2069098163592417325-0.jpg",
+    "code": "OP11-041",
+    "quad_px": [
+      [
+        20,
+        814
+      ],
+      [
+        242,
+        788
+      ],
+      [
+        266,
+        1098
+      ],
+      [
+        33,
+        1129
+      ]
+    ],
+    "art_match_status": "observed_art_not_in_indexed_variants",
+    "evidence": "Líder Nami con arte rojo, distinto de las cuatro referencias locales."
+  },
+  {
+    "image": "2129893698787782803-0.jpg",
+    "code": "EB05-033",
+    "quad_px": [
+      [
+        3018,
+        668
+      ],
+      [
+        3565,
+        635
+      ],
+      [
+        3732,
+        1212
+      ],
+      [
+        3169,
+        1228
+      ]
+    ],
+    "art_match_status": "printing_not_independently_confirmed",
+    "evidence": "O-Robi en la esquina junto a Yamato, dado delante; se reconoce el nombre, no se afirma impresión con certeza."
+  },
+  {
+    "image": "2119391989384843331-0.jpg",
+    "code": "OP14-037",
+    "quad_px": [
+      [
+        1137,
+        723
+      ],
+      [
+        1272,
+        716
+      ],
+      [
+        1286,
+        930
+      ],
+      [
+        1140,
+        934
+      ]
+    ],
+    "art_match_status": "observed_art_not_in_indexed_variants",
+    "evidence": "Extremo inferior derecho; dos cabeceras coste 1 e ilustración japonesa de Mihawk, no el evento de Kin’emon de la celda anterior. La ficha promocional de Bandai coincide con el dibujo fotografiado; el índice sólo tiene la edición de sombrero negro y bocadillo.",
+    "official_art_match": "https://files.bandai-tcg-plus.com/card_image/OP-JA/P/OP14-037_sample.png"
+  }
+]

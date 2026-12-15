@@ -1248,6 +1248,14 @@ def finish_scan(im, result):
     from quantity_integration_v2 import apply
 
     result = apply_copy_limits(apply(im, result, catalog))
+    if os.getenv("DECKLENS_PHYSICAL_V4") == "shadow":
+        from physical_count_v4 import apply_physical
+
+        result = apply_physical(im, result, catalog(), mode="shadow")
+    if os.getenv("DECKLENS_DIGITAL_MULTIPLIER_V4") == "shadow":
+        from digital_multiplier_v4 import apply as apply_digital_multiplier
+
+        result = apply_digital_multiplier(im, result, catalog)
     if os.getenv("DECKLENS_QUAD_V3") == "shadow" and result["mode"] == "photo":
         from quad_verify import verify
         from time import perf_counter

@@ -1,0 +1,526 @@
+[
+  {
+    "image": "2117542300947816587-0.jpg",
+    "code": "OP17-103",
+    "quad_px": [
+      [
+        1092,
+        197
+      ],
+      [
+        1193,
+        197
+      ],
+      [
+        1197,
+        346
+      ],
+      [
+        1090,
+        351
+      ]
+    ],
+    "art_match_status": "observed_art_not_in_indexed_variants",
+    "evidence": "Frente Katakuri japonés oscuro; única miniatura canónica local visualmente distinta.",
+    "position": null,
+    "top1": false,
+    "top5": false,
+    "top10": false,
+    "catalog_code_present": true,
+    "indexed_keys": [
+      "OP17-103"
+    ],
+    "ranks": [
+      [
+        "OP09-061_pr1",
+        0.551
+      ],
+      [
+        "ST24-001",
+        0.517
+      ],
+      [
+        "OP12-003",
+        0.514
+      ],
+      [
+        "OP09-093_v314f04de7",
+        0.513
+      ],
+      [
+        "OP15-079",
+        0.512
+      ],
+      [
+        "EB05-012",
+        0.492
+      ],
+      [
+        "OP09-076",
+        0.491
+      ],
+      [
+        "OP14-044",
+        0.489
+      ],
+      [
+        "OP09-002",
+        0.488
+      ],
+      [
+        "OP05-047",
+        0.484
+      ]
+    ]
+  },
+  {
+    "image": "2126975957466829086-0.jpg",
+    "code": "ST25-004",
+    "quad_px": [
+      [
+        270,
+        231
+      ],
+      [
+        383,
+        227
+      ],
+      [
+        390,
+        384
+      ],
+      [
+        272,
+        389
+      ]
+    ],
+    "art_match_status": "matched_illustration",
+    "evidence": "Dos cabeceras a la izquierda; coincide la composición de _v46d4daf57, no necesariamente el idioma.",
+    "position": 1,
+    "top1": true,
+    "top5": true,
+    "top10": true,
+    "catalog_code_present": true,
+    "indexed_keys": [
+      "ST25-004",
+      "ST25-004_v46d4daf57"
+    ],
+    "ranks": [
+      [
+        "ST25-004_v46d4daf57",
+        0.627
+      ],
+      [
+        "OP17-067",
+        0.598
+      ],
+      [
+        "OP01-046",
+        0.597
+      ],
+      [
+        "OP01-068",
+        0.595
+      ],
+      [
+        "ST17-005",
+        0.589
+      ],
+      [
+        "OP08-022",
+        0.587
+      ],
+      [
+        "OP14-075",
+        0.579
+      ],
+      [
+        "ST09-004",
+        0.573
+      ],
+      [
+        "OP14-061",
+        0.567
+      ],
+      [
+        "OP03-043",
+        0.566
+      ]
+    ]
+  },
+  {
+    "image": "2129518712386715685-0.jpg",
+    "code": "OP15-113",
+    "quad_px": [
+      [
+        609,
+        731
+      ],
+      [
+        990,
+        721
+      ],
+      [
+        1004,
+        1240
+      ],
+      [
+        628,
+        1253
+      ]
+    ],
+    "art_match_status": "observed_art_not_in_indexed_variants",
+    "evidence": "Zoro japonés foil, distinto de las dos impresiones locales.",
+    "position": null,
+    "top1": false,
+    "top5": false,
+    "top10": false,
+    "catalog_code_present": true,
+    "indexed_keys": [
+      "OP15-113",
+      "OP15-113_p1"
+    ],
+    "ranks": [
+      [
+        "EB02-010_v83ebe3d97",
+        0.476
+      ],
+      [
+        "P-073_pr1",
+        0.458
+      ],
+      [
+        "OP01-114_pr3",
+        0.455
+      ],
+      [
+        "OP04-083_pr1",
+        0.44
+      ],
+      [
+        "OP05-098_va675c49ed",
+        0.437
+      ],
+      [
+        "OP05-030_v4905c8b66",
+        0.436
+      ],
+      [
+        "OP02-001_v4985c3ad7",
+        0.435
+      ],
+      [
+        "OP12-018_v5df804d75",
+        0.433
+      ],
+      [
+        "OP02-005_v10782047e",
+        0.431
+      ],
+      [
+        "EB01-049",
+        0.428
+      ]
+    ]
+  },
+  {
+    "image": "2132026197571997791-0.jpg",
+    "code": "OP13-001",
+    "quad_px": [
+      [
+        42,
+        130
+      ],
+      [
+        189,
+        127
+      ],
+      [
+        196,
+        338
+      ],
+      [
+        47,
+        340
+      ]
+    ],
+    "art_match_status": "matched_illustration",
+    "evidence": "Líder Luffy boca abierta a izquierda; coincide con p1.",
+    "position": 1,
+    "top1": true,
+    "top5": true,
+    "top10": true,
+    "catalog_code_present": true,
+    "indexed_keys": [
+      "OP13-001",
+      "OP13-001_p1"
+    ],
+    "ranks": [
+      [
+        "OP13-001_p1",
+        0.789
+      ],
+      [
+        "OP05-002_p1",
+        0.585
+      ],
+      [
+        "OP01-001_p1",
+        0.57
+      ],
+      [
+        "OP09-061_p1",
+        0.55
+      ],
+      [
+        "OP01-062_p1",
+        0.546
+      ],
+      [
+        "ST01-012",
+        0.542
+      ],
+      [
+        "P-015",
+        0.541
+      ],
+      [
+        "OP14-082",
+        0.527
+      ],
+      [
+        "OP17-079_p1",
+        0.522
+      ],
+      [
+        "OP02-013",
+        0.52
+      ]
+    ]
+  },
+  {
+    "image": "2069098163592417325-0.jpg",
+    "code": "OP11-041",
+    "quad_px": [
+      [
+        20,
+        814
+      ],
+      [
+        242,
+        788
+      ],
+      [
+        266,
+        1098
+      ],
+      [
+        33,
+        1129
+      ]
+    ],
+    "art_match_status": "observed_art_not_in_indexed_variants",
+    "evidence": "Líder Nami con arte rojo, distinto de las cuatro referencias locales.",
+    "position": null,
+    "top1": false,
+    "top5": false,
+    "top10": false,
+    "catalog_code_present": true,
+    "indexed_keys": [
+      "OP11-041",
+      "OP11-041_p1",
+      "OP11-041_p4",
+      "OP11-041_vc4a74f1fa"
+    ],
+    "ranks": [
+      [
+        "OP16-050",
+        0.534
+      ],
+      [
+        "OP12-021",
+        0.532
+      ],
+      [
+        "OP01-025_pr1",
+        0.527
+      ],
+      [
+        "EB04-032",
+        0.523
+      ],
+      [
+        "OP05-002",
+        0.522
+      ],
+      [
+        "OP08-064",
+        0.521
+      ],
+      [
+        "OP08-110",
+        0.52
+      ],
+      [
+        "ST12-003_pr1",
+        0.519
+      ],
+      [
+        "ST10-006_pr3",
+        0.518
+      ],
+      [
+        "OP04-032_r1",
+        0.515
+      ]
+    ]
+  },
+  {
+    "image": "2129893698787782803-0.jpg",
+    "code": "EB05-033",
+    "quad_px": [
+      [
+        3018,
+        668
+      ],
+      [
+        3565,
+        635
+      ],
+      [
+        3732,
+        1212
+      ],
+      [
+        3169,
+        1228
+      ]
+    ],
+    "art_match_status": "printing_not_independently_confirmed",
+    "evidence": "O-Robi en la esquina junto a Yamato, dado delante; se reconoce el nombre, no se afirma impresión con certeza.",
+    "position": 3,
+    "top1": false,
+    "top5": true,
+    "top10": true,
+    "catalog_code_present": true,
+    "indexed_keys": [
+      "EB05-033"
+    ],
+    "ranks": [
+      [
+        "ST05-009",
+        0.663
+      ],
+      [
+        "EB05-004",
+        0.655
+      ],
+      [
+        "EB05-033",
+        0.651
+      ],
+      [
+        "ST05-014",
+        0.648
+      ],
+      [
+        "OP16-104",
+        0.634
+      ],
+      [
+        "OP17-045",
+        0.633
+      ],
+      [
+        "OP18-077",
+        0.627
+      ],
+      [
+        "ST04-011_pr3",
+        0.627
+      ],
+      [
+        "OP09-085",
+        0.626
+      ],
+      [
+        "OP07-053_pr3",
+        0.626
+      ]
+    ]
+  },
+  {
+    "image": "2119391989384843331-0.jpg",
+    "code": "OP14-037",
+    "quad_px": [
+      [
+        1137,
+        723
+      ],
+      [
+        1272,
+        716
+      ],
+      [
+        1286,
+        930
+      ],
+      [
+        1140,
+        934
+      ]
+    ],
+    "art_match_status": "observed_art_not_in_indexed_variants",
+    "evidence": "Extremo inferior derecho; dos cabeceras coste 1 e ilustración japonesa de Mihawk, no el evento de Kin’emon de la celda anterior.",
+    "position": null,
+    "top1": false,
+    "top5": false,
+    "top10": false,
+    "catalog_code_present": true,
+    "indexed_keys": [
+      "OP14-037"
+    ],
+    "ranks": [
+      [
+        "OP14-067",
+        0.601
+      ],
+      [
+        "OP05-023",
+        0.588
+      ],
+      [
+        "OP02-040_v519342597",
+        0.586
+      ],
+      [
+        "OP10-095_r1",
+        0.583
+      ],
+      [
+        "EB01-033",
+        0.572
+      ],
+      [
+        "OP02-042_v2f73327c2",
+        0.57
+      ],
+      [
+        "OP14-023",
+        0.564
+      ],
+      [
+        "OP08-105_v5b5e70024",
+        0.563
+      ],
+      [
+        "P-008",
+        0.563
+      ],
+      [
+        "OP07-002",
+        0.56
+      ]
+    ]
+  }
+]

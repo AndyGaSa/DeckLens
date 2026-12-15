@@ -1,0 +1,134 @@
+{
+  "2056216868952699017-0.jpg|OP12-071": {
+    "primary": "solapadas",
+    "secondary": "arte_mixto",
+    "basis": "hipotesis_visual_misma_foto",
+    "note": "Cuatro cabeceras de coste se ven a la izquierda; el frente y los cantos contiguos no tienen todos la misma impresión."
+  },
+  "2069098163592417325-0.jpg|OP15-119": {
+    "primary": "bordes_falsos",
+    "secondary": "foil",
+    "basis": "hipotesis_visual_misma_foto",
+    "note": "Dos caras compatibles según el registro; los marcos brillantes y el vecino aportan líneas adicionales. Hipótesis, no voto observado de Oracle."
+  },
+  "2069098163592417325-0.jpg|OP16-056": {
+    "primary": "solapadas",
+    "secondary": "reflejos",
+    "basis": "hipotesis_visual_misma_foto",
+    "note": "Tres cabeceras en abanico; mangas oscuras y cercanía al vecino. En Dot V3 la etapa de revisión de bordes cambió la cantidad."
+  },
+  "2069098163592417325-0.jpg|OP16-119": {
+    "primary": "solapadas",
+    "secondary": "contraste_bajo",
+    "basis": "hipotesis_visual_misma_foto",
+    "note": "Se expone una franja estrecha del ejemplar posterior. La foto no prueba qué umbral de Oracle se activó."
+  },
+  "2086566377112903915-0.jpg|ST24-004": {
+    "primary": "solapadas",
+    "secondary": "reflejos",
+    "basis": "hipotesis_visual_misma_foto",
+    "note": "Tres franjas estrechas acompañan al frente de Law & Bepo, cerca de otras cartas."
+  },
+  "2089059392796623107-0.jpg|OP09-096": {
+    "primary": "solapadas",
+    "secondary": "fondo_con_premios",
+    "basis": "hipotesis_visual_misma_foto",
+    "note": "Los dos ejemplares posteriores quedan reducidos a bandas finas entre otras cartas y material de premio."
+  },
+  "2089059392796623107-0.jpg|OP16-109": {
+    "primary": "reflejos",
+    "secondary": "solapadas",
+    "basis": "hipotesis_visual_misma_foto",
+    "note": "La pila Dog Q está parcialmente lavada por un reflejo claro que atraviesa varios bordes."
+  },
+  "2089059392796623107-0.jpg|OP16-116": {
+    "primary": "bordes_falsos",
+    "secondary": "pilas_vecinas",
+    "basis": "hipotesis_visual_misma_foto",
+    "note": "Dos Zoro según la referencia; las líneas portadoras cercanas pertenecen también a cartas de coste 6 y al grupo vecino. Origen causal no comprobado."
+  },
+  "2095985462720500200-1.jpg|OP09-078": {
+    "primary": "digital_multiplicador",
+    "secondary": "",
+    "basis": "insignia_4_visible",
+    "note": "Insignia circular negra con 4 en la esquina superior derecha del arte de Gum-Gum Giant."
+  },
+  "2095985462720500200-1.jpg|OP17-074": {
+    "primary": "digital_multiplicador",
+    "secondary": "",
+    "basis": "insignia_4_visible",
+    "note": "Insignia circular negra con 4 al lado del atributo de Yamato."
+  },
+  "2095985462720500200-1.jpg|OP17-102": {
+    "primary": "digital_multiplicador",
+    "secondary": "",
+    "basis": "insignia_4_visible",
+    "note": "Insignia circular negra con 4 arriba a la derecha de Oven."
+  },
+  "2095985462720500200-1.jpg|OP17-106": {
+    "primary": "digital_multiplicador",
+    "secondary": "",
+    "basis": "insignia_4_visible",
+    "note": "Insignia circular negra con 4 arriba a la derecha de Smoothie."
+  },
+  "2095985462720500200-1.jpg|OP17-109": {
+    "primary": "digital_multiplicador",
+    "secondary": "",
+    "basis": "insignia_4_visible",
+    "note": "Insignia circular negra con 4 encima del marco derecho de Pudding."
+  },
+  "2095985462720500200-1.jpg|OP17-112": {
+    "primary": "digital_multiplicador",
+    "secondary": "",
+    "basis": "insignia_4_visible",
+    "note": "Insignia circular negra con 4 encima del marco derecho de Linlin."
+  },
+  "2119391989384843331-0.jpg|ST32-002": {
+    "primary": "solapadas",
+    "secondary": "arte_mixto",
+    "basis": "hipotesis_visual_misma_foto",
+    "note": "Un frente monocromo y tres franjas de coste 5 con impresiones de color; no se debe exigir arte idéntico."
+  },
+  "2129161609566200292-0.jpg|OP09-060": {
+    "primary": "bordes_falsos",
+    "secondary": "marco",
+    "basis": "hipotesis_visual_misma_foto",
+    "note": "Se distinguen tres cartas; los cortes del marco y la funda dan líneas paralelas extras."
+  },
+  "2129518712386715685-0.jpg|EB04-058": {
+    "primary": "solapadas",
+    "secondary": "reflejos",
+    "basis": "hipotesis_visual_misma_foto",
+    "note": "Bordes muy estrechos y cruzados por el foil; la silueta del vecino también entra en el recorte."
+  },
+  "2129518712386715685-0.jpg|OP06-115": {
+    "primary": "reflejos",
+    "secondary": "solapadas",
+    "basis": "hipotesis_visual_misma_foto",
+    "note": "Cuatro franjas de coste 0 aparecen con un reflejo cian fuerte sobre el grupo."
+  },
+  "2129518712386715685-0.jpg|OP14-104": {
+    "primary": "solapadas",
+    "secondary": "bordes_estrechos",
+    "basis": "hipotesis_visual_misma_foto",
+    "note": "Las bandas de coste 8 están muy juntas y solo un arte queda entero."
+  },
+  "2129518712386715685-0.jpg|OP14-118": {
+    "primary": "duplicados",
+    "secondary": "bordes_falsos",
+    "basis": "geometria_Dot_V3_no_Oracle",
+    "note": "La misma pila de Hancock recibe dos regiones situadas sobre ella en Dot V3. No se sabe si Oracle duplicó la región."
+  },
+  "2129518712386715685-0.jpg|OP17-112": {
+    "primary": "solapadas",
+    "secondary": "foil",
+    "basis": "hipotesis_visual_misma_foto",
+    "note": "Tres bandas estrechas y el frente de Linlin; el recorte alcanza también las fundas de la pila vecina."
+  },
+  "2129518712386715685-0.jpg|OP17-114": {
+    "primary": "solapadas",
+    "secondary": "foil",
+    "basis": "hipotesis_visual_misma_foto",
+    "note": "Los cuatro encabezados de coste 6 son estrechos; varios cantos brillan y el último está casi tapado."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "freeze_scope": "V4 before visual inherited test appendix; development selection only",
+  "files": {
+    "physical_count_v4.py": "09fbcc316cc642dc840f48b4d3aec204171d1f241e5bda3b0e643e7923dd9e8e",
+    "digital_multiplier_v4.py": "7218a1e685ae8a44820482a29d015f7e9e291a5cdf59f5b7be008b4b06cef308",
+    "tools/recognition-v4/compare_quantities.py": "2aacea13e6b5be7492592a6ee6653dd1d9e5bf4940ffa250ea9533e4e2775df1",
+    "vision.py": "85a3b0e16352a2ca8d06b0c569e113e8b5100895b44a1fc5ce982943f21032f6"
+  },
+  "oracle_source": "e20bb04b462003ee3e74cc35344507068b71bcee",
+  "prior_flags": "disabled; tests are not used to select policies",
+  "later_exploratory_extension": {
+    "scope": "circular digital overlay; validation format already visually reviewed, excludes selection",
+    "hashes": {
+      "digital_corner_v4.py": "c1053c47c5e875fe743fa90cc4b65551993d8f82f7c64bede7cb9744f03b3a6f",
+      "tools/recognition-v4/compare_quantities.py": "588be419dcfac070c0af7169c7de7ec8a4ebc39ad961ea5fd87c6fa473340177"
+    }
+  }
+}

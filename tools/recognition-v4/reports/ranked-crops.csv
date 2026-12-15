@@ -1,0 +1,8 @@
+image,code,art_match_status,catalog_code_present,position,top1,top5,top10,top_scoring_key,indexed_keys
+2117542300947816587-0.jpg,OP17-103,observed_art_not_in_indexed_variants,True,,False,False,False,OP09-061_pr1,OP17-103
+2126975957466829086-0.jpg,ST25-004,matched_illustration,True,1,True,True,True,ST25-004_v46d4daf57,ST25-004|ST25-004_v46d4daf57
+2129518712386715685-0.jpg,OP15-113,observed_art_not_in_indexed_variants,True,,False,False,False,EB02-010_v83ebe3d97,OP15-113|OP15-113_p1
+2132026197571997791-0.jpg,OP13-001,matched_illustration,True,1,True,True,True,OP13-001_p1,OP13-001|OP13-001_p1
+2069098163592417325-0.jpg,OP11-041,observed_art_not_in_indexed_variants,True,,False,False,False,OP16-050,OP11-041|OP11-041_p1|OP11-041_p4|OP11-041_vc4a74f1fa
+2129893698787782803-0.jpg,EB05-033,printing_not_independently_confirmed,True,3,False,True,True,ST05-009,EB05-033
+2119391989384843331-0.jpg,OP14-037,observed_art_not_in_indexed_variants,True,,False,False,False,OP14-067,OP14-037

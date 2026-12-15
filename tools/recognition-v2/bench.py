@@ -283,8 +283,8 @@ def worker(repo, cache, photos, manifest, lock, split, out, *, trace):
                             except (ArithmeticError, ValueError, cv.error) as error:
                                 # Diagnostic problems must not alter evaluation accuracy.
                                 diagnostic_error=type(error).__name__
-                        rec={k:item.get(k) for k in ("id","qty","quad","excluded","matches","review","reason",
-                                                    "rawQty","priorQty","regionalScore","die","quantityV2")}
+                        rec={k:item.get(k) for k in ("id","qty","quad","key","excluded","matches","review","reason",
+                                                    "rawQty","priorQty","regionalScore","die","quantityV2","physicalV4","digitalMultiplierV4")}
                         rec["decision_reason"]=item.get("reason") or "base_scanner_no_explicit_reason"
                         rec["edge_and_cost_evidence"]=evidence
                         if diagnostic_error:
@@ -299,7 +299,7 @@ def worker(repo, cache, photos, manifest, lock, split, out, *, trace):
                     results.append(dict(report,status="scanned",mode=result["mode"],
                         rotation=result["rotation"],seconds=elapsed,expected=truth,detected=dict(actual),
                         differences=errors(actual,truth),per_code=per_code,estimator_calls=stack[:],
-                        **({k:result[k] for k in ("quadV3","quadV3Meta") if k in result})))
+                        **({k:result[k] for k in ("quadV3","quadV3Meta","physicalV4Meta") if k in result})))
                 except Exception as e:
                     # Expose class only: exception text could contain environment paths.
                     results.append(dict(report,status="scanner_error",error_type=type(e).__name__,
