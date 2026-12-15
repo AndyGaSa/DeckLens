@@ -1,0 +1,8 @@
+{
+  "engine": "7112acc2227659f5fe8595f22ad86d12d689a508",
+  "trace": true,
+  "flags": {
+    "DECKLENS_MICROPRINT_REPEAT": "1",
+    "DECKLENS_ALT_PRINT_REPEAT": "1"
+  }
+}

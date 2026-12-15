@@ -1,0 +1,22 @@
+{
+  "muse_manifest_id": "27150a16ab03da28bce0ba5ff8a2ed9063dc34e31d54abaa0d9a1b48723e37da",
+  "muse_ref": "c78e46381356a713e6f0ff5d29b920bec4be6b5f",
+  "counts": {
+    "cards": {
+      "different": 5084,
+      "equal": 392
+    },
+    "indexes_and_metadata": {
+      "equal": 2,
+      "different": 3
+    },
+    "regional-v1": {
+      "equal": 4,
+      "different": 1
+    }
+  },
+  "recovered_32_vs_muse": {
+    "different": 31,
+    "equal": 1
+  }
+}

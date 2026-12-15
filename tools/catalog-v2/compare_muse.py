@@ -1,6 +1,7 @@
 """Cross-check the expanded lock against full Muse SHA-256 manifest or QA CSV excerpt."""
 import argparse
 import csv
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -21,6 +22,25 @@ def compare(dot,other,complete):
         yield [path,status,left or "",right or ""]
 
 
+def canonical_assets(manifest):
+    if "assets" in manifest:
+        return manifest["assets"]
+    entries={}
+    for section in ("cards","regional_v1"):
+        for row in manifest[section]:
+            key=row["file"]
+            if key in entries:
+                raise ValueError(f"duplicate canonical path: {key}")
+            entries[key]=row
+    for name in ("catalog.json","index.npz","local.ivf","points.npz","model.onnx"):
+        entries[name]=manifest["catalog_files"][name]
+    lines="".join(f"{p}\0{r['sha256']}\0{r['size']}\n" for p,r in sorted(entries.items()))
+    digest=hashlib.sha256(lines.encode()).hexdigest()
+    if digest!=manifest.get("manifest_id"):
+        raise ValueError("canonical Muse manifest ID mismatch")
+    return {p:r["sha256"] for p,r in entries.items()}
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--expanded-lock",type=Path,required=True)
@@ -31,7 +51,7 @@ if __name__=="__main__":
     mine=json.loads(a.expanded_lock.read_text())["assets"]
     if a.muse_manifest:
         muse=json.loads(a.muse_manifest.read_text())
-        theirs=muse["assets"]
+        theirs=canonical_assets(muse)
         mine=mine | {"photo/"+k:v for k,v in json.loads(a.expanded_lock.read_text()).get("images",{}).items() if "images" in muse}
         theirs=theirs | {"photo/"+k:v for k,v in muse.get("images",{}).items()}
     else:

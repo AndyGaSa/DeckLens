@@ -1,0 +1,10 @@
+effect,case,code,expected,before,after,classification
+AB,2069098163592417325/0/main,OP16-056,3,0,2,recovered_code
+AB,2126975706169225699/0/main,OP16-056,4,0,4,recovered_code
+AB,2129893698787782803/0/main,OP09-078,4,4,2,quantity_changed
+AB,2129893698787782803/0/main,ST21-003,3,0,3,recovered_code
+AB,2131140144006938760/1/main,EB05-034,1,0,1,recovered_code
+AB,2131140144006938760/1/main,OP18-088,2,0,1,recovered_code
+AB,2131926476916236532/2/main,P-048,4,4,1,quantity_changed
+AB,2132275806915502155/0/main,OP13-043,4,0,4,recovered_code
+BC,2056216868952699017/0/main,OP10-067,2,1,2,quantity_changed

@@ -47,3 +47,16 @@ reverify. Keep these caches, images, archives and private consent registers
 outside Git. A changed image can be compared perceptually with
 `tools/recognition-v2/perceptual_check.py` only if both local and Codex
 bytes are verified against their recorded digests.
+
+Muse posted the full manifest on [qa/catalog-canonical](https://github.com/AndyGaSa/DeckLens/tree/qa/catalog-canonical/tools/catalog-canonical).
+Compare the canonical artifact, not just the equal count of 5,476:
+
+```sh
+python tools/catalog-v2/compare_muse.py \
+  --expanded-lock tools/catalog-v2/reports/expanded-lock.json \
+  --muse-manifest /private/path/catalog-oracle-full.json > /private/path/muse-canonical-full.csv
+```
+
+The comparer verifies Muse's manifest ID before comparing SHA-256 by relative
+path. The compact CSV in Git records statuses; the full one includes both
+hashes. Different bytes alone do not prove different artwork.
