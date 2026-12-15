@@ -973,7 +973,12 @@ def recover_repeated_stack(previous, current):
 
 def analyze(im, mode="auto"):
     result = _analyze(im, mode)
-    if max(im.shape[:2]) > 1350 or len(result["items"]) < 5:
+    if max(im.shape[:2]) > 1350:
+        from refine import refine
+
+        refine(im, result)
+        return result
+    if len(result["items"]) < 5:
         return result
 
     def support(r):

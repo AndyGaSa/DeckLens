@@ -8,12 +8,12 @@ from contextlib import contextmanager
 from copy import deepcopy
 from functools import lru_cache
 from pathlib import Path
-from threading import Semaphore
+from threading import Lock, Semaphore
 from typing import Literal
 
 import cv2 as cv
 import numpy as np
-from fastapi import FastAPI, HTTPException, UploadFile
+from fastapi import BackgroundTasks, FastAPI, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps, UnidentifiedImageError
@@ -69,27 +69,67 @@ def photo(name: str, small: bool = False):
     return FileResponse(path, headers={"Cache-Control": "public,max-age=86400"})
 
 
-def enrich(d):
+# Upgrade stale automatic readings from a persistent volume after the first
+# response. Never use deck transcriptions or write over files on disk.
+gallery_lock = Lock()
+gallery_cache = {}
+
+
+def refresh_reading(key, image_path, scan):
+    from refine import refine
+
+    if not gallery_lock.acquire(blocking=False):
+        return
+    try:
+        if key in gallery_cache:
+            return
+        with scan_slot():
+            image = cv.imread(str(image_path))
+            if image is None:
+                return
+            result = deepcopy(scan)
+            if max(image.shape[:2]) > 1350:
+                refine(image, result)
+            gallery_cache[key] = result
+    except HTTPException:
+        # Interactive scans take priority. Try again on a later visit.
+        return
+    finally:
+        gallery_lock.release()
+
+
+def enrich(d, tasks):
 
     info = src.post(d["url"])
     p = info["photos"][d["index"]]
     result = Path("cache/" + d["scan_key"] + ".json")
+    scan = None
+    if result.exists():
+        key = (result, result.stat().st_mtime_ns)
+        scan = gallery_cache.get(key)
+        if scan is None:
+            scan = json.loads(result.read_text())
+            if (
+                scan.get("mode") == "photo"
+                and sum(c["qty"] for c in scan["items"] if not c["excluded"]) != 51
+            ):
+                tasks.add_task(refresh_reading, key, src.POSTS / p["file"], scan)
     return dict(
         **d,
         post=info,
         file=p["file"],
-        scan=json.loads(result.read_text()) if result.exists() else None,
+        scan=scan,
     )
 
 
 @app.get("/api/feed")
-def feed():
+def feed(tasks: BackgroundTasks):
     recent = Path("cache/recent.json")
     posts = json.loads(recent.read_text()) if recent.exists() else []
     for d in examples():
         if (src.POSTS / f"{d['id']}.json").exists():
             try:
-                posts.append(enrich(d))
+                posts.append(enrich(d, tasks))
             except (IndexError, ValueError):
                 continue
     meta = src.meta() if Path("cache/meta.json").exists() else []
