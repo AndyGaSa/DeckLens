@@ -134,3 +134,13 @@ class Missing(unittest.TestCase):
         with patch.object(m, "seed_slots") as slots:
             self.assertEqual(m.search(self.image, self.scan, self.cards), [])
             slots.assert_not_called()
+
+    def test_scale_agreement_requires_same_print_and_pose(self):
+        def accepts(key, n, offset):
+            def locate(_crop, constrained):
+                return [(n, key, m.CARD + offset)]
+            return m.consensus(self.image,m.CARD,m.CARD,"OP01-001",4,locate,lambda *_: self.image)
+        self.assertTrue(accepts("OP01-001",6,0))
+        self.assertFalse(accepts("OP01-001_p1",6,0))
+        self.assertFalse(accepts("OP01-001",5,0))
+        self.assertFalse(accepts("OP01-001",7,65))

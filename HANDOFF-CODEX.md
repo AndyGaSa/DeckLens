@@ -1,3 +1,18 @@
+# V12 · Consenso geométrico en fotos comprimidas
+
+Rama de investigación independiente sobre 7d2ee94. No desplegada. Requiere DECKLENS_FRONT_V11=review y DECKLENS_FRONT_V12=review. Solo cuando V11 no ofrece nada, se revisan hasta dos correspondencias débiles a otra escala. La misma impresión debe coincidir con una pose muy similar. Se requiere líder, compatibilidad de color y confirmación del jugador. Nunca se cambia el TXT en segundo plano.
+
+[Resultados](tools/recognition-v12/report.jsonl). Ejecutar con PYTHONPATH=. OPENBLAS_NUM_THREADS=1 python tools/recognition-v12/paired.py cache y la caché histórica V11. Siete fotos conocidas, cuatro variantes cada una. Se mantiene la misma entrada en ambos brazos por pareja. Son 28 escaneos de siete mazos, sin independencia entre variantes.
+
+| Lado máximo y JPEG | Omisiones | Sugerencias correctas V11 | V12 |
+|---|---:|---:|---:|
+| Original | 0 | 0 | 0 |
+| 1400 / 75 | 5 | 1 | 1 |
+| 1100 / 65 | 3 | 0 | 1 |
+| 900 / 50 | 14 | 1 | 1 |
+
+Cero sugerencias ajenas a las referencias. La única recuperación adicional es de desarrollo y sirvió para diseñar el cambio. Mantener experimental. Las latencias incluyen contención y no son un benchmark de Oracle.
+
 # DeckLens V11 · Revisión de cartas omitidas
 
 Base [búsqueda manual V10](https://github.com/AndyGaSa/DeckLens/blob/03ee7c0d05f95451f12f5ef71a15addf5a6714ff/HANDOFF-CODEX.md). La búsqueda manual funciona sin activar V11. V9 combinado y el lector dorado no se incluyen en el motor.

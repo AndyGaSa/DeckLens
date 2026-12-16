@@ -1203,7 +1203,7 @@ def analyze(im, mode="auto"):
     if result["mode"] == "photo" and os.getenv("DECKLENS_FRONT_V11") == "review":
         from missing_front import search
         try:
-            proposals = search(im, result, catalog())
+            proposals = search(im, result, catalog(), retry=os.getenv("DECKLENS_FRONT_V12") == "review")
         except (ValueError, KeyError, TypeError, OSError, RuntimeError, cv.error):
             # Optional review must not prevent returning the baseline deck.
             import logging

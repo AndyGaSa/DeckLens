@@ -142,7 +142,27 @@ def seed_slots(frame, boxes, limit=MAX_ROIS):
     return [(kind, q) for _, kind, _, q in sorted(seeds, key=lambda s: s[0])[:limit]]
 
 
-def search(image, scan, cards):
+def consensus(frame, slot, first, key, votes, locate, warp):
+    """Retry one weak fit. These views share pixels, so never auto-accept."""
+    inner = (slot - slot.mean(0)) * 1.12 + slot.mean(0)
+    for count, other, quad in locate(warp(frame, inner), constrained=True):
+        if other != key or min(count, votes) < 4 or max(count, votes) < 6:
+            continue
+        second = cv.perspectiveTransform(
+            np.float32([quad]), cv.getPerspectiveTransform(CARD, inner)
+        )[0]
+        if not supported(second):
+            continue
+        width = np.linalg.norm(first[1] - first[0])
+        if (
+            overlap(first, second) >= 0.8
+            and np.max(np.linalg.norm(first - second, axis=1)) <= 0.2 * width
+        ):
+            return True
+    return False
+
+
+def search(image, scan, cards, *, retry=False):
     """Offer at most three distinct missing identities. Never estimate copies."""
     if scan["mode"] != "photo":
         return []
@@ -167,6 +187,7 @@ def search(image, scan, cards):
 
     faiss.omp_set_num_threads(2)
     found = []
+    weak = []
     for _, q in slots:
         # Project a slightly wider patch. Allow a small displacement of the
         # detected front relative to the predicted gap between stacks.
@@ -174,7 +195,7 @@ def search(image, scan, cards):
         crop = warp(frame, expanded)
         for votes, key, local in locate(crop, constrained=True):
             code = key.split("_")[0]
-            if votes < 6 or code in seen or code not in cards:
+            if votes < (4 if retry else 6) or code in seen or code not in cards:
                 continue
             card = cards[code]
             if card["kind"] == "Leader":
@@ -198,8 +219,10 @@ def search(image, scan, cards):
             ):
                 continue
             # A second, appearance-based check on the rectified face.
-            visual = identify([warp(frame, target)])[0]
+            visual = identify([warp(frame, target)])[0] if votes >= 6 else []
             if code not in [k.split("_")[0] for k, _ in visual]:
+                if retry and colors and card["kind"] != "Leader":
+                    weak.append((q, target, key, votes))
                 continue
             found.append({"id": code, "quad": (target / dims).round(6).tolist()})
             seen.add(code)
@@ -207,6 +230,16 @@ def search(image, scan, cards):
             if len(found) == 3:
                 return found
             break
+    if not found:
+        for slot, front, key, votes in weak[:2]:
+            if consensus(frame, slot, front, key, votes, locate, warp):
+                return [
+                    {
+                        "id": key.split("_")[0],
+                        "quad": (front / dims).round(6).tolist(),
+                        "evidence": "scale_agreement",
+                    }
+                ]
     return found
 
 
