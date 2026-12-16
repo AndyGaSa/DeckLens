@@ -1,4 +1,4 @@
-import { tr, locale, initLanguage } from "./language.js?v=dual16";
+import { tr, locale, initLanguage } from "./language.js?v=upper18";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -479,6 +479,8 @@ function mergePublic(data) {
     put("publicOwned", [...new Set(own)].slice(0, 120));
   }
   for (const entry of data.entries) {
+    if (!entry.leader && !entry.manual) continue;
+    if (entry.manual && feed.posts.some(e=>e.file===entry.file && e.manual?.version>entry.manual.version)) continue;
     const i = feed.posts.findIndex((other) => other.file === entry.file);
     if (i < 0) feed.posts.push(entry);
     else if (feed.posts[i].community) feed.posts[i] = entry;
@@ -519,6 +521,16 @@ function openDeck(d, group) {
       : [])).map((b) => publicDeck(b));
   deck = structuredClone(d);
   deck.items = deck.items || fromList(deck.deck);
+  if (ownsPublicReview(deck)) {
+    const draft = get("pendingReviews").find(r=>r.file===deck.file &&
+      r.version===(deck.manual?.version || 0));
+    if (draft) {
+      deck.items = draft.items;
+      deck.rotation = draft.rotation;
+      deck.localEdits = true;
+      queuePublicReview();
+    }
+  }
   limitLoadedItems(deck.items);
   deck.rotation = deck.rotation ?? deck.scan?.rotation ?? 0;
   if (location.hash !== "#lista") location.hash = "lista";
@@ -671,7 +683,7 @@ function editor() {
         ? URL.createObjectURL(d.upload)
         : "";
   const ref = d.reference || (!d.upload && d.scan && d.id ? d.deck : null);
-  root.innerHTML = `<div class="between"><button class="subtle" data-a="back">${icon("back")}${tr("Volver")}</button><button class="smallbtn" data-a="upload">${icon("plus")}${tr("Nuevo escaneo")}</button></div>
+  root.innerHTML = `<div class="between"><button class="subtle" data-a="back">${icon("back")}${tr("Volver")}</button><button class="smallbtn" data-a="new-scan">${icon("plus")}${tr("Nuevo escaneo")}</button></div>
  <div class="title editTitle"><h1 id="name"></h1><p class="gray">${esc(tr(d.event))} ${d.url ? `· <a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${d.post ? "@" + esc(d.author) : "GumGum"} ${icon("external")}</a>` : ""}</p></div>
  ${builds.length > 1 ? `<div class="tabs variants" aria-label="${tr("Mazos de la publicación")}">${builds.map((b, i) => `<button data-build="${i}" class="${d.file === b.file ? "on" : ""}">${tr("Mazo")} ${esc(b.variant || i + 1)} · ${esc(card(b.leader).name)}</button>`).join("")}</div>` : ""}
  <div class="workspace"><section>
@@ -899,13 +911,28 @@ function updatePublicReview() {
   const panel = $("#publicReview");
   if (!panel) return;
   panel.replaceChildren();
-  if (!ownsPublicReview(deck)) return;
+  if (!ownsPublicReview(deck)) {
+    if (deck.community && deck.publicEdit)
+      panel.textContent = tr("Solo quien compartió este mazo puede cambiarlo en Torneos.");
+    return;
+  }
   const message = reviewQueues.get(deck.file)?.message;
-  panel.innerHTML = `<p class="small" role="status">${esc(tr(message || "Compartido en Torneos: tus correcciones se guardan automáticamente."))}</p>`;
+  const missing = !Object.keys(counts(deck.items)).some(leader);
+  panel.innerHTML = `<p class="small" role="status">${esc(tr(missing ?
+    "Falta el líder. Añádelo para publicar el mazo completo." :
+    message || "Compartido en Torneos: tus correcciones se guardan automáticamente."))}</p>
+    ${missing ? `<button id="addLeader" class="smallbtn">${tr("Añadir líder")}</button>` : ""}`;
+  if (missing) $("#addLeader").onclick = () => edit(-1, undefined, Object.keys(cards).filter(leader).slice(0,12), null, true);
 }
 function queuePublicReview() {
   const current = deck;
+  current.localEdits = true;
   if (!ownsPublicReview(current)) return;
+  try {
+    put("pendingReviews", [{ file:current.file, items:current.items, rotation:current.rotation,
+      version:current.manual?.version || 0 },
+      ...get("pendingReviews").filter(r=>r.file!==current.file)].slice(0,12));
+  } catch { /* A local storage failure must not block a public save. */ }
   const obj = counts(current.items);
   const legal = complete(obj);
   const state = reviewQueues.get(current.file) || {};
@@ -918,7 +945,7 @@ function queuePublicReview() {
     })),
   } : null;
   state.message = legal ? "Guardando cambios en Torneos…" : "Los cambios se publicarán al tener un líder y 50 cartas con cantidades válidas.";
-  if (legal) state.timer = setTimeout(() => flushPublicReview(state), 300);
+  if (legal) flushPublicReview(state);
   updatePublicReview();
 }
 async function flushPublicReview(state) {
@@ -939,8 +966,22 @@ async function flushPublicReview(state) {
     if (updated?.manual) {
       state.version = updated.manual.version;
       current.manual = updated.manual;
+      try {
+        const drafts = get("pendingReviews");
+        const mine = drafts.find(r=>r.file===current.file);
+        if (mine && mine.version < updated.manual.version) {
+          if (!state.draft && state.message === "Guardando cambios en Torneos…") {
+            current.localEdits = false;
+            put("pendingReviews",drafts.filter(r=>r!==mine));
+          } else {
+            mine.version = updated.manual.version;
+            put("pendingReviews",drafts);
+          }
+        }
+      } catch { /* Server already acknowledged the revision. */ }
       current.reviewedItems = publicDeck(updated).reviewedItems;
       current.reference = updated.manual.deck;
+      current.leader = updated.manual.leader;
     }
     if (!state.draft && state.message === "Guardando cambios en Torneos…")
       state.message = "Revisión guardada para todos en Torneos.";
@@ -959,6 +1000,31 @@ async function flushPublicReview(state) {
     if (state.draft && !retry) flushPublicReview(state);
   }
 }
+let checkingRevision = false;
+async function syncRevision() {
+  const d = deck;
+  if (checkingRevision || document.hidden || !d?.community || location.hash !== "#lista" ||
+      d.localEdits || modal.open || reviewQueues.get(d.file)?.pending) return;
+  checkingRevision = true;
+  try {
+    const data = await api("community/latest/"+d.post.id+"?file="+encodeURIComponent(d.file)+
+      "&version="+(d.manual?.version || 0));
+    if (!data.entries.length || deck!==d || d.localEdits || modal.open || location.hash!=="#lista") return;
+    mergePublic(data);
+    const fresh = publicDeck(data.entries[0],undefined,d.publicEdit);
+    const scroll = window.scrollY;
+    deck = fresh;
+    deck.rotation = fresh.scan.rotation || 0;
+    builds = builds.map(b=>b.file===fresh.file ? fresh : b);
+    editor();
+    window.scrollTo(0,scroll);
+    toast(tr("Revisión actualizada desde Torneos."));
+  } catch { /* Offline viewers retain their previous list. */ }
+  finally { checkingRevision = false; }
+}
+setInterval(syncRevision,5000);
+document.addEventListener("visibilitychange",syncRevision);
+window.addEventListener("hashchange",()=>setTimeout(syncRevision,0));
 // Only pristine local uploads can accept a batch. Edits always take precedence.
 function cornerPreview() {
   const panel = $("#cornerPreview");
@@ -1364,11 +1430,11 @@ function pickFront() {
   };
 }
 
-function edit(i, initial, ranked = [], proposal) {
+function edit(i, initial, ranked = [], proposal, leaderOnly = false) {
   const c = deck.items[i];
   let selected = initial || c?.id;
   dialog(
-    c ? tr("Corregir carta") : tr("Añadir carta"),
+    c ? tr("Corregir carta") : tr(leaderOnly ? "Añadir líder" : "Añadir carta"),
     `${hint(c) ? `<button class="ghost" id="applyHint">${tr("Usar sugerencia")} · ${hint(c)}</button>` : ""}<input type="search" placeholder="${tr("Nombre o código, p. ej. OP09-042")}" aria-label="${tr("Buscar carta")}" id="find"><div id="results"></div><div class="between"><input type="number" aria-label="${tr("Copias")}" style="width:80px" min="1" max="50" value="${c?.qty || 1}" id="qty"><button class="primary" id="confirm">${tr("Confirmar")}</button></div>`,
   );
   if (proposal) {
@@ -1384,7 +1450,7 @@ function edit(i, initial, ranked = [], proposal) {
     const q = $("#find").value.toLowerCase().trim();
     const ids = q
       ? Object.keys(cards)
-          .filter((k) => (k + " " + card(k).name).toLowerCase().includes(q))
+          .filter((k) => (!leaderOnly || leader(k)) && (k + " " + card(k).name).toLowerCase().includes(q))
           .slice(0, 60)
       : [
           ...new Set(
@@ -1595,6 +1661,14 @@ root.onclick = async (e) => {
   if (ds.tab) {
     tab = ds.tab;
     tournaments();
+    return;
+  }
+  if (a === "new-scan") {
+    dialog(tr("Nuevo escaneo"), `<div class="actions">
+      <button class="primary" id="newImage">${icon("upload")}${tr("Subir imagen")}</button>
+      <button class="ghost" id="newLink">${icon("x")}${tr("Pegar enlace de X")}</button></div>`);
+    $("#newImage").onclick = () => { modal.close(); $("#image").click(); };
+    $("#newLink").onclick = () => { modal.close(); linkDialog(); };
     return;
   }
   if (a === "link") return linkDialog();

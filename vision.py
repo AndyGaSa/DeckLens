@@ -8,6 +8,7 @@ from threading import Lock
 
 import cv2 as cv
 import numpy as np
+import supplemental
 
 from deck_rules import allowed_copies, apply_copy_limits
 
@@ -76,6 +77,8 @@ def catalog():
             if key == "EB05-033":
                 c["name"] = "O-Robi"
             cards[c["id"]] = {**c, "key": key}
+    for code, entry in supplemental.entries().items():
+        cards.setdefault(code,entry)
     return cards
 
 
@@ -900,7 +903,11 @@ def _analyze(im, mode="auto"):
     digital = mode == "digital" or (
         mode == "auto" and np.mean(uniform) > 0.68 and len(hits) >= 3
     )
-    if digital:
+    from digital_corner import upper_grid
+    upper = upper_grid(im,hits) if mode in ("auto","digital") else None
+    if upper:
+        hits, digital = upper, True
+    elif digital:
         hits = grid(
             im,
             [
@@ -942,7 +949,8 @@ def _analyze(im, mode="auto"):
         and sum(b[0] == "red" for b in badges) < len(hits) / 2
     ):
         labels = codes(im, hits)
-    matches = identify([warp(im, q) for _, _, q in hits])
+    tiles = [warp(im,q) for _,_,q in hits]
+    matches = identify(tiles)
     result = []
     dice = [die(im, q) for _, _, q in hits] if not digital else []
     use_dice = sum(bool(x) for x in dice) >= 3
@@ -953,7 +961,10 @@ def _analyze(im, mode="auto"):
     for i, ((n, k, q), opts, label) in enumerate(zip(hits, matches, labels)):
         key = k or opts[0][0]
         code = key.split("_")[0]
-        if label and n < 7:
+        extra = supplemental.identify(tiles[i]) if digital and n < 20 else None
+        if extra:
+            code = key = extra
+        elif label and n < 7:
             code = label
         if code not in cards:
             continue

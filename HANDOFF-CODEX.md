@@ -1,3 +1,5 @@
+# V18 · [Informe de la captura y guardado en Torneos](tools/upper-v18/README.md)
+
 # DeckLens V16 · Multiplicadores automáticos y doble lectura
 
 [Informe, límites y reproducción](tools/dual-v16/README.md). La respuesta inicial incluye cantidades y conserva la lectura anterior para deshacer. 98 pruebas unitarias.

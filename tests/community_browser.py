@@ -48,6 +48,11 @@ with tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
             page.uncheck("#sharePublic")
             page.get_by_role("button", name="Solo analizar").click()
             page.wait_for_selector("#list .line")
+            page.click('[data-a="new-scan"]')
+            assert page.locator("#newImage").is_visible()
+            page.click("#newLink")
+            assert page.locator("#url").is_visible()
+            page.keyboard.press("Escape")
             assert not page.request.get(BASE+"/api/feed").json()["posts"]
             with page.expect_download():
                 page.click('[data-a="download"]')
@@ -67,6 +72,11 @@ with tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
             other.wait_for_function("document.querySelector('#toast').innerText.includes('añadido')")
             assert "automáticamente" in other.locator("#publicReview").inner_text()
             assert not other.locator("#publicReview button").count()
+            watching = browser.new_page()
+            watching.goto(BASE+"/#torneos")
+            watching.locator("#gallery .tile").first.click()
+            watching.wait_for_selector("#list .line")
+            assert "52/50" in watching.locator("#status").inner_text()
             other.locator("[data-quantity]").first.click()
             other.click("#qtyDown")
             other.click("#qtyDown")
@@ -74,6 +84,8 @@ with tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
             other.wait_for_function("document.querySelector('#publicReview').innerText.includes('guardada para todos')")
             saved = other.request.get(BASE+"/api/feed").json()["posts"][0]["manual"]
             assert saved["version"] == 1
+            watching.wait_for_function("document.querySelector('#status').innerText.includes('50/50')",timeout=12000)
+            watching.close()
             other.locator("[data-quantity]").first.click()
             other.click("#qtyDown")
             other.click("#confirmQty")
@@ -90,7 +102,7 @@ with tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
             viewer.wait_for_selector("#list .line")
             assert viewer.locator(f'a[href="{url}"]').count() == 1
             assert "50/50" in viewer.locator("#status").inner_text()
-            assert not viewer.locator("#publicReview").inner_text()
+            assert "Solo quien" in viewer.locator("#publicReview").inner_text()
             viewer.get_by_role("button",name="Lectura automática",exact=True).click()
             assert "52/50" in viewer.locator("#status").inner_text()
             viewer.get_by_role("button",name="Revisión manual",exact=True).click()

@@ -123,3 +123,23 @@ class CommunityTests(unittest.TestCase):
         self.assertFalse(community.lookup(PID, owner)["canReview"])
         self.assertTrue(community.publish(build(), CARDS, owner)["canReview"])
         self.assertFalse(community.publish(build(), CARDS, "b"*64)["canReview"])
+
+    def test_missing_leader_is_private_until_complete(self):
+        owner, other = "a"*64, "b"*64
+        scan = build()
+        scan["items"].pop(0)
+        result = community.publish(scan,CARDS,owner)
+        self.assertEqual(result["status"],"draft")
+        self.assertEqual(community.feed(),[])
+        self.assertIsNone(community.lookup(PID,other))
+        self.assertFalse(community.publish(scan,CARDS,other)["entries"])
+        self.assertTrue(community.lookup(PID,owner)["canReview"])
+        groups = [dict(code=c["id"],qty=c["qty"],index=i) for i,c in enumerate(scan["items"])]
+        groups[0]["qty"] -= 2
+        groups.append(dict(code=LEADER,qty=1))
+        review = community.Review(post_id=PID,file=scan["file"],version=0,groups=groups)
+        community.save_review(review,owner,CARDS)
+        self.assertEqual(len(community.feed()),1)
+        self.assertEqual(len(app.latest_review(PID,scan["file"],0)["entries"]),1)
+        self.assertFalse(app.latest_review(PID,scan["file"],1)["entries"])
+        self.assertFalse(app.latest_review(PID,PID+"-1.jpg",0)["entries"])

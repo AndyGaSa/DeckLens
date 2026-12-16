@@ -117,6 +117,9 @@ def card(key: str):
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,60}", key):
         raise HTTPException(404)
     path = v.CARDS / f"{key}.jpg"
+    if not path.exists() and key in v.supplemental.entries():
+        from fastapi.responses import RedirectResponse
+        return RedirectResponse(v.supplemental.entries()[key]["url"], headers={"Referrer-Policy":"no-referrer"})
     if not path.exists():
         raise HTTPException(404)
     return FileResponse(path, headers={"Cache-Control": "public,max-age=86400"})
@@ -451,6 +454,16 @@ class ImportLink(Link):
 
 
 PublisherKey = Annotated[str | None, Header(alias="X-DeckLens-Publisher")]
+
+
+@app.get("/api/community/latest/{pid}")
+def latest_review(pid: str, file: str, version: int):
+    if not re.fullmatch(r"[0-9]{10,22}",pid):
+        raise HTTPException(404)
+    published = community.lookup(pid)
+    newer = [entry for entry in (published or {}).get("entries",[])
+             if entry["file"] == file and entry.get("manual",{}).get("version",0)>version]
+    return {"entries":newer}
 
 
 @app.post("/api/community/review")

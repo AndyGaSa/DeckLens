@@ -38,7 +38,7 @@ def database():
         yield db
 
 
-def snapshots(result, catalog):
+def snapshots(result, catalog, *, drafts=False):
     """Only store safe fields from recognized, public-source deck candidates."""
     post = result["post"]
     pid, author = post["id"], post["author"]
@@ -63,7 +63,9 @@ def snapshots(result, catalog):
             groups.append({k: c[k] for k in ("id", "qty", "excluded", "quad", "key", "review", "die", "reason") if k in c})
         leads = [code for code in cards if catalog[code]["kind"] == "Leader"]
         main = sum(n for code, n in cards.items() if code not in leads)
-        if len(leads) != 1 or cards[leads[0]] != 1 or not 35 <= main <= 55 or len(cards) < 9:
+        if not 35 <= main <= 55 or len(cards) < 9:
+            continue
+        if not (drafts and not leads) and (len(leads)!=1 or cards[leads[0]]!=1):
             continue
         if any(qty > allowed_copies(code) for code, qty in cards.items()):
             continue
@@ -72,7 +74,7 @@ def snapshots(result, catalog):
             continue
         seen_decks.add(signature)
         entries.append({
-            "leader": leads[0], "deck": cards, "author": author,
+            "leader": leads[0] if leads else None, "deck": cards, "author": author,
             "place": "Comunidad", "event": "Importación de X sin verificar",
             "file": scan["file"], "raw": True, "community": True, "items": groups,
             "post": {"id": pid, "author": author, "text": "", "date": post.get("date"), "photos": photos},
@@ -95,6 +97,10 @@ def same_owner(first, second):
     return bool(first and second and hmac.compare_digest(first, second))
 
 
+def visible(entries, owner=False):
+    return [e for e in entries if owner or e.get("leader") or e.get("manual")]
+
+
 def lookup(pid, secret=None):
     if not DB.exists():
         return None
@@ -103,8 +109,10 @@ def lookup(pid, secret=None):
             row = db.execute("SELECT entries,owner FROM posts WHERE id=? AND created>?",
                              (pid, time.time() - DAYS)).fetchone()
         if row:
-            return {"status": "existing", "entries": json.loads(row[0]),
-                    "canReview": same_owner(row[1], publisher(secret))}
+            own = same_owner(row[1], publisher(secret))
+            entries = visible(json.loads(row[0]), own)
+            if entries:
+                return {"status":"existing","entries":entries,"canReview":own}
     except (sqlite3.Error, OSError, ValueError):
         log.warning("Community revision lookup unavailable")
     return None
@@ -152,6 +160,8 @@ def save_review(body, secret, catalog):
             if (len(leaders) != 1 or counts[leaders[0]] != 1 or sum(counts.values()) != 51
                     or any(qty > allowed_copies(code) for code, qty in counts.items())):
                 raise HTTPException(422, "La revisión pública necesita un líder y 50 cartas con cantidades válidas.")
+            if not entry["leader"]:
+                entry["leader"] = leaders[0]
             entry["manual"] = {"groups": [g.model_dump() for g in body.groups],
                                "deck": counts, "leader": leaders[0], "version": body.version + 1}
             updated = json.dumps(entries, separators=(",", ":"), ensure_ascii=False)
@@ -162,7 +172,7 @@ def save_review(body, secret, catalog):
 
 
 def publish(result, catalog, secret=None):
-    entries = snapshots(result, catalog)
+    entries = snapshots(result, catalog, drafts=bool(publisher(secret)))
     pid = result["post"]["id"]
     if not entries:
         return lookup(pid, secret) or {"status": "ineligible", "entries": []}
@@ -183,15 +193,16 @@ def publish(result, catalog, secret=None):
                 if existing_owner is None and owner:
                     db.execute("UPDATE posts SET owner=? WHERE id=? AND owner IS NULL", (owner, pid))
                     existing_owner = owner
-                return {"status": "existing", "entries": json.loads(previous[0]),
-                        "canReview": same_owner(existing_owner, owner)}
+                own = same_owner(existing_owner, owner)
+                prior = visible(json.loads(previous[0]), own)
+                return {"status": "existing" if prior else "ineligible", "entries":prior,"canReview":own}
             if db.execute("SELECT COUNT(*) FROM posts WHERE created>?", (now - 86400,)).fetchone()[0] >= MAX_PER_DAY:
                 return {"status": "unavailable", "entries": []}
             db.execute("INSERT INTO posts (id,created,entries,owner) VALUES(?,?,?,?)", (pid, now, payload, owner))
             db.execute("""DELETE FROM posts WHERE id IN
                 (SELECT id FROM posts ORDER BY created DESC,rowid DESC LIMIT -1 OFFSET ?)""",
                 (MAX_POSTS,))
-        return {"status": "added", "entries": entries, "canReview": owner is not None}
+        return {"status": "added" if visible(entries) else "draft", "entries": entries, "canReview": owner is not None}
     except (sqlite3.Error, OSError):
         log.warning("Community gallery write unavailable")
         return {"status": "unavailable", "entries": []}
@@ -204,7 +215,7 @@ def feed():
         with database() as db:
             rows = db.execute("SELECT entries FROM posts WHERE created>? ORDER BY created DESC,rowid DESC LIMIT ?",
                               (time.time() - DAYS, MAX_VISIBLE)).fetchall()
-        return [entry for row in rows for entry in json.loads(row[0])]
+        return [entry for row in rows for entry in visible(json.loads(row[0]))]
     except (sqlite3.Error, OSError, ValueError):
         log.warning("Community gallery unavailable")
         return []

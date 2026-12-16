@@ -1,4 +1,9 @@
 const english = {
+  "Multiplicador superior": "Top multiplier",
+  "Revisión actualizada desde Torneos.": "Updated from Tournaments.",
+  "Añadir líder": "Add leader",
+  "Falta el líder. Añádelo para publicar el mazo completo.": "Add the missing leader to publish the complete deck.",
+  "Solo quien compartió este mazo puede cambiarlo en Torneos.": "Only the person who shared this deck can update it in Tournaments.",
   "Lectura automática ×N aplicada": "Automatic ×N counts applied",
   "Lectura ×N deshecha": "×N counts undone",
   "Volver a aplicar ×N": "Reapply ×N",

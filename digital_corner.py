@@ -226,12 +226,76 @@ def labels(frame, quads, alternate=False, compact=False):
     return read_rows(strips)
 
 
+def upper_badge(tile):
+    """Cyan ×N inside a dark panel, normalized to a 210x294 front."""
+    b,g,r = cv.split(tile[:60,125:].astype(np.int16))
+    if np.mean(g[18:46,22:63] < 95) < .48:
+        return None
+    votes = []
+    for threshold in (105,130,155):
+        labels_,stats,_ = _components((b-r > 42) & (b > threshold) & (g > 85))
+        marks, digits = [], []
+        for j,(x,y,w,h,area) in enumerate(stats,1):
+            cx,cy = x+w/2,y+h/2
+            if area < 32 or not 25<=cy<=39:
+                continue
+            if 22<=cx<=40 and 8<=h<=18 and 7<=w<=19:
+                if _match(labels_==j,"x",.34,.005):
+                    marks.append(cx)
+            elif 43<=cx<=61 and 17<=h<=29 and 5<=w<=25:
+                mask = labels_==j
+                n = _match(mask,"123456789",.29,.018)
+                if n in (None,"8"):
+                    ranks = _rank(mask)
+                    if ({key for _,key in ranks[:2]} == {"3","8"} and
+                            ranks[1][0]<.28 and _open_three(mask)):
+                        n = "3"
+                if not n and w/h<.58:
+                    # A sans-serif 1 has a short flag and a straight footless stem.
+                    stem = mask[y:y+h,x:x+w]
+                    if (np.max(np.sum(stem,axis=0))>=.85*h and
+                            np.min(np.argmax(stem[h//2:],axis=1))>=.28*w):
+                        n = "1"
+                if n:
+                    digits.append((cx,int(n)))
+        if len(marks)==len(digits)==1 and 12<=digits[0][0]-marks[0]<=27:
+            votes.append(digits[0][1])
+    return votes[0] if len(votes)>=2 and len(set(votes))==1 else None
+
+
+def apply_upper(frame, items, cards):
+    dims = np.float32(frame.shape[1::-1])
+    readings = []
+    candidates = [r for r in items if not r["excluded"] and r.get("quad")
+                  and cards.get(r["id"],{}).get("kind") in {"Character","Stage","Event"}]
+    if not 5 <= len(candidates) <= 60:
+        return False
+    for row in candidates:
+        q = np.float32(row["quad"])*dims
+        if q.shape!=(4,2) or not np.isfinite(q).all() or q[1,0]-q[0,0]<55:
+            continue
+        matrix = cv.getPerspectiveTransform(q,np.float32([[0,0],[210,0],[210,294],[0,294]]))
+        qty = upper_badge(cv.warpPerspective(frame,matrix,(210,60)))
+        if qty and qty <= allowed_copies(row["id"]):
+            readings.append((row,qty))
+    if len(readings) < max(5,.65*len(candidates)):
+        return False
+    for row,qty in readings:
+        if row.get("rawQty") or row.get("die") or row["qty"]==qty:
+            continue
+        row.update(cornerEvidence=True,priorQty=row["qty"],qty=qty,
+                   reason="Multiplicador superior",review=row.get("matches",0)<6)
+    return True
+
+
 def apply(image, scan, cards):
     if scan["mode"] != "digital":
         return scan
     frame = np.ascontiguousarray(np.rot90(image, -scan["rotation"]))
     dims = np.float32(frame.shape[1::-1])
     items = scan["items"]
+    if apply_upper(frame,items,cards):
+        return scan
     badges = cells(frame, items, cards)
     if not badges:
         return scan
@@ -324,3 +388,50 @@ def apply(image, scan, cards):
             )
             seen[name] += 1
     return scan
+
+
+def upper_grid(frame, hits):
+    """Infer a regular lattice from strong fronts, confirm each new tile visually."""
+    anchors = [q for n,_,q in hits if n>=12 and q[1,0]-q[0,0]>=55
+               and abs(q[1,1]-q[0,1])<.025*(q[1,0]-q[0,0])]
+    if len(anchors)<5:
+        return None
+    size = np.median([q[2]-q[0] for q in anchors],axis=0)
+    if not .65*size[1]<size[0]<.79*size[1]:
+        return None
+    points = [q.mean(0) for q in anchors if np.all(abs((q[2]-q[0])/size-1)<.05)]
+    if len(points)<5:
+        return None
+    axes = []
+    for coords,span,limit in zip(np.array(points).T,size,frame.shape[1::-1]):
+        values = centers(coords,span*.1)
+        gaps = [g for g in np.diff(values) if 1.01*span<g<1.6*span]
+        if len(values)<2 or not gaps:
+            return None
+        step = np.median(gaps)
+        slots = np.rint((np.array(values)-values[0])/step)
+        origin = np.median(values-slots*step)
+        if max(abs(values-origin-slots*step))>.05*span:
+            return None
+        axes.append([origin+i*step for i in range(-12,13)
+                     if .47*span<=origin+i*step<=limit-.47*span])
+    if len(axes[0])*len(axes[1])>60:
+        return None
+    import supplemental
+    out = []
+    badges = 0
+    for y in axes[1]:
+        for x in axes[0]:
+            q = np.float32([[-1,-1],[1,-1],[1,1],[-1,1]])*size/2+np.float32([x,y])
+            near = [(n,k) for n,k,r in hits if np.linalg.norm(r.mean(0)-[x,y])<.32*size[0]]
+            n,k = max(near,default=(0,""))
+            matrix = cv.getPerspectiveTransform(np.float32(q),np.float32([[0,0],[210,0],[210,294],[0,294]]))
+            tile = cv.warpPerspective(frame,matrix,(210,294))
+            marked = upper_badge(tile)
+            if marked:
+                badges += 1
+            if marked or n>=7 or supplemental.identify(tile):
+                out.append((n,k,q))
+    if badges>=max(5,.65*len(out)) and len(out)>=len(points):
+        return out
+    return None
