@@ -73,9 +73,20 @@ with sync_playwright() as pw:
         page.click("#confirm")
         assert "OP09-056" in page.inner_text("#list")
         assert not page.locator("#missingFronts button").count()
+        changes = []
+
+        def collect(route, *, changes=changes):
+            changes.append(route.request.post_data_json)
+            route.continue_()
+
+        page.route("**/api/activity/edits", collect)
         with page.expect_download() as dl:
             page.click('[data-a="download"]')
         assert "2xOP09-056" in dl.value.path().read_text()
+        page.click('[data-a="save"]')
+        assert changes == [
+            {"mode": "photo", "added": 1, "removed": 0, "raised": 0, "lowered": 0}
+        ], changes
         assert not sent
         if lang == "es":
             page.click("#teach")

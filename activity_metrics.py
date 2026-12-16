@@ -11,7 +11,10 @@ RETENTION = 90
 STAGES = {"opens", "attempts", "results", "exports", "partial", "empty",
           "error_import", "error_file", "error_busy", "error_other",
           "from_x", "from_github", "from_other", "from_direct"}
-KINDS = STAGES | {"scans", "x_imports", "shared", "labels"}
+EDIT_FIELDS = ("added", "removed", "raised", "lowered")
+EDIT_KINDS = {f"edit_{mode}_{field}" for mode in ("digital", "photo")
+              for field in (*EDIT_FIELDS, "lists")}
+KINDS = EDIT_KINDS | STAGES | {"scans", "x_imports", "shared", "labels"}
 log = logging.getLogger(__name__)
 
 
@@ -32,13 +35,28 @@ def database():
 def record(kind, count=1):
     if kind not in KINDS or type(count) is not int or count < 1:
         return
+    _record_many({kind: count})
+
+
+def record_edits(mode, changes):
+    """Only day totals. This is noisy feedback, never a training label."""
+    if mode not in ("photo", "digital") or set(changes) != set(EDIT_FIELDS):
+        return
+    if not all(type(v) is int and 0 <= v <= 64 for v in changes.values()):
+        return
+    if not any(changes.values()):
+        return
+    _record_many({f"edit_{mode}_{k}": v for k, v in {**changes, "lists": 1}.items() if v})
+
+
+def _record_many(values):
     try:
         today = day()
         with database() as db:
             db.execute("INSERT OR IGNORE INTO started VALUES(1,?)", (today.isoformat(),))
-            db.execute("""INSERT INTO daily VALUES(?,?,?)
+            db.executemany("""INSERT INTO daily VALUES(?,?,?)
                 ON CONFLICT(day,kind) DO UPDATE SET count=count+excluded.count""",
-                (today.isoformat(), kind, count))
+                [(today.isoformat(), k, v) for k, v in values.items()])
             db.execute("DELETE FROM daily WHERE day<?",
                        ((today - timedelta(days=RETENTION)).isoformat(),))
     except (sqlite3.Error, OSError):

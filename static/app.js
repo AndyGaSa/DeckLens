@@ -382,6 +382,13 @@ function activityView() {
         <section><h2>${tr("De dónde llegan")}</h2><ul>${sources.map(([k,label]) => `<li>${tr(label)}: <strong>${num(total(k,7))}</strong></li>`).join("")}</ul><p class="small">${tr("Nuevos mazos compartidos")}: ${num(total("shared",7))} · ${tr("Correcciones aportadas")}: ${num(total("labels",7))}</p></section>
       </div>
       <div class="activity-table"><table><caption>${tr("Actividad de los últimos 14 días")}</caption><thead><tr><th scope="col">${tr("Día")}</th>${fields.map(([,label]) => `<th scope="col">${tr(label)}</th>`).join("")}</tr></thead><tbody>${available.slice().reverse().map(d => `<tr><th scope="row">${esc(date(d.day))}</th>${fields.map(([k]) => `<td>${num(d[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const edits = [["lists","Listas editadas"],["added","Códigos añadidos"],["removed","Códigos retirados"],["raised","Cantidades aumentadas"],["lowered","Cantidades reducidas"]];
+    panel.insertAdjacentHTML("beforeend", `<h2>${tr("Cambios de la comunidad · 7 días")}</h2>
+      <p class="small">${tr("Cambios al guardar o exportar. Pueden incluir ajustes de mazo.")}</p>
+      <div class="activity-grid activity-breakdown">${["photo","digital"].map(mode =>
+        `<section><h2>${tr(mode==="photo"?"Foto del mazo":"Captura digital")}</h2>
+        <ul>${edits.map(([key,label])=>`<li>${tr(label)} · <strong>${num(total("edit_"+mode+"_"+key,7)||0)}</strong></li>`).join("")}</ul></section>`
+      ).join("")}</div>`);
     if (data.worker) {
       const w = data.worker;
       panel.insertAdjacentHTML("beforeend", `<section class="panel activity-worker"><h2>${tr("Aprendizaje en segundo plano")}</h2><p>${tr("Fuentes verificadas")}: ${num(w.verified)} · ${tr("Enlaces pendientes")}: ${num(w.pending)}</p><p>${tr("Ejemplos utilizables")}: ${num(w.samples)} · ${tr("Ajuste validado")}: ${tr(w.promoted ? "Sí" : "Todavía no")}</p><p class="small">${w.enabled ? tr("Activado en ratos libres") : tr("Desactivado")}${w.last_run ? " · " + tr("Último ciclo") + ": " + esc(new Date(w.last_run * 1000).toLocaleString(locale())) : ""}${w.source_available === false ? " · " + tr("X no respondió en la última comprobación") : ""}</p>${w.quality?.photos ? `<h3>${tr("Pruebas con fotos de referencia")}</h3><p>${num(w.quality.exact)}/${num(w.quality.photos)} ${tr("listas exactas")}. ${tr("Códigos omitidos")}: ${num(w.quality.missing_codes)} · ${tr("Códigos de más")}: ${num(w.quality.extra_codes)} · ${tr("Cantidades erróneas")}: ${num(w.quality.wrong_counts)}.</p><p class="small">${tr("Son fotos conocidas, no una prueba con mazos nuevos.")}</p>` : ""}</section>`);
@@ -764,7 +771,7 @@ function learningKey() {
   }
 }
 function privacy() {
-  return tr(
+  return tr("Al guardar, copiar o descargar un mazo editado, sumamos los cambios por tipo de imagen durante 90 días. Estos totales no incluyen cartas, fotos ni identificadores.") + " " + tr(
     "Solo si compartes correcciones, guardamos huellas visuales, medidas de bordes, recuento y un identificador seudónimo. No guardamos tu foto para entrenar. Las aportaciones se usan durante 90 días. Puedes borrarlas en Datos y privacidad mientras conserves los datos de este navegador.",
   );
 }
@@ -792,7 +799,7 @@ function learningControls() {
     );
     return;
   }
-  panel.innerHTML = `<button class="ghost" id="teach">${tr("Compartir correcciones")} (${fixes.length})</button>`;
+  panel.innerHTML = `<strong>${tr("Ayuda a la comunidad")}</strong><p>${tr("Al exportar contamos los cambios de forma anónima. Compartir huellas visuales es opcional.")}</p><button class="primary" id="teach">${tr("Compartir correcciones")} (${fixes.length})</button>`;
   $("#teach").onclick = () => {
     dialog(
       tr("Compartir correcciones"),
@@ -1310,10 +1317,30 @@ function edit(i, initial, ranked = [], proposal) {
     update();
   };
 }
-async function clip(obj) {
+// One edited export per open scan. No card codes, photo, ticket or user key.
+function countEdits(source, finalCounts) {
+  if (!source?.raw || source.editsCounted || !source.scan?.items ||
+      !["photo","digital"].includes(source.scan.mode)) return;
+  const before = counts(source.scan.items);
+  const changes = {added:0, removed:0, raised:0, lowered:0};
+  for (const id of new Set([...Object.keys(before),...Object.keys(finalCounts)])) {
+    const a = before[id] || 0, b = finalCounts[id] || 0;
+    if (a !== b) changes[!a ? "added" : !b ? "removed" : b > a ? "raised" : "lowered"]++;
+  }
+  if (!Object.values(changes).some(Boolean)) return;
+  source.editsCounted = true;
+  fetch("/api/activity/edits", {
+    method:"POST", keepalive:true, credentials:"omit", referrerPolicy:"no-referrer",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({mode:source.scan.mode,...changes}),
+  }).catch(() => {});
+}
+
+async function clip(obj, source) {
   if (!validLimits(obj)) return copyLimitNotice();
   try {
     await navigator.clipboard.writeText(txt(obj));
+    countEdits(source, obj);
     if (visitEvents.has("results")) visitStage("exports");
     toast(
       tr("Lista copiada · ") +
@@ -1346,6 +1373,7 @@ function save() {
   };
   saved = [data, ...saved.filter((d) => d.savedId !== savedId)];
   put("saved", saved);
+  countEdits(deck, obj);
   toast(tr("Guardado en este navegador"));
 }
 function profiles() {
@@ -1522,7 +1550,7 @@ root.onclick = async (e) => {
     location.hash = "guardados";
     return;
   }
-  if (a === "copy") return clip(obj);
+  if (a === "copy") return clip(obj, deck);
   if (a === "download") {
     if (!validLimits(obj)) return copyLimitNotice();
     if (!complete(obj))
@@ -1538,6 +1566,7 @@ root.onclick = async (e) => {
       new Blob([txt(obj) + "\n"], { type: "text/plain" }),
     );
     link.click();
+    countEdits(deck, obj);
     if (visitEvents.has("results")) visitStage("exports");
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     return;

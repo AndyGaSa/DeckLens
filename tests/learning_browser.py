@@ -16,11 +16,11 @@ with sync_playwright() as pw:
 
     def upload():
         page.goto(url, wait_until="networkidle")
-        page.set_input_files("#image", "cache/posts/2132490803960504468-0.jpg")
+        page.set_input_files("#image", "cache/posts/2131140144006938760-1.jpg")
         page.wait_for_selector(".step")
 
     upload()
-    row = page.locator(".line:has(.step b:text-is('4'))").first
+    row = page.locator(".line:has(.step [data-quantity]:text-is('4'))").first
     row.locator("[data-quantity]").click()
     page.fill("#groupQty", "3")
     page.click("#confirmQty")

@@ -220,6 +220,23 @@ def record_activity(body: ActivityEvent, request: Request):
     return Response(status_code=204)
 
 
+class EditTotals(BaseModel):
+    model_config = {"extra": "forbid"}
+    mode: Literal["digital", "photo"]
+    added: int = Field(strict=True, ge=0, le=64)
+    removed: int = Field(strict=True, ge=0, le=64)
+    raised: int = Field(strict=True, ge=0, le=64)
+    lowered: int = Field(strict=True, ge=0, le=64)
+
+
+@app.post("/api/activity/edits", status_code=204)
+def record_edits(body: EditTotals, request: Request):
+    if request.headers.get("sec-fetch-site") not in (None, "same-origin", "none"):
+        raise HTTPException(403)
+    metrics.record_edits(body.mode, body.model_dump(exclude={"mode"}))
+    return Response(status_code=204)
+
+
 @app.get("/api/feed")
 def feed(tasks: BackgroundTasks):
     recent = Path("cache/recent.json")

@@ -1,4 +1,15 @@
 const english = {
+  "Ayuda a la comunidad": "Help the community",
+  "Al exportar contamos los cambios de forma anónima. Compartir huellas visuales es opcional.": "We count edits anonymously on export. Sharing visual fingerprints is optional.",
+  "Al guardar, copiar o descargar un mazo editado, sumamos los cambios por tipo de imagen durante 90 días. Estos totales no incluyen cartas, fotos ni identificadores.": "When you save, copy or download an edited deck, we count changes by image type for 90 days. These totals contain no cards, photos or identifiers.",
+  "Listas editadas": "Edited lists",
+  "Códigos añadidos": "Codes added",
+  "Códigos retirados": "Codes removed",
+  "Cantidades aumentadas": "Quantities increased",
+  "Cantidades reducidas": "Quantities decreased",
+  "Cambios de la comunidad · 7 días": "Community edits · 7 days",
+  "Cambios al guardar o exportar. Pueden incluir ajustes de mazo.": "Edits on save or export. These may include deck adjustments.",
+
   "He contado todas las copias visibles en esta pila. Podré compartir el recuento después.": "I counted all visible copies in this stack. I can share this count later.",
   "¿Falta esta carta? Comprueba la imagen y elige las copias.": "Missing a card? Check the image and choose the number of copies.",
   "Descartar": "Dismiss",

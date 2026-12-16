@@ -26,3 +26,11 @@ En el mismo contenedor de [prueba aislada](https://github.com/AndyGaSa/DeckLens/
     --entrypoint python "$ARM_IMAGE" -B /check/gold_diagnostic.py /release /qa
 
 Compara el JSON con gold-x86.json por posición. La posición 0 es el líder, las demás siguen el orden de lectura de la imagen. Si falta una propuesta compara esquina, hash de región y dos mejores pérdidas. Los votos de desplazamientos de un píxel son diagnósticos sin ancla, no cambian la inferencia. Solo publicar salida sanitizada, sin fotos. No activar candidate.
+
+## Publicación y comunidad
+
+En main la búsqueda de V10 es manual. Las sugerencias automáticas de V11 siguen desactivadas. Las estadísticas se incrementan la primera vez que se guarda, copia o descarga una lista editada durante su apertura. Las copias rápidas de listas ajenas se omiten. Se cuentan códigos añadidos, retirados y con cantidades al alza o a la baja por tipo de imagen. Una sustitución puede contar en dos categorías. Una reapertura puede contar de nuevo. El endpoint de actividad recibe únicamente cuatro enteros y el modo, sin cookies ni URL de procedencia, y acumula totales diarios en SQLite. El cliente no bloquea la exportación si falla el envío. El informe de 7 días está en /#estadisticas. La depuración de contadores conserva 90 días más el día actual como máximo al registrar eventos.
+
+Son señales anónimas orientativas que pueden incluir cambios de estrategia o entradas erróneas. No alimentan automáticamente el entrenamiento. Compartir huellas visuales es opcional, con borrado desde el navegador original. Sin autorización automática de recortes ni almacenamiento de imágenes de subida para entrenar.
+
+Rollback del código publicado: revertir los cambios desde 743fffe con un commit nuevo. No hace falta migrar SQLite. Los lectores antiguos omiten los contadores nuevos.
