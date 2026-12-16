@@ -1,4 +1,8 @@
 const english = {
+  "Lectura automática ×N aplicada": "Automatic ×N counts applied",
+  "Lectura ×N deshecha": "×N counts undone",
+  "Volver a aplicar ×N": "Reapply ×N",
+  "Código impreso": "Printed card ID",
   "Fotos de desarrollo de X": "Development photos from X",
   "Evaluadas": "Evaluated",
   "Con regiones utilizables": "With usable regions",

@@ -1,4 +1,4 @@
-import { tr, locale, initLanguage } from "./language.js?v=learning15";
+import { tr, locale, initLanguage } from "./language.js?v=dual16";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -964,8 +964,7 @@ function cornerPreview() {
   const panel = $("#cornerPreview");
   const owner = deck;
   panel.replaceChildren();
-  if (!owner.upload || !owner.raw || !owner.scan?.cornerChanges?.length ||
-      owner.cornerDismissed) return;
+  if (!owner.raw || !owner.scan || owner.cornerDismissed) return;
   function orient(item) {
     const copy = structuredClone(item);
     const turns = (owner.rotation-(owner.scan.rotation||0)+4)%4;
@@ -974,6 +973,22 @@ function cornerPreview() {
     return copy;
   }
   const signature = items => JSON.stringify(items.map(c=>[c.id,c.qty,!!c.excluded,!!c.quantityVerified]));
+  if (owner.scan.cornerAuto) {
+    const active = !owner.cornerUndone;
+    const baseline = active ? owner.scan.items : owner.scan.cornerOriginal;
+    if (signature(owner.items) !== signature(baseline)) return;
+    panel.innerHTML = `<div class="corner-note"><strong>${tr(active ? "Lectura automática ×N aplicada" : "Lectura ×N deshecha")} · ${owner.scan.cornerAuto}</strong>
+      <button class="smallbtn" id="undoCorner">${tr(active ? "Deshacer lectura ×N" : "Volver a aplicar ×N")}</button></div>`;
+    $("#undoCorner").onclick = e => {
+      e.stopPropagation();
+      if (deck !== owner || signature(owner.items) !== signature(baseline)) return;
+      owner.cornerUndone = active;
+      owner.items = (active ? owner.scan.cornerOriginal : owner.scan.items).map(orient);
+      update();
+    };
+    return;
+  }
+  if (!owner.upload || !owner.scan.cornerChanges?.length) return;
   const pristine = () => deck === owner && signature(owner.items) ===
     signature(owner.cornerApplied || owner.scan.items);
   if (!pristine()) return;
@@ -1456,7 +1471,7 @@ function edit(i, initial, ranked = [], proposal) {
 function countEdits(source, finalCounts) {
   if (!source?.raw || source.editsCounted || !source.scan?.items ||
       !["photo","digital"].includes(source.scan.mode)) return;
-  const before = counts(source.cornerApplied || source.scan.items);
+  const before = counts(source.cornerUndone ? source.scan.cornerOriginal : source.cornerApplied || source.scan.items);
   const changes = {added:0, removed:0, raised:0, lowered:0};
   const transitions = {};
   let separate = 0;
@@ -1637,6 +1652,7 @@ root.onclick = async (e) => {
   if (ds.delta || a === "exclude" || ds.restore !== undefined) queuePublicReview();
   if (a === "raw" || a === "transcribed") {
     deck.raw = a === "raw";
+    delete deck.cornerUndone;
     deck.items = deck.raw
       ? structuredClone(deck.scan.items)
       : deck.reviewedItems ? structuredClone(deck.reviewedItems) : fromList(deck.reference || deck.deck);

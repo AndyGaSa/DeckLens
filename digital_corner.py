@@ -179,12 +179,9 @@ def cells(frame, items, cards):
     return cells if len(cells) >= max(5, 0.6 * len(a)) else []
 
 
-def labels(frame, quads):
-    """Read the printed captions in one bounded OCR call, never the deck total."""
-    import os
-    import re
-    import subprocess
-
+def labels(frame, quads, alternate=False):
+    """Read captions under individual tiles, independently of the deck total."""
+    from printed_code import read_rows
     if not quads:
         return []
     strips = []
@@ -197,41 +194,9 @@ def labels(frame, quads):
         g = cv.resize(
             cv.cvtColor(box, cv.COLOR_BGR2GRAY), (376, 88), interpolation=cv.INTER_CUBIC
         )
-        strips.append(
-            255 - cv.threshold(g, 0, 255, cv.THRESH_BINARY + cv.THRESH_OTSU)[1]
-        )
-    sheet = np.vstack(strips)
-    try:
-        data = subprocess.check_output(
-            [
-                "tesseract",
-                "stdin",
-                "stdout",
-                "--psm",
-                "6",
-                "-c",
-                "tessedit_char_whitelist=0123456789OPRBE-ST",
-                "tsv",
-            ],
-            input=cv.imencode(".png", sheet)[1].tobytes(),
-            env={**os.environ, "OMP_THREAD_LIMIT": "1"},
-            timeout=4,
-            stderr=subprocess.DEVNULL,
-        ).decode()
-    except (OSError, subprocess.SubprocessError):
-        return [None] * len(quads)
-    result = [None] * len(quads)
-    for line in data.splitlines()[1:]:
-        cols = line.split("\t")
-        if len(cols) != 12 or cols[0] != "5":
-            continue
-        pos = (int(cols[7]) + int(cols[9]) // 2) // 88
-        if pos >= len(quads):
-            continue
-        label = cols[11].replace("O", "0").replace("0P", "OP")
-        if re.fullmatch(r"(?:(?:OP|EB|ST)\d{2}|P)-\d{3}", label):
-            result[pos] = label
-    return result
+        strips.append(255 - g if alternate else
+                      255 - cv.threshold(g, 0, 255, cv.THRESH_BINARY + cv.THRESH_OTSU)[1])
+    return read_rows(strips)
 
 
 def apply(image, scan, cards):
@@ -270,6 +235,15 @@ def apply(image, scan, cards):
     agreement = sum(row is not None and row["id"] == name for _, _, name, row in pairs)
     if agreement < max(4, 0.4 * len(badges)):
         return scan
+    from printed_code import replace_weak
+    conflicts = [(q,name,row) for _,q,name,row in pairs
+                 if row and row.get("matches",0)<7 and name and name!=row["id"]
+                 and printed[name]==1 and not seen[name]]
+    if conflicts:
+        repeated = labels(frame,[q for q,_,_ in conflicts],alternate=True)
+        for (_,name,row),check in zip(conflicts,repeated):
+            if name==check and replace_weak(row,name,cards,items):
+                row.update(printedCode=name,cornerEvidence=True)
     for qty, q, name, row in pairs:
         code = row["id"] if row else name
         card = cards.get(code)
@@ -290,8 +264,8 @@ def apply(image, scan, cards):
                     qty=qty,
                     cornerEvidence=True,
                     priorQty=1,
-                    review=True,
-                    reason="Multiplicador inferior",
+                    review=not (name == code and row.get("matches",0) >= 7 and not row.get("previousId")),
+                    reason="Código impreso" if row.get("previousId") else "Multiplicador inferior",
                 )
         elif (
             name

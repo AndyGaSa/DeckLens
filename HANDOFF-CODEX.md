@@ -1,3 +1,7 @@
+# DeckLens V16 · Multiplicadores automáticos y doble lectura
+
+[Informe, límites y reproducción](tools/dual-v16/README.md). La respuesta inicial incluye cantidades y conserva la lectura anterior para deshacer. 98 pruebas unitarias.
+
 # DeckLens V15 · Ampliación del banco físico
 
 [Informe y reproducción](tools/learning-v15/README.md) · [Matriz](tools/learning-v15/matrix.csv) · [Validación](tools/learning-v15/results.json)

@@ -324,7 +324,7 @@ def _public_scan(path: Path, _mtime: int, _size: int):
     im = cv.imread(str(path))
     if im is None:
         raise HTTPException(422, "No se pudo descargar ninguna foto de X.")
-    return learning.describe(im, v.analyze(im, "auto"))
+    return learning.describe(im, read_print(im, "auto"))
 
 
 def scan_public_photo(path):
@@ -382,6 +382,41 @@ def scan(
     return learning.offer(result, key)
 
 
+def read_print(im, mode):
+    from collections import Counter
+    import digital_corner
+    import printed_code
+    scan = v.analyze(im, "digital" if mode == "corner" else mode)
+    try:
+        if any(c.get("quad") and c.get("matches",0)<7 for c in scan["items"]):
+            scan = printed_code.verify(im, deepcopy(scan), v.catalog())
+        if mode == "corner" or (scan.get("mode") == "digital" and
+                               sum(not c["excluded"] for c in scan["items"]) >= 6):
+            cards = v.catalog()
+            candidate = digital_corner.apply(im, deepcopy(scan), cards)
+            changes = [{"index": i, "item": c} for i,c in enumerate(candidate["items"])
+                       if c.get("cornerEvidence")]
+            counts = Counter()
+            for c in candidate["items"]:
+                if not c["excluded"] and cards.get(c["id"],{}).get("kind") != "Leader":
+                    counts[c["id"]] += c["qty"]
+            if mode == "corner":
+                scan = candidate
+                scan["cornerReview"] = len(changes)
+            elif changes:
+                if (counts and all(k in cards and n<=allowed_copies(k) for k,n in counts.items())
+                        and sum(counts.values())<=50):
+                    candidate["cornerOriginal"] = scan["items"]
+                    candidate["cornerAuto"] = len(changes)
+                    scan = candidate
+                else:
+                    scan["cornerChanges"] = changes
+    except (ValueError, KeyError, TypeError, OSError, RuntimeError, cv.error):
+        import logging
+        logging.getLogger(__name__).warning("Optional print reader unavailable")
+    return scan
+
+
 def _scan_upload(file, mode):
     raw = file.file.read(21000001)
     if len(raw) > 21000000:
@@ -398,25 +433,7 @@ def _scan_upload(file, mode):
             422,
             "Usa una imagen JPG, PNG o WebP de entre 75 px por lado y 26 megapíxeles.",
         )
-    scan = v.analyze(im, "digital" if mode == "corner" else mode)
-    if mode == "corner" or (scan["mode"] == "digital" and
-                            sum(not c["excluded"] and c["qty"] == 1
-                                for c in scan["items"]) >= 6):
-        from digital_corner import apply
-        # The default list is unchanged. Review copies never carry tickets.
-        try:
-            candidate = apply(im, deepcopy(scan), v.catalog())
-        except (ValueError, KeyError, TypeError, OSError, RuntimeError, cv.error):
-            import logging
-            logging.getLogger(__name__).warning("Corner reader unavailable")
-            candidate = scan
-        changes = [{"index": i, "item": c} for i, c in enumerate(candidate["items"])
-                   if c.get("cornerEvidence")]
-        if mode == "corner":
-            scan = candidate
-            scan["cornerReview"] = len(changes)
-        elif changes:
-            scan["cornerChanges"] = changes
+    scan = read_print(im, mode)
     result = learning.describe(im, scan)
     if result.get("missingFronts"):
         from missing_front import prepare_feedback

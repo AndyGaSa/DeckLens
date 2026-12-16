@@ -67,3 +67,18 @@ class Corner(unittest.TestCase):
         self.assertEqual(self.items[-1]["id"], self.names[2])
         self.assertEqual(self.items[-1]["qty"], 3)
         self.assertNotIn(self.names[6], [r["id"] for r in self.items])
+
+    def test_caption_disagreement(self):
+        self.items[1].update(id="OP01-099",matches=3)
+        with patch.object(dc,"cells",return_value=self.badges), patch.object(
+                dc,"labels",side_effect=[self.names,[self.names[1]]]):
+            dc.apply(self.frame,self.scan,self.cards)
+        self.assertEqual(self.items[1]["id"],self.names[1])
+        self.assertEqual(self.items[1]["qty"],2)
+        self.assertEqual(self.items[1]["previousId"],"OP01-099")
+
+    def test_strong_confirmed_front_needs_no_manual_review(self):
+        self.items[1].update(matches=10,review=True)
+        self.apply()
+        self.assertEqual(self.items[1]["qty"],2)
+        self.assertFalse(self.items[1]["review"])
