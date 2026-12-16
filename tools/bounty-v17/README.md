@@ -11,4 +11,4 @@ Reproducción desde la raíz con el índice instalado
 
 La columna total incluye al líder. La primera fila es la foto recuperada de X sin otra compresión. Las tres restantes son copias de la misma imagen, no mazos independientes. Se mantuvieron los resultados en las 12 réplicas de Luffy y los 31 controles históricos con detecciones en caché.
 
-En el primer despliegue, solo con DejaVu, Oracle se abstuvo en el 3 de OP18-088. Se reprodujo localmente con el juego de fuentes restringido. Se añade fonts-open-sans al contenedor para cubrir los glifos sin reducir el margen de seguridad del clasificador.
+En el primer despliegue, solo con DejaVu, Oracle se abstuvo en el 3 de OP18-088. Se reprodujo localmente con el juego de fuentes restringido. Open Sans resolvió el problema localmente pero la producción seguía en 48 cartas. El ajuste final mantiene el contenedor inicial y exige dos aperturas a la izquierda sin huecos cerrados cuando el 3 supera por poco al 8. Se mantiene la votación multiumbral.

@@ -67,11 +67,31 @@ def _rank(mask):
     return sorted((loss, char) for char, loss in best.items())
 
 
+def _open_three(mask):
+    """Both bowls must open to the left, with a shorter middle stroke."""
+    x,y,w,h = cv.boundingRect(mask.astype(np.uint8))
+    if w < 10 or h < 16:
+        return False
+    ink = mask[y:y+h,x:x+w]
+    background = np.pad((~ink).astype(np.uint8),1,constant_values=1)
+    if cv.connectedComponents(background,connectivity=4)[0] != 2:
+        return False
+    edge = np.argmax(ink,axis=1) / w
+    top = edge[h//5:round(.43*h)]
+    bottom = edge[round(.56*h):round(.8*h)]
+    return (np.count_nonzero(top > .52) >= 2 and np.count_nonzero(bottom > .52) >= 2
+            and .15 < np.min(edge[round(.43*h):round(.56*h)]) < .48)
+
+
 def _match(mask, allowed, maximum=0.29, margin=0.025):
     ranked = _rank(mask)
     if len(ranked) < 2:
         return None
     err, char = ranked[0]
+    if (char == "3" and "3" in allowed and ranked[1][1] == "8"
+            and err <= min(maximum, .24) and ranked[1][0] - err < margin
+            and len(ranked)>2 and ranked[2][0]-err >= margin and _open_three(mask)):
+        return char
     if char not in allowed or err > maximum or ranked[1][0] - err < margin:
         return None
     return char
