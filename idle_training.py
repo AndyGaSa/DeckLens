@@ -74,7 +74,7 @@ def cases():
     try:
         with database() as db:
             rows = db.execute("""SELECT author,photo,code,guessed,truth,features FROM labels
-                WHERE time >= ? ORDER BY time DESC,id,code LIMIT 192""",
+                WHERE time >= ? ORDER BY time DESC,id,code LIMIT 384""",
                 (time.time() - LIFETIME,)).fetchall()
         return [quantity.Case(*row) for row in rows]
     except (sqlite3.Error, OSError):
@@ -121,6 +121,9 @@ def summary():
         with database() as db:
             tally = dict(db.execute("SELECT state, COUNT(*) FROM queue GROUP BY state"))
             source = db.execute("SELECT val FROM state WHERE key='discovery_success'").fetchone()
+            dev = dict(db.execute("SELECT state, COUNT(*) FROM queue WHERE id LIKE 'dev15:%' GROUP BY state"))
+            out["development"] = dict(total=len(development()), verified=dev.get("verified",0),
+                                      checked=dev.get("checked",0), retry=dev.get("retry",0))
             out.update(verified=tally.get("verified", 0), pending=tally.get("pending", 0),
                        checked=tally.get("checked", 0), source_available=bool(source[0]) if source else None,
                        samples=db.execute("SELECT COUNT(*) FROM labels").fetchone()[0],
@@ -247,6 +250,73 @@ def try_seed(db, now, get_catalog):
     return False
 
 
+@lru_cache(maxsize=1)
+def development():
+    import json
+    return json.loads(Path(__file__).with_name("development15.json").read_text())
+
+
+@contextmanager
+def temporary_posts():
+    # The worker is an isolated subprocess. Restore paths even on failed fetches.
+    import sources
+    with tempfile.TemporaryDirectory(prefix="idle-x-", dir=ROOT) as folder:
+        old = sources.POSTS
+        try:
+            sources.POSTS = Path(folder)
+            yield sources.POSTS
+        finally:
+            sources.POSTS = old
+
+
+def match_reference(folder, post, row):
+    from sources import parse_url
+    owner, pid = parse_url(row["url"])
+    if (post.get("protected") or post.get("id") != pid
+            or str(post.get("author")).lower() != owner.lower()):
+        return None
+    if not any(p["file"] == pid+"-0.jpg" for p in post["photos"]):
+        return None
+    path = folder / (pid+"-0.jpg")
+    return path if hashlib.sha256(path.read_bytes()).hexdigest() == row["sha256"] else None
+
+
+def try_development(db, now, get_catalog):
+    """One frozen development reference per idle job, independent of profile discovery."""
+    import sources
+    for row in development():
+        url = row["url"]
+        owner, pid = sources.parse_url(url)
+        key = "dev15:"+pid
+        status = db.execute("SELECT state,time FROM queue WHERE id=?", (key,)).fetchone()
+        if status and (status[0] != "retry" or now-status[1] < 86400):
+            continue
+        # Reserve before network access. A killed job cannot monopolize the queue.
+        db.execute("INSERT OR REPLACE INTO queue VALUES(?,?,?,?)", (key,url,"retry",now))
+        db.commit()
+        try:
+            with temporary_posts() as folder:
+                path = match_reference(folder, sources.post(url), row)
+                if not path:
+                    remember(db, "dev15_mismatch", previous(db,"dev15_mismatch")+1)
+                    return True
+                catalog = get_catalog()
+                truth = explicit_deck("\n".join(f"{n}x{code}" for code,n in row["truth"].items()), catalog)
+                if not truth:
+                    return True
+                scan = analyze_photo(path)
+                if not scan:
+                    return True
+                samples = labels_for(scan, truth, catalog)
+                store(db, key, owner, samples, now, url)
+                db.execute("INSERT OR REPLACE INTO quality VALUES(?,?,?,?,?,?)",
+                           (key, scanner_version(), *score_scan(scan,truth)))
+        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+            log.info("Development photo unavailable, retry after 24 hours")
+        return True
+    return False
+
+
 def try_public(db, now, get_catalog):
     from sources import parse_url
     import sources
@@ -254,14 +324,15 @@ def try_public(db, now, get_catalog):
     if not entry:
         return False
     pid, url = entry
-    owner, _ = parse_url(url)
+    parse_url(url)
+    owner = None
     samples = []
     # Public discovery never adds a gallery post or leaves downloaded images
     # in the production upload cache. Only revocable derived labels remain.
-    with tempfile.TemporaryDirectory(prefix="idle-x-", dir=ROOT) as folder:
-        sources.POSTS = Path(folder)
+    with temporary_posts():
         try:
             p = sources.post(url)
+            owner = p["author"]
             catalog = get_catalog()
             deck = explicit_deck(p["text"], catalog)
             if deck and not p.get("protected"):
@@ -277,7 +348,7 @@ def try_public(db, now, get_catalog):
                     samples = candidates[0]
         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
             log.info("Public example unavailable")
-    store(db, pid, owner, samples, now, url=url)
+    store(db, pid, owner or "unknown", samples, now, url=url)
     return True
 
 
@@ -309,10 +380,12 @@ def one_job():
         cycle = previous(db, "sample_order")
         remember(db, "sample_order", cycle + 1)
         db.commit()
-        if cycle % 2 == 0:
-            try_seed(db, now, catalog) or try_public(db, now, catalog)
+        if cycle % 3 == 0:
+            try_seed(db, now, catalog) or try_development(db, now, catalog) or try_public(db, now, catalog)
+        elif cycle % 3 == 1:
+            try_development(db, now, catalog) or try_public(db, now, catalog) or try_seed(db, now, catalog)
         else:
-            try_public(db, now, catalog) or try_seed(db, now, catalog)
+            try_public(db, now, catalog) or try_seed(db, now, catalog) or try_development(db, now, catalog)
     # This makes the validation run in the background too, not just on a
     # later user request. The scanner uses the same held-out model gate.
     import learning

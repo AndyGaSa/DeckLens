@@ -1,3 +1,9 @@
+# DeckLens V15 · Ampliación del banco físico
+
+[Informe y reproducción](tools/learning-v15/README.md) · [Matriz](tools/learning-v15/matrix.csv) · [Validación](tools/learning-v15/results.json)
+
+91 pruebas. El proceso de Oracle puede tardar varios turnos de inactividad en recibir las fotos. Consultar worker.development y quantity en /api/activity. El reparto local sigue siendo insuficiente para activar el contador.
+
 # DeckLens V14 · Comunidad y verificación de cantidades
 
 En /#estadisticas se publican los cambios de cantidad de 1 a 4 copias por tipo de imagen durante siete días. Los aumentos con copias separadas se muestran como subconjunto. Son totales por código dentro del mazo, sin transmitir el código. Las propuestas ×N aceptadas pasan a ser la referencia antes de contar ediciones. La telemetría es orientativa y nunca se usa como etiqueta.

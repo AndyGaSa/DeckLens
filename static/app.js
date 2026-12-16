@@ -1,4 +1,4 @@
-import { tr, locale, initLanguage } from "./language.js?v=community14";
+import { tr, locale, initLanguage } from "./language.js?v=learning15";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -420,6 +420,13 @@ function activityView() {
     }
     if (data.worker) {
       const w = data.worker;
+      const d = w.development;
+      if (d) panel.insertAdjacentHTML("beforeend", `<section class="panel activity-worker">
+        <h2>${tr("Fotos de desarrollo de X")}</h2>
+        <p>${tr("Evaluadas")} · ${num(d.checked+d.verified)}/${num(d.total)}
+        <br>${tr("Con regiones utilizables")} · ${num(d.verified)}
+        <br>${tr("Pendientes de reintento")} · ${num(d.retry)}</p>
+        <p class="small">${tr("Se comprueban enlaces directos aunque falle la consulta de perfiles.")}</p></section>`);
       panel.insertAdjacentHTML("beforeend", `<section class="panel activity-worker"><h2>${tr("Aprendizaje en segundo plano")}</h2><p>${tr("Fuentes verificadas")}: ${num(w.verified)} · ${tr("Enlaces pendientes")}: ${num(w.pending)}</p><p>${tr("Ejemplos utilizables")}: ${num(w.samples)} · ${tr("Ajuste validado")}: ${tr((data.quantity ? data.quantity.status === "ready" : w.promoted) ? "Sí" : "Todavía no")}</p><p class="small">${w.enabled ? tr("Activado en ratos libres") : tr("Desactivado")}${w.last_run ? " · " + tr("Último ciclo") + ": " + esc(new Date(w.last_run * 1000).toLocaleString(locale())) : ""}${w.source_available === false ? " · " + tr("X no respondió en la última comprobación") : ""}</p>${w.quality?.photos ? `<h3>${tr("Pruebas con fotos de referencia")}</h3><p>${num(w.quality.exact)}/${num(w.quality.photos)} ${tr("listas exactas")}. ${tr("Códigos omitidos")}: ${num(w.quality.missing_codes)} · ${tr("Códigos de más")}: ${num(w.quality.extra_codes)} · ${tr("Cantidades erróneas")}: ${num(w.quality.wrong_counts)}.</p><p class="small">${tr("Son fotos conocidas, no una prueba con mazos nuevos.")}</p>` : ""}</section>`);
     }
   }).catch((e) => { if (panel.isConnected) panel.textContent = e.message; });

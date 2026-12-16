@@ -1,4 +1,9 @@
 const english = {
+  "Fotos de desarrollo de X": "Development photos from X",
+  "Evaluadas": "Evaluated",
+  "Con regiones utilizables": "With usable regions",
+  "Pendientes de reintento": "Awaiting retry",
+  "Se comprueban enlaces directos aunque falle la consulta de perfiles.": "Direct links are checked even if profile discovery fails.",
   "Conteo de pilas físicas": "Physical stack counting",
   "Fuentes independientes": "Independent sources",
   "Fotos de entrenamiento": "Training photos",

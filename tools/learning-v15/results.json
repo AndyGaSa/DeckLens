@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "labels": 89,
+    "status": "sources",
+    "minAuthors": 8,
+    "minTraining": 16,
+    "minValidation": 8,
+    "minImprovements": 3,
+    "improvements": 0,
+    "authors": 6,
+    "photos": 7,
+    "regions": 28,
+    "training": 4,
+    "validation": 3
+  },
+  "expanded": {
+    "labels": 312,
+    "status": "split",
+    "minAuthors": 8,
+    "minTraining": 16,
+    "minValidation": 8,
+    "minImprovements": 3,
+    "improvements": 0,
+    "authors": 8,
+    "photos": 16,
+    "regions": 64,
+    "training": 5,
+    "validation": 10
+  },
+  "development": {
+    "photos": 18,
+    "exact": 8,
+    "missing_codes": 13,
+    "extra_codes": 1,
+    "wrong_counts": 13,
+    "reference": "curated_development"
+  }
+}
