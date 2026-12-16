@@ -1,5 +1,5 @@
 import {selection,rectify} from "./quad.js?v=22";
-import { tr, locale, initLanguage } from "./language.js?v=23";
+import { tr, locale, initLanguage } from "./language.js?v=24";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -1065,6 +1065,32 @@ function cornerPreview() {
   };
 }
 
+// These are optional deck totals, never image predictions. Keep separated prints intact.
+function quickCounts(items, obj, main, leads) {
+  const hints = new Map();
+  if (main >= 50) return hints;
+  const refs = leads.length === 1 ? metaDecks().filter(m =>
+    m.leader === leads[0] && m.deck && total(m.deck) === 50
+  ) : [];
+  const seen = new Set();
+  items.forEach(({id,excluded},i) => {
+    if (excluded || leader(id) || seen.has(id) || copyLimit(id) !== 4) return;
+    seen.add(id);
+    const current = obj[id], limit = Math.min(4, current + 50 - main);
+    if (current >= limit) return;
+    const buttons = [];
+    for (let target=current+1;target<=limit;target++) {
+      const votes = refs.filter(m => m.deck[id] === target).length;
+      const common = votes >= 3 && votes >= .6 * refs.length;
+      const sample = common ? ' · '+votes+'/'+refs.length+' '+tr("listas del mismo líder en la muestra.") : '';
+      const label = esc(card(id).name+' · '+tr("Copias en toda la lista")+' '+target+sample);
+      buttons.push(`<button data-index="${i}" data-set-total="${target}" class="${common?'commonCount':''}" title="${label}" aria-label="${label}">${target}×${common?' · '+tr("Habitual"):''}</button>`);
+    }
+    hints.set(i,`<div class="quickCounts"><span>＋ ${tr("Total")}</span>${buttons.join("")}</div>`);
+  });
+  return hints;
+}
+
 function update() {
   if ($("#cornerPreview")) cornerPreview();
   updatePublicReview();
@@ -1082,6 +1108,7 @@ function update() {
     `<div class="row"><span class="tag ${main === 50 ? "ok" : "warn"}">${main}${tr("/50 cartas")}</span><span class="tag ${leads.length === 1 && obj[id] === 1 ? "ok" : "warn"}">${leads.reduce((n, k) => n + obj[k], 0)}${tr(" líder")}</span>${review ? '<span class="tag warn">' + review + ` ${tr("por revisar")}</span>` : ""}</div>
  ${over.length ? `<p>${tr("Revisa las copias de")} ` + over.join(", ") + "</p>" : ""}
  ${deck.raw ? `<p>${tr("Comprueba las cantidades, los premios y las cartas tapadas. Pulsa la imagen para ampliar o el nombre para editar.")}</p>` : main !== 50 ? `<p>${tr("Lista parcial. Confirma las cantidades antes de importarla.")}</p>` : ""}`;
+  const quick = quickCounts(items,obj,main,leads);
   const line = (
     { id, qty, excluded, review, key, reason, die },
     i,
@@ -1093,7 +1120,7 @@ function update() {
       ? indexed
           .filter(([c]) => !c.excluded)
           .sort(([a], [b]) => Number(leader(b.id)) - Number(leader(a.id)))
-          .map((pair) => line(...pair))
+          .map((pair) => line(...pair) + (quick.get(pair[1]) || ""))
           .join("")
       : `<p>${tr("No se han localizado cartas. Prueba otro encuadre o añade cartas del catálogo.")}</p>`) +
     (items.some((c) => c.excluded)
@@ -1635,13 +1662,17 @@ root.onclick = async (e) => {
   if (ds.suggest) return edit(-1, ds.suggest);
   if (a === "pick-front") return pickFront();
   if (a === "add") return edit(-1);
-  if (ds.delta) {
-    const next = Math.max(1, c.qty + Number(ds.delta));
+  if (ds.delta || ds.setTotal) {
+    const delta = ds.setTotal ? Number(ds.setTotal) - obj[c.id] : Number(ds.delta);
+    if (ds.setTotal && (c.excluded || leader(c.id) || !Number.isInteger(delta) ||
+        delta < 1 || total(obj) + delta > 50)) return;
+    const next = Math.max(1, c.qty + delta);
     if (next > remainingCopies(c.id, c)) return copyLimitNotice();
     delete c.suggestion;
     delete c.quantityVerified;
     delete c.separateCopy;
     c.qty = next;
+    if (c.quad) markedCard=c;
     c.review = false;
   }
   if (a === "exclude") {
@@ -1653,7 +1684,7 @@ root.onclick = async (e) => {
     if (item.qty > remainingCopies(item.id, item)) return copyLimitNotice();
     item.excluded = false;
   }
-  if (ds.delta || a === "exclude" || ds.restore !== undefined) queuePublicReview();
+  if (ds.delta || ds.setTotal || a === "exclude" || ds.restore !== undefined) queuePublicReview();
   if (a === "raw" || a === "transcribed") {
     deck.raw = a === "raw";
     delete deck.cornerUndone;

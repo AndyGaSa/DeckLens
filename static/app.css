@@ -1386,3 +1386,28 @@ dialog:has(#pickFront) {width:min(94vw,1000px)}
 .pinLabel.belowPin {transform:translate(-50%,30px)}
 .pin.marked {z-index:4;outline:2px solid #152034}
 .pin.marked + .pinLabel {display:block}
+
+.quickCounts {
+  margin: -4px 0 7px 45px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--gray);
+}
+.quickCounts button {
+  min-height: 28px;
+  min-width: 32px;
+  padding: 3px 7px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  background: #f7f9fb;
+  color: var(--ink);
+}
+.quickCounts .commonCount { background: #fff3e5; color: #93400b; border-color: #ffd2a5; }
+.quickCounts button:is(:hover,:focus-visible) { border-color: var(--orange); }
+@media (pointer:coarse) {
+  .quickCounts button { min-width: 36px; min-height: 34px; }
+}
