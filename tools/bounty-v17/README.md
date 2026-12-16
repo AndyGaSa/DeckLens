@@ -10,3 +10,5 @@ Reproducción desde la raíz con el índice instalado
     PYTHONPATH=. python -m unittest discover -s tests
 
 La columna total incluye al líder. La primera fila es la foto recuperada de X sin otra compresión. Las tres restantes son copias de la misma imagen, no mazos independientes. Se mantuvieron los resultados en las 12 réplicas de Luffy y los 31 controles históricos con detecciones en caché.
+
+En el primer despliegue, solo con DejaVu, Oracle se abstuvo en el 3 de OP18-088. Se reprodujo localmente con el juego de fuentes restringido. Se añade fonts-open-sans al contenedor para cubrir los glifos sin reducir el margen de seguridad del clasificador.
