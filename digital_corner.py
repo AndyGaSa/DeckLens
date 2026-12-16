@@ -100,13 +100,18 @@ def badge(tile):
         left, right = sorted(pair, key=lambda p: p[0])
         if not (
             11 <= right[0] - left[0] <= 32
-            and right[2] >= 16
+            and max(left[2], right[2]) >= 16
             and abs(right[1] - left[1]) <= 7
         ):
             continue
-        if _match(left[3], "x", 0.34, 0.005) != "x":
+        # Some builders put the multiplier after the digit (4x), others before (×4).
+        if right[2] >= 16 and _match(left[3], "x", 0.34, 0.005) == "x":
+            digit = right
+        elif left[2] >= 16 and _match(right[3], "x", 0.34, 0.005) == "x":
+            digit = left
+        else:
             continue
-        value = _match(right[3], "123456789", 0.30, 0.018)
+        value = _match(digit[3], "123456789", 0.30, 0.018)
         if value:
             votes.append(int(value))
     if len(votes) >= 2 and len(set(votes)) == 1:
@@ -179,7 +184,7 @@ def cells(frame, items, cards):
     return cells if len(cells) >= max(5, 0.6 * len(a)) else []
 
 
-def labels(frame, quads, alternate=False):
+def labels(frame, quads, alternate=False, compact=False):
     """Read captions under individual tiles, independently of the deck total."""
     from printed_code import read_rows
     if not quads:
@@ -188,13 +193,15 @@ def labels(frame, quads, alternate=False):
     for q in quads:
         x, y = q[3]
         w = q[2, 0] - x
+        # Narrow gutters place the caption directly beneath the frame.
+        width, height, offset = (.72, .16, .08) if compact else (1, .23, .15)
         box = cv.getRectSubPix(
-            frame, (round(w), round(0.23 * w)), (float(x + w / 2), float(y + 0.15 * w))
+            frame, (round(width*w), round(height*w)), (float(x + w / 2), float(y + offset*w))
         )
         g = cv.resize(
-            cv.cvtColor(box, cv.COLOR_BGR2GRAY), (376, 88), interpolation=cv.INTER_CUBIC
+            cv.cvtColor(box, cv.COLOR_BGR2GRAY), (360, 80) if compact else (376, 88), interpolation=cv.INTER_CUBIC
         )
-        strips.append(255 - g if alternate else
+        strips.append(255 - g if alternate != compact else
                       255 - cv.threshold(g, 0, 255, cv.THRESH_BINARY + cv.THRESH_OTSU)[1])
     return read_rows(strips)
 
@@ -208,7 +215,10 @@ def apply(image, scan, cards):
     badges = cells(frame, items, cards)
     if not badges:
         return scan
-    names = labels(frame, [quad for _, quad in badges])
+    quads = [quad for _, quad in badges]
+    pitch = np.diff(sorted({float(q[0,1]) for q in quads}))
+    compact = bool(len(pitch) and np.median(pitch) < 1.68 * (quads[0][1,0]-quads[0][0,0]))
+    names = labels(frame, quads, compact=compact)
     seen = Counter(r["id"] for r in items)
     printed = Counter(names)
     colors = [
@@ -240,7 +250,7 @@ def apply(image, scan, cards):
                  if row and row.get("matches",0)<7 and name and name!=row["id"]
                  and printed[name]==1 and not seen[name]]
     if conflicts:
-        repeated = labels(frame,[q for q,_,_ in conflicts],alternate=True)
+        repeated = labels(frame,[q for q,_,_ in conflicts],alternate=True,compact=compact)
         for (_,name,row),check in zip(conflicts,repeated):
             if name==check and replace_weak(row,name,cards,items):
                 row.update(printedCode=name,cornerEvidence=True)
@@ -258,7 +268,10 @@ def apply(image, scan, cards):
                 row["qty"] == 1
                 and qty > 1
                 and not row.get("rawQty")
-                and name in (None, code)
+                # A duplicated OCR label cannot displace two strong distinct
+                # fronts. The quantity is read from the tile independently.
+                and (name in (None, code) or
+                     (row.get("matches",0) >= 20 and (name not in cards or printed[name] > 1)))
             ):
                 row.update(
                     qty=qty,
