@@ -1,4 +1,4 @@
-import { tr, locale, initLanguage } from "./language.js?v=front10";
+import { tr, locale, initLanguage } from "./language.js?v=front11";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -223,7 +223,7 @@ $("#about").onclick = () => {
         await api("learning/forget", {});
         localStorage.removeItem("dl.learnKey");
         for (const b of [deck, ...builds])
-          for (const item of [...(b?.items || []), ...(b?.scan?.items || [])])
+          for (const item of [...(b?.items || []), ...(b?.scan?.items || []), ...(b?.scan?.missingFronts || [])])
             delete item.suggestion;
         modal.close();
         if ($("#learning")) update();
@@ -634,7 +634,7 @@ function editor() {
  <div class="workspace"><section>
  ${
    src
-     ? `<div class="panel visual"><div class="between"><b>${d.scan?.mode === "digital" ? tr("Captura digital") : tr("Foto del mazo")}</b><div class="row">${btn("rotate", "rotate", tr("Girar imagen"))}<button class="smallbtn" data-a="zoom">${icon("eye")}${tr("Ampliar")}</button></div></div><div id="canvas"></div><div id="resolution"></div><button class="smallbtn" data-a="pick-front">${tr("Buscar en la foto")}</button>
+     ? `<div class="panel visual"><div class="between"><b>${d.scan?.mode === "digital" ? tr("Captura digital") : tr("Foto del mazo")}</b><div class="row">${btn("rotate", "rotate", tr("Girar imagen"))}<button class="smallbtn" data-a="zoom">${icon("eye")}${tr("Ampliar")}</button></div></div><div id="canvas"></div><div id="resolution"></div><div id="missingFronts"></div><button class="smallbtn" data-a="pick-front">${tr("Buscar en la foto")}</button>
  ${d.post ? `<div class="thumbs">${d.post.photos.map((p, i) => '<button data-photo="' + i + `" title="${tr("Analizar imagen")} ` + (i + 1) + '"><img alt="" src="/photo/' + p.file + '?small=true"></button>').join("")}</div><p class="small">${tr("Pulsa otra foto para analizarla por separado.")}</p>` : ""}
  ${d.upload ? `<div class="row"><select id="mode" aria-label="${tr("Tipo de imagen")}"><option value="auto">${tr("Automático")}</option><option value="photo">${tr("Foto de mesa")}</option><option value="digital">${tr("Captura digital")}</option></select><button data-a="rescan">${tr("Reanalizar")}</button></div>` : ""}</div>`
      : '<div class="panel fanview" id="fanview"></div>'
@@ -669,6 +669,60 @@ function editor() {
   }
   update();
 }
+function showMissing(source) {
+  const panel = $("#missingFronts");
+  if (!panel) return;
+  panel.replaceChildren();
+  const suggestions = deck.scan?.missingFronts || [];
+  suggestions.forEach((s, index) => {
+    if (!Object.hasOwn(cards,s.id) || deck.items.some(c => c.id === s.id) ||
+        deck.dismissedFronts?.includes(index)) return;
+    let quad = s.quad;
+    for (let n=(deck.rotation-(deck.scan.rotation||0)+4)%4; n>0; n--)
+      quad = quad.map(([x,y]) => [1-y,x]);
+    const row = document.createElement("div");
+    row.className = "row";
+    const crop = document.createElement("canvas");
+    const xs = quad.map(p=>p[0]*source.width), ys = quad.map(p=>p[1]*source.height);
+    const left = Math.min(...xs), top = Math.min(...ys);
+    crop.width = 120;
+    crop.height = 168;
+    const context = crop.getContext("2d");
+    context.translate(60,84);
+    const turns = (deck.rotation-(deck.scan.rotation||0)+4)%4;
+    context.rotate(-turns*Math.PI/2);
+    const w=turns%2?168:120, h=turns%2?120:168;
+    context.drawImage(source,left,top,Math.max(...xs)-left,Math.max(...ys)-top,-w/2,-h/2,w,h);
+    crop.style.width = "60px";
+    crop.setAttribute("aria-label",tr("Tu imagen"));
+    const review = document.createElement("button");
+    review.className = "smallbtn";
+    review.textContent = tr("Revisar") + " · " + card(s.id).name + " " + s.id;
+    review.onclick = (event) => {
+      event.stopPropagation();
+      edit(-1, undefined, [s.id], { ...s, quad });
+      $("#find").before(crop);
+      crop.style.width = "96px";
+      modal.addEventListener("close",draw,{once:true});
+    };
+    const skip = document.createElement("button");
+    skip.className = "subtle";
+    skip.textContent = tr("Descartar");
+    skip.onclick = (event) => {
+      event.stopPropagation();
+      (deck.dismissedFronts ||= []).push(index);
+      showMissing(source);
+    };
+    if (!panel.childElementCount) {
+      const title = document.createElement("p");
+      title.textContent = tr("¿Falta esta carta? Comprueba la imagen y elige las copias.");
+      panel.append(title);
+    }
+    row.append(crop,review,skip);
+    panel.append(row);
+  });
+}
+
 function draw() {
   const { image: im, rotation: r, items } = deck;
   if (!im || !$("#canvas")) return;
@@ -687,6 +741,7 @@ function draw() {
     im.height * s,
   );
   $("#canvas").replaceChildren(canvas);
+  showMissing(canvas);
   items.forEach((c, i) => {
     if (!c.quad) return;
     const [x, y] = c.quad[0];
@@ -726,7 +781,7 @@ function learningControls() {
   const panel = $("#learning");
   panel.replaceChildren();
   if (!deck.raw || !deck.items.some((c) => c.ticket)) return;
-  const originals = new Map(deck.scan.items.map((c) => [c.ticket, c]));
+  const originals = new Map([...deck.scan.items, ...(deck.scan.missingFronts || [])].map((c) => [c.ticket, c]));
   const fixes = deck.items.filter((c) => {
     const old = c.ticket && originals.get(c.ticket);
     return old && !c.excluded && (c.id !== old.id || c.qty !== old.qty || c.quantityVerified);
@@ -774,7 +829,7 @@ function learningControls() {
         await api("learning", { consent: true, corrections });
         const used = new Set(corrections.map((c) => c.ticket));
         for (const b of [deck, ...builds])
-          for (const c of [...(b?.items || []), ...(b?.scan?.items || [])])
+          for (const c of [...(b?.items || []), ...(b?.scan?.items || []), ...(b?.scan?.missingFronts || [])])
             if (used.has(c.ticket)) delete c.ticket;
         if ($("#sendFix") === send) modal.close();
         if ($("#learning")) update();
@@ -1153,13 +1208,22 @@ function pickFront() {
   };
 }
 
-function edit(i, initial, ranked = []) {
+function edit(i, initial, ranked = [], proposal) {
   const c = deck.items[i];
   let selected = initial || c?.id;
   dialog(
     c ? tr("Corregir carta") : tr("Añadir carta"),
     `${hint(c) ? `<button class="ghost" id="applyHint">${tr("Usar sugerencia")} · ${hint(c)}</button>` : ""}<input type="search" placeholder="${tr("Nombre o código, p. ej. OP09-042")}" aria-label="${tr("Buscar carta")}" id="find"><div id="results"></div><div class="between"><input type="number" aria-label="${tr("Copias")}" style="width:80px" min="1" max="50" value="${c?.qty || 1}" id="qty"><button class="primary" id="confirm">${tr("Confirmar")}</button></div>`,
   );
+  if (proposal) {
+    $("#qty").value = "";
+    $("#qty").placeholder = tr("Copias");
+    if (proposal.verifyQuantity && proposal.ticket) {
+      $("#results").insertAdjacentHTML("afterend",
+        `<label class="share-public"><input type="checkbox" id="verifiedFront">
+        <span>${tr("He contado todas las copias visibles en esta pila. Podré compartir el recuento después.")}</span></label>`);
+    }
+  }
   function search() {
     const q = $("#find").value.toLowerCase().trim();
     const ids = q
@@ -1194,6 +1258,11 @@ function edit(i, initial, ranked = []) {
         )
         .join("") || `<p>${tr("Sin resultados en el catálogo.")}</p>`;
     const input = $("#qty");
+    const verification = $("#verifiedFront");
+    if (verification) {
+      verification.disabled = selected !== proposal.id || Number(input.value) > 4;
+      if (verification.disabled) verification.checked = false;
+    }
     input.max = selected ? remainingCopies(selected, c) : 0;
     $("#confirm").disabled = !selected || !ids.includes(selected) || !input.value || !input.checkValidity();
   }
@@ -1219,6 +1288,7 @@ function edit(i, initial, ranked = []) {
     if (!selected || !Number.isInteger(qty) || qty < 1 || qty > remainingCopies(selected, c)) return copyLimitNotice();
     const item = {
       ...c,
+      ...(proposal ? {quad: proposal.quad} : {}),
       id: selected,
       qty,
       key: card(selected).key,
@@ -1228,6 +1298,11 @@ function edit(i, initial, ranked = []) {
     };
     delete item.suggestion;
     delete item.quantityVerified;
+    if (proposal?.ticket && proposal.verifyQuantity && selected === proposal.id && qty <= 4
+        && $("#verifiedFront")?.checked) {
+      item.ticket = proposal.ticket;
+      item.verifyQuantity = item.quantityVerified = true;
+    }
     if (c) deck.items[i] = item;
     else deck.items.push(item);
     modal.close();

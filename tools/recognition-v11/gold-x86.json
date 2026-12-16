@@ -1,0 +1,381 @@
+{
+  "proposals": 15,
+  "unexpected": 0,
+  "slots": [
+    {
+      "slot": 0,
+      "expected": 1,
+      "base": 1,
+      "proposal": null,
+      "top_right": [
+        278.1099853515625,
+        47.630001068115234
+      ],
+      "die": false,
+      "roi_hash": "4aa9de3d4baa6716",
+      "local_votes": {
+        "absent": 9
+      }
+    },
+    {
+      "slot": 1,
+      "expected": 4,
+      "base": 1,
+      "proposal": 4,
+      "top_right": [
+        201.9600067138672,
+        412.57000732421875
+      ],
+      "die": false,
+      "roi_hash": "ba6a1e673c7d287e",
+      "top2": [
+        [
+          0.14604,
+          "4"
+        ],
+        [
+          0.41447,
+          "8"
+        ]
+      ],
+      "local_votes": {
+        "4": 9
+      }
+    },
+    {
+      "slot": 2,
+      "expected": 2,
+      "base": 1,
+      "proposal": 2,
+      "top_right": [
+        368.07000732421875,
+        412.54998779296875
+      ],
+      "die": false,
+      "roi_hash": "adc4c9216c8b23fe",
+      "top2": [
+        [
+          0.1413,
+          "2"
+        ],
+        [
+          0.31686,
+          "3"
+        ]
+      ],
+      "local_votes": {
+        "2": 9
+      }
+    },
+    {
+      "slot": 3,
+      "expected": 4,
+      "base": 1,
+      "proposal": 4,
+      "top_right": [
+        534.0700073242188,
+        412.6099853515625
+      ],
+      "die": false,
+      "roi_hash": "397d07db237720e2",
+      "top2": [
+        [
+          0.14674,
+          "4"
+        ],
+        [
+          0.40613,
+          "8"
+        ]
+      ],
+      "local_votes": {
+        "4": 9
+      }
+    },
+    {
+      "slot": 4,
+      "expected": 2,
+      "base": 1,
+      "proposal": 2,
+      "top_right": [
+        699.9600219726562,
+        412.7099914550781
+      ],
+      "die": false,
+      "roi_hash": "079aeee98ddbc465",
+      "top2": [
+        [
+          0.13962,
+          "2"
+        ],
+        [
+          0.32931,
+          "3"
+        ]
+      ],
+      "local_votes": {
+        "2": 9
+      }
+    },
+    {
+      "slot": 5,
+      "expected": 4,
+      "base": 1,
+      "proposal": 4,
+      "top_right": [
+        866.0,
+        412.6499938964844
+      ],
+      "die": false,
+      "roi_hash": "6a879d008cb288ae",
+      "top2": [
+        [
+          0.14674,
+          "4"
+        ],
+        [
+          0.40613,
+          "8"
+        ]
+      ],
+      "local_votes": {
+        "4": 9
+      }
+    },
+    {
+      "slot": 6,
+      "expected": 4,
+      "base": 1,
+      "proposal": 4,
+      "top_right": [
+        1032.1800537109375,
+        412.6700134277344
+      ],
+      "die": false,
+      "roi_hash": "5840b1b3cbf92136",
+      "top2": [
+        [
+          0.13677,
+          "4"
+        ],
+        [
+          0.38999,
+          "6"
+        ]
+      ],
+      "local_votes": {
+        "4": 9
+      }
+    },
+    {
+      "slot": 7,
+      "expected": 4,
+      "base": 1,
+      "proposal": 4,
+      "top_right": [
+        202.13999938964844,
+        663.6900024414062
+      ],
+      "die": false,
+      "roi_hash": "a9849bb9eafc2955",
+      "local_votes": {
+        "absent": 9
+      }
+    },
+    {
+      "slot": 8,
+      "expected": 4,
+      "base": 1,
+      "proposal": 4,
+      "top_right": [
+        367.8599853515625,
+        663.6199951171875
+      ],
+      "die": false,
+      "roi_hash": "552eb75c8e0b0ad6",
+      "top2": [
+        [
+          0.14958,
+          "4"
+        ],
+        [
+          0.40509,
+          "8"
+        ]
+      ],
+      "local_votes": {
+        "4": 9
+      }
+    },
+    {
+      "slot": 9,
+      "expected": 2,
+      "base": 1,
+      "proposal": 2,
+      "top_right": [
+        534.0800170898438,
+        663.47998046875
+      ],
+      "die": false,
+      "roi_hash": "5ecec6c01fbf229b",
+      "top2": [
+        [
+          0.16313,
+          "2"
+        ],
+        [
+          0.3322,
+          "7"
+        ]
+      ],
+      "local_votes": {
+        "2": 9
+      }
+    },
+    {
+      "slot": 10,
+      "expected": 2,
+      "base": 1,
+      "proposal": 2,
+      "top_right": [
+        699.9600219726562,
+        663.739990234375
+      ],
+      "die": false,
+      "roi_hash": "aaecdd6297c75ce5",
+      "top2": [
+        [
+          0.14373,
+          "2"
+        ],
+        [
+          0.31446,
+          "3"
+        ]
+      ],
+      "local_votes": {
+        "2": 9
+      }
+    },
+    {
+      "slot": 11,
+      "expected": 4,
+      "base": 1,
+      "proposal": 4,
+      "top_right": [
+        866.0,
+        663.6199951171875
+      ],
+      "die": false,
+      "roi_hash": "53444d2aca7f12f7",
+      "top2": [
+        [
+          0.14215,
+          "4"
+        ],
+        [
+          0.3978,
+          "8"
+        ]
+      ],
+      "local_votes": {
+        "4": 9
+      }
+    },
+    {
+      "slot": 12,
+      "expected": 4,
+      "base": 1,
+      "proposal": 4,
+      "top_right": [
+        1032.1199951171875,
+        663.6599731445312
+      ],
+      "die": false,
+      "roi_hash": "a9d8f7036e06c2e6",
+      "top2": [
+        [
+          0.13736,
+          "4"
+        ],
+        [
+          0.39676,
+          "8"
+        ]
+      ],
+      "local_votes": {
+        "4": 9
+      }
+    },
+    {
+      "slot": 13,
+      "expected": 3,
+      "base": 1,
+      "proposal": 3,
+      "top_right": [
+        201.97000122070312,
+        914.5399780273438
+      ],
+      "die": false,
+      "roi_hash": "126b241edd5dd94e",
+      "top2": [
+        [
+          0.18461,
+          "3"
+        ],
+        [
+          0.2553,
+          "8"
+        ]
+      ],
+      "local_votes": {
+        "3": 9
+      }
+    },
+    {
+      "slot": 14,
+      "expected": 2,
+      "base": 1,
+      "proposal": 2,
+      "top_right": [
+        367.92999267578125,
+        914.5999755859375
+      ],
+      "die": false,
+      "roi_hash": "d28a23cc1a245a4d",
+      "local_votes": {
+        "absent": 9
+      }
+    },
+    {
+      "slot": 15,
+      "expected": 4,
+      "base": 1,
+      "proposal": 4,
+      "top_right": [
+        534.0700073242188,
+        914.6500244140625
+      ],
+      "die": false,
+      "roi_hash": "53c73c380412e37e",
+      "local_votes": {
+        "absent": 9
+      }
+    },
+    {
+      "slot": 16,
+      "expected": 1,
+      "base": 1,
+      "proposal": null,
+      "top_right": [
+        700.0599975585938,
+        914.6099853515625
+      ],
+      "die": false,
+      "roi_hash": "5dcc1b39ac06a317",
+      "local_votes": {
+        "absent": 9
+      }
+    }
+  ]
+}

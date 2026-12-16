@@ -373,7 +373,16 @@ def _scan_upload(file, mode):
             422,
             "Usa una imagen JPG, PNG o WebP de entre 75 px por lado y 26 megapíxeles.",
         )
-    return learning.describe(im, v.analyze(im, mode))
+    result = learning.describe(im, v.analyze(im, mode))
+    if result.get("missingFronts"):
+        from missing_front import prepare_feedback
+        try:
+            prepare_feedback(im, result)
+        except (ValueError, KeyError, TypeError, OSError, RuntimeError, cv.error):
+            # Suggestions can be reviewed without a learning ticket.
+            import logging
+            logging.getLogger(__name__).warning("Missing-front feedback unavailable")
+    return result
 
 
 class ImportLink(Link):

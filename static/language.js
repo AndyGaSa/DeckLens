@@ -1,4 +1,8 @@
 const english = {
+  "He contado todas las copias visibles en esta pila. Podré compartir el recuento después.": "I counted all visible copies in this stack. I can share this count later.",
+  "¿Falta esta carta? Comprueba la imagen y elige las copias.": "Missing a card? Check the image and choose the number of copies.",
+  "Descartar": "Dismiss",
+  "Revisar": "Review",
   "Buscar en la foto": "Find in photo",
   "Reiniciar": "Reset",
   "Toca una esquina de la carta que falta.": "Tap one corner of the missing card.",

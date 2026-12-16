@@ -1198,7 +1198,20 @@ def _scan_with_refinement(im, mode="auto"):
 
 
 def analyze(im, mode="auto"):
-    return finish_scan(im, _scan_with_refinement(im, mode))
+    result = finish_scan(im, _scan_with_refinement(im, mode))
+    import os
+    if result["mode"] == "photo" and os.getenv("DECKLENS_FRONT_V11") == "review":
+        from missing_front import search
+        try:
+            proposals = search(im, result, catalog())
+        except (ValueError, KeyError, TypeError, OSError, RuntimeError, cv.error):
+            # Optional review must not prevent returning the baseline deck.
+            import logging
+            logging.getLogger(__name__).warning("Missing-front review unavailable")
+        else:
+            if proposals:
+                result["missingFronts"] = proposals
+    return result
 
 
 def finish_scan(im, result):
