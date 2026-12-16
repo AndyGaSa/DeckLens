@@ -1,4 +1,4 @@
-import { tr, locale, initLanguage } from "./language.js?v=upper18";
+import { tr, locale, initLanguage } from "./language.js?v=catalog19";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -226,7 +226,7 @@ $("#about").onclick = () => {
           for (const item of [...(b?.items || []), ...(b?.scan?.items || []), ...(b?.scan?.missingFronts || [])])
             delete item.suggestion;
         modal.close();
-        if ($("#learning")) update();
+        if ($("#list")) update();
         toast(tr("Aportaciones borradas"));
       } catch (error) {
         e.target.disabled = false;
@@ -351,7 +351,7 @@ function visitStage(event) {
         : host === "github.com" ? "github" : host === location.hostname ? "direct" : "other";
     } catch { source = "direct"; }
   }
-  fetch("/api/activity/event", { method:"POST", keepalive:true,
+  fetch("/api/activity/event", { method:"POST", keepalive:true, credentials:"omit", referrerPolicy:"no-referrer",
     headers:{"Content-Type":"application/json"}, body:JSON.stringify({event,source}) }).catch(() => {});
 }
 function activityView() {
@@ -396,7 +396,7 @@ function activityView() {
         ${separate ? `<p>${tr("Aumentos con copias separadas")} · ${num(separate)}</p>` : ""}`;
     }
     panel.insertAdjacentHTML("beforeend", `<h2>${tr("Cambios de la comunidad · 7 días")}</h2>
-      <p class="small">${tr("Cambios al guardar o exportar. Pueden incluir ajustes de mazo.")}</p>
+      <p class="small">${tr("Correcciones contabilizadas automáticamente. Pueden incluir ajustes de mazo.")}</p>
       <div class="activity-grid activity-breakdown">${["photo","digital"].map(mode =>
         `<section><h2>${tr(mode==="photo"?"Foto del mazo":"Captura digital")}</h2>
         <ul>${edits.map(([key,label])=>`<li>${tr(label)} · <strong>${num(total("edit_"+mode+"_"+key,7)||0)}</strong></li>`).join("")}</ul>${transitions(mode)}</section>`
@@ -417,6 +417,14 @@ function activityView() {
         <br>${tr("Fotos de validación")} · ${num(q.validation)}/${num(q.minValidation)}
         <br>${tr("Mejoras verificadas")} · ${num(q.improvements)}/${num(q.minImprovements)}</p>
         <p class="small">${tr("Los mínimos se aplican tras separar fuentes y cartas. Los cambios anónimos no entrenan el modelo.")}</p></section>`);
+    }
+    if (data.catalogSync) {
+      const c = data.catalogSync;
+      panel.insertAdjacentHTML("beforeend",`<section class="panel activity-worker">
+        <h2>${tr("Catálogo oficial")}</h2>
+        <p>${tr("Última comprobación completa")} · ${c.lastDiscovery ? esc(new Date(c.lastDiscovery*1000).toLocaleString(locale())) : "—"}</p>
+        <p>${tr("Imágenes nuevas indexadas")} · ${num(c.images||0)} · ${tr("Pendientes")} · ${num(c.pending||0)} · ${tr("Errores")} · ${num(c.errors||0)}</p>
+      </section>`);
     }
     if (data.worker) {
       const w = data.worker;
@@ -580,6 +588,10 @@ async function analyze(file, url, mode = "auto", sharePublic = false) {
     if (seq !== id) return;
     const { post: p, alternatives = [], shared, ...primary } = data;
     const readings = [primary, ...alternatives];
+    if (readings.some(scan=>scan.items.some(item=>!cards[item.id]))) {
+      try { cards = await api("catalog"); } catch { /* Keep the last catalog. */ }
+      if (seq!==id) return;
+    }
     if (readings.some((r) => r.items.some((c) => !c.excluded))) {
       visitStage("results");
       if (!readings.some((r) => complete(counts(r.items)))) visitStage("partial");
@@ -700,7 +712,7 @@ function editor() {
  ${ref ? `<div class="tabs"><button class="${!d.raw ? "on" : ""}" data-a="transcribed">${tr("Revisión manual")}</button><button class="${d.raw ? "on" : ""}" data-a="raw">${tr("Lectura automática")}</button></div>` : ""}
  <div class="between"><h2>${tr("Lista del mazo")}</h2><button class="smallbtn" data-a="add">${icon("plus")}${tr("Añadir")}</button></div>
  <div id="status"></div><div class="tools"><button class="primary" data-a="copy">${icon("copy")}${tr("Copiar")}</button><button data-a="download">${icon("download")}TXT</button><button data-a="save">${icon("bookmark")}${tr("Guardar")}</button>${d.savedId ? btn("delete", "trash", tr("Eliminar lista")) : ""}</div>
- <div id="learning"></div><div id="publicReview"></div><div id="list"></div></section></div>`;
+ <div id="publicReview"></div><div id="list"></div></section></div>`;
   if (src) {
     const image = new Image();
     image.onload = () => {
@@ -824,9 +836,8 @@ function learningKey() {
   }
 }
 function privacy() {
-  return tr("Al guardar, copiar o descargar un mazo editado, sumamos los cambios por tipo de imagen durante 90 días. Estos totales no incluyen cartas, fotos ni identificadores.") + " " + tr(
-    "Solo si compartes correcciones, guardamos huellas visuales, medidas de bordes, recuento y un identificador seudónimo. No guardamos tu foto para entrenar. Las aportaciones se usan durante 90 días. Puedes borrarlas en Datos y privacidad mientras conserves los datos de este navegador.",
-  );
+  return tr("Usamos estadísticas anónimas para mejorar el escáner.") + " " +
+    tr("Sumamos los cambios por tipo de imagen durante 90 días sin enviar códigos, fotos ni identificadores en estos informes. Las revisiones compartidas en Torneos son públicas. Puedes borrar aportaciones visuales anteriores desde este navegador.");
 }
 function hint(c) {
   const h = c?.suggestion;
@@ -836,72 +847,6 @@ function hint(c) {
     " · " +
     esc(h.code || h.qty + "×")
   );
-}
-function learningControls() {
-  const panel = $("#learning");
-  panel.replaceChildren();
-  if (!deck.raw || !deck.items.some((c) => c.ticket)) return;
-  const originals = new Map([...deck.scan.items, ...(deck.scan.missingFronts || [])].map((c) => [c.ticket, c]));
-  const fixes = deck.items.filter((c) => {
-    const old = c.ticket && originals.get(c.ticket);
-    return old && !c.excluded && !c.separateCopy && (c.id !== old.id || c.qty !== old.qty || c.quantityVerified);
-  });
-  if (!fixes.length) {
-    panel.textContent = tr(
-      "Si corriges un código o cantidad, podrás compartir el cambio para mejorar futuras sugerencias.",
-    );
-    return;
-  }
-  panel.innerHTML = `<strong>${tr("Ayuda a la comunidad")}</strong><p>${tr("Al exportar contamos los cambios de forma anónima. Compartir huellas visuales es opcional.")}</p><button class="primary" id="teach">${tr("Compartir correcciones")} (${fixes.length})</button>`;
-  $("#teach").onclick = () => {
-    dialog(
-      tr("Compartir correcciones"),
-      `<p>${privacy()}</p><div id="changes">${fixes
-        .map((c) => {
-          const old = originals.get(c.ticket);
-          return `<label><input type="checkbox" checked> ${old.qty}× ${esc(old.id)} → ${c.qty}× ${esc(c.id)}</label>`;
-        })
-        .join(
-          "",
-        )}</div><p role="alert" id="learnError"></p><button class="primary" id="sendFix">${tr("Acepto y comparto")}</button>`,
-    );
-    const send = $("#sendFix");
-    const boxes = [...$("#changes").querySelectorAll("input")];
-    $("#changes").onchange = () =>
-      (send.disabled = !boxes.some((b) => b.checked));
-    send.onclick = async () => {
-      const corrections = fixes.flatMap((c, i) =>
-        boxes[i].checked ? [{
-          ticket: c.ticket, code: c.id, qty: c.qty,
-          verified: Boolean(c.quantityVerified && c.verifyQuantity),
-        }] : [],
-      );
-      send.disabled = true;
-      boxes.forEach((b) => (b.disabled = true));
-      try {
-        if (!learningKey()) {
-          const key = Array.from(
-            crypto.getRandomValues(new Uint8Array(32)),
-            (v) => v.toString(16).padStart(2, "0"),
-          ).join("");
-          localStorage.setItem("dl.learnKey", key);
-        }
-        await api("learning", { consent: true, corrections });
-        const used = new Set(corrections.map((c) => c.ticket));
-        for (const b of [deck, ...builds])
-          for (const c of [...(b?.items || []), ...(b?.scan?.items || []), ...(b?.scan?.missingFronts || [])])
-            if (used.has(c.ticket)) delete c.ticket;
-        if ($("#sendFix") === send) modal.close();
-        if ($("#learning")) update();
-        toast(tr("Gracias por enseñar a DeckLens"));
-      } catch (error) {
-        send.disabled = false;
-        boxes.forEach((b) => (b.disabled = false));
-        if ($("#sendFix") === send)
-          $("#learnError").textContent = error.message;
-      }
-    };
-  };
 }
 const reviewQueues = new Map();
 function ownsPublicReview(d) {
@@ -927,6 +872,7 @@ function updatePublicReview() {
 function queuePublicReview() {
   const current = deck;
   current.localEdits = true;
+  scheduleEdits(current);
   if (!ownsPublicReview(current)) return;
   try {
     put("pendingReviews", [{ file:current.file, items:current.items, rotation:current.rotation,
@@ -1107,7 +1053,6 @@ function cornerPreview() {
 
 function update() {
   if ($("#cornerPreview")) cornerPreview();
-  learningControls();
   updatePublicReview();
   const { items } = deck,
     obj = counts(items),
@@ -1440,11 +1385,7 @@ function edit(i, initial, ranked = [], proposal, leaderOnly = false) {
   if (proposal) {
     $("#qty").value = "";
     $("#qty").placeholder = tr("Copias");
-    if (proposal.verifyQuantity && proposal.ticket) {
-      $("#results").insertAdjacentHTML("afterend",
-        `<label class="share-public"><input type="checkbox" id="verifiedFront">
-        <span>${tr("He contado todas las copias visibles en esta pila. Podré compartir el recuento después.")}</span></label>`);
-    }
+
   }
   function search() {
     const q = $("#find").value.toLowerCase().trim();
@@ -1480,11 +1421,6 @@ function edit(i, initial, ranked = [], proposal, leaderOnly = false) {
         )
         .join("") || `<p>${tr("Sin resultados en el catálogo.")}</p>`;
     const input = $("#qty");
-    const verification = $("#verifiedFront");
-    if (verification) {
-      verification.disabled = selected !== proposal.id || Number(input.value) > 4;
-      if (verification.disabled) verification.checked = false;
-    }
     input.max = selected ? remainingCopies(selected, c) : 0;
     $("#confirm").disabled = !selected || !ids.includes(selected) || !input.value || !input.checkValidity();
   }
@@ -1521,11 +1457,6 @@ function edit(i, initial, ranked = [], proposal, leaderOnly = false) {
     delete item.suggestion;
     delete item.quantityVerified;
     delete item.separateCopy;
-    if (proposal?.ticket && proposal.verifyQuantity && selected === proposal.id && qty <= 4
-        && $("#verifiedFront")?.checked) {
-      item.ticket = proposal.ticket;
-      item.verifyQuantity = item.quantityVerified = true;
-    }
     if (c) deck.items[i] = item;
     else deck.items.push(item);
     modal.close();
@@ -1533,7 +1464,27 @@ function edit(i, initial, ranked = [], proposal, leaderOnly = false) {
     update();
   };
 }
-// One edited export per open scan. No card codes, photo, ticket or user key.
+// A burst of manual edits is one observation. Never send scan tickets or card IDs.
+const pendingEdits = new Map();
+function scheduleEdits(source) {
+  if (!source?.raw || !source.scan?.items || source.editsCounted) return;
+  clearTimeout(pendingEdits.get(source));
+  const send = () => {
+    pendingEdits.delete(source);
+    countEdits(source,counts(source.items));
+  };
+  pendingEdits.set(source,setTimeout(send,complete(counts(source.items)) ? 1000 : 5000));
+}
+function flushEdits() {
+  for (const [source, timer] of pendingEdits) {
+    clearTimeout(timer);
+    countEdits(source,counts(source.items));
+  }
+  pendingEdits.clear();
+}
+window.addEventListener("pagehide",flushEdits);
+document.addEventListener("visibilitychange",()=>{ if (document.hidden) flushEdits(); });
+
 function countEdits(source, finalCounts) {
   if (!source?.raw || source.editsCounted || !source.scan?.items ||
       !["photo","digital"].includes(source.scan.mode)) return;
@@ -1847,6 +1798,20 @@ initLanguage(() => {
   }
   window.scrollTo(0, scroll);
 });
+let lastCatalogCheck = 0, catalogVersion;
+async function syncCatalog() {
+  if (!cards || document.hidden || Date.now()-lastCatalogCheck < 300000) return;
+  lastCatalogCheck = Date.now();
+  try {
+    const status = await api("catalog/status");
+    if (catalogVersion !== status.revision && (catalogVersion !== undefined || status.revision !== "0")) {
+      cards = await api("catalog");
+    }
+    catalogVersion = status.revision;
+  } catch { /* The previous catalog remains usable. */ }
+}
+setInterval(syncCatalog,300000);
+document.addEventListener("visibilitychange",syncCatalog);
 if (location.hash !== "#estadisticas") visitStage("opens");
 try {
   [cards, feed] = await Promise.all([api("catalog"), api("feed")]);

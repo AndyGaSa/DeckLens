@@ -77,17 +77,16 @@ with sync_playwright() as pw:
         page.click("#qtyDown")
         assert page.input_value("#groupQty") == "2"
         page.click("#confirmQty")
-        assert not sent or len(sent) == 1
+        assert not sent
+        assert not page.locator("#teach,#sendFix").count()
+        with page.expect_request("**/api/activity/edits", timeout=8000) as edits:
+            pass
+        assert set(edits.value.post_data_json) == {"mode","raised","lowered","removed","added","transitions","separate"}
         with page.expect_download() as downloading:
             page.click('[data-a="download"]')
         file = downloading.value.path()
         assert file.read_text().splitlines() == [f"2x{stussy}", f"4x{galdino}", f"2x{mohji}"]
         assert page.evaluate("!localStorage.getItem('dl.learnKey')")
-        page.click("#teach")
-        page.click("#sendFix")
-        page.wait_for_selector("#sendFix", state="hidden")
-        assert sent[-1]["consent"]
-        assert [(r["qty"], r["verified"]) for r in sent[-1]["corrections"]] == [(1, True), (4, True), (2, True)]
         page.click('[data-a="add"]')
         page.fill("#find", prisoner)
         page.click('[data-id="' + prisoner + '"]')
@@ -98,6 +97,6 @@ with sync_playwright() as pw:
             page.click('[data-a="download"]')
         assert f"7x{prisoner}" in downloading.value.path().read_text().splitlines()
         page.close()
-    assert len(sent) == 2 and not errors, errors
+    assert not sent and not errors, errors
     browser.close()
-    print("Mobile ES and desktop EN: group vs total, edits, TXT, opt-in and verified labels")
+    print("Mobile ES and desktop EN: group vs total, edits, TXT, automatic anonymous counters")

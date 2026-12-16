@@ -4,6 +4,7 @@ from functools import lru_cache
 
 import cv2 as cv
 import faiss
+import catalog_sync
 import numpy as np
 
 from vision import CARDS, ROOT
@@ -57,6 +58,33 @@ def library():
     return data, index
 
 
+@lru_cache(maxsize=1)
+def additions(revision):
+    """Reuse the original partition, without changing its nearest neighbours."""
+    if not revision:
+        return None
+    keys, points, owners = [], [], []
+    base = library()[1]
+    partition = faiss.clone_index(base.quantizer)
+    index = faiss.IndexIVFFlat(partition,128,base.nlist)
+    index.nprobe = base.nprobe
+    for key in catalog_sync.read("manifest.json"):
+        try:
+            with np.load(catalog_sync.ROOT/(key+".npz")) as batch:
+                desc, pts = batch["desc"],batch["pts"]
+            if desc.shape!=(len(pts),128) or pts.shape[1:]!=(2,):
+                continue
+        except (ValueError, KeyError, OSError):
+            continue
+        index.add(desc)
+        owners.extend([len(keys)]*len(pts))
+        keys.append(key)
+        points.append(pts)
+    if not keys:
+        return None
+    return dict(keys=keys,points=np.vstack(points),owners=np.int32(owners)),index
+
+
 def locate(im, enhance=0, *, constrained=False):
     faiss.omp_set_num_threads(2)
     data, index = library()
@@ -74,17 +102,45 @@ def locate(im, enhance=0, *, constrained=False):
     pts, desc = extract(gray, 22000 if enhance else 14500)
     if len(pts) < 4:
         return []
+    hits, nearest = _vote(data,index,pts,desc,scale,w,h,enhance,constrained)
+    extra = additions(catalog_sync.revision())
+    if extra:
+        new, _ = _vote(*extra,pts,desc,scale,w,h,enhance,constrained,nearest)
+        hits.extend(new)
+    result = []
+
+    def aligned(q, r):
+        a, b = q[1] - q[0], r[1] - r[0]
+        return a @ b > 0.95 * np.linalg.norm(a) * np.linalg.norm(b)
+
+    for n, key, q in sorted(hits, key=lambda t: -t[0]):
+        if not any(
+            np.linalg.norm(r.mean(0) - q.mean(0)) < np.linalg.norm(q[0] - q[1]) * 0.48
+            and (n < 8 or aligned(q, r))
+            for _, _, r in result
+        ):
+            result.append((n, key, q))
+    return result[:70]
+
+
+
+def _vote(data,index,pts,desc,scale,w,h,enhance,constrained,baseline=None):
     dist, idx = index.search(desc, 4)
     # Vote only with close correspondences. Reprints can share the closest two hits.
     ii, jj = np.where(
         (dist < (0.4 if constrained else 0.35 if enhance else 0.27))
         & (dist < dist[:, 3:4] * (0.985 if constrained else 0.965 if enhance else 0.87))
     )
+    if baseline is not None:
+        # A small secondary index may have empty lists. Require a clear
+        # improvement over the closest base descriptor before casting a vote.
+        keep = (idx[ii,jj]>=0) & (dist[ii,jj]<.9*baseline[ii])
+        ii,jj = ii[keep],jj[keep]
     owners = data["owners"][idx[ii, jj]]
     order = np.argsort(owners)
     hits = []
     for group in np.split(order, np.where(np.diff(owners[order]))[0] + 1):
-        if len(group) < 4:
+        if len(group) < (8 if baseline is not None else 4):
             continue
         source = data["points"][idx[ii[group], jj[group]]]
         target = pts[ii[group]]
@@ -116,18 +172,7 @@ def locate(im, enhance=0, *, constrained=False):
         side = np.linalg.norm(quad[0] - quad[1])
         if side < 0.036 * max(w, h) or side > min(w, h) * 1.25:
             continue
+        if baseline is not None and n<8:
+            continue
         hits.append((n, str(data["keys"][owners[group[0]]]), quad))
-    result = []
-
-    def aligned(q, r):
-        a, b = q[1] - q[0], r[1] - r[0]
-        return a @ b > 0.95 * np.linalg.norm(a) * np.linalg.norm(b)
-
-    for n, key, q in sorted(hits, key=lambda t: -t[0]):
-        if not any(
-            np.linalg.norm(r.mean(0) - q.mean(0)) < np.linalg.norm(q[0] - q[1]) * 0.48
-            and (n < 8 or aligned(q, r))
-            for _, _, r in result
-        ):
-            result.append((n, key, q))
-    return result[:70]
+    return hits, dist[:,0]

@@ -9,6 +9,7 @@ from threading import Lock
 import cv2 as cv
 import numpy as np
 import supplemental
+import catalog_sync
 
 from deck_rules import allowed_copies, apply_copy_limits
 
@@ -65,7 +66,7 @@ if __name__ == "__main__":
 
 
 @lru_cache
-def catalog():
+def base_catalog():
     refs = json.loads((ROOT / "catalog.json").read_text())
     cards = {}
     for key in sorted(refs, key=lambda k: (not (CARDS / f"{k}.jpg").exists(), len(k))):
@@ -80,6 +81,20 @@ def catalog():
     for code, entry in supplemental.entries().items():
         cards.setdefault(code,entry)
     return cards
+
+
+@lru_cache(maxsize=1)
+def _active_catalog(revision):
+    cards = dict(base_catalog())
+    records = catalog_sync.read("manifest.json")
+    for key in sorted(records,key=len):
+        entry = records[key]
+        cards.setdefault(entry["id"],entry)
+    return cards
+
+
+def catalog():
+    return _active_catalog(catalog_sync.revision())
 
 
 @lru_cache

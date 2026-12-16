@@ -1,0 +1,172 @@
+{
+  "ST38-001": {
+    "id": "ST38-001",
+    "key": "ST38-001",
+    "name": "Mr.0(Crocodile)",
+    "color": "Blue Black",
+    "kind": "Leader",
+    "cost": null,
+    "url": "https://en.onepiece-cardgame.com/images/cardlist/card/ST38-001.png",
+    "sha256": "13042ec23582c30eb7a9da987e01eb0a4a3a0285590e915ea4d71d6fa8ac9390"
+  },
+  "ST38-002": {
+    "id": "ST38-002",
+    "key": "ST38-002",
+    "name": "Ms. Wednesday",
+    "color": "Blue",
+    "kind": "Character",
+    "cost": "5",
+    "url": "https://en.onepiece-cardgame.com/images/cardlist/card/ST38-002.png",
+    "sha256": "022fa79e75c19b7fd213cf981d6498ad29fd4b209e8d07209058f01ec5af3ee6"
+  },
+  "ST38-003": {
+    "id": "ST38-003",
+    "key": "ST38-003",
+    "name": "Ms. All Sunday",
+    "color": "Blue",
+    "kind": "Character",
+    "cost": "5",
+    "url": "https://en.onepiece-cardgame.com/images/cardlist/card/ST38-003.png",
+    "sha256": "b70c1f9a0e45a0ad81e68be50808449df11c1e5b6799cf75e1faa97c84401836"
+  },
+  "ST38-004": {
+    "id": "ST38-004",
+    "key": "ST38-004",
+    "name": "Miss.Goldenweek(Marianne)",
+    "color": "Blue",
+    "kind": "Character",
+    "cost": "4",
+    "url": "https://en.onepiece-cardgame.com/images/cardlist/card/ST38-004.png",
+    "sha256": "9097bfaed027636af470851171d1c3b8568ae4f0c23ddc3d3526d32cdff5eaf2"
+  },
+  "ST38-005": {
+    "id": "ST38-005",
+    "key": "ST38-005",
+    "name": "Miss Doublefinger(Zala)",
+    "color": "Blue",
+    "kind": "Character",
+    "cost": "4",
+    "url": "https://en.onepiece-cardgame.com/images/cardlist/card/ST38-005.png",
+    "sha256": "c1c0a272adf3e6d12a863e025d018d837b24a41246c75d0602ac913063c92f5d"
+  },
+  "ST38-006": {
+    "id": "ST38-006",
+    "key": "ST38-006",
+    "name": "Miss.Valentine(Mikita)",
+    "color": "Blue",
+    "kind": "Character",
+    "cost": "4",
+    "url": "https://en.onepiece-cardgame.com/images/cardlist/card/ST38-006.png",
+    "sha256": "4532b1275468fc5054a99dd4522c7046d48c8e3288ad983f6a1b09dd11fab657"
+  },
+  "ST38-007": {
+    "id": "ST38-007",
+    "key": "ST38-007",
+    "name": "Miss.MerryChristmas(Drophy)",
+    "color": "Blue",
+    "kind": "Character",
+    "cost": "3",
+    "url": "https://en.onepiece-cardgame.com/images/cardlist/card/ST38-007.png",
+    "sha256": "c12b68ae6a44a0812d9de288518c97f140476a78039c0a0a2609d31ad9a9d50e"
+  },
+  "ST38-008": {
+    "id": "ST38-008",
+    "key": "ST38-008",
+    "name": "Mr.0(Crocodile)",
+    "color": "Black",
+    "kind": "Character",
+    "cost": "7",
+    "url": "https://en.onepiece-cardgame.com/images/cardlist/card/ST38-008.png",
+    "sha256": "e5a0d9f8a0a99e44186cdff231297e5346feac2a5e18ed6ccfa5bf779b690bc7"
+  },
+  "ST38-009": {
+    "id": "ST38-009",
+    "key": "ST38-009",
+    "name": "Mr.1(Daz.Bonez)",
+    "color": "Black",
+    "kind": "Character",
+    "cost": "5",
+    "url": "https://en.onepiece-cardgame.com/images/cardlist/card/ST38-009.png",
+    "sha256": "267bf80541b82e4de96d2c033ca4bde101e575086454fdd966a0d785dae5c83a"
+  },
+  "ST38-010": {
+    "id": "ST38-010",
+    "key": "ST38-010",
+    "name": "Mr.2.Bon.Kurei(Bentham)",
+    "color": "Black",
+    "kind": "Character",
+    "cost": "4",
+    "url": "https://en.onepiece-cardgame.com/images/cardlist/card/ST38-010.png",
+    "sha256": "3bc6db1bd93a07a5bcbc18f4e51cb43911b0657219559f7c579ce931d4e185dc"
+  },
+  "ST38-011": {
+    "id": "ST38-011",
+    "key": "ST38-011",
+    "name": "Mr.3(Galdino)",
+    "color": "Black",
+    "kind": "Character",
+    "cost": "3",
+    "url": "https://en.onepiece-cardgame.com/images/cardlist/card/ST38-011.png",
+    "sha256": "f5538ce78ce75575be3aae275ffbfcdf97f653f5c051b53c7e8f376a88cf3dc7"
+  },
+  "ST38-012": {
+    "id": "ST38-012",
+    "key": "ST38-012",
+    "name": "Mr.4(Babe)",
+    "color": "Black",
+    "kind": "Character",
+    "cost": "5",
+    "url": "https://en.onepiece-cardgame.com/images/cardlist/card/ST38-012.png",
+    "sha256": "fd21813c813f10e153a39dccf4d21368a0e05122e74643831b04728c15d2bde8"
+  },
+  "ST38-013": {
+    "id": "ST38-013",
+    "key": "ST38-013",
+    "name": "Mr.5(Gem)",
+    "color": "Black",
+    "kind": "Character",
+    "cost": "6",
+    "url": "https://en.onepiece-cardgame.com/images/cardlist/card/ST38-013.png",
+    "sha256": "1ad2d8e34a618fa48f7c903c44cf368428a3724a7210fe6fd4f3c26ec4aa0d7a"
+  },
+  "ST38-014": {
+    "id": "ST38-014",
+    "key": "ST38-014",
+    "name": "Mr.9",
+    "color": "Black",
+    "kind": "Character",
+    "cost": "4",
+    "url": "https://en.onepiece-cardgame.com/images/cardlist/card/ST38-014.png",
+    "sha256": "7383211695273a2f77f2f185abb1429e3ca0fde81dd6d9fe2f33983a6bf11f48"
+  },
+  "ST38-015": {
+    "id": "ST38-015",
+    "key": "ST38-015",
+    "name": "Don't Be So Full of Yourself. Fish Bait.",
+    "color": "Blue",
+    "kind": "Event",
+    "cost": "1",
+    "url": "https://en.onepiece-cardgame.com/images/cardlist/card/ST38-015.png",
+    "sha256": "c909d426933f9b19e212a01f0a5abb15e34e665523deaec02e2f55751d04f31c"
+  },
+  "ST38-016": {
+    "id": "ST38-016",
+    "key": "ST38-016",
+    "name": "Do You Realize Who I Am?!",
+    "color": "Black",
+    "kind": "Event",
+    "cost": "1",
+    "url": "https://en.onepiece-cardgame.com/images/cardlist/card/ST38-016.png",
+    "sha256": "4786cd1d3919175713497b9550dceb91097603ebe8025cf93158a804d7d3ceaa"
+  },
+  "ST38-017": {
+    "id": "ST38-017",
+    "key": "ST38-017",
+    "name": "I've Won. Soon the Poison Will Start to Take Effect.",
+    "color": "Black",
+    "kind": "Event",
+    "cost": "5",
+    "url": "https://en.onepiece-cardgame.com/images/cardlist/card/ST38-017.png",
+    "sha256": "c0f14d894ce367fddb5c9ded55fa8d31a0f367ea5482a873d72357aa80793c85"
+  }
+}

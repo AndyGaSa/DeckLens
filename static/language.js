@@ -1,4 +1,12 @@
 const english = {
+  "Usamos estadísticas anónimas para mejorar el escáner.": "We use anonymous statistics to improve the scanner.",
+  "Sumamos los cambios por tipo de imagen durante 90 días sin enviar códigos, fotos ni identificadores en estos informes. Las revisiones compartidas en Torneos son públicas. Puedes borrar aportaciones visuales anteriores desde este navegador.": "We aggregate edits by image type for 90 days. Reports contain no card IDs, photos or identifiers. Tournament reviews are public. You can delete past visual contributions from this browser.",
+  "Correcciones contabilizadas automáticamente. Pueden incluir ajustes de mazo.": "Automatically counted edits may include deck changes.",
+  "Catálogo oficial": "Official catalog",
+  "Última comprobación completa": "Last complete check",
+  "Imágenes nuevas indexadas": "New images indexed",
+  "Pendientes": "Pending",
+  "Errores": "Errors",
   "Multiplicador superior": "Top multiplier",
   "Revisión actualizada desde Torneos.": "Updated from Tournaments.",
   "Añadir líder": "Add leader",

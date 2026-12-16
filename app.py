@@ -21,6 +21,7 @@ from pydantic import BaseModel, Field
 
 import activity_metrics as metrics
 import community
+import catalog_sync
 import idle_training
 import learning
 import sources as src
@@ -34,6 +35,7 @@ async def lifespan(_app):
 
     regional.start()
     stop, runner = idle_training.start()
+    catalog_sync.start(stop)
     try:
         yield
     finally:
@@ -51,6 +53,11 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 @app.get("/")
 def home():
     return FileResponse("static/index.html")
+
+
+@app.get("/api/catalog/status")
+def catalog_status():
+    return catalog_sync.status()
 
 
 @app.get("/api/catalog")
@@ -117,6 +124,8 @@ def card(key: str):
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,60}", key):
         raise HTTPException(404)
     path = v.CARDS / f"{key}.jpg"
+    if not path.exists():
+        path = catalog_sync.ROOT / (key+".jpg")
     if not path.exists() and key in v.supplemental.entries():
         from fastapi.responses import RedirectResponse
         return RedirectResponse(v.supplemental.entries()[key]["url"], headers={"Referrer-Policy":"no-referrer"})
@@ -202,7 +211,7 @@ def stats():
 
 @app.get("/api/activity")
 def activity():
-    return dict(metrics.report(), worker=idle_training.summary(), quantity=learning.readiness())
+    return dict(metrics.report(), catalogSync=catalog_sync.status(), worker=idle_training.summary(), quantity=learning.readiness())
 
 
 class ActivityEvent(BaseModel):
@@ -261,7 +270,7 @@ def feed(tasks: BackgroundTasks):
     meta = src.meta() if Path("cache/meta.json").exists() else []
     known = {str(d["post"]["id"]) for d in posts if d.get("post", {}).get("id")}
     posts.extend(d for d in community.feed() if d["post"]["id"] not in known)
-    return {"posts": posts, "meta": meta, "prints": len(v.library()[1])}
+    return {"posts": posts, "meta": meta, "prints": len(v.library()[1])+catalog_sync.status().get("images",0)}
 
 
 @app.post("/api/refresh")
@@ -322,7 +331,7 @@ def scan_slot():
 
 
 @lru_cache(maxsize=64)
-def _public_scan(path: Path, _mtime: int, _size: int):
+def _public_scan(path: Path, _mtime: int, _size: int, _catalog=0):
     """Cache only public image results, never uploads or decoded pixels."""
     im = cv.imread(str(path))
     if im is None:
@@ -334,7 +343,7 @@ def scan_public_photo(path):
     with scan_slot():
         st = path.stat()
         # select_builds may attach another image's leader to the result.
-        return deepcopy(_public_scan(path, st.st_mtime_ns, st.st_size))
+        return deepcopy(_public_scan(path, st.st_mtime_ns, st.st_size, catalog_sync.revision()))
 
 
 LearningKey = Annotated[str | None, Header(alias="X-DeckLens-Key")]

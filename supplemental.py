@@ -2,10 +2,12 @@
 from functools import lru_cache
 from pathlib import Path
 
+import json
 import cv2 as cv
 import numpy as np
 
 
+@lru_cache(maxsize=1)
 def entries():
     names = ["Monkey.D.Luffy","Usopp","Sanji","Tony Tony.Chopper","Nami",
              "Portgas.D.Ace","Monkey.D.Luffy","Roronoa Zoro","Igaram","Koza",
@@ -21,6 +23,7 @@ def entries():
         result[key] = dict(id=key,key=key,name=name,kind=kind,color=color,
                            cost=str(cost) if cost else None,
                            url=f"https://en.onepiece-cardgame.com/images/cardlist/card/{key}.png")
+    result.update(json.loads(Path(__file__).with_name("st38.json").read_text()))
     return result
 
 
@@ -32,8 +35,12 @@ def descriptor(image):
 
 @lru_cache(maxsize=1)
 def index():
-    with np.load(Path(__file__).with_name("supplemental.npz")) as data:
-        return data["keys"],data["descriptors"].astype(np.int16)
+    keys,refs = [],[]
+    for name in ("supplemental.npz","st38.npz"):
+        with np.load(Path(__file__).with_name(name)) as data:
+            keys.extend(data["keys"])
+            refs.extend(data["descriptors"])
+    return np.array(keys),np.int16(refs)
 
 
 def identify(tile):

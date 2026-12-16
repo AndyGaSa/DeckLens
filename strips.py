@@ -99,7 +99,10 @@ def icons(colors):
         k = int(c["cost"])
         if len(samples[k]) >= 50:
             continue
-        art = cv.imread(str(CARDS / (c["key"] + ".jpg")), 0)
+        path = CARDS / (c["key"] + ".jpg")
+        if not path.exists():
+            continue
+        art = cv.imread(str(path), 0)
         if art is not None:
             samples[k].append(art[4:30, 4:30])
     return [

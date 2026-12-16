@@ -16,25 +16,17 @@ with sync_playwright() as pw:
 
     def upload():
         page.goto(url, wait_until="networkidle")
-        page.set_input_files("#image", "cache/posts/2131140144006938760-1.jpg")
+        page.set_input_files("#image", os.getenv("TEST_PHOTO","cache/posts/2131140144006938760-1.jpg"))
         page.wait_for_selector(".step")
 
     upload()
     row = page.locator(".line:has(.step [data-quantity]:text-is('4'))").first
     row.locator("[data-quantity]").click()
     page.fill("#groupQty", "3")
-    page.click("#confirmQty")
-    page.click("#teach")
+    with page.expect_request("**/api/activity/edits", timeout=9000) as edits:
+        page.click("#confirmQty")
+    assert edits.value.post_data_json["lowered"] == 1
+    assert not page.locator("#teach,#sendFix").count()
     assert not page.evaluate("localStorage.getItem('dl.learnKey')")
-    page.click("#sendFix")
-    page.wait_for_selector("#sendFix", state="hidden", timeout=5000)
-    assert page.request.get(url + "api/stats").json()["corrections"] == 1
-    upload()
-    page.select_option("#language", "en")
-    assert not page.locator(".learnHint").count()
-    page.click("#about")
-    page.click("#forget")
-    page.wait_for_selector("#forget", state="hidden")
     assert page.request.get(url + "api/stats").json()["corrections"] == 0
-    print("Opt-in, no personal tabletop hint, and erasure passed")
     browser.close()

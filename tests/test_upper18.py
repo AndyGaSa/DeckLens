@@ -18,7 +18,7 @@ class Upper(unittest.TestCase):
     def test_index(self):
         keys,refs=supplemental.index()
         self.assertEqual(set(keys),set(supplemental.entries()))
-        self.assertEqual(len(refs),18)
+        self.assertEqual(len(refs),35)
         self.assertIsNone(supplemental.identify(np.zeros((294,210,3),np.uint8)))
 
     def test_blank_grid(self):

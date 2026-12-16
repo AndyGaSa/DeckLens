@@ -4,7 +4,7 @@ import shutil
 
 from playwright.sync_api import sync_playwright
 
-base = "http://127.0.0.1:3041/"
+base = "http://127.0.0.1:3027/"
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
     for lang, width in [("es", 375), ("en", 1120)]:
@@ -68,8 +68,6 @@ with sync_playwright() as pw:
         page.click('#results [data-id="OP09-056"]')
         assert page.is_disabled("#confirm")
         page.fill("#qty", "2")
-        if lang == "es":
-            page.check("#verifiedFront")
         page.click("#confirm")
         assert "OP09-056" in page.inner_text("#list")
         assert not page.locator("#missingFronts button").count()
@@ -85,29 +83,10 @@ with sync_playwright() as pw:
         assert "2xOP09-056" in dl.value.path().read_text()
         page.click('[data-a="save"]')
         assert changes == [
-            {"mode": "photo", "added": 1, "removed": 0, "raised": 0, "lowered": 0}
+            {"mode": "photo", "added": 1, "removed": 0, "raised": 0, "lowered": 0, "transitions": {}, "separate": 0}
         ], changes
         assert not sent
-        if lang == "es":
-            page.click("#teach")
-            assert not sent
-            page.click("#sendFix")
-            page.wait_for_selector("#sendFix", state="hidden")
-            assert sent == [
-                {
-                    "consent": True,
-                    "corrections": [
-                        {
-                            "ticket": "b" * 32,
-                            "code": "OP09-056",
-                            "qty": 2,
-                            "verified": True,
-                        }
-                    ],
-                }
-            ]
-        else:
-            assert not page.locator("#teach").count()
+        assert not page.locator("#teach").count()
         assert not errors, errors
         print(lang, width, "OK")
         page.close()
