@@ -1,5 +1,6 @@
-import japanese from "./ja.js?v=22";
+import japanese from "./ja.js?v=23";
 const english = {
+  "Copia localizada por ilustración": "Copy located by artwork",
   "Arrastra las cuatro esquinas. El punto naranja marca la superior izquierda. Mueve el centro para desplazar el marco.": "Drag the four corners. Orange marks the top left. Drag the middle to move the frame.",
   "Usamos estadísticas anónimas para mejorar el escáner.": "We use anonymous statistics to improve the scanner.",
   "Sumamos los cambios por tipo de imagen durante 90 días sin enviar códigos, fotos ni identificadores en estos informes. Las revisiones compartidas en Torneos son públicas. Puedes borrar aportaciones visuales anteriores desde este navegador.": "We aggregate edits by image type for 90 days. Reports contain no card IDs, photos or identifiers. Tournament reviews are public. You can delete past visual contributions from this browser.",

@@ -1,4 +1,5 @@
 export default {
+  "Copia localizada por ilustración": "絵柄から検出したカード",
   "Usamos estadísticas anónimas para mejorar el escáner.": "スキャナーの改善に匿名の統計データを利用しています。",
   "Sumamos los cambios por tipo de imagen durante 90 días sin enviar códigos, fotos ni identificadores en estos informes. Las revisiones compartidas en Torneos son públicas. Puedes borrar aportaciones visuales anteriores desde este navegador.": "画像の種類別に変更を90日間集計します。統計にはカード番号、写真、識別情報は含まれません。大会で共有した修正は公開されます。以前の提供データはこのブラウザから削除できます。",
   "Correcciones contabilizadas automáticamente. Pueden incluir ajustes de mazo.": "自動集計にはデッキの調整も含まれます。",

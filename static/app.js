@@ -1,5 +1,5 @@
 import {selection,rectify} from "./quad.js?v=22";
-import { tr, locale, initLanguage } from "./language.js?v=22";
+import { tr, locale, initLanguage } from "./language.js?v=23";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");

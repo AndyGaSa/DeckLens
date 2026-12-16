@@ -1262,5 +1262,7 @@ def finish_scan(im, result):
 
         apply_copy_limits(result)
         review(frame, result["items"], catalog())
+        from instances import recover as find_instances
+        find_instances(frame, result["items"], catalog())
         return result
     return apply_copy_limits(result)
