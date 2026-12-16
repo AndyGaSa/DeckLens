@@ -1,0 +1,1 @@
+{"tests_crop": "3/3 OK", "sample_code": "OP09-087", "choices": ["OP09-087", "OP16-091", "OP09-001", "OP17-023", "ST14-006", "OP12-008"], "hit_top1": true, "hit_top6": true, "times_ms": [464.7, 107.8, 106.2], "rss_kib": 655708, "limits": "2 CPU / 4 GB, network none, read-only"}
