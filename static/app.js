@@ -1,4 +1,4 @@
-import { tr, locale, initLanguage } from "./language.js?v=corner13";
+import { tr, locale, initLanguage } from "./language.js?v=community14";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -366,7 +366,7 @@ function activityView() {
   api("activity").then((data) => {
     if (!panel.isConnected) return;
     const available = data.days.filter((d) => !data.started || d.day >= data.started);
-    const total = (key, n) => available.slice(-n).reduce((sum, d) => sum + d[key], 0);
+    const total = (key, n) => available.slice(-n).reduce((sum, d) => sum + (d[key] || 0), 0);
     const num = (n) => n.toLocaleString(locale());
     const date = (d) => new Date(d + "T12:00:00Z").toLocaleDateString(locale(), { weekday:"short", month:"short", day:"numeric", timeZone:"UTC" });
     const percentage = (n, denominator) => denominator ? `${Math.round(n * 100 / denominator)}%` : "—";
@@ -383,15 +383,44 @@ function activityView() {
       </div>
       <div class="activity-table"><table><caption>${tr("Actividad de los últimos 14 días")}</caption><thead><tr><th scope="col">${tr("Día")}</th>${fields.map(([,label]) => `<th scope="col">${tr(label)}</th>`).join("")}</tr></thead><tbody>${available.slice().reverse().map(d => `<tr><th scope="row">${esc(date(d.day))}</th>${fields.map(([k]) => `<td>${num(d[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     const edits = [["lists","Listas editadas"],["added","Códigos añadidos"],["removed","Códigos retirados"],["raised","Cantidades aumentadas"],["lowered","Cantidades reducidas"]];
+    function transitions(mode) {
+      const pairs = [];
+      for (let a=1;a<=4;a++) for (let b=1;b<=4;b++) {
+        const n = total(`edit_${mode}_${a}_${b}`,7);
+        if (a !== b && n) pairs.push({a,b,n});
+      }
+      const separate = total("edit_"+mode+"_separate",7);
+      if (!pairs.length && !separate) return "";
+      return `<h3>${tr("Detectadas → finales")}</h3><ul>${pairs.sort((x,y)=>y.n-x.n)
+        .map(({a,b,n})=>`<li>${a} → ${b} · <strong>${num(n)}</strong></li>`).join("")}</ul>
+        ${separate ? `<p>${tr("Aumentos con copias separadas")} · ${num(separate)}</p>` : ""}`;
+    }
     panel.insertAdjacentHTML("beforeend", `<h2>${tr("Cambios de la comunidad · 7 días")}</h2>
       <p class="small">${tr("Cambios al guardar o exportar. Pueden incluir ajustes de mazo.")}</p>
       <div class="activity-grid activity-breakdown">${["photo","digital"].map(mode =>
         `<section><h2>${tr(mode==="photo"?"Foto del mazo":"Captura digital")}</h2>
-        <ul>${edits.map(([key,label])=>`<li>${tr(label)} · <strong>${num(total("edit_"+mode+"_"+key,7)||0)}</strong></li>`).join("")}</ul></section>`
+        <ul>${edits.map(([key,label])=>`<li>${tr(label)} · <strong>${num(total("edit_"+mode+"_"+key,7)||0)}</strong></li>`).join("")}</ul>${transitions(mode)}</section>`
       ).join("")}</div>`);
+    if (data.quantity) {
+      const q = data.quantity;
+      const reasons = {
+        sources: "Faltan fuentes independientes.",
+        split: "Faltan fotos independientes o variedad de cantidades.",
+        evidence: "Faltan mejoras verificadas.",
+        regression: "Se descartó el ajuste por una predicción incorrecta.",
+        ready: "Sugerencias activas. Tú decides si aplicarlas.",
+      };
+      panel.insertAdjacentHTML("beforeend", `<section class="panel activity-worker">
+        <h2>${tr("Conteo de pilas físicas")}</h2><p>${tr(reasons[q.status])}</p>
+        <p>${tr("Fuentes independientes")} · ${num(q.authors)}/${num(q.minAuthors)}
+        <br>${tr("Fotos de entrenamiento")} · ${num(q.training)}/${num(q.minTraining)}
+        <br>${tr("Fotos de validación")} · ${num(q.validation)}/${num(q.minValidation)}
+        <br>${tr("Mejoras verificadas")} · ${num(q.improvements)}/${num(q.minImprovements)}</p>
+        <p class="small">${tr("Los mínimos se aplican tras separar fuentes y cartas. Los cambios anónimos no entrenan el modelo.")}</p></section>`);
+    }
     if (data.worker) {
       const w = data.worker;
-      panel.insertAdjacentHTML("beforeend", `<section class="panel activity-worker"><h2>${tr("Aprendizaje en segundo plano")}</h2><p>${tr("Fuentes verificadas")}: ${num(w.verified)} · ${tr("Enlaces pendientes")}: ${num(w.pending)}</p><p>${tr("Ejemplos utilizables")}: ${num(w.samples)} · ${tr("Ajuste validado")}: ${tr(w.promoted ? "Sí" : "Todavía no")}</p><p class="small">${w.enabled ? tr("Activado en ratos libres") : tr("Desactivado")}${w.last_run ? " · " + tr("Último ciclo") + ": " + esc(new Date(w.last_run * 1000).toLocaleString(locale())) : ""}${w.source_available === false ? " · " + tr("X no respondió en la última comprobación") : ""}</p>${w.quality?.photos ? `<h3>${tr("Pruebas con fotos de referencia")}</h3><p>${num(w.quality.exact)}/${num(w.quality.photos)} ${tr("listas exactas")}. ${tr("Códigos omitidos")}: ${num(w.quality.missing_codes)} · ${tr("Códigos de más")}: ${num(w.quality.extra_codes)} · ${tr("Cantidades erróneas")}: ${num(w.quality.wrong_counts)}.</p><p class="small">${tr("Son fotos conocidas, no una prueba con mazos nuevos.")}</p>` : ""}</section>`);
+      panel.insertAdjacentHTML("beforeend", `<section class="panel activity-worker"><h2>${tr("Aprendizaje en segundo plano")}</h2><p>${tr("Fuentes verificadas")}: ${num(w.verified)} · ${tr("Enlaces pendientes")}: ${num(w.pending)}</p><p>${tr("Ejemplos utilizables")}: ${num(w.samples)} · ${tr("Ajuste validado")}: ${tr((data.quantity ? data.quantity.status === "ready" : w.promoted) ? "Sí" : "Todavía no")}</p><p class="small">${w.enabled ? tr("Activado en ratos libres") : tr("Desactivado")}${w.last_run ? " · " + tr("Último ciclo") + ": " + esc(new Date(w.last_run * 1000).toLocaleString(locale())) : ""}${w.source_available === false ? " · " + tr("X no respondió en la última comprobación") : ""}</p>${w.quality?.photos ? `<h3>${tr("Pruebas con fotos de referencia")}</h3><p>${num(w.quality.exact)}/${num(w.quality.photos)} ${tr("listas exactas")}. ${tr("Códigos omitidos")}: ${num(w.quality.missing_codes)} · ${tr("Códigos de más")}: ${num(w.quality.extra_codes)} · ${tr("Cantidades erróneas")}: ${num(w.quality.wrong_counts)}.</p><p class="small">${tr("Son fotos conocidas, no una prueba con mazos nuevos.")}</p>` : ""}</section>`);
     }
   }).catch((e) => { if (panel.isConnected) panel.textContent = e.message; });
 }
@@ -796,7 +825,7 @@ function learningControls() {
   const originals = new Map([...deck.scan.items, ...(deck.scan.missingFronts || [])].map((c) => [c.ticket, c]));
   const fixes = deck.items.filter((c) => {
     const old = c.ticket && originals.get(c.ticket);
-    return old && !c.excluded && (c.id !== old.id || c.qty !== old.qty || c.quantityVerified);
+    return old && !c.excluded && !c.separateCopy && (c.id !== old.id || c.qty !== old.qty || c.quantityVerified);
   });
   if (!fixes.length) {
     panel.textContent = tr(
@@ -1159,6 +1188,30 @@ function previewCard(i, compare = false) {
     edit(i);
   };
 }
+// Include the exposed edges next to the front, even after a manual rotation.
+// Draw from the existing canvas only. No crop is encoded or transmitted.
+function quantityContext(c) {
+  const source = $("#canvas canvas");
+  if (!source || !c.quad?.length) return;
+  const xs = c.quad.map(([x])=>x*source.width);
+  const ys = c.quad.map(([,y])=>y*source.height);
+  const w = Math.max(...xs)-Math.min(...xs), h = Math.max(...ys)-Math.min(...ys);
+  if (!(w>0 && h>0)) return;
+  const margin = deck.scan?.mode === "photo" ? .62 : .06;
+  const dx = w*(w<h ? margin : .06), dy = h*(h<w ? margin : .06);
+  const left = Math.max(0, Math.min(...xs)-dx), top = Math.max(0, Math.min(...ys)-dy);
+  const width = Math.min(source.width, Math.max(...xs)+dx)-left;
+  const height = Math.min(source.height, Math.max(...ys)+dy)-top;
+  if (!(width>0 && height>0)) return;
+  const crop = document.createElement("canvas");
+  const scale = Math.min(1, 960/Math.max(width,height));
+  crop.width = Math.ceil(width*scale);
+  crop.height = Math.ceil(height*scale);
+  crop.style.cssText = "display:block;width:100%;height:clamp(115px,23dvh,230px);object-fit:contain";
+  crop.setAttribute("aria-label",tr("Tu imagen"));
+  crop.getContext("2d").drawImage(source,left,top,width,height,0,0,crop.width,crop.height);
+  $("#quantityContext").append(crop);
+}
 function editQuantity(i) {
   const c = deck.items[i];
   if (!c || c.excluded || leader(c.id)) return;
@@ -1168,15 +1221,17 @@ function editQuantity(i) {
   const maxHere = remainingCopies(c.id, c);
   dialog(tr("Corregir cantidad"), `
     <p>${esc(card(c.id).name)} · ${esc(c.id)}</p>
+    <div id="quantityContext"></div>
     <p>${tr("Copias de este grupo")}: ${c.qty} · ${tr("Copias en toda la lista")}: <output id="groupTotal">${totalHere}</output></p>
     <p>${tr("Cambia solo el grupo que tocaste. Las otras copias se mantienen.")}</p>
     ${c.suggestion?.qty ? `<button class="ghost" id="useCount">${tr("Usar sugerencia")} · ${c.suggestion.qty}×</button>` : ""}
-    ${c.verifyQuantity ? `<label class="separateCopy"><input type="checkbox" id="separateCopy"> ${tr("Estoy sumando una copia separada que no se detectó.")}</label>` : ""}
+    ${c.verifyQuantity ? `<label class="separateCopy"><input type="checkbox" id="separateCopy" ${c.separateCopy ? "checked" : ""}> ${tr("Estoy sumando una copia separada que no se detectó.")}</label>` : ""}
     <div class="between quantity-actions"><div class="quantity-stepper">
       <button type="button" id="qtyDown" aria-label="${tr("Restar")}">↓</button>
       <input type="number" aria-label="${tr("Copias de este grupo")}" min="1" max="${maxHere}" inputmode="numeric" value="${c.qty}" id="groupQty">
       <button type="button" id="qtyUp" aria-label="${tr("Sumar")}">↑</button>
     </div><button class="primary" id="confirmQty">${tr("Confirmar")}</button></div>`);
+  quantityContext(c);
   const input = $("#groupQty");
   input.oninput = () => {
     $("#groupTotal").value = input.checkValidity() && input.value ? totalHere - c.qty + Number(input.value) : "—";
@@ -1202,6 +1257,7 @@ function editQuantity(i) {
     const qty = Number(input.value);
     if (!Number.isInteger(qty) || qty < 1 || qty > remainingCopies(c.id, c)) return;
     c.qty = qty;
+    c.separateCopy = Boolean($("#separateCopy")?.checked);
     c.quantityVerified = Boolean(c.verifyQuantity && qty <= 4 && !$("#separateCopy")?.checked);
     delete c.suggestion;
     c.review = false;
@@ -1376,6 +1432,7 @@ function edit(i, initial, ranked = [], proposal) {
     };
     delete item.suggestion;
     delete item.quantityVerified;
+    delete item.separateCopy;
     if (proposal?.ticket && proposal.verifyQuantity && selected === proposal.id && qty <= 4
         && $("#verifiedFront")?.checked) {
       item.ticket = proposal.ticket;
@@ -1394,8 +1451,15 @@ function countEdits(source, finalCounts) {
       !["photo","digital"].includes(source.scan.mode)) return;
   const before = counts(source.cornerApplied || source.scan.items);
   const changes = {added:0, removed:0, raised:0, lowered:0};
+  const transitions = {};
+  let separate = 0;
   for (const id of new Set([...Object.keys(before),...Object.keys(finalCounts)])) {
     const a = before[id] || 0, b = finalCounts[id] || 0;
+    if (a !== b && a >= 1 && a <= 4 && b >= 1 && b <= 4) {
+      const key = a+"_"+b;
+      transitions[key] = (transitions[key] || 0)+1;
+    }
+    if (a && b > a && source.items.some(c=>c.id===id && !c.excluded && c.separateCopy)) separate++;
     if (a !== b) changes[!a ? "added" : !b ? "removed" : b > a ? "raised" : "lowered"]++;
   }
   if (!Object.values(changes).some(Boolean)) return;
@@ -1403,7 +1467,7 @@ function countEdits(source, finalCounts) {
   fetch("/api/activity/edits", {
     method:"POST", keepalive:true, credentials:"omit", referrerPolicy:"no-referrer",
     headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({mode:source.scan.mode,...changes}),
+    body:JSON.stringify({mode:source.scan.mode,...changes,transitions,separate}),
   }).catch(() => {});
 }
 
@@ -1550,6 +1614,7 @@ root.onclick = async (e) => {
     if (next > remainingCopies(c.id, c)) return copyLimitNotice();
     delete c.suggestion;
     delete c.quantityVerified;
+    delete c.separateCopy;
     c.qty = next;
     c.review = false;
   }

@@ -173,7 +173,7 @@ def invalidate_model():
         model_cache = None
 
 
-def stack_model(db):
+def stack_model(db, *, diagnostics=False):
     global model_cache
     with model_lock:
         now = time.time()
@@ -188,10 +188,22 @@ def stack_model(db):
             from idle_training import cases
 
             manual = [quantity.Case(*r[:-1]) for r in rows]
-            model = quantity.train(manual + cases())
+            report = {"manual": len(manual)}
+            model = quantity.train(manual + cases(), report=report)
             expires = min((r[-1] + LIFETIME for r in rows), default=now + 60)
-            model_cache = (scope, min(now + 60, expires), model)
-        return model_cache[2]
+            model_cache = (scope, min(now + 60, expires), model, report)
+        return dict(model_cache[3]) if diagnostics else model_cache[2]
+
+
+def readiness():
+    """Only anonymous totals. Share the scanner's validation and 60-second cache."""
+    if DB.exists():
+        try:
+            with database() as db:
+                return stack_model(db, diagnostics=True)
+        except (sqlite3.Error, OSError):
+            return None
+    return None
 
 
 def offer(scan, secret=None):

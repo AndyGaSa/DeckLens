@@ -46,7 +46,16 @@ with sync_playwright() as pw:
     assert sorted(txt) == sorted(expected), (txt, expected)
     assert len([r for r in requests if "/api/scan?" in r]) == 1
     assert not any("/api/activity/edits" in r or "/api/learning" in r for r in requests)
-    page.locator('[data-delta="-1"]').last.click()
+    page.locator('[data-quantity]').last.click()
+    assert page.locator("#quantityContext canvas").is_visible()
+    assert page.input_value("#groupQty") == "4"
+    page.click("#qtyDown")
+    page.click("#confirmQty")
+    with page.expect_request("**/api/activity/edits") as event:
+        page.click('[data-a="download"]')
+    assert event.value.post_data_json == dict(mode="digital",raised=0,lowered=1,added=0,
+                                             removed=0,transitions={"4_3":1},separate=0)
+    assert not any("/api/learning" in r for r in requests)
     assert not page.locator("#undoCorner").count()
     assert not errors, errors
     print("Exact TXT", len(txt))

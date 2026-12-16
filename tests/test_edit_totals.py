@@ -52,3 +52,19 @@ class EditTotalsTest(unittest.TestCase):
                 self.assertEqual(
                     db.execute("SELECT COUNT(*) FROM daily").fetchone()[0], 3
                 )
+
+    def test_quantity_matrix(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(app.metrics, "DB", Path(tmp)/"test.db"):
+            body = app.EditTotals(mode="photo", added=0, removed=0, raised=2, lowered=1,
+                                  transitions={"3_4":2,"2_1":1}, separate=1)
+            app.record_edits(body, Request({"type":"http","headers":[]}))
+            day = app.metrics.report()["days"][-1]
+            self.assertEqual((day["edit_photo_3_4"],day["edit_photo_2_1"],day["edit_photo_separate"]), (2,1,1))
+            self.assertEqual(day["edit_digital_3_4"],0)
+
+    def test_invalid_breakdown(self):
+        for change in ({"transitions":{"OP18-022":1}}, {"transitions":{"1_1":1}},
+                       {"transitions":{"2_1":1}}, {"separate":2}, {"transitions":{"3_4":True}}):
+            with self.assertRaises((HTTPException,ValidationError)):
+                body = app.EditTotals(mode="photo",added=0,removed=0,raised=1,lowered=0,**change)
+                app.record_edits(body, Request({"type":"http","headers":[]}))

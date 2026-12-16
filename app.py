@@ -199,7 +199,7 @@ def stats():
 
 @app.get("/api/activity")
 def activity():
-    return dict(metrics.report(), worker=idle_training.summary())
+    return dict(metrics.report(), worker=idle_training.summary(), quantity=learning.readiness())
 
 
 class ActivityEvent(BaseModel):
@@ -221,6 +221,8 @@ def record_activity(body: ActivityEvent, request: Request):
 
 
 class EditTotals(BaseModel):
+    transitions: dict[str, Annotated[int, Field(strict=True, ge=1, le=64)]] = Field(default_factory=dict, max_length=12)
+    separate: int = Field(default=0, strict=True, ge=0, le=64)
     model_config = {"extra": "forbid"}
     mode: Literal["digital", "photo"]
     added: int = Field(strict=True, ge=0, le=64)
@@ -233,7 +235,13 @@ class EditTotals(BaseModel):
 def record_edits(body: EditTotals, request: Request):
     if request.headers.get("sec-fetch-site") not in (None, "same-origin", "none"):
         raise HTTPException(403)
-    metrics.record_edits(body.mode, body.model_dump(exclude={"mode"}))
+    if not set(body.transitions) <= metrics.TRANSITIONS:
+        raise HTTPException(422)
+    up = sum(n for k,n in body.transitions.items() if k[0] < k[2])
+    if up > body.raised or sum(body.transitions.values())-up > body.lowered or body.separate > body.raised:
+        raise HTTPException(422)
+    metrics.record_edits(body.mode, body.model_dump(include=set(metrics.EDIT_FIELDS)),
+                         body.transitions, body.separate)
     return Response(status_code=204)
 
 

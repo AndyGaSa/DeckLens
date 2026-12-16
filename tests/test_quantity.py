@@ -57,3 +57,17 @@ class QuantityCalibration(unittest.TestCase):
         self.assertGreater(features[0], 150)
         flipped = cv.flip(stacked, -1)
         self.assertEqual(len(describe(flipped, 359 - quad)), SIZE)
+
+    def test_validation_report(self):
+        for cases, status in [
+            ([], "sources"),
+            ([replace(c, code="same") for c in self.cases()], "split"),
+            ([replace(c, baseline=c.count) for c in self.cases()], "evidence"),
+            ([replace(c, count=1) if c.author==b"\0" else c for c in self.cases()], "regression"),
+            (self.cases(), "ready"),
+        ]:
+            report = {}
+            model = train(cases, report=report)
+            self.assertEqual(report["status"], status)
+            self.assertEqual(model is not None, status == "ready")
+            self.assertTrue(all(isinstance(v,int) or k=="status" for k,v in report.items()))

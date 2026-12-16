@@ -1,3 +1,18 @@
+# DeckLens V14 · Comunidad y verificación de cantidades
+
+En /#estadisticas se publican los cambios de cantidad de 1 a 4 copias por tipo de imagen durante siete días. Los aumentos con copias separadas se muestran como subconjunto. Son totales por código dentro del mazo, sin transmitir el código. Las propuestas ×N aceptadas pasan a ser la referencia antes de contar ediciones. La telemetría es orientativa y nunca se usa como etiqueta.
+
+En el diálogo de cantidad se muestra la zona de la imagen en memoria. Una corrección marcada como copia separada no se ofrece como etiqueta visual. Las aportaciones visuales explícitas y las etiquetas de referencia pasan por el mismo evaluador de cantidades que en V13. Se muestran sus umbrales y causa de rechazo, sin exponer huellas. Las fuentes se distinguen mediante claves de navegador o autores de referencia, no se verifican personas únicas. Las sugerencias requieren al menos 8 fuentes, 16 fotos de entrenamiento, 8 de validación, diversidad de cantidades y mejoras en tres fotos sin ninguna propuesta errónea en validación. El resultado se reutiliza hasta 60 segundos.
+
+Pruebas locales con base de aprendizaje desechable y catálogo instalado
+
+    python -m unittest discover -s tests
+    DECKLENS_LEARNING_DB=/tmp/decklens-test-empty.db DECKLENS_IDLE_WORKER=0 python -m uvicorn app:app --lifespan off --port 3051
+    python tools/community-v14/browser.py cache/posts/2131140144006938760-1.jpg
+    python tools/recognition-v13/browser.py /tmp/fixture.jpg
+
+87 pruebas unitarias. No cambia la inferencia inicial ni se afirma una mejora en el número de mazos exactos. Revertir el commit de V14 conserva las tablas y los lectores previos ignoran las claves nuevas.
+
 # DeckLens V13 · Revisar multiplicadores en una sola subida
 
 En archivos de imagen locales detectados como digitales con al menos seis entradas activas de cantidad uno, el lector ×N calcula una propuesta sobre una copia. Las cartas originales se conservan hasta pulsar Aplicar cambios. Se muestran código y cantidades antes y después. Se puede deshacer antes de editar. Los cambios manuales tienen prioridad. Los ajustes del lector no se registran como correcciones humanas. El botón Captura ×N de V12 sigue disponible. El lector específico de píldoras doradas y los experimentos físicos quedan fuera de este cambio.
@@ -69,7 +84,7 @@ Compara el JSON con gold-x86.json por posición. La posición 0 es el líder, la
 
 ## Publicación y comunidad
 
-En main la búsqueda de V10 es manual. Las sugerencias automáticas de V11 siguen desactivadas. Las estadísticas se incrementan la primera vez que se guarda, copia o descarga una lista editada durante su apertura. Las copias rápidas de listas ajenas se omiten. Se cuentan códigos añadidos, retirados y con cantidades al alza o a la baja por tipo de imagen. Una sustitución puede contar en dos categorías. Una reapertura puede contar de nuevo. El endpoint de actividad recibe únicamente cuatro enteros y el modo, sin cookies ni URL de procedencia, y acumula totales diarios en SQLite. El cliente no bloquea la exportación si falla el envío. El informe de 7 días está en /#estadisticas. La depuración de contadores conserva 90 días más el día actual como máximo al registrar eventos.
+En main la búsqueda de V10 es manual. Las sugerencias automáticas de V11 siguen desactivadas. Las estadísticas se incrementan la primera vez que se guarda, copia o descarga una lista editada durante su apertura. Las copias rápidas de listas ajenas se omiten. Se cuentan códigos añadidos, retirados y con cantidades al alza o a la baja por tipo de imagen. Una sustitución puede contar en dos categorías. Una reapertura puede contar de nuevo. El endpoint de actividad recibe cuatro enteros, el modo y desde V14 un desglose de cantidades y copias separadas, sin cookies ni URL de procedencia, y acumula totales diarios en SQLite. El cliente no bloquea la exportación si falla el envío. El informe de 7 días está en /#estadisticas. La depuración de contadores conserva 90 días más el día actual como máximo al registrar eventos.
 
 Son señales anónimas orientativas que pueden incluir cambios de estrategia o entradas erróneas. No alimentan automáticamente el entrenamiento. Compartir huellas visuales es opcional, con borrado desde el navegador original. Sin autorización automática de recortes ni almacenamiento de imágenes de subida para entrenar.
 

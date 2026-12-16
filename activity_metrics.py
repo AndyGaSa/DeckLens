@@ -14,6 +14,9 @@ STAGES = {"opens", "attempts", "results", "exports", "partial", "empty",
 EDIT_FIELDS = ("added", "removed", "raised", "lowered")
 EDIT_KINDS = {f"edit_{mode}_{field}" for mode in ("digital", "photo")
               for field in (*EDIT_FIELDS, "lists")}
+TRANSITIONS = {f"{a}_{b}" for a in range(1,5) for b in range(1,5) if a != b}
+EDIT_KINDS.update(f"edit_{mode}_{key}" for mode in ("photo","digital")
+                  for key in TRANSITIONS | {"separate"})
 KINDS = EDIT_KINDS | STAGES | {"scans", "x_imports", "shared", "labels"}
 log = logging.getLogger(__name__)
 
@@ -38,7 +41,7 @@ def record(kind, count=1):
     _record_many({kind: count})
 
 
-def record_edits(mode, changes):
+def record_edits(mode, changes, transitions=None, separate=0):
     """Only day totals. This is noisy feedback, never a training label."""
     if mode not in ("photo", "digital") or set(changes) != set(EDIT_FIELDS):
         return
@@ -46,6 +49,15 @@ def record_edits(mode, changes):
         return
     if not any(changes.values()):
         return
+    transitions = transitions or {}
+    if (not set(transitions) <= TRANSITIONS or
+            any(type(n) is not int or not 1 <= n <= 64 for n in transitions.values())):
+        return
+    up = sum(n for k,n in transitions.items() if k[0] < k[2])
+    if (type(separate) is not int or not 0 <= separate <= changes["raised"] or
+            up > changes["raised"] or sum(transitions.values())-up > changes["lowered"]):
+        return
+    changes = {**changes, **transitions, "separate": separate}
     _record_many({f"edit_{mode}_{k}": v for k, v in {**changes, "lists": 1}.items() if v})
 
 

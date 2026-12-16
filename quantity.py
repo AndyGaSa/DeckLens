@@ -93,7 +93,11 @@ class Model:
         return None
 
 
-def train(cases):
+def train(cases, *, report=None):
+    if report is None:
+        report = {}
+    report.update(status="sources", minAuthors=8, minTraining=MIN_TRAIN,
+                  minValidation=MIN_HOLDOUT, minImprovements=3, improvements=0)
     # Keep several verified card regions from a single photo, but don't
     # treat them as independent images or let an author flood the split.
     independent, authors, panels = [], Counter(), {}
@@ -113,16 +117,20 @@ def train(cases):
         codes.add(c.code)
         independent.append(c)
     owners = sorted(authors)
-    if len(owners) < 8:
-        return None
     held = set(owners[::4])
     holdout = [r for r in independent if r.author in held]
     held_cards = {r.code for r in holdout}
     training = [r for r in independent if r.author not in held and r.code not in held_cards]
-    if (len({r.source for r in training}) < MIN_TRAIN or
-            len({r.source for r in holdout}) < MIN_HOLDOUT or
+    report.update(authors=len(owners), photos=len(panels), regions=len(independent),
+                  training=len({r.source for r in training}), validation=len({r.source for r in holdout}))
+    if len(owners) < report["minAuthors"]:
+        return None
+    report["status"] = "split"
+    if (report["training"] < MIN_TRAIN or
+            report["validation"] < MIN_HOLDOUT or
             len({r.count for r in training}) < 2):
         return None
+    report["status"] = "evidence"
     model = Model(training)
     improvements = set()
     for r in holdout:
@@ -131,6 +139,11 @@ def train(cases):
             continue
         # A proposed change must not make any held-out example worse.
         if predicted != r.count:
+            report["status"] = "regression"
             return None
         improvements.add(r.source)
-    return model if len(improvements) >= 3 else None
+    report["improvements"] = len(improvements)
+    if len(improvements) < report["minImprovements"]:
+        return None
+    report["status"] = "ready"
+    return model
