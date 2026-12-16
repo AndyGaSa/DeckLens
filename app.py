@@ -363,7 +363,7 @@ def card_crop(file: UploadFile):
 @app.post("/api/scan")
 def scan(
     file: UploadFile,
-    mode: Literal["auto", "digital", "photo"] = "auto",
+    mode: Literal["auto", "digital", "photo", "corner"] = "auto",
     key: LearningKey = None,
 ):
     with scan_slot():
@@ -390,7 +390,17 @@ def _scan_upload(file, mode):
             422,
             "Usa una imagen JPG, PNG o WebP de entre 75 px por lado y 26 megapíxeles.",
         )
-    result = learning.describe(im, v.analyze(im, mode))
+    scan = v.analyze(im, "digital" if mode == "corner" else mode)
+    if mode == "corner":
+        from digital_corner import apply
+        # A failed optional pass must leave the entire initial scan intact.
+        try:
+            scan = apply(im, deepcopy(scan), v.catalog())
+        except (ValueError, KeyError, TypeError, OSError, RuntimeError, cv.error):
+            import logging
+            logging.getLogger(__name__).warning("Corner reader unavailable")
+        scan["cornerReview"] = sum(bool(c.get("cornerEvidence")) for c in scan["items"])
+    result = learning.describe(im, scan)
     if result.get("missingFronts"):
         from missing_front import prepare_feedback
         try:

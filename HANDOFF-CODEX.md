@@ -1,3 +1,16 @@
+# DeckLens V12 · Captura ×N
+
+Para listas con etiquetas claras bajo las cartas y multiplicador blanco sobre fondo oscuro abajo a la derecha. Tras subir la imagen, selecciona Captura ×N y pulsa Reanalizar. Solo la petición explícita mode=corner usa el nuevo lector. Conserva los demás modos, el límite de copias y la revisión manual. Requiere una cuadrícula coherente, signo de multiplicación, dígito estable y coincidencia de varios códigos por OCR. La recuperación de huecos exige además un líder y color compatible. No se decodifican ni visitan enlaces del QR.
+
+Prueba de desarrollo con reconstrucción de 654×742 y catálogo local. No se obtuvieron los bytes de la captura enviada por chat. Escáner base en digital: todas las cantidades a 1. Nuevo modo desde Chromium: 14 cantidades corregidas y TXT exacto, 29 personajes, 21 eventos y líder. [Matriz](tools/digital-v12/matrix.jsonl) de 12 variantes tipográficas con dos detecciones de una misma columna retiradas intencionalmente: 11 exactas. Un fallo con Open Sans Bold 13, JPEG 58. Mismo mazo, sin evidencia independiente. Las referencias solo se usan para pruebas. 80 tests. Reproducción desde la raíz con PYTHONPATH=. y el catálogo en cache:
+
+    python tools/digital-v12/replay.py /tmp/test.jpg
+    python -m uvicorn app:app --lifespan off --port 3051
+    # Otra terminal
+    python tools/digital-v12/browser.py /tmp/test.jpg
+
+[Investigación de fotos separada](https://github.com/AndyGaSa/DeckLens/tree/feature/recognition-v12). No activar los experimentos físicos. Para revertir esta entrega basta con revertir el commit digital, sin cambios de base de datos.
+
 # DeckLens V11 · Revisión de cartas omitidas
 
 Base [búsqueda manual V10](https://github.com/AndyGaSa/DeckLens/blob/03ee7c0d05f95451f12f5ef71a15addf5a6714ff/HANDOFF-CODEX.md). La búsqueda manual funciona sin activar V11. V9 combinado y el lector dorado no se incluyen en el motor.

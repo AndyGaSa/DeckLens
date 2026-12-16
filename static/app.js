@@ -1,4 +1,4 @@
-import { tr, locale, initLanguage } from "./language.js?v=front11";
+import { tr, locale, initLanguage } from "./language.js?v=corner12";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -643,7 +643,7 @@ function editor() {
    src
      ? `<div class="panel visual"><div class="between"><b>${d.scan?.mode === "digital" ? tr("Captura digital") : tr("Foto del mazo")}</b><div class="row">${btn("rotate", "rotate", tr("Girar imagen"))}<button class="smallbtn" data-a="zoom">${icon("eye")}${tr("Ampliar")}</button></div></div><div id="canvas"></div><div id="resolution"></div><div id="missingFronts"></div><button class="smallbtn" data-a="pick-front">${tr("Buscar en la foto")}</button>
  ${d.post ? `<div class="thumbs">${d.post.photos.map((p, i) => '<button data-photo="' + i + `" title="${tr("Analizar imagen")} ` + (i + 1) + '"><img alt="" src="/photo/' + p.file + '?small=true"></button>').join("")}</div><p class="small">${tr("Pulsa otra foto para analizarla por separado.")}</p>` : ""}
- ${d.upload ? `<div class="row"><select id="mode" aria-label="${tr("Tipo de imagen")}"><option value="auto">${tr("Automático")}</option><option value="photo">${tr("Foto de mesa")}</option><option value="digital">${tr("Captura digital")}</option></select><button data-a="rescan">${tr("Reanalizar")}</button></div>` : ""}</div>`
+ ${d.upload ? `<div class="row"><select id="mode" aria-label="${tr("Tipo de imagen")}"><option value="auto">${tr("Automático")}</option><option value="photo">${tr("Foto de mesa")}</option><option value="digital">${tr("Captura digital")}</option><option value="corner">${tr("Captura ×N")}</option></select><button data-a="rescan">${tr("Reanalizar")}</button></div>` : ""}</div>`
      : '<div class="panel fanview" id="fanview"></div>'
  }
  ${d.post?.text ? `<details class="panel"><summary>${tr("Publicación de @")}${esc(d.author)}</summary><p style="white-space:pre-line">${esc(d.post.text)}</p></details>` : ""}
@@ -661,7 +661,12 @@ function editor() {
       const small = Math.max(image.naturalWidth, image.naturalHeight) < 1200;
       const res = $("#resolution");
       res.innerHTML = `<small>${image.naturalWidth} × ${image.naturalHeight} px</small>`;
-      if (small && d.raw) {
+      if (d.upload && Number.isInteger(d.scan?.cornerReview)) {
+        $("#mode").value = "corner";
+        res.insertAdjacentHTML("beforeend", d.scan.cornerReview
+          ? `<p>${tr("Cartas actualizadas por ×N")}: ${d.scan.cornerReview}. ${tr("Revisa las cantidades antes de exportar.")}</p>`
+          : `<p>${tr("No se confirmaron cambios por ×N. Puedes corregir la lista manualmente.")}</p>`);
+      } else if (small && d.raw) {
         res.classList.add("low");
         res.insertAdjacentHTML(
           "beforeend",

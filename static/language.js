@@ -1,4 +1,10 @@
 const english = {
+  "Captura ×N": "×N screenshot",
+  "Multiplicador inferior": "Bottom multiplier",
+  "Código bajo la carta": "Code below the card",
+  "Cartas actualizadas por ×N": "Cards updated from ×N",
+  "Revisa las cantidades antes de exportar.": "Check quantities before exporting.",
+  "No se confirmaron cambios por ×N. Puedes corregir la lista manualmente.": "No ×N changes confirmed. You can edit the list manually.",
   "Ayuda a la comunidad": "Help the community",
   "Al exportar contamos los cambios de forma anónima. Compartir huellas visuales es opcional.": "We count edits anonymously on export. Sharing visual fingerprints is optional.",
   "Al guardar, copiar o descargar un mazo editado, sumamos los cambios por tipo de imagen durante 90 días. Estos totales no incluyen cartas, fotos ni identificadores.": "When you save, copy or download an edited deck, we count changes by image type for 90 days. These totals contain no cards, photos or identifiers.",
