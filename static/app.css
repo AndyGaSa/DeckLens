@@ -1369,3 +1369,11 @@ dialog label.separateCopy {
 .corner-changes > div {display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-top:1px solid var(--line)}
 .corner-changes small {display:block; color:var(--gray)}
 .corner-changes b {white-space:nowrap; padding-right:8px}
+
+.scan-sources { display: flex; gap: 10px; }
+@media (min-width: 721px) {
+  button[data-a="new-scan"] { display: none; }
+}
+@media (max-width: 720px) {
+  .scan-sources { display: none; }
+}

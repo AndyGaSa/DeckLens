@@ -1,4 +1,4 @@
-import { tr, locale, initLanguage } from "./language.js?v=catalog19";
+import { tr, locale, initLanguage } from "./language.js?v=photo21";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -695,7 +695,7 @@ function editor() {
         ? URL.createObjectURL(d.upload)
         : "";
   const ref = d.reference || (!d.upload && d.scan && d.id ? d.deck : null);
-  root.innerHTML = `<div class="between"><button class="subtle" data-a="back">${icon("back")}${tr("Volver")}</button><button class="smallbtn" data-a="new-scan">${icon("plus")}${tr("Nuevo escaneo")}</button></div>
+  root.innerHTML = `<div class="between"><button class="subtle" data-a="back">${icon("back")}${tr("Volver")}</button><div class="scan-sources"><button class="smallbtn" data-a="upload">${icon("upload")}${tr("Subir otra imagen")}</button><button class="smallbtn" data-a="link">${icon("x")}${tr("Pegar enlace de X")}</button></div><button class="smallbtn" data-a="new-scan">${icon("plus")}${tr("Nuevo escaneo")}</button></div>
  <div class="title editTitle"><h1 id="name"></h1><p class="gray">${esc(tr(d.event))} ${d.url ? `· <a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${d.post ? "@" + esc(d.author) : "GumGum"} ${icon("external")}</a>` : ""}</p></div>
  ${builds.length > 1 ? `<div class="tabs variants" aria-label="${tr("Mazos de la publicación")}">${builds.map((b, i) => `<button data-build="${i}" class="${d.file === b.file ? "on" : ""}">${tr("Mazo")} ${esc(b.variant || i + 1)} · ${esc(card(b.leader).name)}</button>`).join("")}</div>` : ""}
  <div class="workspace"><section>
@@ -731,7 +731,7 @@ function editor() {
         res.insertAdjacentHTML(
           "beforeend",
           `<p>${tr("Con esta resolución pueden perderse cartas o copias.")} ${d.upload ? tr("Prueba el enlace de X para buscar la imagen original.") : tr("Si tienes una foto de mayor resolución, súbela para comparar.")}</p>
-        <button class="smallbtn" data-a="${d.upload ? "link" : "upload"}">${d.upload ? icon("x") + tr("Pegar enlace de X") : icon("upload") + tr("Subir otra imagen")}</button>`,
+        <button class="smallbtn" data-a="new-scan-options">${icon("plus")}${tr("Nuevo escaneo")}</button>`,
         );
       }
       draw();
@@ -1614,7 +1614,7 @@ root.onclick = async (e) => {
     tournaments();
     return;
   }
-  if (a === "new-scan") {
+  if (a === "new-scan" || a === "new-scan-options") {
     dialog(tr("Nuevo escaneo"), `<div class="actions">
       <button class="primary" id="newImage">${icon("upload")}${tr("Subir imagen")}</button>
       <button class="ghost" id="newLink">${icon("x")}${tr("Pegar enlace de X")}</button></div>`);

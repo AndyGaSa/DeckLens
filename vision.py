@@ -920,6 +920,10 @@ def _analyze(im, mode="auto"):
     )
     from digital_corner import upper_grid
     upper = upper_grid(im,hits) if mode in ("auto","digital") else None
+    if digital and mode == "auto" and not upper:
+        from fan_layout import is_fanned
+
+        digital = not is_fanned(im, hits)
     if upper:
         hits, digital = upper, True
     elif digital:
@@ -1242,6 +1246,11 @@ def analyze(im, mode="auto"):
 
 def finish_scan(im, result):
     """Run the same final checks for the scanner and paired offline evaluation."""
+    if result["mode"] == "photo" and len(result["items"]) >= 3:
+        from leader_review import recover as find_leader
+
+        frame = np.rot90(im, -result["rotation"])
+        find_leader(frame, result["items"], catalog())
     if result["mode"] == "photo" and len(result["items"]) >= 8:
         from print_runs import check_print_runs
         from regional import recover

@@ -48,6 +48,14 @@ with tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
             page.uncheck("#sharePublic")
             page.get_by_role("button", name="Solo analizar").click()
             page.wait_for_selector("#list .line")
+            page.set_viewport_size({"width":1440,"height":920})
+            assert page.locator('.scan-sources [data-a="upload"]').is_visible()
+            page.click('.scan-sources [data-a="link"]')
+            page.fill("#url", url)
+            page.uncheck("#sharePublic")
+            page.click("#analyzePost")
+            page.wait_for_selector("#list .line")
+            page.set_viewport_size({"width":375,"height":812})
             page.click('[data-a="new-scan"]')
             assert page.locator("#newImage").is_visible()
             page.click("#newLink")
@@ -61,7 +69,7 @@ with tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
             page.get_by_role("heading",name="Dónde se atascan").wait_for()
             day = page.request.get(BASE+"/api/activity").json()["days"][-1]
             assert all(day[k] >= 1 for k in ("opens","attempts","results","exports","partial"))
-            assert day["scans"] == 1 and day["shared"] == 0
+            assert day["scans"] == 2 and day["shared"] == 0
             other = browser.new_page()
             other.goto(BASE)
             other.click('[data-a="link"]')

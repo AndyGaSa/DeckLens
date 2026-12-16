@@ -365,6 +365,7 @@ const english = {
   "Color distinto al líder": "Color outside leader colors",
   "Pila en la imagen original": "Stack in the original image",
   "Líder a escala original": "Leader at original scale",
+  "Líder recuperado por ilustración": "Leader identified by artwork",
   "Coincidencia de color bajo reflejo": "Color match under glare",
   "Bordes de la pila revisados": "Stack edges rechecked",
   "Pila al final de la fila": "Stack at end of row",
