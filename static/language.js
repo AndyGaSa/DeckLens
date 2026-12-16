@@ -1,4 +1,10 @@
 const english = {
+  "Aplicar cambios": "Apply changes",
+  "Comprueba las cantidades antes de aplicarlas.": "Check quantities before applying them.",
+  "Revisar cambios": "Review changes",
+  "Cartas del mazo": "Deck cards",
+  "Multiplicadores ×N detectados": "×N multipliers found",
+  "Deshacer lectura ×N": "Undo ×N reading",
   "Captura ×N": "×N screenshot",
   "Multiplicador inferior": "Bottom multiplier",
   "Código bajo la carta": "Code below the card",

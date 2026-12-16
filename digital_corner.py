@@ -86,7 +86,7 @@ def badge(tile):
     if np.mean(region < 100) < 0.51:
         return None
     votes = []
-    for threshold in (130, 160, 190):
+    for threshold in (110, 130, 145, 160, 190):
         labels, stats, _ = _components(region > threshold)
         pair = []
         for j, (x, y, w, h, area) in enumerate(stats, 1):

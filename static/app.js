@@ -1,4 +1,4 @@
-import { tr, locale, initLanguage } from "./language.js?v=corner12";
+import { tr, locale, initLanguage } from "./language.js?v=corner13";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -641,7 +641,7 @@ function editor() {
  <div class="workspace"><section>
  ${
    src
-     ? `<div class="panel visual"><div class="between"><b>${d.scan?.mode === "digital" ? tr("Captura digital") : tr("Foto del mazo")}</b><div class="row">${btn("rotate", "rotate", tr("Girar imagen"))}<button class="smallbtn" data-a="zoom">${icon("eye")}${tr("Ampliar")}</button></div></div><div id="canvas"></div><div id="resolution"></div><div id="missingFronts"></div><button class="smallbtn" data-a="pick-front">${tr("Buscar en la foto")}</button>
+     ? `<div class="panel visual"><div class="between"><b>${d.scan?.mode === "digital" ? tr("Captura digital") : tr("Foto del mazo")}</b><div class="row">${btn("rotate", "rotate", tr("Girar imagen"))}<button class="smallbtn" data-a="zoom">${icon("eye")}${tr("Ampliar")}</button></div></div><div id="canvas"></div><div id="cornerPreview"></div><div id="resolution"></div><div id="missingFronts"></div><button class="smallbtn" data-a="pick-front">${tr("Buscar en la foto")}</button>
  ${d.post ? `<div class="thumbs">${d.post.photos.map((p, i) => '<button data-photo="' + i + `" title="${tr("Analizar imagen")} ` + (i + 1) + '"><img alt="" src="/photo/' + p.file + '?small=true"></button>').join("")}</div><p class="small">${tr("Pulsa otra foto para analizarla por separado.")}</p>` : ""}
  ${d.upload ? `<div class="row"><select id="mode" aria-label="${tr("Tipo de imagen")}"><option value="auto">${tr("Automático")}</option><option value="photo">${tr("Foto de mesa")}</option><option value="digital">${tr("Captura digital")}</option><option value="corner">${tr("Captura ×N")}</option></select><button data-a="rescan">${tr("Reanalizar")}</button></div>` : ""}</div>`
      : '<div class="panel fanview" id="fanview"></div>'
@@ -923,7 +923,73 @@ async function flushPublicReview(state) {
     if (state.draft && !retry) flushPublicReview(state);
   }
 }
+// Only pristine local uploads can accept a batch. Edits always take precedence.
+function cornerPreview() {
+  const panel = $("#cornerPreview");
+  const owner = deck;
+  panel.replaceChildren();
+  if (!owner.upload || !owner.raw || !owner.scan?.cornerChanges?.length ||
+      owner.cornerDismissed) return;
+  function orient(item) {
+    const copy = structuredClone(item);
+    const turns = (owner.rotation-(owner.scan.rotation||0)+4)%4;
+    for (let k=0; copy.quad && k<turns; k++)
+      copy.quad = copy.quad.map(([x,y])=>[1-y,x]);
+    return copy;
+  }
+  const signature = items => JSON.stringify(items.map(c=>[c.id,c.qty,!!c.excluded,!!c.quantityVerified]));
+  const pristine = () => deck === owner && signature(owner.items) ===
+    signature(owner.cornerApplied || owner.scan.items);
+  if (!pristine()) return;
+  if (owner.cornerApplied) {
+    panel.innerHTML = `<button class="smallbtn" id="undoCorner">${tr("Deshacer lectura ×N")}</button>`;
+    $("#undoCorner").onclick = e => {
+      e.stopPropagation();
+      if (!pristine()) return;
+      owner.items = owner.scan.items.map(orient);
+      delete owner.cornerApplied;
+      update();
+    };
+    return;
+  }
+  const next = structuredClone(owner.items);
+  const changes = owner.scan.cornerChanges;
+  for (const {index, item} of changes) {
+    if (index > next.length || (index < next.length && next[index].id !== item.id)) return;
+    next[index] = orient(item);
+  }
+  const nextCounts = counts(next);
+  if (!validLimits(nextCounts)) return;
+  panel.innerHTML = `<div class="corner-note">
+    <strong>${tr("Multiplicadores ×N detectados")}</strong>
+    <p>${tr("Cartas del mazo")}: ${total(counts(owner.items))} → ${total(nextCounts)}</p>
+    <button class="primary" id="previewCorner">${tr("Revisar cambios")} (${changes.length})</button>
+    <button class="subtle" id="ignoreCorner">${tr("Descartar")}</button></div>`;
+  $("#ignoreCorner").onclick = e => {
+    e.stopPropagation();
+    owner.cornerDismissed = true;
+    panel.replaceChildren();
+  };
+  $("#previewCorner").onclick = e => {
+    e.stopPropagation();
+    dialog(tr("Revisar cambios"),`
+      <p>${tr("Comprueba las cantidades antes de aplicarlas.")}</p>
+      <div class="corner-changes">${changes.map(({index,item}) =>
+        `<div><span>${esc(card(item.id).name)} <small>${esc(item.id)}</small></span>
+           <b>${owner.items[index]?.qty ?? 0} → ${item.qty}</b></div>`).join("")}</div>
+      <button class="primary" id="applyCorner">${tr("Aplicar cambios")}</button>`);
+    $("#applyCorner").onclick = () => {
+      if (!pristine()) return modal.close();
+      owner.items = next;
+      owner.cornerApplied = next.map(({id,qty,excluded}) => ({id,qty,excluded}));
+      modal.close();
+      update();
+    };
+  };
+}
+
 function update() {
+  if ($("#cornerPreview")) cornerPreview();
   learningControls();
   updatePublicReview();
   const { items } = deck,
@@ -1326,7 +1392,7 @@ function edit(i, initial, ranked = [], proposal) {
 function countEdits(source, finalCounts) {
   if (!source?.raw || source.editsCounted || !source.scan?.items ||
       !["photo","digital"].includes(source.scan.mode)) return;
-  const before = counts(source.scan.items);
+  const before = counts(source.cornerApplied || source.scan.items);
   const changes = {added:0, removed:0, raised:0, lowered:0};
   for (const id of new Set([...Object.keys(before),...Object.keys(finalCounts)])) {
     const a = before[id] || 0, b = finalCounts[id] || 0;

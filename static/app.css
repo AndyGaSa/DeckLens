@@ -1357,3 +1357,15 @@ dialog label.separateCopy {
   height: 18px;
   flex-shrink: 0;
 }
+.corner-note {
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 12px;
+  background: #e7f6ef;
+  color: #15533d;
+}
+.corner-note p {margin: 4px 0 10px}
+.corner-changes {max-height: 48vh; overflow: auto; margin: 12px 0}
+.corner-changes > div {display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-top:1px solid var(--line)}
+.corner-changes small {display:block; color:var(--gray)}
+.corner-changes b {white-space:nowrap; padding-right:8px}

@@ -1,3 +1,30 @@
+# DeckLens V13 · Revisar multiplicadores en una sola subida
+
+En archivos de imagen locales detectados como digitales con al menos seis entradas activas de cantidad uno, el lector ×N calcula una propuesta sobre una copia. Las cartas originales se conservan hasta pulsar Aplicar cambios. Se muestran código y cantidades antes y después. Se puede deshacer antes de editar. Los cambios manuales tienen prioridad. Los ajustes del lector no se registran como correcciones humanas. El botón Captura ×N de V12 sigue disponible. El lector específico de píldoras doradas y los experimentos físicos quedan fuera de este cambio.
+
+## Validación sobre una reconstrucción de desarrollo
+
+La imagen del mensaje solo era visible en el chat. No se validaron sus bytes originales. Se generó una rejilla con cartas del catálogo local y las cantidades leídas manualmente. Las variantes comparten composición y mazo. No confundir la prueba tipográfica con 60 listas independientes.
+
+- [Multiplicadores](tools/recognition-v13/matrix.jsonl). Mismos 14 glifos por captura, 3 fuentes, 5 tamaños, 4 compresiones. Los valores son [abstenciones, errores]. V12 leyó todos en 58/60 variantes y V13 en 60/60, sin dígitos incorrectos en ambos. El cambio añade umbrales intermedios sin permitir votos contradictorios.
+- [Reconstrucción con dos huecos](tools/recognition-v13/ocr.jsonl). Incluye OCR de las etiquetas y recuperación de la columna retirada. 11/12 → 12/12 listas exactas en replay a partir de posiciones de prueba, sin detección inicial.
+- [Controles](tools/recognition-v13/controls.jsonl). Once escaneos históricos cacheados, sin cambios. No es una nueva evaluación ciega.
+- Chromium local a 390 px con el motor real y una sola subida en modo automático. Cierre, rotación, aplicación de 14 cambios, deshacer, nueva aplicación y TXT de 15 líneas exacto. Sin eventos de edición por aplicar la propuesta. 84 pruebas unitarias.
+
+Con las dependencias, fuentes e índice de desarrollo disponibles:
+
+    export PYTHONPATH=.
+    git show 48753ae:digital_corner.py >/tmp/reader12.py
+    python tools/recognition-v13/compare.py /tmp/reader12.py
+    python tools/recognition-v13/controls.py cache
+    python tools/digital-v12/replay.py /tmp/fixture.jpg
+    python -m unittest discover -s tests
+    python -m uvicorn app:app --lifespan off --port 3051
+    # Desde otra terminal
+    python tools/recognition-v13/browser.py /tmp/fixture.jpg
+
+Rollback: revertir el commit V13 para volver a la opción explícita V12. Sin migraciones.
+
 # DeckLens V12 · Captura ×N
 
 Para listas con etiquetas claras bajo las cartas y multiplicador blanco sobre fondo oscuro abajo a la derecha. Tras subir la imagen, selecciona Captura ×N y pulsa Reanalizar. Solo la petición explícita mode=corner usa el nuevo lector. Conserva los demás modos, el límite de copias y la revisión manual. Requiere una cuadrícula coherente, signo de multiplicación, dígito estable y coincidencia de varios códigos por OCR. La recuperación de huecos exige además un líder y color compatible. No se decodifican ni visitan enlaces del QR.

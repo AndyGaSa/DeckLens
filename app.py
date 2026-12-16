@@ -391,15 +391,24 @@ def _scan_upload(file, mode):
             "Usa una imagen JPG, PNG o WebP de entre 75 px por lado y 26 megapíxeles.",
         )
     scan = v.analyze(im, "digital" if mode == "corner" else mode)
-    if mode == "corner":
+    if mode == "corner" or (scan["mode"] == "digital" and
+                            sum(not c["excluded"] and c["qty"] == 1
+                                for c in scan["items"]) >= 6):
         from digital_corner import apply
-        # A failed optional pass must leave the entire initial scan intact.
+        # The default list is unchanged. Review copies never carry tickets.
         try:
-            scan = apply(im, deepcopy(scan), v.catalog())
+            candidate = apply(im, deepcopy(scan), v.catalog())
         except (ValueError, KeyError, TypeError, OSError, RuntimeError, cv.error):
             import logging
             logging.getLogger(__name__).warning("Corner reader unavailable")
-        scan["cornerReview"] = sum(bool(c.get("cornerEvidence")) for c in scan["items"])
+            candidate = scan
+        changes = [{"index": i, "item": c} for i, c in enumerate(candidate["items"])
+                   if c.get("cornerEvidence")]
+        if mode == "corner":
+            scan = candidate
+            scan["cornerReview"] = len(changes)
+        elif changes:
+            scan["cornerChanges"] = changes
     result = learning.describe(im, scan)
     if result.get("missingFronts"):
         from missing_front import prepare_feedback
