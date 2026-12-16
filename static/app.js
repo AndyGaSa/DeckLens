@@ -1069,9 +1069,14 @@ function cornerPreview() {
 function quickCounts(items, obj, main, leads) {
   const hints = new Map();
   if (main >= 50) return hints;
-  const refs = leads.length === 1 ? metaDecks().filter(m =>
-    m.leader === leads[0] && m.deck && total(m.deck) === 50
-  ) : [];
+  const references = new Map();
+  if (leads.length === 1) {
+    for (const m of metaDecks()) {
+      if (m.id && m.leader === leads[0] && m.deck && total(m.deck) === 50)
+        references.set(m.id, m);
+    }
+  }
+  const refs = [...references.values()];
   const seen = new Set();
   items.forEach(({id,excluded},i) => {
     if (excluded || leader(id) || seen.has(id) || copyLimit(id) !== 4) return;
