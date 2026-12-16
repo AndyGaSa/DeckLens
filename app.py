@@ -211,7 +211,7 @@ def stats():
 
 @app.get("/api/activity")
 def activity():
-    return dict(metrics.report(), catalogSync=catalog_sync.status(), worker=idle_training.summary(), quantity=learning.readiness())
+    return dict(metrics.report(), scannerVersion=idle_training.scanner_version(), catalogSync=catalog_sync.status(), worker=idle_training.summary(), quantity=learning.readiness())
 
 
 class ActivityEvent(BaseModel):

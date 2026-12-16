@@ -1249,4 +1249,9 @@ def finish_scan(im, result):
         frame = np.rot90(im, -result["rotation"])
         recover(frame, result["items"], catalog(), copies)
         check_print_runs(im, result, catalog())
+        from stack_review import review
+
+        apply_copy_limits(result)
+        review(frame, result["items"], catalog())
+        return result
     return apply_copy_limits(result)
