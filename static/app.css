@@ -1377,3 +1377,12 @@ dialog label.separateCopy {
 @media (max-width: 720px) {
   .scan-sources { display: none; }
 }
+dialog:has(#pickFront) {width:min(94vw,1000px)}
+#pickFront {touch-action:none;cursor:move;width:auto;max-width:100%;height:auto;max-height:56dvh;margin:12px auto;outline:1px solid #8794a2}
+.pickButtons {flex-wrap:wrap;gap:6px}
+.pickButtons button {padding:9px 11px}
+.selectedFace {width:75px;margin:0 auto 10px}
+.pinLabel {display:none;pointer-events:none;position:absolute;z-index:5;transform:translate(-50%,calc(-100% - 6px));max-width:62%;font-size:12px;font-weight:650;line-height:1.35;padding:5px 9px;border-radius:7px;color:white;background:#152034;box-shadow:0 2px 6px #0004}
+.pinLabel.belowPin {transform:translate(-50%,30px)}
+.pin.marked {z-index:4;outline:2px solid #152034}
+.pin.marked + .pinLabel {display:block}

@@ -18,6 +18,7 @@ from contextlib import closing, contextmanager
 from functools import lru_cache
 from pathlib import Path
 
+import europe
 import quantity
 from deck_rules import allowed_copies
 
@@ -27,7 +28,7 @@ INTERVAL = 1800
 IDLE_FOR = 180
 MAX_RUNTIME = 95
 LIFETIME = 90 * 86400
-PRIORITY_PROFILES = ("dogxwisdom", "sstorm_tcg")
+PRIORITY_PROFILES = ("dogxwisdom", "sstorm_tcg", *[h.lower() for h in europe.PROFILES])
 log = logging.getLogger(__name__)
 foreground = 0.0
 
@@ -122,6 +123,7 @@ def summary():
             tally = dict(db.execute("SELECT state, COUNT(*) FROM queue GROUP BY state"))
             source = db.execute("SELECT val FROM state WHERE key='discovery_success'").fetchone()
             dev = dict(db.execute("SELECT state, COUNT(*) FROM queue WHERE id LIKE 'dev15:%' GROUP BY state"))
+            out["awaitingReview"] = tally.get("review",0)
             out["development"] = dict(total=len(development()), verified=dev.get("verified",0),
                                       checked=dev.get("checked",0), retry=dev.get("retry",0))
             out.update(verified=tally.get("verified", 0), pending=tally.get("pending", 0),
@@ -197,7 +199,7 @@ def discover(db, now):
     from sources import EXAMPLES, timeline
     if now - previous(db, "last_discovery") < 6*3600:
         return False
-    handles = profile_order(EXAMPLES)
+    handles = profile_order([*EXAMPLES, *europe.PROFILES])
     i = previous(db, "competitive_profile") % len(handles)
     remember(db, "competitive_profile", i+1)
     remember(db, "last_discovery", now)
@@ -253,7 +255,8 @@ def try_seed(db, now, get_catalog):
 @lru_cache(maxsize=1)
 def development():
     import json
-    return json.loads(Path(__file__).with_name("development15.json").read_text())
+    return [row for name in ("development15.json", "eu22.json")
+            for row in json.loads(Path(__file__).with_name(name).read_text())]
 
 
 @contextmanager
@@ -335,6 +338,13 @@ def try_public(db, now, get_catalog):
             owner = p["author"]
             catalog = get_catalog()
             deck = explicit_deck(p["text"], catalog)
+            if not deck and not p.get("protected") and owner.lower() in PRIORITY_PROFILES:
+                from datetime import datetime, timezone
+                day = datetime.fromtimestamp(((int(pid) >> 22) + 1288834974657)/1000,timezone.utc).date()
+                if europe.match(owner, day, p["text"]):
+                    # Only queue the public URL. Verify its image and list separately.
+                    db.execute("UPDATE queue SET state='review',time=? WHERE id=?", (now,pid))
+                    return True
             if deck and not p.get("protected"):
                 candidates = []
                 for photo in p["photos"][:2]:

@@ -62,7 +62,7 @@ class Development(unittest.TestCase):
 
     def test_development_only(self):
         rows = w.development()
-        self.assertEqual(len({row["sha256"] for row in rows}),18)
+        self.assertEqual(len({row["sha256"] for row in rows}),22)
         for row in rows:
             self.assertEqual(sum(row["truth"].values()),51)
             self.assertTrue(row["reference"].startswith("https://"))

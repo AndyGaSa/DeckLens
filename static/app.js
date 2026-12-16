@@ -1,4 +1,5 @@
-import { tr, locale, initLanguage } from "./language.js?v=photo21";
+import {selection,rectify} from "./quad.js?v=22";
+import { tr, locale, initLanguage } from "./language.js?v=22";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -795,6 +796,7 @@ function showMissing(source) {
   });
 }
 
+let markedCard;
 function draw() {
   const { image: im, rotation: r, items } = deck;
   if (!im || !$("#canvas")) return;
@@ -813,6 +815,7 @@ function draw() {
     im.height * s,
   );
   $("#canvas").replaceChildren(canvas);
+  canvas.onclick = () => { markedCard=null; $("#canvas .marked")?.classList.remove("marked"); };
   showMissing(canvas);
   items.forEach((c, i) => {
     if (!c.quad) return;
@@ -822,9 +825,20 @@ function draw() {
     pin.style.left = Math.min(94, Math.max(0, x * 100)) + "%";
     pin.style.top = Math.min(94, Math.max(0, y * 100)) + "%";
     pin.textContent = c.excluded ? "×" : c.qty;
-    pin.title = card(c.id).name;
+    const label = document.createElement("span");
+    label.className = "pinLabel";
+    label.textContent = c.qty+"× "+card(c.id).name+" · "+c.id;
+    pin.setAttribute("aria-label",label.textContent);
+    label.style.left = Math.max(32, Math.min(68, x*100))+"%";
+    label.style.top = Math.min(94,Math.max(0,y*100))+"%";
+    if(y<.15) label.classList.add("belowPin");
+    pin.onpointerenter = pin.onfocus = () => {
+      $("#canvas .marked")?.classList.remove("marked");
+      pin.classList.add("marked");
+    };
+    if(c===markedCard)pin.classList.add("marked");
     pin.onclick = () => previewCard(i, true);
-    $("#canvas").append(pin);
+    $("#canvas").append(pin,label);
   });
 }
 
@@ -1290,6 +1304,7 @@ function editQuantity(i) {
     const qty = Number(input.value);
     if (!Number.isInteger(qty) || qty < 1 || qty > remainingCopies(c.id, c)) return;
     c.qty = qty;
+    if(c.quad) markedCard=c;
     c.separateCopy = Boolean($("#separateCopy")?.checked);
     c.quantityVerified = Boolean(c.verifyQuantity && qty <= 4 && !$("#separateCopy")?.checked);
     delete c.suggestion;
@@ -1299,64 +1314,26 @@ function editQuantity(i) {
     update();
   };
 }
-// Pick opposite corners on the same rotated frame the player sees.
-// Transfer only one normalized card face, never the full photo.
 function pickFront() {
   const source = $("#canvas canvas"), owner = deck;
   if (!source) return;
   dialog(tr("Buscar en la foto"), `
-    <p id="pickStep" role="status"></p>
-    <canvas id="pickFront" style="display:block;width:100%;cursor:crosshair"></canvas>
-    <div class="between"><button class="ghost" id="pickReset">${tr("Reiniciar")}</button>
-    <button class="primary" id="pickGo" disabled>${tr("Buscar carta")}</button></div>`);
+    <p id="pickStep" role="status">${tr("Arrastra las cuatro esquinas. El punto naranja marca la superior izquierda. Mueve el centro para desplazar el marco.")}</p>
+    <canvas id="pickFront"></canvas>
+    <div class="between pickButtons"><button class="ghost" id="pickReset">${tr("Reiniciar")}</button>
+    <button class="smallbtn" id="pickRotate" aria-label="${tr("Girar imagen")}">${icon("rotate")} 90°</button>
+    <button class="primary" id="pickGo">${tr("Buscar carta")}</button></div>`);
   const view = $("#pickFront"), step = $("#pickStep"), go = $("#pickGo");
-  view.width = source.width;
-  view.height = source.height;
-  const ctx = view.getContext("2d");
-  let start, box, pending = false;
-  function reset() {
-    start = box = null;
-    go.disabled = true;
-    ctx.drawImage(source, 0, 0);
-    step.textContent = tr("Toca una esquina de la carta que falta.");
-  }
-  reset();
-  $("#pickReset").onclick = reset;
-  view.onclick = (event) => {
-    if (pending) return;
-    const rect = view.getBoundingClientRect();
-    const x = (event.clientX - rect.left) * view.width / rect.width;
-    const y = (event.clientY - rect.top) * view.height / rect.height;
-    if (!start || box) {
-      reset();
-      start = [x, y];
-      ctx.fillStyle = "#ffb623";
-      const r = 5 * view.width / rect.width;
-      ctx.fillRect(x-r, y-r, 2*r, 2*r);
-      step.textContent = tr("Toca la esquina opuesta de la misma carta.");
-      return;
-    }
-    const w = Math.abs(start[0]-x), h = Math.abs(start[1]-y);
-    if (Math.min(w,h) < 24 || w/h < 0.4 || w/h > 1.1) {
-      step.textContent = tr("Ajusta la segunda esquina para incluir una carta vertical.");
-      return;
-    }
-    box = [Math.min(x,start[0]), Math.min(y,start[1]), w, h];
-    ctx.drawImage(source, 0, 0);
-    ctx.fillStyle = "rgba(0,0,0,.62)";
-    ctx.fillRect(0,0,view.width,view.height);
-    ctx.drawImage(source,...box,...box);
-    step.textContent = tr("Solo se enviará el recorte para buscar coincidencias.");
-    go.disabled = false;
-  };
+  const picker = selection(view,source);
+  $("#pickReset").onclick = picker.reset;
+  $("#pickRotate").onclick = picker.rotate;
   go.onclick = async () => {
-    if (!box || pending) return;
-    pending = go.disabled = $("#pickReset").disabled = true;
+    if(go.disabled)return;
+    view.inert = go.disabled = $("#pickReset").disabled = $("#pickRotate").disabled = true;
     step.textContent = tr("Buscando coincidencias…");
-    const crop = document.createElement("canvas");
-    crop.width = 210;
-    crop.height = 294;
-    crop.getContext("2d").drawImage(source,...box,0,0,210,294);
+    const points=picker.points();
+    const quad=points.map(([x,y])=>[x/source.width,y/source.height]);
+    const crop=rectify(source,points);
     const active = () => modal.open && deck === owner && view.isConnected;
     try {
       const file = await new Promise(resolve => crop.toBlob(resolve, "image/jpeg", .95));
@@ -1366,10 +1343,11 @@ function pickFront() {
       const result = await api("card-crop", body);
       if (!active()) return;
       modal.close();
-      edit(-1, undefined, result.choices.filter(id => Object.hasOwn(cards,id)));
+      edit(-1, undefined, result.choices.filter(id => Object.hasOwn(cards,id)), {quad,manual:true});
+      crop.className="selectedFace"; $("#find").before(crop);
     } catch {
       if (!active()) return;
-      pending = go.disabled = $("#pickReset").disabled = false;
+      view.inert = go.disabled = $("#pickReset").disabled = $("#pickRotate").disabled = false;
       step.textContent = tr("No se pudo buscar. Vuelve a intentarlo.");
     }
   };
@@ -1382,7 +1360,7 @@ function edit(i, initial, ranked = [], proposal, leaderOnly = false) {
     c ? tr("Corregir carta") : tr(leaderOnly ? "Añadir líder" : "Añadir carta"),
     `${hint(c) ? `<button class="ghost" id="applyHint">${tr("Usar sugerencia")} · ${hint(c)}</button>` : ""}<input type="search" placeholder="${tr("Nombre o código, p. ej. OP09-042")}" aria-label="${tr("Buscar carta")}" id="find"><div id="results"></div><div class="between"><input type="number" aria-label="${tr("Copias")}" style="width:80px" min="1" max="50" value="${c?.qty || 1}" id="qty"><button class="primary" id="confirm">${tr("Confirmar")}</button></div>`,
   );
-  if (proposal) {
+  if (proposal && !proposal.manual) {
     $("#qty").value = "";
     $("#qty").placeholder = tr("Copias");
 
@@ -1459,6 +1437,7 @@ function edit(i, initial, ranked = [], proposal, leaderOnly = false) {
     delete item.separateCopy;
     if (c) deck.items[i] = item;
     else deck.items.push(item);
+    if (item.quad) markedCard=item;
     modal.close();
     queuePublicReview();
     update();

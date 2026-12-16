@@ -199,7 +199,7 @@ def timeline(handle):
         if t.get("user", {}).get("screen_name", "").lower() != handle.lower():
             continue
         if not re.search(
-            r"\b(?:won|winner|win|champion|decklist|top\s*\d+|1st|ganador|victoria)\b",
+            r"\b(?:won|winner|win|champion|decklist|top\s*\d+|\d+(?:st|nd|rd|th)\s+place|regionals?|1st|ganador|victoria)\b",
             t.get("full_text", ""),
             re.IGNORECASE,
         ):

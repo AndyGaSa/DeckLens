@@ -1,4 +1,6 @@
+import japanese from "./ja.js?v=22";
 const english = {
+  "Arrastra las cuatro esquinas. El punto naranja marca la superior izquierda. Mueve el centro para desplazar el marco.": "Drag the four corners. Orange marks the top left. Drag the middle to move the frame.",
   "Usamos estadísticas anónimas para mejorar el escáner.": "We use anonymous statistics to improve the scanner.",
   "Sumamos los cambios por tipo de imagen durante 90 días sin enviar códigos, fotos ni identificadores en estos informes. Las revisiones compartidas en Torneos son públicas. Puedes borrar aportaciones visuales anteriores desde este navegador.": "We aggregate edits by image type for 90 days. Reports contain no card IDs, photos or identifiers. Tournament reviews are public. You can delete past visual contributions from this browser.",
   "Correcciones contabilizadas automáticamente. Pueden incluir ajustes de mazo.": "Automatically counted edits may include deck changes.",
@@ -399,13 +401,15 @@ const english = {
 };
 let language = "es";
 try {
-  if (localStorage.getItem("dl.language") === "en") language = "en";
+  const saved=localStorage.getItem("dl.language");
+  if (["en","ja"].includes(saved)) language=saved;
 } catch {
   /* use the default when storage is disabled */
 }
 
-export const locale = () => (language === "en" ? "en-GB" : "es-ES");
+export const locale = () => language==="ja" ? "ja-JP" : (language === "en" ? "en-GB" : "es-ES");
 export const tr = (text) =>
+  language === "ja" && Object.hasOwn(japanese,text) ? japanese[text] :
   language === "en" && Object.hasOwn(english, text) ? english[text] : text;
 
 export function initLanguage(render) {
@@ -419,7 +423,7 @@ export function initLanguage(render) {
     picker.value = language;
     picker.setAttribute(
       "aria-label",
-      language === "en" ? "Language" : "Idioma",
+      language === "ja" ? "言語" : language === "en" ? "Language" : "Idioma",
     );
     for (const [el, label] of labels) el.textContent = tr(label);
     document
