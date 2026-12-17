@@ -194,7 +194,7 @@ def neighbor_boundary(q, boxes, row, expected):
     return False
 
 
-def review(frame, rows, cards):
+def review(frame, rows, cards, *, allow_decreases=False):
     from vision import library
 
     entries = layout(frame, rows, cards)
@@ -218,7 +218,6 @@ def review(frame, rows, cards):
             "Parcialmente tapada",
         ):
             continue
-        run = sequence(profile, spacing) or []
         refs = reference_profiles(gray, q, keys.get(row["id"], []), spacing)
         n = len(refs) + 1
         if (
@@ -232,6 +231,9 @@ def review(frame, rows, cards):
         if row["qty"] < 4 and len(shifted_runs(profile[-1], spacing)) == 3:
             changes.append((row, 4))
             continue
+        if not allow_decreases:
+            continue
+        run = sequence(profile, spacing) or []
         strong = [p for p in run if p[1] >= 0.89 and p[2] >= 0.76]
         if (
             not strong

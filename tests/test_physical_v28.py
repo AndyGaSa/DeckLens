@@ -4,6 +4,7 @@ from unittest.mock import patch
 import cv2 as cv
 import numpy as np
 
+import idle_training
 import leader_review
 import physical_review
 import stack_geometry
@@ -31,13 +32,51 @@ class PhysicalReview(unittest.TestCase):
             patch.object(
                 stack_geometry,
                 "review",
-                side_effect=lambda f, r, c: r.append({"id": "C"}),
+                side_effect=lambda f, r, c, **kwargs: r.append({"id": "C"}),
             ),
             patch("physical_fronts.recover"),
         ):
             revised = physical_review.apply(self.frame, scan, self.cards)
         self.assertEqual(scan["items"], [])
         self.assertEqual(revised["items"], [{"id": "C"}])
+
+    def test_decreases_are_separately_gated(self):
+        scan = dict(mode="photo", rotation=0, items=[])
+        for value in ("0", "1"):
+            with (
+                patch.dict("os.environ", {"DECKLENS_PHYSICAL_V28": "1", "DECKLENS_PHYSICAL_V28_DECREASES": value}),
+                patch.object(stack_geometry, "review") as review,
+                patch("physical_fronts.recover"),
+            ):
+                physical_review.apply(self.frame, scan, self.cards)
+                self.assertEqual(review.call_args.kwargs["allow_decreases"], value == "1")
+
+    def test_weak_stack_end_does_not_reduce_by_default(self):
+        for allow in (False, True):
+            row = dict(id="C", qty=3, quad=(self.q / [1000, 600]).tolist())
+            with (
+                patch("vision.library", return_value=(None, [])),
+                patch.object(stack_geometry, "layout", return_value=[(row, self.q, [None])]),
+                patch.object(stack_geometry, "spacing_for", return_value=30),
+                patch.object(stack_geometry, "reference_profiles", return_value=[]),
+                patch.object(stack_geometry, "shifted_runs", return_value=[]),
+                patch.object(stack_geometry, "sequence", return_value=[(30, 0.95, 0.9, 0)]),
+                patch.object(stack_geometry, "neighbor_boundary", return_value=True),
+            ):
+                stack_geometry.review(self.frame, [row], self.cards, allow_decreases=allow)
+                self.assertEqual(row["qty"], 2 if allow else 3)
+
+    def test_idle_uses_served_reader(self):
+        scan = dict(mode="photo", rotation=0, items=[])
+        with (
+            patch("cv2.imread", return_value=self.frame),
+            patch("app.read_print", return_value=scan) as read,
+            patch("learning.describe", return_value=scan) as describe,
+        ):
+            self.assertIs(idle_training.analyze_photo("unused.jpg"), scan)
+            self.assertIs(read.call_args.args[0], self.frame)
+            self.assertEqual(read.call_args.args[1], "auto")
+            self.assertIs(describe.call_args.args[1], scan)
 
     def test_oversized_leader_needs_geometric_support(self):
         for votes, allowed in ((25, True), (61, False), (61, True)):

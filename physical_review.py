@@ -9,7 +9,7 @@ import stack_geometry
 
 
 def enabled():
-    return os.getenv("DECKLENS_PHYSICAL_V28") == "1"
+    return os.getenv("DECKLENS_PHYSICAL_V28", "1") == "1"
 
 
 def apply(image, scan, cards):
@@ -25,6 +25,9 @@ def apply(image, scan, cards):
     ):
         leader_review.recover(frame, rows, cards, oversized=True)
     stack_geometry.suppress_oversized(frame, rows, cards)
-    stack_geometry.review(frame, rows, cards)
+    stack_geometry.review(
+        frame, rows, cards,
+        allow_decreases=os.getenv("DECKLENS_PHYSICAL_V28_DECREASES") == "1",
+    )
     physical_fronts.recover(frame, rows, cards)
     return candidate

@@ -85,9 +85,10 @@ def cases():
 @lru_cache(maxsize=1)
 def scanner_version():
     digest = hashlib.sha256()
-    for name in ("vision.py","crimson.py","stack_review.py","leader_review.py","fan_layout.py","instances.py","pose_net.py","pose27.npz","print_runs.py","right_stacks.py","refine.py","geometry.py","strips.py","glare.py","repeated.py","physical_review.py","stack_geometry.py","physical_fronts.py","requirements.txt"):
+    for name in ("app.py","vision.py","crimson.py","stack_review.py","leader_review.py","fan_layout.py","instances.py","pose_net.py","pose27.npz","print_runs.py","right_stacks.py","refine.py","geometry.py","strips.py","glare.py","repeated.py","physical_review.py","stack_geometry.py","physical_fronts.py","requirements.txt"):
         digest.update(Path(__file__).with_name(name).read_bytes())
-    digest.update(os.getenv("DECKLENS_PHYSICAL_V28", "0").encode())
+    digest.update(os.getenv("DECKLENS_PHYSICAL_V28", "1").encode())
+    digest.update(os.getenv("DECKLENS_PHYSICAL_V28_DECREASES", "0").encode())
     return digest.hexdigest()[:16]
 
 
@@ -217,12 +218,12 @@ def discover(db, now):
 def analyze_photo(path):
     import cv2 as cv
     import learning
-    import vision
+    from app import read_print
     cv.setNumThreads(1)
     im = cv.imread(str(path))
     if im is None or im.shape[0] * im.shape[1] > 26000000:
         return None
-    return learning.describe(im, vision.analyze(im, "auto"))
+    return learning.describe(im, read_print(im, "auto"))
 
 
 def try_seed(db, now, get_catalog):
