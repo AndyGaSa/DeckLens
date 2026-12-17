@@ -120,6 +120,14 @@ class Kaizoku(unittest.TestCase):
             self.assertEqual(kaizoku.badge(cv.cvtColor(np.array(tile), cv.COLOR_RGB2BGR)), qty)
         self.assertIsNone(kaizoku.badge(np.ones((294, 210, 3), dtype=np.uint8) * 230))
 
+    def test_footless_one_without_matching_font(self):
+        tile = np.full((294, 210, 3), 90, dtype=np.uint8)
+        tile[25:76, 150:202] = 18
+        cv.rectangle(tile, (178, 39), (182, 60), (255, 255, 255), -1)
+        cv.line(tile, (173, 43), (180, 39), (255, 255, 255), 2)
+        with patch.object(kaizoku, "_match", return_value=None):
+            self.assertEqual(kaizoku.badge(tile), 1)
+
     def test_grid_reads_the_missing_cell(self):
         frame = self.frame.copy()
         font = ImageFont.truetype("DejaVuSans-Bold.ttf", 29)

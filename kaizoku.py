@@ -7,7 +7,7 @@ import cv2 as cv
 import numpy as np
 
 from deck_rules import allowed_copies
-from digital_corner import _components, _match, centers, labels
+from digital_corner import _components, _match, _open_three, _rank, centers, labels
 
 
 CODE = re.compile(r"(?:(?:OP|EB|ST|PRB)\d{2}|P)-\d{3}")
@@ -65,13 +65,24 @@ def badge(tile):
     if np.mean(gray < 100) < .68:
         return None
     votes = []
-    for threshold in (135, 165, 195):
+    for threshold in (110, 125, 135, 165, 195):
         components, stats, _ = _components(gray > threshold)
         readings = []
         for j, (x, y, w, h, area) in enumerate(stats, 1):
             if (15 <= x + w / 2 <= 36 and 18 <= y + h / 2 <= 33
                     and 15 <= h <= 27 and 5 <= w <= 24 and area >= 55):
-                value = _match(components == j, "1234", .24, .035)
+                mask = components == j
+                value = _match(mask, "1234", .24, .035)
+                if value is None and w / h < .58:
+                    stem = mask[y:y+h, x:x+w]
+                    if (np.max(np.sum(stem, axis=0)) >= .85 * h and
+                            np.min(np.argmax(stem[h//2:], axis=1)) >= .28 * w):
+                        value = "1"
+                if value is None:
+                    ranks = _rank(mask)
+                    if ({key for _, key in ranks[:2]} == {"3", "8"} and
+                            ranks[1][0] < .28 and _open_three(mask)):
+                        value = "3"
                 if value:
                     readings.append(int(value))
         if len(readings) == 1:
