@@ -48,7 +48,11 @@ def model():
 
 
 def predict(values):
-    roots, nodes, thresholds, leaves = model()
+    return vote(values, model())
+
+
+def vote(values, forest):
+    roots, nodes, thresholds, leaves = forest
     x = np.float32(values)
     positions = roots.copy()
     while True:

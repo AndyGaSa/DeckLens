@@ -6,9 +6,9 @@ import numpy as np
 from sklearn.ensemble import ExtraTreesClassifier
 
 
-def train(samples, output):
+def train(samples, output, *, trees=200, seed=42, leaf=2):
     values, labels = zip(*samples)
-    model = ExtraTreesClassifier(n_estimators=200, random_state=42, min_samples_leaf=2)
+    model = ExtraTreesClassifier(n_estimators=trees, random_state=seed, min_samples_leaf=leaf)
     model.fit(values, labels)
     if list(model.classes_) != [1, 2, 3, 4]:
         raise ValueError("Expected all four stack sizes")

@@ -72,4 +72,13 @@ def apply(image, scan, cards):
             sleeve_grid.recover(frame, candidate["items"], cards)
         except (OSError, ValueError, KeyError, cv.error):
             logging.getLogger(__name__).exception("Optional sleeve review unavailable")
+    if os.getenv("DECKLENS_STACK_CONSENSUS", "1") == "1":
+        import stack_consensus
+
+        try:
+            stack_consensus.correct(frame, candidate["items"], cards)
+        except (ValueError, KeyError, OSError, cv.error):
+            logging.getLogger(__name__).exception(
+                "Optional stack consensus unavailable"
+            )
     return candidate
