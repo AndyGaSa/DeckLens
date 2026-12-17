@@ -57,6 +57,15 @@ def qr_deck(frame, cards):
         region = frame[:round(h * .2), round(w * .76):]
         region = cv.resize(region, None, fx=2, fy=2, interpolation=cv.INTER_CUBIC)
         value, _, _ = detector.detectAndDecode(region)
+    if not value and max(region.shape[:2]) <= 800 and os.getenv("DECKLENS_QR_RETRY", "1") == "1":
+        gray = cv.cvtColor(frame[:round(h * .2), round(w * .76):], cv.COLOR_BGR2GRAY)
+        for factor in (4, 3):
+            enlarged = cv.resize(gray, None, fx=factor, fy=factor, interpolation=cv.INTER_CUBIC)
+            sharp = cv.addWeighted(enlarged, 2, cv.GaussianBlur(enlarged, (0, 0), factor * .65), -1, 0)
+            for view in (sharp, enlarged, cv.threshold(enlarged, 0, 255, cv.THRESH_OTSU)[1]):
+                value, _, _ = detector.detectAndDecode(view)
+                if value:
+                    return parse_deck(value, cards)
     return parse_deck(value, cards)
 
 

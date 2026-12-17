@@ -79,6 +79,8 @@ def groups(gray, height):
 
 def recover(frame, rows, cards):
     active = [r for r in rows if not r.get("excluded")]
+    if len(active) < 9 or any("qty" not in row for row in active):
+        return
     leaders = [r for r in active if cards[r["id"]]["kind"] == "Leader"]
     total = sum(r["qty"] for r in active)
     if (

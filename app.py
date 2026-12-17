@@ -415,6 +415,25 @@ def scan(
 
 
 def read_print(im, mode):
+    import os
+    import photo_fusion
+
+    original = _read_once(im, mode)
+    if mode not in ("photo", "auto") or original.get("mode") != "photo" or os.getenv("DECKLENS_PHOTO_FUSION", "1") != "1":
+        return original
+    try:
+        cards = v.catalog()
+        kind = photo_fusion.retry_kind(im, original, cards)
+        if kind:
+            alternate = _read_once(photo_fusion.enhance(im, kind), "photo")
+            return photo_fusion.choose(original, alternate, cards)
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError, cv.error):
+        import logging
+        logging.getLogger(__name__).exception("Optional second photo reading unavailable")
+    return original
+
+
+def _read_once(im, mode):
     from collections import Counter
     import digital_corner
     import kaizoku
