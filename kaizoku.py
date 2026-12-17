@@ -60,12 +60,13 @@ def qr_deck(frame, cards):
     return parse_deck(value, cards)
 
 
-def badge(tile):
+def badge(tile, dense=False):
     gray = cv.cvtColor(tile[25:76, 150:202], cv.COLOR_BGR2GRAY)
     if np.mean(gray < 100) < .68:
         return None
     votes = []
-    for threshold in (110, 125, 135, 165, 195):
+    thresholds = (110, 125, 135, 150, 165, 180, 195, 210) if dense else (110, 125, 135, 165, 195)
+    for threshold in thresholds:
         components, stats, _ = _components(gray > threshold)
         readings = []
         for j, (x, y, w, h, area) in enumerate(stats, 1):
@@ -90,7 +91,41 @@ def badge(tile):
     return votes[0] if len(votes) >= 2 and len(set(votes)) == 1 else None
 
 
-def grid(frame, items):
+def badge_ocr(tile):
+    import subprocess
+
+    gray = cv.cvtColor(tile[25:76, 150:202], cv.COLOR_BGR2GRAY)
+    if np.mean(gray < 100) < .68:
+        return None
+    _, stats, _ = _components(gray > 160)
+    glyphs = [s for s in stats if 15 <= s[0] + s[2] / 2 <= 36 and
+              18 <= s[1] + s[3] / 2 <= 33 and 15 <= s[3] <= 27 and
+              5 <= s[2] <= 24 and s[4] >= 55]
+    if len(glyphs) != 1:
+        return None
+    crop = cv.resize(gray[8:42, 8:44], None, fx=4, fy=4, interpolation=cv.INTER_CUBIC)
+    crop = cv.normalize(255 - crop, None, 0, 255, cv.NORM_MINMAX)
+    binary = cv.threshold(crop, 0, 255, cv.THRESH_BINARY + cv.THRESH_OTSU)[1]
+    votes = []
+    for value in (crop, binary):
+        value = cv.copyMakeBorder(value, 20, 20, 20, 20, cv.BORDER_CONSTANT, value=255)
+        try:
+            result = subprocess.check_output(
+                ["tesseract", "stdin", "stdout", "--psm", "10", "-c",
+                 "tessedit_char_whitelist=1234"],
+                input=cv.imencode(".png", value)[1].tobytes(),
+                env={**os.environ, "OMP_THREAD_LIMIT": "1"}, timeout=1,
+                stderr=subprocess.DEVNULL,
+            ).decode().strip()
+        except (OSError, subprocess.SubprocessError):
+            return None
+        if result not in {"1", "2", "3", "4"}:
+            return None
+        votes.append(int(result))
+    return votes[0] if votes[0] == votes[1] else None
+
+
+def grid(frame, items, refine=False):
     dims = np.float32(frame.shape[1::-1])
     anchors = []
     for row in items:
@@ -125,14 +160,33 @@ def grid(frame, items):
     if len(axes[0]) * len(axes[1]) > 64:
         return []
     result = []
+    unresolved = []
     for y in axes[1]:
         for x in axes[0]:
             q = np.float32([[-1, -1], [1, -1], [1, 1], [-1, 1]]) * size / 2 + np.float32([x, y])
             matrix = cv.getPerspectiveTransform(q, np.float32([[0, 0], [210, 0], [210, 294], [0, 294]]))
-            qty = badge(cv.warpPerspective(frame, matrix, (210, 76)))
+            tile = cv.warpPerspective(frame, matrix, (210, 76))
+            qty = badge(tile)
+            if qty is None and refine:
+                qty = badge(tile, dense=True)
             if qty:
                 result.append((qty, q))
-    return result if len(result) >= max(5, .85 * len(points)) else []
+            elif refine:
+                unresolved.append((tile, q))
+    if len(result) < max(5, .85 * len(points)):
+        return []
+    if refine:
+        checked = 0
+        for tile, q in unresolved:
+            if checked >= 4:
+                break
+            if np.mean(cv.cvtColor(tile[25:76, 150:202], cv.COLOR_BGR2GRAY) < 100) < .68:
+                continue
+            checked += 1
+            qty = badge_ocr(tile)
+            if qty:
+                result.append((qty, q))
+    return sorted(result, key=lambda cell: (float(cell[1][0, 1]), float(cell[1][0, 0])))
 
 
 def verify_caption(frame, q):
@@ -149,15 +203,53 @@ def verify_caption(frame, q):
     return read_rows([gray])[0]
 
 
+def enhanced_labels(frame, quads, sharpen=False):
+    from printed_code import read_rows
+
+    gray = cv.cvtColor(frame, cv.COLOR_BGR2GRAY)
+    strips = []
+    width, height, offset = (.72, .12, .075) if sharpen else (.72, .16, .08)
+    for q in quads:
+        x, y = q[3]
+        w = q[2, 0] - x
+        matrix = np.float32([[width * w / 360, 0, x + w * (.5 - width / 2)],
+                             [0, height * w / 96, y + w * (offset - height / 2)]])
+        strip = cv.warpAffine(gray, matrix, (360, 96), flags=cv.INTER_CUBIC | cv.WARP_INVERSE_MAP,
+                              borderMode=cv.BORDER_REPLICATE)
+        strip = cv.normalize(255 - strip, None, 0, 255, cv.NORM_MINMAX)
+        if sharpen:
+            strip = cv.addWeighted(strip, 1.8, cv.GaussianBlur(strip, (0, 0), 2), -.8, 0)
+        strips.append(cv.copyMakeBorder(strip, 8, 8, 8, 8, cv.BORDER_CONSTANT, value=255))
+    return read_rows(strips)
+
+
 def apply(image, scan, cards):
     if not enabled() or scan.get("mode") != "digital":
         return None
     frame = np.ascontiguousarray(np.rot90(image, -scan.get("rotation", 0)))
-    dims = np.float32(frame.shape[1::-1])
     items = [row for row in scan["items"] if not row.get("excluded")]
     cells = grid(frame, items)
     if not cells:
         return None
+    candidate = read_grid(frame, scan, cards, cells, items)
+    if candidate is not None:
+        return candidate
+    if (os.getenv("DECKLENS_KAIZOKU_ENHANCE", "1") != "1" or
+            np.median([q[1, 0] - q[0, 0] for _, q in cells]) > 140):
+        return None
+    refined = grid(frame, items, refine=True)
+    candidate = read_grid(frame, scan, cards, refined, items) if len(refined) > len(cells) else None
+    if candidate is None:
+        candidate = read_grid(frame, scan, cards, refined, items, enhanced=True)
+    if candidate is not None:
+        candidate["enhancedCaption"] = True
+    return candidate
+
+
+def read_grid(frame, scan, cards, cells, items, enhanced=False):
+    if not cells:
+        return None
+    dims = np.float32(frame.shape[1::-1])
     quads = [q for _, q in cells]
     near = []
     for q in quads:
@@ -168,8 +260,18 @@ def apply(image, scan, cards):
         near.append(rows[0] if rows else None)
     if any(not any(r is row for r in near) for row in items):
         return None
-    first = labels(frame, quads, compact=True)
-    second = labels(frame, quads, compact=True, alternate=True)
+    if enhanced:
+        first = enhanced_labels(frame, quads)
+        second = enhanced_labels(frame, quads, sharpen=True)
+    else:
+        first = labels(frame, quads, compact=True)
+        second = labels(frame, quads, compact=True, alternate=True)
+    return resolve(frame, scan, cards, cells, near, first, second)
+
+
+def resolve(frame, scan, cards, cells, near, first, second):
+    dims = np.float32(frame.shape[1::-1])
+    items = [row for row in scan["items"] if not row.get("excluded")]
     agreed = sum(row is not None and row["id"] in (a, b) and row.get("matches", 0) >= 12
                  for row, a, b in zip(near, first, second))
     if agreed < max(5, .65 * len(items)):

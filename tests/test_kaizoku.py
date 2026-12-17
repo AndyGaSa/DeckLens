@@ -108,6 +108,39 @@ class Kaizoku(unittest.TestCase):
         with patch.dict("os.environ", {"DECKLENS_KAIZOKU": "0"}):
             self.assertIsNone(kaizoku.apply(self.frame, self.scan, self.cards))
 
+    def test_low_resolution_caption_fallback(self):
+        frame = cv.resize(self.frame, None, fx=.5, fy=.5)
+        cells = [(qty, q * .5) for qty, q in self.cells]
+        names = list(self.counts)
+        with (
+            patch.object(kaizoku, "grid", return_value=cells),
+            patch.object(kaizoku, "labels", return_value=[None] * len(cells)),
+            patch.object(kaizoku, "qr_deck", return_value=None),
+            patch.object(kaizoku, "enhanced_labels", return_value=names) as enhanced,
+        ):
+            result = kaizoku.apply(frame, self.scan, self.cards)
+            self.assertTrue(result["enhancedCaption"])
+            self.assertEqual({r["id"]: r["qty"] for r in result["items"]}, self.counts)
+            self.assertEqual(enhanced.call_count, 2)
+            with patch.dict("os.environ", {"DECKLENS_KAIZOKU_ENHANCE": "0"}):
+                self.assertIsNone(kaizoku.apply(frame, self.scan, self.cards))
+            self.assertEqual(enhanced.call_count, 2)
+
+    def test_low_resolution_caption_conflict_is_rejected(self):
+        frame = cv.resize(self.frame, None, fx=.5, fy=.5)
+        cells = [(qty, q * .5) for qty, q in self.cells]
+        first = list(self.counts)
+        second = first.copy()
+        second[-1] = "OP99-999"
+        with (
+            patch.object(kaizoku, "grid", return_value=cells),
+            patch.object(kaizoku, "labels", return_value=[None] * len(cells)),
+            patch.object(kaizoku, "qr_deck", return_value=None),
+            patch.object(kaizoku, "enhanced_labels", side_effect=[first,second]),
+            patch.object(kaizoku, "verify_caption", return_value=None),
+        ):
+            self.assertIsNone(kaizoku.apply(frame, self.scan, self.cards))
+
     def test_dark_upper_right_single_digit(self):
         font = ImageFont.truetype("DejaVuSans-Bold.ttf", 29)
         for qty in range(1, 5):
@@ -127,6 +160,23 @@ class Kaizoku(unittest.TestCase):
         cv.line(tile, (173, 43), (180, 39), (255, 255, 255), 2)
         with patch.object(kaizoku, "_match", return_value=None):
             self.assertEqual(kaizoku.badge(tile), 1)
+
+    def test_badge_ocr_requires_two_matching_digits(self):
+        font = ImageFont.truetype("DejaVuSans-Bold.ttf", 29)
+        tile = Image.new("RGB", (210, 294), (90, 150, 200))
+        draw = ImageDraw.Draw(tile)
+        draw.rectangle((150, 25, 201, 75), fill=(18, 19, 20))
+        box = font.getbbox("3")
+        draw.text((176 - (box[2] + box[0]) / 2, 50 - (box[3] + box[1]) / 2),
+                  "3", font=font, fill=(255, 255, 255))
+        image = cv.cvtColor(np.array(tile), cv.COLOR_RGB2BGR)
+        with patch("subprocess.check_output", side_effect=[b"3\n", b"3\n"]):
+            self.assertEqual(kaizoku.badge_ocr(image), 3)
+        with patch("subprocess.check_output", side_effect=[b"3\n", b"2\n"]):
+            self.assertIsNone(kaizoku.badge_ocr(image))
+        with patch("subprocess.check_output") as run:
+            self.assertIsNone(kaizoku.badge_ocr(np.zeros_like(image)))
+            run.assert_not_called()
 
     def test_grid_reads_the_missing_cell(self):
         frame = self.frame.copy()

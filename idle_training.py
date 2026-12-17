@@ -91,6 +91,7 @@ def _scanner_code_version():
     digest.update(os.getenv("DECKLENS_PHYSICAL_V28_DECREASES", "0").encode())
     digest.update(os.getenv("DECKLENS_PHYSICAL_V29", "1").encode())
     digest.update(os.getenv("DECKLENS_KAIZOKU", "1").encode())
+    digest.update(os.getenv("DECKLENS_KAIZOKU_ENHANCE", "1").encode())
     return digest.hexdigest()
 
 
