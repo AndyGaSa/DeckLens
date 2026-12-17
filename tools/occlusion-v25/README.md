@@ -30,3 +30,5 @@ tmp=$(mktemp -d)
 git show 2531d93:instances.py > "$tmp/base25.py"
 PYTHONPATH=".:$tmp" python tools/occlusion-v25/bench.py
 ```
+
+[Medición de solapamientos](simulated.csv). Los tres diagnósticos V23 pasan de 1 a 3 exactos. En las 27 escenas de GumGum se pasa de 8 a 19 exactas, de 57 a 35 copias omitidas y se mantienen 5 extras. Ningún código aumenta su error absoluto. Si se toma únicamente la primera aparición de cada composición, se pasa de 7 a 12 exactas en 20 escenas. La escena 0 concentra 25 omisiones y 4 extras. El filtro de proximidad no resuelve los casos donde falla el reconocimiento inicial. En esta ejecución las cantidades de referencia antes de la modificación coinciden con la salida final de V24 en las 30 escenas.
