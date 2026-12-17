@@ -1,5 +1,6 @@
 """DeckLens — local, single-user API."""
 
+import hashlib
 import io
 import json
 import re
@@ -14,7 +15,7 @@ from typing import Annotated, Literal
 import cv2 as cv
 import numpy as np
 from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, Field
@@ -50,9 +51,24 @@ capacity = Semaphore(3)
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 
+@lru_cache(maxsize=1)
+def build_id():
+    # Fingerprint the installed code even in Docker images without .git.
+    root = Path(__file__).resolve().parent
+    digest = hashlib.sha256()
+    for pattern in ("*.py", "*.npz", "requirements.txt", "static/*"):
+        for path in sorted(root.glob(pattern)):
+            if path.is_file():
+                digest.update(path.relative_to(root).as_posix().encode())
+                digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()[:8]
+
+
 @app.get("/")
 def home():
-    return FileResponse("static/index.html", headers={"Cache-Control": "no-cache"})
+    page = Path("static/index.html").read_text(encoding="utf-8")
+    return HTMLResponse(page.replace("<!--BUILD-->", " · " + build_id()),
+                        headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/api/catalog/status")
