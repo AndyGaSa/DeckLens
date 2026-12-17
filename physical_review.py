@@ -5,6 +5,7 @@ from copy import deepcopy
 import cv2 as cv
 import numpy as np
 
+import gap_review
 import leader_review
 import physical_fronts
 import pile_reader
@@ -29,7 +30,9 @@ def apply(image, scan, cards):
         leader_review.recover(frame, rows, cards, oversized=True)
     stack_geometry.suppress_oversized(frame, rows, cards)
     stack_geometry.review(
-        frame, rows, cards,
+        frame,
+        rows,
+        cards,
         allow_decreases=os.getenv("DECKLENS_PHYSICAL_V28_DECREASES") == "1",
         verified_decreases=os.getenv("DECKLENS_PHYSICAL_V29", "1") == "1",
     )
@@ -38,13 +41,28 @@ def apply(image, scan, cards):
         try:
             entries = stack_geometry.layout(frame, rows, cards)
             step = stack_geometry.spacing_for(entries)
-            if step is None:
-                return candidate
-            total = sum(
-                row["qty"] for row in rows
-                if not row.get("excluded") and cards[row["id"]]["kind"] != "Leader"
-            )
-            pile_reader.review(entries, step, total)
+            if step is not None:
+                total = sum(
+                    row["qty"]
+                    for row in rows
+                    if not row.get("excluded") and cards[row["id"]]["kind"] != "Leader"
+                )
+                pile_reader.review(entries, step, total)
         except (OSError, ValueError, IndexError, cv.error):
             logging.getLogger(__name__).warning("Optional pile reader unavailable")
+    if os.getenv("DECKLENS_GAP_REVIEW", "1") == "1":
+        revised = deepcopy(rows)
+        try:
+            gap_review.recover(frame, revised, cards)
+            candidate["items"] = revised
+        except (
+            OSError,
+            ValueError,
+            IndexError,
+            KeyError,
+            TypeError,
+            RuntimeError,
+            cv.error,
+        ):
+            logging.getLogger(__name__).exception("Optional gap review unavailable")
     return candidate

@@ -573,4 +573,10 @@ def select_builds(data, results):
             best["items"].append(
                 dict(other[0], quad=None, review=True, reason="Otra foto del post")
             )
+        elif not other and best.get("mode") == "photo" and data.get("text"):
+            from caption_leader import infer
+
+            suggestion = infer(data["text"], best["items"], v.catalog())
+            if suggestion:
+                best["items"].append(suggestion)
     return dict(**best, post=data, alternatives=others)
