@@ -1,10 +1,13 @@
+import logging
 import os
 from copy import deepcopy
 
+import cv2 as cv
 import numpy as np
 
 import leader_review
 import physical_fronts
+import pile_reader
 import stack_geometry
 
 
@@ -31,4 +34,17 @@ def apply(image, scan, cards):
         verified_decreases=os.getenv("DECKLENS_PHYSICAL_V29", "1") == "1",
     )
     physical_fronts.recover(frame, rows, cards)
+    if os.getenv("DECKLENS_PILE_READER", "1") == "1":
+        try:
+            entries = stack_geometry.layout(frame, rows, cards)
+            step = stack_geometry.spacing_for(entries)
+            if step is None:
+                return candidate
+            total = sum(
+                row["qty"] for row in rows
+                if not row.get("excluded") and cards[row["id"]]["kind"] != "Leader"
+            )
+            pile_reader.review(entries, step, total)
+        except (OSError, ValueError, IndexError, cv.error):
+            logging.getLogger(__name__).warning("Optional pile reader unavailable")
     return candidate
