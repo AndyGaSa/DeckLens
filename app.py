@@ -73,7 +73,9 @@ def home():
 
 @app.get("/api/catalog/status")
 def catalog_status():
-    return catalog_sync.status()
+    import regional
+
+    return {**catalog_sync.status(), "regionalTemplates": sum(bool(digest) for _, digest in regional.signature()), "physicalV29": regional.v29_enabled()}
 
 
 @app.get("/api/catalog")
@@ -347,7 +349,7 @@ def scan_slot():
 
 
 @lru_cache(maxsize=64)
-def _public_scan(path: Path, _mtime: int, _size: int, _catalog=0):
+def _public_scan(path: Path, _mtime: int, _size: int, _catalog=0, _regional=()):
     """Cache only public image results, never uploads or decoded pixels."""
     im = cv.imread(str(path))
     if im is None:
@@ -356,10 +358,12 @@ def _public_scan(path: Path, _mtime: int, _size: int, _catalog=0):
 
 
 def scan_public_photo(path):
+    import regional
+
     with scan_slot():
         st = path.stat()
         # select_builds may attach another image's leader to the result.
-        return deepcopy(_public_scan(path, st.st_mtime_ns, st.st_size, catalog_sync.revision()))
+        return deepcopy(_public_scan(path, st.st_mtime_ns, st.st_size, catalog_sync.revision(), regional.signature()))
 
 
 LearningKey = Annotated[str | None, Header(alias="X-DeckLens-Key")]

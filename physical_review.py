@@ -28,6 +28,7 @@ def apply(image, scan, cards):
     stack_geometry.review(
         frame, rows, cards,
         allow_decreases=os.getenv("DECKLENS_PHYSICAL_V28_DECREASES") == "1",
+        verified_decreases=os.getenv("DECKLENS_PHYSICAL_V29", "1") == "1",
     )
     physical_fronts.recover(frame, rows, cards)
     return candidate

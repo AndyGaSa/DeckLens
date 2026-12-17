@@ -194,7 +194,21 @@ def neighbor_boundary(q, boxes, row, expected):
     return False
 
 
-def review(frame, rows, cards, *, allow_decreases=False):
+def verified_decrease(gray, quad, profile, strong, refs):
+    if len(strong) >= 2 and len(refs) == len(strong) and all(
+        abs(a[0] - b[0]) <= 6 and b[1] >= 0.90 and b[2] >= 0.80
+        for a, b in zip(strong, refs)
+    ):
+        return True
+    if not bounded_end(profile[-1], strong[-1][0]):
+        return False
+    from print_runs import evidence
+
+    hit = evidence(gray, quad)
+    return bool(hit and hit[0] == len(strong) + 1 and hit[1] >= 0.90 and hit[2] >= 0.60)
+
+
+def review(frame, rows, cards, *, allow_decreases=False, verified_decreases=False):
     from vision import library
 
     entries = layout(frame, rows, cards)
@@ -231,7 +245,7 @@ def review(frame, rows, cards, *, allow_decreases=False):
         if row["qty"] < 4 and len(shifted_runs(profile[-1], spacing)) == 3:
             changes.append((row, 4))
             continue
-        if not allow_decreases:
+        if not (allow_decreases or verified_decreases):
             continue
         run = sequence(profile, spacing) or []
         strong = [p for p in run if p[1] >= 0.89 and p[2] >= 0.76]
@@ -248,6 +262,8 @@ def review(frame, rows, cards, *, allow_decreases=False):
         if not blocked and (
             len(run) != len(strong) or not bounded_end(profile[-1], last)
         ):
+            continue
+        if not allow_decreases and not verified_decrease(gray, q, profile, strong, refs):
             continue
         changes.append((row, len(strong) + 1))
     total = sum(

@@ -1,7 +1,10 @@
 """Optional regional print templates, independent of the existing English index."""
 
+import hashlib
 import logging
+import os
 import subprocess
+from functools import lru_cache
 from pathlib import Path
 from threading import Thread
 
@@ -11,43 +14,86 @@ import numpy as np
 # Japanese variants and localized event lettering from Bandai's public catalog.
 PRINTS = ("OP17-044_p1", "OP17-054_p2", "EB05-028_p1", "ST32-001_p1", "OP18-059")
 ROOT = Path("cache/regional-v1")
+MIRROR = Path("cache/regional-v29")
 log = logging.getLogger(__name__)
 
 
-def populate():
-    """Fetch once in the background. Never block a request or rebuild the index."""
+def v29_enabled():
+    return os.getenv("DECKLENS_PHYSICAL_V29", "1") == "1"
+
+
+def path_for(key):
+    primary = ROOT / f"{key}.png"
+    if primary.exists() or not v29_enabled():
+        return primary
+    return MIRROR / f"{key}.png"
+
+
+@lru_cache(maxsize=32)
+def file_digest(path, mtime, size):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def signature():
+    result = []
     for key in PRINTS:
-        path = ROOT / f"{key}.png"
-        if path.exists():
-            continue
+        path = path_for(key)
         try:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            data = subprocess.check_output(
-                [
-                    "curl",
-                    "-fs",
-                    "--max-time",
-                    "8",
-                    "--max-filesize",
-                    "2500000",
-                    f"https://www.onepiece-cardgame.com/images/cardlist/card/{key}.png",
-                ],
-                timeout=10,
-            )
-            im = cv.imdecode(np.frombuffer(data, np.uint8), cv.IMREAD_GRAYSCALE)
-            if im is None or not 0.68 < im.shape[1] / im.shape[0] < 0.75:
-                continue
-            tmp = path.with_suffix(".tmp.png")
-            if cv.imwrite(
-                str(tmp), cv.resize(im, (96, 135), interpolation=cv.INTER_AREA)
-            ):
-                tmp.replace(path)
-        except (OSError, subprocess.SubprocessError, cv.error):
+            stat = path.stat()
+            digest = file_digest(path, stat.st_mtime_ns, stat.st_size)
+        except OSError:
+            digest = ""
+        result.append((key, digest))
+    return tuple(result)
+
+
+def fetch_reference(url, path):
+    data = subprocess.check_output(
+        ["curl", "-fs", "--max-time", "8", "--max-filesize", "2500000", url],
+        timeout=10,
+    )
+    im = cv.imdecode(np.frombuffer(data, np.uint8), cv.IMREAD_GRAYSCALE)
+    if im is None or not 320 <= im.shape[1] <= 1700 or not 0.68 < im.shape[1] / im.shape[0] < 0.75:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp.png")
+    if not cv.imwrite(str(tmp), cv.resize(im, (96, 135), interpolation=cv.INTER_AREA)):
+        return False
+    tmp.replace(path)
+    return True
+
+
+def populate():
+    for key in PRINTS:
+        if path_for(key).exists():
+            continue
+        options = [(f"https://www.onepiece-cardgame.com/images/cardlist/card/{key}.png", ROOT / f"{key}.png")]
+        if v29_enabled():
+            options.append((f"https://one-piece.cards/img/{key}", MIRROR / f"{key}.png"))
+        for url, path in options:
+            try:
+                if fetch_reference(url, path):
+                    break
+            except (OSError, subprocess.SubprocessError, cv.error):
+                pass
+        else:
             log.warning("Regional reference unavailable: %s", key)
 
 
 def start():
     Thread(target=populate, daemon=True, name="regional-prints").start()
+
+
+def verified_count(gray, quad, qty):
+    if qty < 3 or not v29_enabled():
+        return qty
+    from print_runs import evidence
+
+    width = np.linalg.norm(quad[1] - quad[0])
+    reads = [evidence(gray, quad + np.float32([0, offset * width])) for offset in (-0.02, 0, 0.02)]
+    if all(r and r[0] == qty - 1 and r[1] >= 0.95 and r[2] >= 0.85 for r in reads):
+        return qty - 1
+    return qty
 
 
 def recover(frame, items, cards, counter):
@@ -77,7 +123,7 @@ def recover(frame, items, cards, counter):
             cards.get(code, {}).get("color", "").split()
         ):
             continue
-        path = ROOT / f"{key}.png"
+        path = path_for(key)
         if not path.exists():
             continue
         ref = cv.imread(str(path), 0)
@@ -119,7 +165,7 @@ def recover(frame, items, cards, counter):
             support = evidence(gray, candidate)
             if not support or support[0] != 4 or support[1] < 0.90 or support[2] < 0.55:
                 continue
-        qty = counter(frame, candidate, code)
+        qty = verified_count(gray, candidate, counter(frame, candidate, code))
         items.append(
             {
                 "id": code,

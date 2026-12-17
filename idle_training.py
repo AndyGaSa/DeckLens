@@ -83,12 +83,21 @@ def cases():
 
 
 @lru_cache(maxsize=1)
-def scanner_version():
+def _scanner_code_version():
     digest = hashlib.sha256()
-    for name in ("app.py","vision.py","crimson.py","stack_review.py","leader_review.py","fan_layout.py","instances.py","pose_net.py","pose27.npz","print_runs.py","right_stacks.py","refine.py","geometry.py","strips.py","glare.py","repeated.py","physical_review.py","stack_geometry.py","physical_fronts.py","requirements.txt"):
+    for name in ("app.py","vision.py","crimson.py","stack_review.py","leader_review.py","fan_layout.py","instances.py","pose_net.py","pose27.npz","print_runs.py","right_stacks.py","refine.py","geometry.py","strips.py","glare.py","repeated.py","physical_review.py","stack_geometry.py","physical_fronts.py","regional.py","requirements.txt"):
         digest.update(Path(__file__).with_name(name).read_bytes())
     digest.update(os.getenv("DECKLENS_PHYSICAL_V28", "1").encode())
     digest.update(os.getenv("DECKLENS_PHYSICAL_V28_DECREASES", "0").encode())
+    digest.update(os.getenv("DECKLENS_PHYSICAL_V29", "1").encode())
+    return digest.hexdigest()
+
+
+def scanner_version():
+    import regional
+
+    digest = hashlib.sha256(_scanner_code_version().encode())
+    digest.update(repr(regional.signature()).encode())
     return digest.hexdigest()[:16]
 
 
