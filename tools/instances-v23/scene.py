@@ -9,7 +9,7 @@ import numpy as np
 import vision
 
 
-def scene(seed, quality=85, hard=False):
+def scene(seed, quality=85, hard=False, deck=None):
     rng = random.Random(seed)
     color = rng.choice(["Red", "Green", "Purple", "Yellow", "Blue", "Black"])
     cards = vision.catalog()
@@ -28,6 +28,9 @@ def scene(seed, quality=85, hard=False):
     amounts = [4] * 8 + [3] * 5 + [2, 1]
     rng.shuffle(amounts)
     flat = [k for k, n in zip(ids, amounts) for _ in range(n)] + [leader]
+    if deck is not None:
+        flat = list(Counter(deck).elements())
+        rng.shuffle(flat)
     assert len(flat) == 51
     img = np.random.default_rng(seed).integers(45, 76, (1280, 1680, 3), dtype=np.uint8)
     anchors = []

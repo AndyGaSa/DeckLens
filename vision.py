@@ -75,6 +75,10 @@ def base_catalog():
             c["name"] = re.sub(r" \((?:\d{3}|[A-Z]+\d*-\d{3})\).*", "", c["name"])
             if c["name"] == "Sakazuk":
                 c["name"] = "Sakazuki"
+            # OPTCG API sometimes omits the first colour on this leader.
+            # https://onepiece.limitlesstcg.com/cards/ST13-003
+            if c["id"] == "ST13-003" and c["kind"] == "Leader":
+                c["color"] = "Black Yellow"
             if key == "EB05-033":
                 c["name"] = "O-Robi"
             cards[c["id"]] = {**c, "key": key}
@@ -1246,6 +1250,9 @@ def analyze(im, mode="auto"):
 
 def finish_scan(im, result):
     """Run the same final checks for the scanner and paired offline evaluation."""
+    if result["mode"] == "digital" and len(result["items"]) >= 11:
+        import crimson
+        crimson.apply(np.rot90(im, -result["rotation"]), result["items"], catalog())
     if result["mode"] == "photo" and len(result["items"]) >= 3:
         from leader_review import recover as find_leader
 

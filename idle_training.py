@@ -85,7 +85,7 @@ def cases():
 @lru_cache(maxsize=1)
 def scanner_version():
     digest = hashlib.sha256()
-    for name in ("vision.py","stack_review.py","leader_review.py","fan_layout.py","instances.py","print_runs.py","right_stacks.py","refine.py","geometry.py","strips.py","glare.py","repeated.py","requirements.txt"):
+    for name in ("vision.py","crimson.py","stack_review.py","leader_review.py","fan_layout.py","instances.py","print_runs.py","right_stacks.py","refine.py","geometry.py","strips.py","glare.py","repeated.py","requirements.txt"):
         digest.update(Path(__file__).with_name(name).read_bytes())
     return digest.hexdigest()[:16]
 
@@ -255,7 +255,7 @@ def try_seed(db, now, get_catalog):
 @lru_cache(maxsize=1)
 def development():
     import json
-    return [row for name in ("development15.json", "eu22.json")
+    return [row for name in ("development15.json", "eu22.json", "eu25.json")
             for row in json.loads(Path(__file__).with_name(name).read_text())]
 
 
@@ -278,9 +278,13 @@ def match_reference(folder, post, row):
     if (post.get("protected") or post.get("id") != pid
             or str(post.get("author")).lower() != owner.lower()):
         return None
-    if not any(p["file"] == pid+"-0.jpg" for p in post["photos"]):
+    index = row.get("index", 0)
+    if type(index) is not int or not 0 <= index <= 3:
         return None
-    path = folder / (pid+"-0.jpg")
+    filename = f"{pid}-{index}.jpg"
+    if not any(p["file"] == filename for p in post["photos"]):
+        return None
+    path = folder / filename
     return path if hashlib.sha256(path.read_bytes()).hexdigest() == row["sha256"] else None
 
 
@@ -290,7 +294,12 @@ def try_development(db, now, get_catalog):
     for row in development():
         url = row["url"]
         owner, pid = sources.parse_url(url)
+        # Digital layouts are offline evaluation only, never physical pile labels.
+        if row.get("kind") == "digital":
+            continue
         key = "dev15:"+pid
+        if row.get("index"):
+            key += f"-{row['index']}"
         status = db.execute("SELECT state,time FROM queue WHERE id=?", (key,)).fetchone()
         if status and (status[0] != "retry" or now-status[1] < 86400):
             continue

@@ -76,3 +76,35 @@ class Instances(unittest.TestCase):
         ]
         v.merge(rows, rows[:], boxes, np.float32([900, 900]), 210, hits, {})
         self.assertEqual(len(rows), 1)
+
+
+class DensePoses(unittest.TestCase):
+    def test_overlap_is_not_just_distance(self):
+        q = v.PLANE
+        self.assertFalse(v.distinct_pose(q, q + [4, 3], 210))
+        self.assertFalse(v.distinct_pose(q, q + [0, 60], 210))
+        self.assertFalse(v.distinct_pose(q, np.roll(q, 2, axis=0), 210))
+        self.assertTrue(v.distinct_pose(q, q + [78, 0], 210))
+
+    def reconstruct(self, extra, size=20, groups=10):
+        hits = [
+            (55, str(i % groups), v.PLANE + [i % 5 * 340, i // 5 * 340])
+            for i in range(size)
+        ]
+        rows = [dict(id=k, qty=1, matches=n) for n, k, q in hits[:groups]]
+        boxes = np.float32([q for n, k, q in hits[:groups]])
+        v.merge(rows, rows[:], boxes, np.float32([2200, 4200]), 210, hits + extra, {})
+        return rows
+
+    def test_deferred_reprints_merge_once(self):
+        q = v.PLANE + [78, 0]
+        rows = self.reconstruct(
+            [(25, "0", q), (21, "0_p1", q + [1, 1]), (9, "1", v.PLANE + [420, 0])]
+        )
+        self.assertEqual(len(rows), 21)
+        self.assertEqual(rows[-1]["id"], "0")
+        self.assertTrue(rows[-1]["review"])
+
+    def test_ambiguous_overflow_keeps_original(self):
+        hits = [(20, str(i), v.PLANE + [340 * i + 85, 0]) for i in (0, 1)]
+        self.assertEqual(len(self.reconstruct(hits, 49, 17)), 49)

@@ -60,9 +60,19 @@ class Development(unittest.TestCase):
             self.assertEqual(db.execute("SELECT state FROM queue").fetchone()[0],"checked")
         self.assertFalse(list(self.root.glob("idle-x-*")))
 
+    def test_gallery_index_and_digest_must_both_match(self):
+        second = self.file.replace("-0.jpg", "-1.jpg")
+        (self.root / second).write_bytes(b"original")
+        post = self.post | {"photos": [{"file": second}]}
+        for index in (0, 2, 4, -1, True, "../", "1"):
+            self.assertIsNone(w.match_reference(self.root, post, self.row | {"index": index}))
+        self.assertEqual(w.match_reference(self.root, post, self.row | {"index": 1}), self.root / second)
+        (self.root / second).write_bytes(b"altered")
+        self.assertIsNone(w.match_reference(self.root, post, self.row | {"index": 1}))
+
     def test_development_only(self):
         rows = w.development()
-        self.assertEqual(len({row["sha256"] for row in rows}),22)
+        self.assertEqual(len({row["sha256"] for row in rows}),37)
         for row in rows:
             self.assertEqual(sum(row["truth"].values()),51)
             self.assertTrue(row["reference"].startswith("https://"))

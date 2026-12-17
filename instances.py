@@ -121,6 +121,18 @@ def recover(frame, rows, cards):
     merge(rows, active, boxes, dims, width, hits, cards)
 
 
+def distinct_pose(q, other, width):
+    """Two strong fits can be neighbours even if their centres nearly coincide."""
+    delta = np.linalg.norm(q.mean(0) - other.mean(0)) / width
+    if delta < 0.21:
+        return False
+    # Compare physical footprints, independent of corner order. A reversed
+    # orientation alone cannot establish that the back card is visible.
+    overlap, _ = cv.intersectConvexConvex(np.float32(q), np.float32(other))
+    smaller = min(cv.contourArea(np.float32(x)) for x in (q, other))
+    return smaller > 0 and overlap < 0.76 * smaller
+
+
 def merge(rows, active, boxes, dims, width, hits, cards):
     # Competing printings can share the same illustration. One vote per centre.
     accepted = []
@@ -131,14 +143,24 @@ def merge(rows, active, boxes, dims, width, hits, cards):
         and r.get("quad") is not None
         and cards[r["id"]]["kind"] == "Leader"
     ]
+    close = []
     for n, key, q in hits:
         center = q.mean(0)
         if np.any(center < 0) or np.any(center > dims):
             continue
         if any(np.linalg.norm(center - c) < 0.46 * width for c in occupied):
             continue
+        conflicts = [
+            p
+            for _, _, p in accepted
+            if np.linalg.norm(center - p.mean(0)) < 0.46 * width
+        ]
+        if conflicts:
+            if n >= 14 and all(distinct_pose(q, p, width) for p in conflicts):
+                close.append((n, key, q))
+            continue
         accepted.append((n, key, q))
-        occupied.append(center)
+
     if len(accepted) < len(active) + 2:
         return
     visible = Counter(k.split("_")[0] for _, k, _ in accepted)
@@ -165,7 +187,22 @@ def merge(rows, active, boxes, dims, width, hits, cards):
         and all(v <= allowed_copies(k) for k, v in visible.items())
     )
     if rebuild:
-        selected = accepted
+        selected = accepted[:]
+        # Only extend a well supported reconstruction, never a pile estimate.
+        # Check *all* neighbours again, including other deferred printings.
+        for n, key, q in close:
+            code = key.split("_")[0]
+            if code not in anchors or visible[code] >= allowed_copies(code):
+                continue
+            if all(
+                np.linalg.norm(q.mean(0) - p.mean(0)) >= 0.46 * width
+                or distinct_pose(q, p, width)
+                for _, _, p in selected
+            ):
+                selected.append((n, key, q))
+                visible[code] += 1
+        if len(selected) > 50:
+            selected = accepted
     else:
         # Keep each pile estimate intact in mixed scenes. Its count already
         # includes obscured cards, so only add independent poses beyond it.

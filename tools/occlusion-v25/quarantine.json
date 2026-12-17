@@ -1,0 +1,29 @@
+{
+  "url": "https://x.com/gionni223/status/1792330350284156995",
+  "index": 1,
+  "kind": "digital",
+  "sha256": "2184467509c1b54e666aae4f6a8b0cbcebb6967f787a3fb3afc112f4cbc8f262",
+  "truth": {
+    "OP05-041": 1,
+    "OP02-106": 4,
+    "OP06-050": 4,
+    "OP03-089": 4,
+    "ST06-010": 2,
+    "ST06-008": 4,
+    "EB01-046": 2,
+    "OP05-091": 4,
+    "OP02-096": 3,
+    "OP05-093": 3,
+    "EB01-049": 3,
+    "OP06-086": 4,
+    "ST06-015": 3,
+    "OP05-057": 4,
+    "OP06-056": 3,
+    "ST06-017": 3
+  },
+  "reference": "https://onepiece.limitlesstcg.com/decks/list/2517",
+  "event": "Toulouse",
+  "year": 2024,
+  "placement": 9,
+  "note": "OP02-096 visible ×2, registro ×3. Excluida de evaluación y aprendizaje."
+}
