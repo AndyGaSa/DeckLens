@@ -68,7 +68,7 @@ def locate(frame):
     return sorted(found, key=lambda r: -r[0])
 
 
-def recover(frame, items, cards):
+def recover(frame, items, cards, *, oversized=False):
     active = [r for r in items if not r.get("excluded") and r.get("quad") is not None]
     if not 3 <= len(active) <= 35 or any(
         cards[r["id"]]["kind"] == "Leader" for r in active
@@ -108,7 +108,15 @@ def recover(frame, items, cards):
         return
     if overlaps:
         other = overlaps[0]
-        if other["qty"] != 1 or n < max(20, 2 * other.get("matches", 0)):
+        if other["qty"] != 1:
+            old = np.float32(other["quad"]) * dims
+            old_width = np.linalg.norm(old[1] - old[0])
+            common = cv.intersectConvexConvex(np.float32(q), old)[0]
+            if (not oversized or other.get("die") or n < max(30, 3 * other.get("matches", 0))
+                    or old_width < 1.25 * width or np.min(old / dims) > -.01
+                    or common < .85 * cv.contourArea(np.float32(q))):
+                return
+        elif n < max(20, 2 * other.get("matches", 0)):
             return
         other.update(excluded=True, review=True, reason="Posible solapamiento")
     items.append(
