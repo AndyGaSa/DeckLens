@@ -65,4 +65,11 @@ def apply(image, scan, cards):
             cv.error,
         ):
             logging.getLogger(__name__).exception("Optional gap review unavailable")
+    if os.getenv("DECKLENS_SLEEVE_GRID", "1") == "1":
+        import sleeve_grid
+
+        try:
+            sleeve_grid.recover(frame, candidate["items"], cards)
+        except (OSError, ValueError, KeyError, cv.error):
+            logging.getLogger(__name__).exception("Optional sleeve review unavailable")
     return candidate
