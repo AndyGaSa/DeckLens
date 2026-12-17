@@ -607,7 +607,7 @@ async function analyze(file, url, mode = "auto", sharePublic = false) {
     const builds = scans.map((scan, i) => {
       const build = makeBuild(scan, p, file, i, scans.length);
       const entry = shared?.entries.find((d) => d.file === scan.file);
-      return entry ? publicDeck(entry, build, sharePublic) : build;
+      return entry && (!scan.kaizoku || entry.manual) ? publicDeck(entry, build, sharePublic) : build;
     });
     for (const entry of shared?.entries || []) {
       if (!builds.some((b) => b.file === entry.file)) builds.push(publicDeck(entry, undefined, sharePublic));
@@ -819,6 +819,8 @@ function draw() {
   showMissing(canvas);
   items.forEach((c, i) => {
     if (!c.quad) return;
+    const thumb = $(`[data-crop-thumb="${i}"]`);
+    if (thumb) drawCardCrop(canvas, c.quad, thumb);
     const [x, y] = c.quad[0];
     const pin = document.createElement("button");
     pin.className = "pin" + (c.excluded ? " off" : "");
@@ -1115,9 +1117,9 @@ function update() {
  ${deck.raw ? `<p>${tr("Comprueba las cantidades, los premios y las cartas tapadas. Pulsa la imagen para ampliar o el nombre para editar.")}</p>` : main !== 50 ? `<p>${tr("Lista parcial. Confirma las cantidades antes de importarla.")}</p>` : ""}`;
   const quick = quickCounts(items,obj,main,leads);
   const line = (
-    { id, qty, excluded, review, key, reason, die },
+    { id, qty, excluded, review, key, reason, die, unknownCatalog },
     i,
-  ) => `<div class="line ${excluded ? "excluded" : ""}"><button class="cardThumb" data-preview="${i}" aria-label="${tr("Ver carta")} · ${esc(card(id).name)}"><img alt="" src="/card/${esc(key || card(id).key)}"></button><button data-edit="${i}"><span>${esc(card(id).name)}<small>${dots(id)} ${esc(id)} ${leader(id) ? tr("· Líder") : ""} ${review ? tr("· Revisar") : ""} ${die ? tr("· Dado") : ""} ${esc(tr(reason || ""))}</small>${hint(items[i]) ? `<small class="learnHint">${hint(items[i])}</small>` : ""}</span></button>
+  ) => `<div class="line ${excluded ? "excluded" : ""}"><button class="cardThumb" data-preview="${i}" aria-label="${tr("Ver carta")} · ${esc(card(id).name)}">${unknownCatalog && !Object.hasOwn(cards,id) ? `<canvas data-crop-thumb="${i}" width="78" height="110" aria-label="${esc(id)}"></canvas>` : `<img alt="" src="/card/${esc(key || card(id).key)}">`}</button><button data-edit="${i}"><span>${esc(card(id).name)}<small>${dots(id)} ${esc(id)} ${leader(id) ? tr("· Líder") : ""} ${review ? tr("· Revisar") : ""} ${die ? tr("· Dado") : ""} ${esc(tr(reason || ""))}</small>${hint(items[i]) ? `<small class="learnHint">${hint(items[i])}</small>` : ""}</span></button>
  ${excluded ? '<button data-restore="' + i + `" class="smallbtn">${tr("Incluir")}</button>` : `<div class="step"><button aria-label="${tr("Restar")}" data-delta="-1" data-index="${i}">−</button>${leader(id) ? `<b>${qty}</b>` : `<button data-quantity="${i}" aria-label="${tr("Corregir cantidad")}">${qty}</button>`}<button aria-label="${tr("Sumar")}" data-delta="1" data-index="${i}">+</button></div>`}${btn("exclude", "close", tr("Quitar")).replace("data-a", 'data-index="' + i + '" data-a')}</div>`;
   const indexed = items.map((c, i) => [c, i]);
   $("#list").innerHTML =
@@ -1195,12 +1197,28 @@ function update() {
     : "";
   draw();
 }
+function drawCardCrop(source, quad, target) {
+  const xs = quad.map(p => p[0] * source.width);
+  const ys = quad.map(p => p[1] * source.height);
+  const w = Math.max(...xs) - Math.min(...xs);
+  const h = Math.max(...ys) - Math.min(...ys);
+  if (!(w > 0 && h > 0)) return;
+  target.getContext("2d").drawImage(source, Math.min(...xs), Math.min(...ys), w, h,
+    0, 0, target.width, target.height);
+}
 function previewCard(i, compare = false) {
   const c = deck.items[i],
     info = card(c.id),
     name = info.name + " · " + c.id;
   const source = $("#canvas canvas");
   const canCompare = source && c.quad;
+  if (c.unknownCatalog && !Object.hasOwn(cards,c.id) && canCompare) {
+    dialog(name, `<div class="cardViewer"><div class="pair"><canvas width="360" height="504"></canvas></div><p>${tr("Tu imagen")} · ${esc(c.id)}</p><div class="viewerActions"><button id="fixCard">${tr("Corregir carta")}</button><button id="fixQuantity">${tr("Corregir cantidad")}</button></div></div>`);
+    drawCardCrop(source, c.quad, $(".cardViewer canvas"));
+    $("#fixCard").onclick = () => { modal.close(); edit(i); };
+    $("#fixQuantity").onclick = () => { modal.close(); editQuantity(i); };
+    return;
+  }
   dialog(
     name,
     `<div class="cardViewer">

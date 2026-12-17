@@ -53,6 +53,8 @@ def snapshots(result, catalog, *, drafts=False):
     for scan in [result, *result["alternatives"]]:
         if scan["file"] not in files or scan.get("mode") not in ("photo", "digital"):
             continue
+        if scan.get("kaizoku") and any(not c["excluded"] and c["id"] not in catalog for c in scan["items"]):
+            continue
         cards, groups = {}, []
         for c in scan["items"]:
             code, qty = c["id"], c["qty"]

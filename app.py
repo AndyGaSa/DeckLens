@@ -417,8 +417,19 @@ def scan(
 def read_print(im, mode):
     from collections import Counter
     import digital_corner
+    import kaizoku
     import printed_code
     scan = v.analyze(im, "digital" if mode == "corner" else mode)
+    try:
+        if scan.get("mode") == "digital":
+            candidate = kaizoku.apply(im, scan, v.catalog())
+            if candidate is not None:
+                if mode == "corner":
+                    candidate["cornerReview"] = candidate["cornerAuto"]
+                return candidate
+    except (ValueError, KeyError, TypeError, OSError, RuntimeError, cv.error):
+        import logging
+        logging.getLogger(__name__).warning("Optional CardKaizoku reader unavailable")
     try:
         if any(c.get("quad") and c.get("matches",0)<7 for c in scan["items"]):
             scan = printed_code.verify(im, deepcopy(scan), v.catalog())
@@ -554,7 +565,7 @@ def select_builds(data, results):
     others = [r for r in results if r is not best and score(r) >= 6]
 
     def isleader(item):
-        return v.catalog()[item["id"]]["kind"] == "Leader"
+        return v.catalog().get(item["id"], {}).get("kind") == "Leader"
 
     if not others and not any(map(isleader, best["items"])):
         other = [c for r in results if r != best for c in r["items"] if isleader(c)]

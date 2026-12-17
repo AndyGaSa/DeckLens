@@ -649,6 +649,7 @@ dialog form .primary {
   color: #bd4a14;
 }
 .line img,
+.line [data-crop-thumb],
 #results img {
   width: 39px;
   height: 55px;
@@ -1086,7 +1087,8 @@ dialog:has(.zoom) {
   .line small {
     font-size: 11px;
   }
-  .line img {
+  .line img,
+  .line [data-crop-thumb] {
     width: 33px;
     height: 47px;
   }
