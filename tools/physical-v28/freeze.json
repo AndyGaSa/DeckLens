@@ -1,0 +1,31 @@
+{
+  "base": "beae508a87949a1a08b20e1199199d879a5dafda",
+  "files": {
+    "cache/catalog.json": "cce7fb8e70533faafe19c42438dca81fa4851c66cc781eff8dbd9a335eb2ed21",
+    "cache/model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f",
+    "cache/index.npz": "3ea3e7ae84dfaf413223e8ff4753b654c0fe180badaec73b57847a25cbbad2f4",
+    "cache/local.ivf": "3f940c7dfe646e80559313e8d3889e2b4a1085ef2cf02b2c27688902102df555",
+    "cache/points.npz": "e64d2b6ad6c0fd438f14597741aeb051875321dbf29942faa799ce2554a40811",
+    "pose27.npz": "4d0210fa0a7ed2a34dbc837c17acee3d0c78d3431d39a87fed5c2699a1a3c8cf",
+    "leaders21.npz": "68ed7fd180cc87fa89722e02361aa83cc3dedb48d6a2e6bf52e6d5e4698fe75c",
+    "physical_review.py": "6d34332885d1c74d3454f1ee6abb9124a6b87e807ea98d94f8f185a88bd37c6d",
+    "physical_fronts.py": "eeab592fdeb400b716541543ef5e7129d2c3c836a76a7da7d4623fa91b797f39",
+    "stack_geometry.py": "f5d2c56fe8ed4bc7ced37ca35c496844aae877c15701847ac89b546c16694585",
+    "leader_review.py": "cc82f207c1a305299f6ca93089dde7c55d3dc0015abf09b167de361827828f8a",
+    "app.py": "51d92d0809ceb5e738d5feb92196f596ccdaeaee9293e34a867b1b323e2cc3f8",
+    "idle_training.py": "21fcddda3b68e79085b262931906e1e6ee4ba10f02af076a6f7b4cdafc3dfc61",
+    "tools/physical-v28/benchmark.py": "aebc85322e39b1d3bdc51dadbbe9b9f12afaf0791c4f8870172a923f9d237484"
+  },
+  "art_count": 5452,
+  "art_digest": "d2cbc7420be58fdb447aaedbceed50796a3ffe3ff51d475b21c12385a34b85a5",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "versions": {
+    "numpy": "2.2.6",
+    "cv2": "4.12.0",
+    "faiss": "1.13.2"
+  },
+  "regional_optional": false,
+  "candidate_local": "1b1e7b7ff126c9217a43b2f78040931d3fc9be38",
+  "candidate": "86647eee26468e5ee360a1d46bafb6eee8b83254",
+  "candidate_tree": "9c11ecdc9a58f0d80c35152951b35c72cde9917d"
+}

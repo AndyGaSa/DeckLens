@@ -1,0 +1,6 @@
+{
+  "sha256": "f25b02b9a874579d17554ffbf38900c6369a2a2818046d568ee3db15eb2f1209",
+  "cases": 31,
+  "candidate": "86647eee26468e5ee360a1d46bafb6eee8b83254",
+  "method": "paired replay of full V27.1 scans; candidate postprocessing only; scored after prediction file was written"
+}

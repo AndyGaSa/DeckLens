@@ -1,3 +1,7 @@
+# V28 · [Revisión física experimental](tools/physical-v28/README.md)
+
+7→11 exactas en 18 fotos de desarrollo; 2→4 en 13 europeas. Una regresión por código en Europa. Flag desactivado por defecto; no desplegar.
+
 # V18 · [Informe de la captura y guardado en Torneos](tools/upper-v18/README.md)
 
 # DeckLens V16 · Multiplicadores automáticos y doble lectura
