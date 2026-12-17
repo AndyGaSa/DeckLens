@@ -11,10 +11,10 @@ from deck_rules import allowed_copies
 PLANE = np.float32([[0, 0], [210, 0], [210, 294], [0, 294]])
 
 
-def poses(src, dst, width):
+def poses(src, dst, width, attempts=7):
     # Refit after removing only the correspondences of the previous instance.
     # Masking its entire rectangle would erase cards underneath it.
-    for _ in range(7):
+    for _ in range(attempts):
         if len(src) < 6:
             break
         matrix, mask = cv.estimateAffinePartial2D(
@@ -40,7 +40,7 @@ def poses(src, dst, width):
             yield n, q
 
 
-def candidates(frame, keys, width):
+def candidates(frame, keys, width, *, native=False):
     import geometry
     import vision
     from catalog_sync import ROOT
@@ -74,7 +74,7 @@ def candidates(frame, keys, width):
         return []
     owners = np.array(owners)
     points = np.vstack(points)
-    scale = min(210 / width, 2000 / max(frame.shape[:2]), 1.5)
+    scale = 1.0 if native else min(210 / width, 2000 / max(frame.shape[:2]), 1.5)
     gray = cv.resize(
         cv.cvtColor(frame, cv.COLOR_BGR2GRAY),
         None,
@@ -92,7 +92,7 @@ def candidates(frame, keys, width):
     hits = []
     for key in np.unique(owners[ids]):
         mask = owners[ids] == key
-        for n, q in poses(points[ids[mask]], dest[mask], width):
+        for n, q in poses(points[ids[mask]], dest[mask], width, 14 if native else 7):
             hits.append((n, str(key), q))
     return sorted(hits, key=lambda hit: -hit[0])
 
@@ -119,6 +119,7 @@ def recover(frame, rows, cards):
     keys.update(r["id"] for r in active)
     hits = candidates(frame, keys, width)
     merge(rows, active, boxes, dims, width, hits, cards)
+    rescue(frame, rows, cards)
 
 
 def distinct_pose(q, other, width):
@@ -246,3 +247,105 @@ def merge(rows, active, boxes, dims, width, hits, cards):
                 reason="Copia localizada por ilustración",
             )
         )
+
+
+def rescue(frame, rows, cards):
+    """Retry a dispersed reconstruction at a second image scale, preserving its votes."""
+    import geometry
+
+    active = [r for r in rows if not r.get("excluded")]
+    leaders = [r for r in active if cards[r["id"]]["kind"] == "Leader"]
+    main = [r for r in active if cards[r["id"]]["kind"] != "Leader"]
+    if (
+        len(leaders) != 1
+        or not 25 <= len(main) < 50
+        or any(
+            r.get("reason") != "Copia localizada por ilustración" or r["qty"] != 1
+            for r in main
+        )
+    ):
+        return
+    dims = np.float32(frame.shape[1::-1])
+    boxes = [np.float32(r["quad"]) * dims for r in active if r.get("quad")]
+    width = np.median([np.linalg.norm(q[0] - q[1]) for q in boxes])
+    colors = set(cards[leaders[0]["id"]]["color"].split())
+    # Downsample before SIFT, not after. Preserve all original coordinates.
+    scale = min(1600 / max(dims), 1.0)
+    small = (
+        cv.resize(frame, None, fx=scale, fy=scale, interpolation=cv.INTER_AREA)
+        if scale < 1
+        else frame
+    )
+    seen = Counter(r["id"] for r in main)
+    keys = {r["key"] for r in main if seen[r["id"]] < allowed_copies(r["id"])}
+    keys.update(k for k in seen if seen[k] < allowed_copies(k))
+    proposals = {}
+    for n, key, q in geometry.locate(small) if max(dims) > 2100 else []:
+        k = key.split("_")[0]
+        if (
+            n < 8
+            or k in seen
+            or k not in cards
+            or cards[k]["kind"] == "Leader"
+            or not colors.intersection(cards[k]["color"].split())
+        ):
+            continue
+        proposals.setdefault(k, []).append(q / scale)
+        keys.add(key)
+    if not keys:
+        return
+    pending = []
+    hits = candidates(small, keys, width * scale, native=True)
+    # A new identity needs one unoccupied anchor detected by both indices.
+    # Its other poses can then use the same local check as existing IDs.
+    confirmed = set()
+    for n, key, q in hits:
+        k = key.split("_")[0]
+        if k not in proposals or n < 14:
+            continue
+        q = q / scale
+        if not any(
+            np.linalg.norm(q - p, axis=1).mean() < 0.13 * width for p in proposals[k]
+        ):
+            continue
+        if any(np.linalg.norm(q.mean(0) - p.mean(0)) < 0.46 * width for p in boxes):
+            continue
+        confirmed.add(k)
+    for n, key, q in hits:
+        k = key.split("_")[0]
+        if (
+            (k not in seen and k not in confirmed)
+            or n < 8
+            or seen[k] >= allowed_copies(k)
+        ):
+            continue
+        q = q / scale
+        center = q.mean(0)
+        if np.any(center < 0) or np.any(center > dims):
+            continue
+        if k in proposals and (k not in confirmed or n < 12):
+            continue
+        if any(
+            not distinct_pose(q, p, width)
+            for p in boxes
+            if np.linalg.norm(center - p.mean(0)) < 0.55 * width
+        ):
+            continue
+        pending.append(
+            dict(
+                id=k,
+                key=key,
+                qty=1,
+                die=False,
+                excluded=False,
+                review=True,
+                choices=[k],
+                matches=n,
+                quad=np.round(q / dims, 5).tolist(),
+                reason="Copia localizada por ilustración",
+            )
+        )
+        boxes.append(q)
+        seen[k] += 1
+    if len(main) + len(pending) <= 50:
+        rows.extend(pending)
