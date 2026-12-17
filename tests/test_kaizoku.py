@@ -45,6 +45,17 @@ class Kaizoku(unittest.TestCase):
         ):
             return kaizoku.apply(self.frame, self.scan, self.cards)
 
+    def test_partial_text_requires_full_qr_agreement(self):
+        names = list(self.counts)
+        names[5:13] = [None] * 8
+        self.assertIsNone(self.apply(first=names, second=names))
+        result = self.apply(first=names, second=names, qr=self.counts)
+        self.assertEqual(result["kaizoku"], "qr")
+        stale = {**self.counts, self.codes[2]: 3, self.codes[-1]: 3}
+        self.assertIsNone(self.apply(first=names, second=names, qr=stale))
+        names[4] = None
+        self.assertIsNone(self.apply(first=names, second=names, qr=self.counts))
+
     def test_strict_qr(self):
         url = self.url()
         self.assertEqual(kaizoku.parse_deck(url, self.cards), self.counts)
@@ -196,3 +207,22 @@ class Kaizoku(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GuidedCaptions(unittest.TestCase):
+    def test_only_unique_malformed_codes_can_be_repaired(self):
+        from printed_code import constrained_code
+
+        codes = {"EB01-004", "EB01-005"}
+        self.assertEqual(constrained_code("E601-005", codes), "EB01-005")
+        self.assertEqual(constrained_code("EB01-006", codes), "EB01-006")
+        self.assertIsNone(constrained_code("EB01-00S", codes))
+        self.assertIsNone(constrained_code("E601-005", None))
+        self.assertIsNone(constrained_code("E601-00S", codes))
+
+    def test_secondary_qr_decoder(self):
+        value = "https://www.cardkaizoku.com/deckbuilder?game=onepiece"
+        tile = cv.QRCodeEncoder_create().encode(value)
+        qr = cv.resize(tile, None, fx=3, fy=3, interpolation=cv.INTER_NEAREST)
+        self.assertEqual(kaizoku.small_qr(qr), value)
+        self.assertIsNone(kaizoku.small_qr(np.zeros_like(qr)))

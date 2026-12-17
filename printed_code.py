@@ -7,7 +7,17 @@ import cv2 as cv
 import numpy as np
 
 
-def read_rows(lines):
+def constrained_code(text, candidates):
+    if re.fullmatch(r"(?:(?:OP|EB|ST|PRB)\d{2}|P)-\d{3}", text):
+        return text
+    if candidates and len(text) >= 5:
+        matches = [code for code in candidates if len(code) == len(text)
+                   and sum(x != y for x, y in zip(code, text)) == 1]
+        if len(matches) == 1:
+            return matches[0]
+
+
+def read_rows(lines, candidates=None):
     if not lines:
         return []
     sheet = np.vstack(lines)
@@ -30,7 +40,8 @@ def read_rows(lines):
         if pos >= len(lines):
             continue
         code = cols[11].replace("O","0").replace("0P","OP")
-        if re.fullmatch(r"(?:(?:OP|EB|ST|PRB)\d{2}|P)-\d{3}", code):
+        code = constrained_code(code, candidates)
+        if code:
             result[pos] = code if result[pos] is None else ""
     return result
 

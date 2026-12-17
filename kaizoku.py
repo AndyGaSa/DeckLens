@@ -43,6 +43,20 @@ def parse_deck(value, cards):
     return counts
 
 
+def small_qr(region):
+    try:
+        import zxingcpp
+    except ImportError:
+        return None
+    for factor in (1, 2, 4):
+        tile = cv.resize(region, None, fx=factor, fy=factor, interpolation=cv.INTER_CUBIC)
+        sharpened = cv.addWeighted(tile, 2, cv.GaussianBlur(tile, (0, 0), factor * .6), -1, 0)
+        for view in (tile, sharpened):
+            code = zxingcpp.read_barcode(view, formats=zxingcpp.BarcodeFormat.QRCode)
+            if code:
+                return code.text
+
+
 def qr_deck(frame, cards):
     h, w = frame.shape[:2]
     region = frame[:round(h * .18), round(w * .79):]
@@ -58,7 +72,12 @@ def qr_deck(frame, cards):
         region = cv.resize(region, None, fx=2, fy=2, interpolation=cv.INTER_CUBIC)
         value, _, _ = detector.detectAndDecode(region)
     if not value and max(region.shape[:2]) <= 800 and os.getenv("DECKLENS_QR_RETRY", "1") == "1":
-        gray = cv.cvtColor(frame[:round(h * .2), round(w * .76):], cv.COLOR_BGR2GRAY)
+        crop = frame[:round(h * .2), round(w * .76):]
+        if max(crop.shape[:2]) <= 400:
+            value = small_qr(crop)
+            if value:
+                return parse_deck(value, cards)
+        gray = cv.cvtColor(crop, cv.COLOR_BGR2GRAY)
         for factor in (4, 3):
             enlarged = cv.resize(gray, None, fx=factor, fy=factor, interpolation=cv.INTER_CUBIC)
             sharp = cv.addWeighted(enlarged, 2, cv.GaussianBlur(enlarged, (0, 0), factor * .65), -1, 0)
@@ -212,7 +231,7 @@ def verify_caption(frame, q):
     return read_rows([gray])[0]
 
 
-def enhanced_labels(frame, quads, sharpen=False):
+def enhanced_labels(frame, quads, sharpen=False, candidates=None):
     from printed_code import read_rows
 
     gray = cv.cvtColor(frame, cv.COLOR_BGR2GRAY)
@@ -229,7 +248,7 @@ def enhanced_labels(frame, quads, sharpen=False):
         if sharpen:
             strip = cv.addWeighted(strip, 1.8, cv.GaussianBlur(strip, (0, 0), 2), -.8, 0)
         strips.append(cv.copyMakeBorder(strip, 8, 8, 8, 8, cv.BORDER_CONSTANT, value=255))
-    return read_rows(strips)
+    return read_rows(strips, candidates) if candidates else read_rows(strips)
 
 
 def apply(image, scan, cards):
@@ -240,22 +259,23 @@ def apply(image, scan, cards):
     cells = grid(frame, items)
     if not cells:
         return None
-    candidate = read_grid(frame, scan, cards, cells, items)
+    readings = {}
+    candidate = read_grid(frame, scan, cards, cells, items, readings=readings)
     if candidate is not None:
         return candidate
     if (os.getenv("DECKLENS_KAIZOKU_ENHANCE", "1") != "1" or
             np.median([q[1, 0] - q[0, 0] for _, q in cells]) > 140):
         return None
     refined = grid(frame, items, refine=True)
-    candidate = read_grid(frame, scan, cards, refined, items) if len(refined) > len(cells) else None
+    candidate = read_grid(frame, scan, cards, refined, items, readings=readings) if len(refined) > len(cells) else None
     if candidate is None:
-        candidate = read_grid(frame, scan, cards, refined, items, enhanced=True)
+        candidate = read_grid(frame, scan, cards, refined, items, enhanced=True, readings=readings)
     if candidate is not None:
         candidate["enhancedCaption"] = True
     return candidate
 
 
-def read_grid(frame, scan, cards, cells, items, enhanced=False):
+def read_grid(frame, scan, cards, cells, items, enhanced=False, readings=None):
     if not cells:
         return None
     dims = np.float32(frame.shape[1::-1])
@@ -275,26 +295,69 @@ def read_grid(frame, scan, cards, cells, items, enhanced=False):
     else:
         first = labels(frame, quads, compact=True)
         second = labels(frame, quads, compact=True, alternate=True)
-    return resolve(frame, scan, cards, cells, near, first, second)
+    if readings is not None:
+        if "qr" not in readings:
+            readings["qr"] = qr_deck(frame, cards)
+        qr = readings["qr"]
+        if enhanced and qr and len(qr) == len(cells):
+            first, second = reconcile_labels(frame, cells, near, readings, first, second)
+        else:
+            readings.update({q.tobytes(): (a, b) for q, a, b in zip(quads, first, second)})
+        return resolve(frame, scan, cards, cells, near, first, second, qr)
+    return resolve(frame, scan, cards, cells, near, first, second, qr_deck(frame, cards))
 
 
-def resolve(frame, scan, cards, cells, near, first, second):
+def reconcile_labels(frame, cells, near, readings, first, second):
+    qr = readings["qr"]
+    left, right = list(first), list(second)
+    if Counter(qty for qty, _ in cells) != Counter(qr.values()):
+        return left, right
+    weak = [i for i, row in enumerate(near) if not row or row.get("matches", 0) < 12]
+    if len(weak) > min(8, len(cells) * .4):
+        return left, right
+    quads = [cells[i][1] for i in weak]
+    extra = {}
+    if weak:
+        extra = dict(zip(weak, zip(enhanced_labels(frame, quads, candidates=qr),
+                                    enhanced_labels(frame, quads, sharpen=True, candidates=qr))))
+    for i, ((qty, quad), row) in enumerate(zip(cells, near)):
+        previous = readings.get(quad.tobytes(), ())
+        votes = (*previous, first[i], second[i], *extra.get(i, ()))
+        if i not in extra:
+            if row["id"] in previous and qr.get(row["id"]) == qty:
+                left[i], right[i] = previous
+            continue
+        choices = {c for c in votes if c and qr.get(c) == qty}
+        if row and row.get("matches", 0) >= 6 and qr.get(row["id"]) == qty:
+            choices.add(row["id"])
+        if len(choices) == 1:
+            left[i] = next(iter(choices))
+            right[i] = None
+    return left, right
+
+
+def resolve(frame, scan, cards, cells, near, first, second, qr):
     dims = np.float32(frame.shape[1::-1])
     items = [row for row in scan["items"] if not row.get("excluded")]
     agreed = sum(row is not None and row["id"] in (a, b) and row.get("matches", 0) >= 12
                  for row, a, b in zip(near, first, second))
-    if agreed < max(5, .65 * len(items)):
+    backed = bool(qr and len(cells) == len(qr) and agreed >= 5
+                  and Counter(qty for qty, _ in cells) == Counter(qr.values())
+                  and len({row["id"] for row, (qty, _) in zip(near, cells)
+                           if row and row.get("matches", 0) >= 12 and qr.get(row["id"]) == qty})
+                  >= .6 * len(cells))
+    qr_dependent = agreed < max(5, .65 * len(items))
+    if qr_dependent and not backed:
         return None
-    qr = qr_deck(frame, cards)
     result = []
-    qr_dependent = False
     retries = 0
     for (qty, q), row, a, b in zip(cells, near, first, second):
         strong = row is not None and row.get("matches", 0) >= 12
         if strong:
             code = row["id"]
             if a and b and code not in (a, b):
-                if qr and qr.get(code) == qty and row.get("matches", 0) >= 20:
+                if qr and qr.get(code) == qty and (row.get("matches", 0) >= 20 or
+                                                    (backed and a not in qr and b not in qr)):
                     qr_dependent = True
                 elif retries >= 6 or verify_caption(frame, q) != code:
                     return None
