@@ -442,6 +442,14 @@ def read_print(im, mode):
     except (ValueError, KeyError, TypeError, OSError, RuntimeError, cv.error):
         import logging
         logging.getLogger(__name__).warning("Optional print reader unavailable")
+    try:
+        import physical_review
+
+        if physical_review.enabled() and scan.get("mode") == "photo":
+            scan = physical_review.apply(im, scan, v.catalog())
+    except (ValueError, KeyError, TypeError, OSError, RuntimeError, cv.error):
+        import logging
+        logging.getLogger(__name__).warning("Optional physical review unavailable")
     return scan
 
 

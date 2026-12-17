@@ -85,8 +85,9 @@ def cases():
 @lru_cache(maxsize=1)
 def scanner_version():
     digest = hashlib.sha256()
-    for name in ("vision.py","crimson.py","stack_review.py","leader_review.py","fan_layout.py","instances.py","pose_net.py","pose27.npz","print_runs.py","right_stacks.py","refine.py","geometry.py","strips.py","glare.py","repeated.py","requirements.txt"):
+    for name in ("vision.py","crimson.py","stack_review.py","leader_review.py","fan_layout.py","instances.py","pose_net.py","pose27.npz","print_runs.py","right_stacks.py","refine.py","geometry.py","strips.py","glare.py","repeated.py","physical_review.py","stack_geometry.py","physical_fronts.py","requirements.txt"):
         digest.update(Path(__file__).with_name(name).read_bytes())
+    digest.update(os.getenv("DECKLENS_PHYSICAL_V28", "0").encode())
     return digest.hexdigest()[:16]
 
 
