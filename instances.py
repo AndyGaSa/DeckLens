@@ -11,11 +11,12 @@ from deck_rules import allowed_copies
 PLANE = np.float32([[0, 0], [210, 0], [210, 294], [0, 294]])
 
 
-def poses(src, dst, width, attempts=7):
+def poses(src, dst, width, attempts=7, partial=False):
     # Refit after removing only the correspondences of the previous instance.
     # Masking its entire rectangle would erase cards underneath it.
+    minimum = 3 if partial else 6
     for _ in range(attempts):
-        if len(src) < 6:
+        if len(src) < minimum:
             break
         matrix, mask = cv.estimateAffinePartial2D(
             src, dst, ransacReprojThreshold=max(3, width * 0.027), maxIters=1400
@@ -23,16 +24,16 @@ def poses(src, dst, width, attempts=7):
         if matrix is None:
             break
         used = mask.ravel().astype(bool)
-        if used.sum() < 6:
+        if used.sum() < minimum:
             break
         pts = np.unique(np.round(src[used]), axis=0)
         target = dst[used]
         src, dst = src[~used], dst[~used]
         n = min(len(pts), len(np.unique(np.round(target), axis=0)))
         if (
-            n < 6
-            or np.linalg.norm(np.ptp(pts, axis=0)) < 54
-            or cv.contourArea(cv.convexHull(pts)) < 470
+            n < minimum
+            or np.linalg.norm(np.ptp(pts, axis=0)) < (32 if partial else 54)
+            or cv.contourArea(cv.convexHull(pts)) < (150 if partial else 470)
         ):
             continue
         q = cv.transform(PLANE[None], matrix)[0]
@@ -40,7 +41,7 @@ def poses(src, dst, width, attempts=7):
             yield n, q
 
 
-def candidates(frame, keys, width, *, native=False):
+def candidates(frame, keys, width, *, native=False, hypotheses=None):
     import geometry
     import vision
     from catalog_sync import ROOT
@@ -94,6 +95,29 @@ def candidates(frame, keys, width, *, native=False):
         mask = owners[ids] == key
         for n, q in poses(points[ids[mask]], dest[mask], width, 14 if native else 7):
             hits.append((n, str(key), q))
+    if native and hypotheses is not None:
+        extras = hypotheses
+        hits = [h for h in hits if h[0] >= 8]
+        # Keep the original search intact. Only reconsider poses that have
+        # independent visual support in the aligned artwork.
+
+        weak = (idx[:, 0] >= 0) & (dist[:, 0] < 0.41) & (dist[:, 0] < 0.95 * dist[:, 1])
+        nearby = idx[weak, 0]
+        dest = pts[weak]
+        for key in np.unique(owners[nearby]):
+            mask = owners[nearby] == key
+            for n, q in poses(
+                points[nearby[mask]], dest[mask], width, 16, partial=True
+            ):
+                if any(
+                    n0 >= 8 and np.linalg.norm(q.mean(0) - box.mean(0)) < 0.20 * width
+                    for n0, _, box in hits
+                ):
+                    continue
+                # Pass hypotheses separately so weak matches never displace
+                # an existing geometric detection.
+                extras.append((n, str(key), q))
+
     return sorted(hits, key=lambda hit: -hit[0])
 
 
@@ -295,7 +319,11 @@ def rescue(frame, rows, cards):
     if not keys:
         return
     pending = []
-    hits = candidates(small, keys, width * scale, native=True)
+    import pose_net
+
+    extra = []
+    hits = candidates(small, keys, width * scale, native=True, hypotheses=extra)
+    gray = cv.cvtColor(small, cv.COLOR_BGR2GRAY)
     # A new identity needs one unoccupied anchor detected by both indices.
     # Its other poses can then use the same local check as existing IDs.
     confirmed = set()
@@ -311,11 +339,13 @@ def rescue(frame, rows, cards):
         if any(np.linalg.norm(q.mean(0) - p.mean(0)) < 0.46 * width for p in boxes):
             continue
         confirmed.add(k)
-    for n, key, q in hits:
+    regular = 0
+    for i, (n, key, q) in enumerate(hits + sorted(extra, key=lambda hit: -hit[0])):
+        neural = i >= len(hits)
         k = key.split("_")[0]
         if (
             (k not in seen and k not in confirmed)
-            or n < 8
+            or n < (3 if neural else 8)
             or seen[k] >= allowed_copies(k)
         ):
             continue
@@ -331,6 +361,12 @@ def rescue(frame, rows, cards):
             if np.linalg.norm(center - p.mean(0)) < 0.55 * width
         ):
             continue
+        if neural:
+            x = pose_net.evidence(gray, key, q * scale)
+            if x is None or not pose_net.score(x) >= 0.90:
+                continue
+        else:
+            regular += 1
         pending.append(
             dict(
                 id=k,
@@ -345,7 +381,11 @@ def rescue(frame, rows, cards):
                 reason="Copia localizada por ilustración",
             )
         )
+        if neural:
+            pending[-1]["poseVerified"] = True
         boxes.append(q)
         seen[k] += 1
+    if len(main) + len(pending) > 50:
+        pending = pending[:regular]
     if len(main) + len(pending) <= 50:
         rows.extend(pending)

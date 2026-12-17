@@ -68,3 +68,21 @@ class SecondScale(unittest.TestCase):
         label, score = neural_piles.predict(x)
         self.assertIn(label, range(1, 5))
         self.assertTrue(0 <= score <= 1)
+
+    def test_partial_votes_need_visual_confirmation(self):
+        def partial(*args, hypotheses, **kwargs):
+            hypotheses.append((3, "0", self.a))
+            return []
+
+        with (
+            patch("geometry.locate", return_value=[]),
+            patch.object(instances, "candidates", side_effect=partial),
+            patch("pose_net.evidence", return_value=np.ones(12)),
+            patch("pose_net.score", side_effect=[0.20, 0.95, 0.95]),
+        ):
+            instances.rescue(self.frame, self.rows, self.cards)
+            self.assertEqual(len(self.rows), 26)
+            instances.rescue(self.frame, self.rows, self.cards)
+            self.assertTrue(self.rows[-1]["poseVerified"])
+            instances.rescue(self.frame, self.rows, self.cards)
+            self.assertEqual(len(self.rows), 27)
