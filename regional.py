@@ -13,6 +13,8 @@ import numpy as np
 
 # Japanese variants and localized event lettering from Bandai's public catalog.
 PRINTS = ("OP17-044_p1", "OP17-054_p2", "EB05-028_p1", "ST32-001_p1", "OP18-059")
+EXTRA = ("OP14-037_p1", "OP15-113_p2")
+PRINTS += EXTRA
 ROOT = Path("cache/regional-v1")
 MIRROR = Path("cache/regional-v29")
 log = logging.getLogger(__name__)
@@ -159,13 +161,20 @@ def recover(frame, items, cards, counter):
             or (delta[:, 1] < 0.28).sum() < 2
         ):
             continue
-        if best < 0.74:
+        if key in EXTRA:
+            from art_match import accepts
+
+            if os.getenv("DECKLENS_ART_MATCH", "1") != "1" or not accepts(gray, candidate, ref):
+                continue
+        elif best < 0.74:
             from print_runs import evidence
 
             support = evidence(gray, candidate)
             if not support or support[0] != 4 or support[1] < 0.90 or support[2] < 0.55:
                 continue
         qty = verified_count(gray, candidate, counter(frame, candidate, code))
+        if key in EXTRA and sum(r["qty"] for r in items if not r.get("excluded") and r not in leaders) + qty > 50:
+            continue
         items.append(
             {
                 "id": code,

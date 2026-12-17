@@ -85,11 +85,12 @@ def cases():
 @lru_cache(maxsize=1)
 def _scanner_code_version():
     digest = hashlib.sha256()
-    for name in ("app.py","vision.py","crimson.py","stack_review.py","leader_review.py","fan_layout.py","instances.py","pose_net.py","pose27.npz","print_runs.py","right_stacks.py","refine.py","geometry.py","strips.py","glare.py","repeated.py","physical_review.py","stack_geometry.py","physical_fronts.py","regional.py","kaizoku.py","requirements.txt"):
+    for name in ("app.py","vision.py","crimson.py","stack_review.py","leader_review.py","fan_layout.py","instances.py","pose_net.py","pose27.npz","print_runs.py","right_stacks.py","refine.py","geometry.py","strips.py","glare.py","repeated.py","physical_review.py","stack_geometry.py","physical_fronts.py","regional.py","art_match.py","kaizoku.py","requirements.txt"):
         digest.update(Path(__file__).with_name(name).read_bytes())
     digest.update(os.getenv("DECKLENS_PHYSICAL_V28", "1").encode())
     digest.update(os.getenv("DECKLENS_PHYSICAL_V28_DECREASES", "0").encode())
     digest.update(os.getenv("DECKLENS_PHYSICAL_V29", "1").encode())
+    digest.update(os.getenv("DECKLENS_ART_MATCH", "1").encode())
     digest.update(os.getenv("DECKLENS_KAIZOKU", "1").encode())
     digest.update(os.getenv("DECKLENS_KAIZOKU_ENHANCE", "1").encode())
     return digest.hexdigest()
