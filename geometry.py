@@ -1,12 +1,16 @@
 """Find visible cards independently of the playmat, sleeves or rotation."""
 
+import logging
+import os
 from functools import lru_cache
+from zipfile import BadZipFile
 
 import cv2 as cv
 import faiss
-import catalog_sync
 import numpy as np
 
+import catalog_sync
+import print_index
 from vision import CARDS, ROOT
 
 
@@ -85,6 +89,11 @@ def additions(revision):
     return dict(keys=keys,points=np.vstack(points),owners=np.int32(owners)),index
 
 
+def aligned(q, r):
+    a, b = q[1] - q[0], r[1] - r[0]
+    return a @ b > 0.95 * np.linalg.norm(a) * np.linalg.norm(b)
+
+
 def locate(im, enhance=0, *, constrained=False):
     faiss.omp_set_num_threads(2)
     data, index = library()
@@ -107,11 +116,12 @@ def locate(im, enhance=0, *, constrained=False):
     if extra:
         new, _ = _vote(*extra,pts,desc,scale,w,h,enhance,constrained,nearest)
         hits.extend(new)
+    if not enhance and not constrained and os.getenv("DECKLENS_PRINT_INDEX", "1") == "1":
+        try:
+            hits.extend(print_index.recover(im, hits, index, pts, desc, scale, nearest))
+        except (OSError, BadZipFile, KeyError, ValueError, RuntimeError, cv.error):
+            logging.getLogger(__name__).exception("Could not search alternate prints")
     result = []
-
-    def aligned(q, r):
-        a, b = q[1] - q[0], r[1] - r[0]
-        return a @ b > 0.95 * np.linalg.norm(a) * np.linalg.norm(b)
 
     for n, key, q in sorted(hits, key=lambda t: -t[0]):
         if not any(

@@ -19,3 +19,14 @@ class PhotoStressTests(unittest.TestCase):
         self.assertEqual(cases["small"].shape[1], 1024)
         self.assertTrue((image == 100).all())
         self.assertFalse(np.array_equal(cases["night"], image))
+
+    def test_extended_variants_keep_baseline_and_add_room_and_chat(self):
+        image = np.full((600, 1600, 3), 110, np.uint8)
+        extra = dict(variants(image, extended=True))
+        self.assertEqual(len(extra), 7)
+        for key, pixels in variants(image):
+            np.testing.assert_array_equal(extra[key], pixels)
+        self.assertEqual(extra["room"].shape[1], 1540)
+        self.assertEqual(extra["chat"].shape[1], 1160)
+        self.assertGreater(extra["room"][20, 20, 2], extra["room"][20, 20, 0])
+        self.assertTrue((image == 110).all())

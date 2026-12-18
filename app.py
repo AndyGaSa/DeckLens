@@ -15,7 +15,7 @@ from typing import Annotated, Literal
 import cv2 as cv
 import numpy as np
 from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, Field
@@ -144,12 +144,14 @@ def card(key: str):
     path = v.CARDS / f"{key}.jpg"
     if not path.exists():
         path = catalog_sync.ROOT / (key+".jpg")
-    if not path.exists() and key in v.supplemental.entries():
-        from fastapi.responses import RedirectResponse
-        return RedirectResponse(v.supplemental.entries()[key]["url"], headers={"Referrer-Policy":"no-referrer"})
-    if not path.exists():
+    if path.exists():
+        return FileResponse(path, headers={"Cache-Control": "public,max-age=86400"})
+    from print_index import sources
+
+    url = v.supplemental.entries().get(key, {}).get("url") or sources().get(key)
+    if not url:
         raise HTTPException(404)
-    return FileResponse(path, headers={"Cache-Control": "public,max-age=86400"})
+    return RedirectResponse(url, headers={"Referrer-Policy": "no-referrer"})
 
 
 @app.get("/photo/{name}")
