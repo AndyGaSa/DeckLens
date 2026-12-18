@@ -21,7 +21,7 @@ def retry_kind(image, scan, cards):
     if scan.get("mode") != "photo":
         return
     counts = inventory(scan)
-    if not 9 <= len(counts) <= 26 or not 34 <= sum(counts.values()) <= 56:
+    if not 9 <= len(counts) <= 26 or not 16 <= sum(counts.values()) <= 56:
         return
     if any(r.get("die") for r in scan["items"]):
         return
@@ -29,6 +29,19 @@ def retry_kind(image, scan, cards):
     if len(lead) > 1 or (lead and sum(counts.values()) == 51):
         return
     low, high = np.percentile(image[::3, ::3].reshape(-1, 3), [0.2, 99.95], axis=0)
+    if sum(counts.values()) < 34:
+        strong = sum(
+            not r.get("excluded") and r.get("matches", 0) >= 12 for r in scan["items"]
+        )
+        if (
+            len(lead) == 1
+            and strong >= 10
+            and sum(n > 1 for n in counts.values()) >= 2
+            and 75 < np.mean(high - low) < 205
+            and 640 <= max(image.shape[:2]) <= 1800
+        ):
+            return "restore"
+        return
     if 75 < np.mean(high - low) < 205 and max(image.shape[:2]) <= 4100:
         return "balance"
     if 640 <= max(image.shape[:2]) <= 1350:
@@ -36,6 +49,13 @@ def retry_kind(image, scan, cards):
 
 
 def enhance(image, kind):
+    if kind == "restore":
+        image = enhance(image, "balance")
+        scale = min(2.4, 2220 / max(image.shape[:2]))
+        big = cv.resize(
+            image, None, fx=scale, fy=scale, interpolation=cv.INTER_LANCZOS4
+        )
+        return cv.addWeighted(big, 1.9, cv.GaussianBlur(big, (0, 0), 1.45), -0.9, 0)
     if kind == "balance":
         lo, hi = np.percentile(image[::3, ::3].reshape(-1, 3), [0.2, 99.95], axis=0)
         lut = np.uint8(
