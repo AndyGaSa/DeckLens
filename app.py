@@ -416,6 +416,22 @@ def scan(
 
 def read_print(im, mode):
     import os
+
+    scan = _read_combined(im, mode)
+    if mode not in ("photo", "auto") or scan.get("mode") != "photo" or os.getenv("DECKLENS_STACK_CNN", "1") != "1":
+        return scan
+    try:
+        import stack_cnn
+
+        return stack_cnn.correct(im, scan, v.catalog())
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError, IndexError, cv.error):
+        import logging
+        logging.getLogger(__name__).exception("Optional neural pile reader unavailable")
+        return scan
+
+
+def _read_combined(im, mode):
+    import os
     import photo_fusion
 
     original = _read_once(im, mode)
