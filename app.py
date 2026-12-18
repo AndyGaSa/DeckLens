@@ -423,15 +423,27 @@ def read_print(im, mode):
         return original
     try:
         cards = v.catalog()
+        alternate = None
         kind = photo_fusion.retry_kind(im, original, cards)
         if kind:
-            alternate = _read_once(photo_fusion.enhance(im, kind), "photo")
+            enhanced = photo_fusion.enhance(im, kind)
+            alternate = _read_once(enhanced, "photo")
             selected = photo_fusion.choose(original, alternate, cards)
             if selected is not original:
                 return selected
         if os.getenv("DECKLENS_PATCH_READER", "1") == "1":
             import patch_reader
-            return patch_reader.recover(im, original, cards)
+            patched = patch_reader.recover(im, original, cards)
+            if patched is not original:
+                return patched
+        if os.getenv("DECKLENS_PRINT_ANCHORS", "1") == "1":
+            import print_anchors
+            candidate = print_anchors.recover(im, original, cards)
+            if alternate is not None and sum(photo_fusion.inventory(candidate).values()) != 51:
+                refined = print_anchors.recover(enhanced, alternate, cards)
+                if refined is not alternate:
+                    return photo_fusion.choose(candidate, refined, cards)
+            return candidate
     except (OSError, ValueError, KeyError, TypeError, RuntimeError, IndexError, cv.error):
         import logging
         logging.getLogger(__name__).exception("Optional second photo reading unavailable")
