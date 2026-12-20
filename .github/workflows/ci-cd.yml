@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
     env:
-      RG: ${{ github.ref == 'refs/heads/main' && vars.AZURE_RESOURCE_GROUP || vars.AZURE_TEST_RESOURCE_GROUP }}
+      RG: ${{ vars.AZURE_RESOURCE_GROUP }}
     steps:
       - uses: actions/checkout@v4
       - uses: azure/login@v2

@@ -229,7 +229,7 @@ GitHub Actions (.github/workflows/ci-cd.yml) runs the unit tests and validates t
 
 Setup: create a resource group and an Entra app registration with a federated credential for the repo's `production` environment, with Contributor and User Access Administrator (or Owner) on that resource group. Add repository secrets AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID and the variable AZURE_RESOURCE_GROUP.
 
-Environments: a push to `main` deploys to `production` (AZURE_RESOURCE_GROUP). A manual run (workflow_dispatch) from any other branch deploys to `staging` (variable AZURE_TEST_RESOURCE_GROUP), which needs its own resource group, role assignments and a federated credential for `environment:staging`. Pull requests only run tests and the Bicep build. `.github/CODEOWNERS` requires owner review for workflow and infra changes.
+Environments: a push to `main` deploys to `production`. A manual run (workflow_dispatch) from any other branch deploys to `staging`. Each environment defines its own `AZURE_RESOURCE_GROUP` variable (production: `decklens-rg`, staging: `decklens-test-rg`) and needs its own resource group, role assignments and federated credential (`environment:production` / `environment:staging`). Pull requests only run tests and the Bicep build. `.github/CODEOWNERS` requires owner review for workflow and infra changes.
 
 The cache volume is not yet on Azure Files, so cached data is lost when the container is replaced.
 
