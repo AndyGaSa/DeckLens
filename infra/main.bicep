@@ -5,19 +5,25 @@ param namePrefix string = 'decklens'
 
 param location string = resourceGroup().location
 
-@description('Container image tag deployed to the Web App. The CI/CD pipeline overrides this after pushing the image.')
+@description('Container image tag to deploy. The CI/CD pipeline overrides this after pushing the image. Empty deploys a placeholder image so the registry can be created first.')
 param imageTag string = ''
 
-param planSku string = 'P0v3'
+@description('Minimum replicas. 0 scales to zero when idle (cheapest, cold start on first request). The pipeline uses 1 for production.')
+@minValue(0)
+@maxValue(5)
+param minReplicas int = 0
 
-@description('Keep the app loaded when idle. The pipeline turns this off for staging.')
-param alwaysOn bool = true
+@minValue(1)
+@maxValue(5)
+param maxReplicas int = 2
 
 var suffix = uniqueString(resourceGroup().id)
 var acrName = toLower('${namePrefix}${suffix}')
-var planName = '${namePrefix}-plan'
-var webAppName = '${namePrefix}-${suffix}'
+var appName = '${namePrefix}-${suffix}'
+var envName = '${namePrefix}-env'
+var identityName = '${namePrefix}-pull-${suffix}'
 var acrPullRoleId = '7f951dda-4ed3-4680-a7ca-43fe172d538d'
+var placeholder = empty(imageTag)
 
 resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
   name: acrName
@@ -26,47 +32,78 @@ resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
   properties: { adminUserEnabled: false }
 }
 
-resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {
-  name: planName
+// A user-assigned identity exists before the app, so the role can be granted
+// before the app first tries to pull from the registry.
+resource pullIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
+  name: identityName
   location: location
-  kind: 'linux'
-  sku: { name: planSku }
-  properties: { reserved: true }
-}
-
-resource web 'Microsoft.Web/sites@2023-12-01' = {
-  name: webAppName
-  location: location
-  kind: 'app,linux,container'
-  identity: { type: 'SystemAssigned' }
-  properties: {
-    serverFarmId: plan.id
-    httpsOnly: true
-    siteConfig: {
-      linuxFxVersion: empty(imageTag) ? 'DOCKER|mcr.microsoft.com/appsvc/staticsite:latest' : 'DOCKER|${acr.properties.loginServer}/decklens:${imageTag}'
-      acrUseManagedIdentityCreds: true
-      alwaysOn: alwaysOn
-      healthCheckPath: '/'
-      appSettings: [
-        { name: 'WEBSITES_PORT', value: '3000' }
-        { name: 'WEBSITES_ENABLE_APP_SERVICE_STORAGE', value: 'true' }
-        { name: 'WEBSITES_CONTAINER_START_TIME_LIMIT', value: '1800' }
-        { name: 'DOCKER_REGISTRY_SERVER_URL', value: 'https://${acr.properties.loginServer}' }
-      ]
-    }
-  }
 }
 
 resource acrPull 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(acr.id, web.id, acrPullRoleId)
+  name: guid(acr.id, pullIdentity.id, acrPullRoleId)
   scope: acr
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', acrPullRoleId)
-    principalId: web.identity.principalId
+    principalId: pullIdentity.properties.principalId
     principalType: 'ServicePrincipal'
   }
 }
 
+resource env 'Microsoft.App/managedEnvironments@2024-03-01' = {
+  name: envName
+  location: location
+  properties: {}
+}
+
+resource app 'Microsoft.App/containerApps@2024-03-01' = {
+  name: appName
+  location: location
+  identity: {
+    type: 'UserAssigned'
+    userAssignedIdentities: { '${pullIdentity.id}': {} }
+  }
+  dependsOn: [acrPull]
+  properties: {
+    managedEnvironmentId: env.id
+    configuration: {
+      ingress: {
+        external: true
+        targetPort: placeholder ? 80 : 3000
+        transport: 'auto'
+        allowInsecure: false
+      }
+      registries: [
+        {
+          server: acr.properties.loginServer
+          identity: pullIdentity.id
+        }
+      ]
+    }
+    template: {
+      containers: [
+        {
+          name: 'decklens'
+          image: placeholder ? 'mcr.microsoft.com/k8se/quickstart:latest' : '${acr.properties.loginServer}/decklens:${imageTag}'
+          resources: {
+            cpu: json('1.0')
+            memory: '2Gi'
+          }
+        }
+      ]
+      scale: {
+        minReplicas: minReplicas
+        maxReplicas: maxReplicas
+        rules: [
+          {
+            name: 'http'
+            http: { metadata: { concurrentRequests: '20' } }
+          }
+        ]
+      }
+    }
+  }
+}
+
 output acrName string = acr.name
-output webAppName string = web.name
-output webAppUrl string = 'https://${web.properties.defaultHostName}'
+output appName string = app.name
+output appUrl string = 'https://${app.properties.configuration.ingress.fqdn}'

@@ -45,7 +45,8 @@ jobs:
     environment: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
     env:
       RG: ${{ vars.AZURE_RESOURCE_GROUP }}
-      ALWAYS_ON: ${{ github.ref == 'refs/heads/main' }}
+      # Production keeps one warm replica; staging scales to zero when idle.
+      MIN_REPLICAS: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: azure/login@v2
@@ -56,10 +57,10 @@ jobs:
       - name: Provision infrastructure (Bicep)
         id: infra
         run: |
-          out=$(az deployment group create -g "$RG" -f infra/main.bicep -p alwaysOn="$ALWAYS_ON" \
+          out=$(az deployment group create -g "$RG" -f infra/main.bicep           -p minReplicas="$MIN_REPLICAS" \
             --query 'properties.outputs' -o json)
           echo "acr=$(echo "$out" | jq -r .acrName.value)" >> "$GITHUB_OUTPUT"
       - name: Build and push image to ACR
         run: az acr build --registry "${{ steps.infra.outputs.acr }}" --image "decklens:${{ github.sha }}" .
-      - name: Point Web App at the new image
-        run: az deployment group create -g "$RG" -f infra/main.bicep -p imageTag="${{ github.sha }}" alwaysOn="$ALWAYS_ON" -o none
+      - name: Deploy the new image to Container Apps
+        run: az deployment group create -g "$RG" -f infra/main.bicep -p imageTag="${{ github.sha }}" minReplicas="$MIN_REPLICAS" -o none

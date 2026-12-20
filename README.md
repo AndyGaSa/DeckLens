@@ -225,7 +225,7 @@ In a local paired replay against c90e04f of the 17 labeled launch images from th
 
 ## CI/CD
 
-GitHub Actions (.github/workflows/ci-cd.yml) runs the unit tests and validates the Bicep on every PR and push to main. Pushes to main then deploy infra/main.bicep (Container Registry, Linux App Service plan and a Web App for Containers with a managed identity that can pull from the registry), build the Docker image with `az acr build`, and roll the Web App to that image tag.
+GitHub Actions (.github/workflows/ci-cd.yml) runs the unit tests and validates the Bicep on every PR and push to main. Pushes to main then deploy infra/main.bicep (Container Registry, a Container Apps environment and a Container App with a managed identity that can pull from the registry), build the Docker image with `az acr build`, and roll the Container App to that image tag. Staging scales to zero when idle; production keeps one replica warm.
 
 Setup: create a resource group and an Entra app registration with a federated credential for the repo's `production` environment, with Contributor and User Access Administrator (or Owner) on that resource group. Add repository secrets AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID and the variable AZURE_RESOURCE_GROUP.
 
