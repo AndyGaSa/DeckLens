@@ -4,6 +4,25 @@ Status: **Proposal (design only)**. No infrastructure or code changes are includ
 Scope: decide whether to split the web/API from background workers, and define the target
 topology, scaling, networking, config, storage, observability, CI/CD and migration.
 
+## 0. Target in one page
+
+**Principle: pay only while scanning.** Everything that is not a user-facing page scales to zero.
+
+| Layer | Choice | Why it is scalable and cheap |
+| --- | --- | --- |
+| Web + API | Container App, external HTTPS, HTTP scaler, small (0.5 vCPU/1 GiB) | Cheap always-on (or min 0 in staging); scans no longer size it. |
+| Scan workers | Container App, **KEDA `azure-queue` scaler**, min 0 → max N, 1 scan per replica | Scale-out is queue-driven and linear; zero cost when the queue is empty; `maxReplicas` is a hard cost cap. |
+| Background jobs | Container Apps **Jobs** (cron/manual) | Billed only for run time; replace always-on threads. |
+| Work buffer | Azure **Storage Queue** (+ poison queue) | Pennies per million ops; native KEDA support; no broker to run. |
+| Objects | Azure **Blob** (uploads, results, catalog) with lifecycle TTL | Cheapest durable store; TTL caps storage growth and privacy exposure. |
+| Relational state | Small managed DB (see §8 options) | Replaces node-local SQLite so replicas share state. |
+| Immutable assets | FAISS index, models, `.npz` **baked into the image** | No runtime download or file share on the hot path. |
+| Identity/secrets | Managed identities + RBAC, Key Vault only if needed | No keys to rotate. |
+| Observability | Log Analytics + App Insights, capped retention/sampling | Queue age and scan latency drive scaling and alerts. |
+
+Cost shape: fixed floor ≈ API min replica + DB + ACR + storage; variable cost ≈
+scan-seconds × worker size. See §10b.
+
 ## 1. Current state (as inspected)
 
 | Aspect | Today |
@@ -188,6 +207,35 @@ Keep the current shape (test → bicep validate → `az acr build` → deploy) a
    for local use).
 6. Cost guardrails: staging min 0, worker max capped, Postgres Burstable, ACR Basic,
    30-day log retention.
+
+## 10b. Cost model and levers
+
+Billing model (Container Apps consumption plan; **verify current prices and free grants in
+the Azure pricing calculator before committing**): per-second vCPU and GiB while replicas are
+active, a lower "idle" rate for warm-but-idle replicas, per-request charge, and a monthly free
+grant. Jobs and scale-to-zero replicas cost nothing when not running.
+
+Estimator: `monthly worker cost ≈ scans/month × avg scan seconds × (vCPU × vCPU-rate + GiB × GiB-rate)`.
+Fill with measured scan seconds from Phase 0 (`lab/run.py`); a 2 vCPU/4 GiB replica running
+15 s per scan is the working assumption to validate.
+
+Levers, in order of impact:
+
+1. **Workers min 0** (accept cold start) or min 1 only in prod; staging always min 0.
+2. **Right-size worker** from measurement; fewer vCPUs × longer is not cheaper if the pipeline
+   already runs `OMP_THREAD_LIMIT=1–2` — benchmark 1, 2 and 4 vCPU.
+3. **Cap `maxReplicas`** (hard cost ceiling) and bound queue depth (429 above threshold).
+4. **Jobs not threads**: idle training/catalog sync run minutes per day instead of 24/7 headroom.
+5. **Database floor**: Postgres Flexible Burstable (stoppable in staging) is the fixed-cost
+   item. Cheaper alternatives if data stays tiny: Azure SQL serverless with auto-pause, or
+   Table Storage for the append-only activity/learning tables. Decide in Phase 2 after
+   inspecting query patterns.
+6. **Storage hygiene**: lifecycle TTL on uploads/results, cool tier for old catalog art,
+   LRS (not GRS) unless DR is required.
+7. **Telemetry**: sampling, 30-day retention, avoid logging image payloads.
+8. **Image**: slim API image and cached ACR layers reduce cold start and thus replica-seconds.
+9. **Dedicated workload profile** only if sustained load makes reserved vCPU cheaper than
+   consumption; not expected at current scale.
 
 ## 11. Migration path
 
