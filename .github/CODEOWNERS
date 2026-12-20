@@ -1,0 +1,5 @@
+# CI/CD and infrastructure changes need review from both owners.
+/.github/workflows/ @AndyGaSa @sigr3s
+/infra/ @AndyGaSa @sigr3s
+/Dockerfile @AndyGaSa @sigr3s
+/.github/CODEOWNERS @AndyGaSa @sigr3s
