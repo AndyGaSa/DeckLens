@@ -1,0 +1,72 @@
+[
+  {
+    "id": "par2singular-st37-20261220",
+    "path": "../../cache/qa/par2singular-st37.jpg",
+    "sha256": "3308cc34faafb04847068ce52b3df9ab431db9084c6eaca63bd91a7494ab60be",
+    "source": {
+      "post": "https://x.com/Par2Singular/status/2134636091747574038",
+      "original_image": "https://pbs.twimg.com/media/HZ_ANhcW8AEWLv7.jpg?name=orig",
+      "original_sha256": "9d2c463e58cb3eebb24494d59f47eb62306aaa446ddc5681276f841f7891fd11",
+      "width": 1290,
+      "height": 968,
+      "normalization": "Pillow EXIF transpose, RGB, JPEG quality 96 (matches production cached bytes)"
+    },
+    "split": "development-regression",
+    "reference_quality": "manual visual transcription of public photo; not independently confirmed by player or registered list",
+    "excluded_visible_items": [
+      "Two Ms. Wednesday WINNER promo/prize cards laid across center stacks",
+      "DON!! card at bottom left"
+    ],
+    "truth": {
+      "ST37-001": 1,
+      "OP13-012": 4,
+      "ST37-014": 4,
+      "ST37-009": 4,
+      "OP18-015": 2,
+      "ST37-013": 4,
+      "EB04-024": 2,
+      "OP18-006": 4,
+      "EB03-024": 4,
+      "OP18-008": 4,
+      "ST37-012": 2,
+      "OP18-013": 4,
+      "EB04-025": 4,
+      "ST37-007": 4,
+      "ST37-006": 1,
+      "ST37-015": 3
+    },
+    "observed_production": {
+      "checked": "2026-12-21T00:15:00+01:00",
+      "cards_without_leader": 16,
+      "leader_detected": false,
+      "counts": {
+        "ST37-009": 4,
+        "OP18-015": 4,
+        "OP18-006": 4,
+        "ST37-007": 4
+      },
+      "missing_codes": [
+        "EB03-024",
+        "EB04-024",
+        "EB04-025",
+        "OP13-012",
+        "OP18-008",
+        "OP18-013",
+        "ST37-001",
+        "ST37-006",
+        "ST37-012",
+        "ST37-013",
+        "ST37-014",
+        "ST37-015"
+      ],
+      "extra_codes": [],
+      "wrong_quantity_codes": {
+        "OP18-015": [
+          4,
+          2
+        ]
+      },
+      "absolute_count_error": 39
+    }
+  }
+]
