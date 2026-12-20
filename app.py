@@ -25,6 +25,7 @@ import community
 import catalog_sync
 import idle_training
 import learning
+import sharing
 import sources as src
 import vision as v
 from examples import examples
@@ -69,6 +70,27 @@ def home():
     page = Path("static/index.html").read_text(encoding="utf-8")
     return HTMLResponse(page.replace("<!--BUILD-->", " · " + build_id()),
                         headers={"Cache-Control": "no-cache"})
+
+
+@app.api_route("/mazo/{slug}", methods=["GET", "HEAD"])
+def shared_deck_page(slug: str, request: Request):
+    entry = sharing.public_entry(slug)
+    if entry is None:
+        raise HTTPException(404, "Este mazo público ya no está disponible.")
+    page = Path("static/index.html").read_text(encoding="utf-8")
+    origin = str(request.base_url).rstrip("/")
+    page = page.replace("<title>DeckLens · One Piece TCG</title>",
+                        sharing.metadata(entry, slug, origin, v.catalog()), 1)
+    return HTMLResponse(page.replace("<!--BUILD-->", " · " + build_id()),
+                        headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/api/shared/{slug}")
+def shared_deck(slug: str):
+    entry = sharing.public_entry(slug)
+    if entry is None:
+        raise HTTPException(404, "Este mazo público ya no está disponible.")
+    return entry
 
 
 @app.get("/api/catalog/status")
@@ -289,7 +311,7 @@ def feed(tasks: BackgroundTasks):
                 continue
     meta = src.meta() if Path("cache/meta.json").exists() else []
     known = {str(d["post"]["id"]) for d in posts if d.get("post", {}).get("id")}
-    posts.extend(d for d in community.feed() if d["post"]["id"] not in known)
+    posts.extend(sharing.context(d) for d in community.feed() if d["post"]["id"] not in known)
     return {"posts": posts, "meta": meta, "prints": len(v.library()[1])+catalog_sync.status().get("images",0)}
 
 
@@ -565,12 +587,14 @@ def latest_review(pid: str, file: str, version: int):
     published = community.lookup(pid)
     newer = [entry for entry in (published or {}).get("entries",[])
              if entry["file"] == file and entry.get("manual",{}).get("version",0)>version]
-    return {"entries":newer}
+    return {"entries":[sharing.context(d) for d in newer]}
 
 
 @app.post("/api/community/review")
 def save_public_review(body: community.Review, publisher: PublisherKey = None):
-    return community.save_review(body, publisher, v.catalog())
+    data = community.save_review(body, publisher, v.catalog())
+    data["entries"] = [sharing.context(d) for d in data["entries"]]
+    return data
 
 
 @app.post("/api/read")
@@ -595,6 +619,8 @@ def read(link: Link, *, interactive=False, key=None, share_public=False, publish
             published = community.lookup(data["id"], publisher)
             if published:
                 best["shared"] = published
+    if best.get("shared"):
+        best["shared"]["entries"] = [sharing.context(d) for d in best["shared"]["entries"]]
     builds = [best, *best["alternatives"]]
     if interactive and any(not c["excluded"] for b in builds for c in b["items"]):
         metrics.record("scans")

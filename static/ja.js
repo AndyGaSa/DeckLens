@@ -1,4 +1,11 @@
 export default {
+  "Compartir mazo": "デッキを共有",
+  "Compartir versión pública": "公開版を共有",
+  "Mazo y lista TXT en DeckLens": "DeckLensのデッキとTXTリスト",
+  "Enlace del mazo copiado.": "デッキリンクをコピーしました。",
+  "Espera a que se guarde la revisión pública.": "公開レビューの保存をお待ちください。",
+  "Este mazo público ya no está disponible.": "この公開デッキは利用できなくなりました。",
+  "Ver foto del post": "投稿画像を表示",
   "Habitual": "定番", "Total": "合計",
   "Copia localizada por ilustración": "絵柄から検出したカード",
   "Usamos estadísticas anónimas para mejorar el escáner.": "スキャナーの改善に匿名の統計データを利用しています。",

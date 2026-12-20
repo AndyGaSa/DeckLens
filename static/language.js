@@ -1,5 +1,12 @@
-import japanese from "./ja.js?v=24";
+import japanese from "./ja.js?v=25";
 const english = {
+  "Compartir mazo": "Share deck",
+  "Compartir versión pública": "Share public version",
+  "Mazo y lista TXT en DeckLens": "Deck and TXT list on DeckLens",
+  "Enlace del mazo copiado.": "Deck link copied.",
+  "Espera a que se guarde la revisión pública.": "Wait for the public review to save.",
+  "Este mazo público ya no está disponible.": "This public deck is no longer available.",
+  "Ver foto del post": "View post photo",
   "Habitual": "Common", "Total": "Total",
   "Copia localizada por ilustración": "Copy located by artwork",
   "Arrastra las cuatro esquinas. El punto naranja marca la superior izquierda. Mueve el centro para desplazar el marco.": "Drag the four corners. Orange marks the top left. Drag the middle to move the frame.",
