@@ -1,0 +1,66 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: ci-cd-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install system packages
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng libgomp1
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover tests -v
+
+  bicep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Bicep
+        run: az bicep build --file infra/main.bicep --stdout > /dev/null
+
+  deploy:
+    needs: [test, bicep]
+    # main deploys to production on push. Any other branch can only deploy
+    # manually (workflow_dispatch) to the separate staging environment.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
+    env:
+      RG: ${{ vars.AZURE_RESOURCE_GROUP }}
+      # Production keeps one warm replica; staging scales to zero when idle.
+      MIN_REPLICAS: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Provision infrastructure (Bicep)
+        id: infra
+        run: |
+          out=$(az deployment group create -g "$RG" -f infra/main.bicep           -p minReplicas="$MIN_REPLICAS" \
+            --query 'properties.outputs' -o json)
+          echo "acr=$(echo "$out" | jq -r .acrName.value)" >> "$GITHUB_OUTPUT"
+      - name: Build and push image to ACR
+        run: az acr build --registry "${{ steps.infra.outputs.acr }}" --image "decklens:${{ github.sha }}" .
+      - name: Deploy the new image to Container Apps
+        run: az deployment group create -g "$RG" -f infra/main.bicep -p imageTag="${{ github.sha }}" minReplicas="$MIN_REPLICAS" -o none

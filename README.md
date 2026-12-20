@@ -222,3 +222,14 @@ For a separate copy that was missed elsewhere in the image, select the separate-
 Run `python audit_counts.py references.json photos > /tmp/paired.jsonl` on a local cache. The input maps image filenames to reference counts by code including the leader. Each pair uses one identical initial scan. Copy limits apply to both sides. The audit includes normalized quadrilaterals, changed quantities and match evidence. Keep these records private when using private photos.
 
 In a local paired replay against c90e04f of the 17 labeled launch images from the qa/launch-barcelona branch, exact lists rose from 2 to 11. Eight development photos went from 0 to 6 exact. The nine remaining photos went from 2 to 5. Previous errors on this collection were already known. On three additional Nami references (Sofia, Mexico and São Paulo) both versions recovered the two digital lists and missed the tabletop list. These small sets do not establish accuracy on new uploads.
+
+## CI/CD
+
+GitHub Actions (.github/workflows/ci-cd.yml) runs the unit tests and validates the Bicep on every PR and push to main. Pushes to main then deploy infra/main.bicep (Container Registry, a Container Apps environment and a Container App with a managed identity that can pull from the registry), build the Docker image with `az acr build`, and roll the Container App to that image tag. Staging scales to zero when idle; production keeps one replica warm.
+
+Setup: create a resource group and an Entra app registration with a federated credential for the repo's `production` environment, with Contributor and User Access Administrator (or Owner) on that resource group. Add repository secrets AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID and the variable AZURE_RESOURCE_GROUP.
+
+Environments: a push to `main` deploys to `production`. A manual run (workflow_dispatch) from any other branch deploys to `staging`. Each environment defines its own `AZURE_RESOURCE_GROUP` variable (production: `decklens-rg`, staging: `decklens-test-rg`) and needs its own resource group, role assignments and federated credential (`environment:production` / `environment:staging`). Pull requests only run tests and the Bicep build. `.github/CODEOWNERS` requires owner review for workflow and infra changes.
+
+The cache volume is not yet on Azure Files, so cached data is lost when the container is replaced.
+

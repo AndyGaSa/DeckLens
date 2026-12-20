@@ -18,6 +18,11 @@ python -m unittest discover tests -v
 python benchmark.py --all-photos
 ```
 
+## Workflow
+- Never commit to `main`. Create your own branch named `<your-github-handle>/<short-topic>` (for example `sigr3s/fix-glare`).
+- Commit with your own identity and open a pull request against `main` of this repository.
+- CI (`.github/workflows/ci-cd.yml`) must pass: unit tests and Bicep validation. Merging to `main` deploys to Azure using `infra/main.bicep`.
+
 ## Ground rules
 - No paid inference APIs: DeckLens runs fully local.
 - Do not commit card artwork, cached catalogs or model files.
