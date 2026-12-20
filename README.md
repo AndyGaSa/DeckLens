@@ -222,3 +222,10 @@ For a separate copy that was missed elsewhere in the image, select the separate-
 Run `python audit_counts.py references.json photos > /tmp/paired.jsonl` on a local cache. The input maps image filenames to reference counts by code including the leader. Each pair uses one identical initial scan. Copy limits apply to both sides. The audit includes normalized quadrilaterals, changed quantities and match evidence. Keep these records private when using private photos.
 
 In a local paired replay against c90e04f of the 17 labeled launch images from the qa/launch-barcelona branch, exact lists rose from 2 to 11. Eight development photos went from 0 to 6 exact. The nine remaining photos went from 2 to 5. Previous errors on this collection were already known. On three additional Nami references (Sofia, Mexico and São Paulo) both versions recovered the two digital lists and missed the tabletop list. These small sets do not establish accuracy on new uploads.
+
+## CI/CD
+
+GitHub Actions (.github/workflows/ci-cd.yml) runs the unit tests on every PR and push to main. Pushes to main then build the Docker image in Azure Container Registry and deploy it to an Azure Web App for Containers.
+
+Setup: create an ACR and a Linux Web App (container, port 3000, WEBSITES_PORT=3000), and an Entra app registration with a federated credential for the repo's production environment and AcrPush/Contributor roles. Add repository secrets AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID and variables AZURE_ACR_NAME, AZURE_WEBAPP_NAME.
+
