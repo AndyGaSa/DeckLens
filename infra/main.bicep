@@ -10,6 +10,9 @@ param imageTag string = ''
 
 param planSku string = 'P0v3'
 
+@description('Keep the app loaded when idle. The pipeline turns this off for staging.')
+param alwaysOn bool = true
+
 var suffix = uniqueString(resourceGroup().id)
 var acrName = toLower('${namePrefix}${suffix}')
 var planName = '${namePrefix}-plan'
@@ -42,7 +45,7 @@ resource web 'Microsoft.Web/sites@2023-12-01' = {
     siteConfig: {
       linuxFxVersion: empty(imageTag) ? 'DOCKER|mcr.microsoft.com/appsvc/staticsite:latest' : 'DOCKER|${acr.properties.loginServer}/decklens:${imageTag}'
       acrUseManagedIdentityCreds: true
-      alwaysOn: true
+      alwaysOn: alwaysOn
       healthCheckPath: '/'
       appSettings: [
         { name: 'WEBSITES_PORT', value: '3000' }
