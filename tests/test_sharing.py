@@ -49,6 +49,22 @@ class SharingTests(unittest.TestCase):
         self.assertNotIn("DO_NOT_STORE", json.dumps(entry))
         self.assertEqual(community.lookup(PID)["entries"][0]["post"]["text"], "")
 
+    def test_canonical_origin_behind_host_rewriting_proxy(self):
+        community.publish(build(), CARDS)
+        with (patch.dict("os.environ", {"DECKLENS_PUBLIC_ORIGIN": "https://cards.example/"}),
+              patch.object(app.v, "catalog", return_value=self.catalog)):
+            page = app.shared_deck_page(self.slug,
+                                        SimpleNamespace(base_url="http://decklens:3000/"))
+        html = page.body.decode()
+        self.assertIn('property="og:url" content="https://cards.example/mazo/'+self.slug+'"', html)
+        self.assertIn('property="og:image" content="https://cards.example/photo/'+self.slug+'.jpg?small=true"', html)
+        self.assertNotIn("decklens:3000", html)
+        for value in ("https://user:pass@cards.example", "https://cards.example/path",
+                      "https://cards.example?query=1", "javascript:alert(1)"):
+            with patch.dict("os.environ", {"DECKLENS_PUBLIC_ORIGIN": value}):
+                with self.assertRaises(RuntimeError):
+                    sharing.public_origin(SimpleNamespace(base_url="http://decklens:3000/"))
+
     def test_private_or_unpublished_photos_not_shareable(self):
         self.assertIsNone(sharing.public_entry(self.slug))
         scan = build()
