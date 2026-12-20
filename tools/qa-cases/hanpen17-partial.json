@@ -1,0 +1,158 @@
+[
+  {
+    "id": "hanpen-cup-17-red-blue-luffy",
+    "path": "../../cache/qa/hanpen17-0.jpg",
+    "sha256": "a5458a8eca7ff67cd90f2f5ab089ddacaaece343da5b90819a2c8c2d97eab66b",
+    "source": {
+      "post": "https://x.com/__one_odn/status/2134570305222033448",
+      "photo_index": 0,
+      "original_image": "https://pbs.twimg.com/media/HZ-EXhvbYAAj2Fe.jpg?name=orig",
+      "original_sha256": "5ad96a8eefa27db9e55f94be8103dead8bd573f2c434cee012a83dec9ccd63d7",
+      "width": 2048,
+      "height": 1272,
+      "normalization": "Pillow EXIF transpose, RGB, JPEG quality 96; byte-identical to production cache"
+    },
+    "split": "development-regression-partial",
+    "reference_quality": "manual visible lower bounds only; no independent complete registration located; no training authorization",
+    "notes": "Winner photo: four face-down cards at top right. Foil glare covers the final event. Leader lies across the middle piles. 46 face-up main cards, 4 unidentified backs, 1 leader; no full truth.",
+    "visible_counts": {
+      "ST37-001": 1,
+      "OP13-012": 4,
+      "ST37-005": 2,
+      "OP18-015": 4,
+      "OP18-006": 4,
+      "ST37-013": 4,
+      "OP18-017": 2,
+      "ST37-015": 4,
+      "OP18-008": 4,
+      "EB03-024": 4,
+      "OP18-013": 4,
+      "ST37-006": 2,
+      "EB04-025": 4,
+      "ST37-007": 4
+    },
+    "observed_production": {
+      "checked": "2026-12-21T00:21:00+01:00",
+      "selected_as_primary": false,
+      "reported_counts": {
+        "OP13-012": 1,
+        "ST37-005": 1,
+        "OP18-015": 2,
+        "OP18-006": 1,
+        "ST37-013": 1,
+        "OP18-017": 1,
+        "ST37-001": 1,
+        "OP18-008": 1,
+        "EB03-024": 2,
+        "OP18-013": 3,
+        "ST37-006": 1,
+        "ST37-007": 1
+      },
+      "included_total": 16,
+      "leader_detected": true,
+      "missing_known_codes": [
+        "EB04-025",
+        "ST37-015"
+      ],
+      "known_visible_shortfall": 31
+    }
+  },
+  {
+    "id": "hanpen-cup-17-red-purple-sugar",
+    "path": "../../cache/qa/hanpen17-1.jpg",
+    "sha256": "3bfdcd935c6b65524cfa9a570534052ca4e5acf822d50fd22c27ab146d44d500",
+    "source": {
+      "post": "https://x.com/__one_odn/status/2134570305222033448",
+      "photo_index": 1,
+      "original_image": "https://pbs.twimg.com/media/HZ-EXhsbYAA0yD7.jpg?name=orig",
+      "original_sha256": "7f7d6195a65c0f85f6b97178d797453aaed853d12435984efa179817614fb9e7",
+      "width": 1168,
+      "height": 597,
+      "normalization": "Pillow EXIF transpose, RGB, JPEG quality 96; byte-identical to production cache"
+    },
+    "split": "development-regression-partial",
+    "reference_quality": "manual visible lower bounds only; no independent complete registration located; no training authorization",
+    "notes": "Top-4 Sugar photo: dense rows, strong reflections around the leader and middle stacks; no independently verified full list. Only easily identified visible groups are labeled.",
+    "visible_counts": {
+      "OP10-003": 1,
+      "OP10-065": 4,
+      "OP10-062": 2,
+      "EB05-004": 4,
+      "OP10-072": 4,
+      "OP18-076": 1,
+      "OP18-071": 3,
+      "OP09-004": 3,
+      "EB04-007": 1,
+      "EB05-040": 4
+    },
+    "observed_production": {
+      "checked": "2026-12-21T00:21:00+01:00",
+      "selected_as_primary": true,
+      "reported_counts": {
+        "OP10-065": 3,
+        "OP10-062": 1,
+        "EB05-004": 3,
+        "OP10-072": 1,
+        "OP18-076": 1,
+        "OP18-071": 4,
+        "ST37-007": 3,
+        "OP09-004": 3,
+        "EB04-007": 1,
+        "EB05-040": 4,
+        "OP14-078": 2,
+        "OP07-076": 4,
+        "OP12-018": 3,
+        "OP10-018": 4
+      },
+      "included_total": 37,
+      "leader_detected": false,
+      "missing_known_codes": [
+        "OP10-003"
+      ],
+      "known_visible_shortfall": 7
+    }
+  },
+  {
+    "id": "hanpen-cup-17-black-elbaf-luffy",
+    "path": "../../cache/qa/hanpen17-2.jpg",
+    "sha256": "4946ddd6e0b3ab657f2d092ddeccc4f4979546fdb46905512de7e6858798a95b",
+    "source": {
+      "post": "https://x.com/__one_odn/status/2134570305222033448",
+      "photo_index": 2,
+      "original_image": "https://pbs.twimg.com/media/HZ-EXhwawAAjXeN.jpg?name=orig",
+      "original_sha256": "f6fb24defce81096f5ce024097d9782be1267dc04ed152fa860c3885df010e83",
+      "width": 1477,
+      "height": 1108,
+      "normalization": "Pillow EXIF transpose, RGB, JPEG quality 96; byte-identical to production cache"
+    },
+    "split": "development-regression-partial",
+    "reference_quality": "manual visible lower bounds only; no independent complete registration located; no training authorization",
+    "notes": "Top-4 black Elbaf Luffy photo: close fanned foil stacks, significant reflections, overlapping lower row, and separate leader. Only clearly identifiable visible groups labeled.",
+    "visible_counts": {
+      "OP17-079": 1,
+      "OP17-084": 1,
+      "OP15-088": 4,
+      "EB05-047": 4,
+      "OP17-093": 4
+    },
+    "observed_production": {
+      "checked": "2026-12-21T00:21:00+01:00",
+      "selected_as_primary": false,
+      "reported_counts": {
+        "OP17-086": 4,
+        "OP17-094": 4,
+        "OP17-095": 4,
+        "OP17-082": 4,
+        "EB05-047": 4,
+        "OP15-088": 4,
+        "OP17-093": 3,
+        "OP17-084": 1,
+        "OP17-079": 1
+      },
+      "included_total": 29,
+      "leader_detected": true,
+      "missing_known_codes": [],
+      "known_visible_shortfall": 1
+    }
+  }
+]

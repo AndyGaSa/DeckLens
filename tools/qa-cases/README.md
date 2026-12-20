@@ -48,3 +48,32 @@ production photo endpoint. The strict hash guard prevents comparing against
 changed input bytes. A different Pillow/JPEG build may produce different bytes;
 obtain the matching original cached photo rather than silently accepting a new
 hash.
+
+## Hanpen Cup #17 — Japan, 20 December 2026
+
+One organizer post provides **three** deck photos: the red/blue Luffy winner,
+red/purple Sugar and black Elbaf Luffy (both top four). All are retained as
+development regression inputs in `hanpen17-partial.json`. The app selected
+the Sugar picture as primary despite the caption identifying Luffy as the
+winner. The production replay returned 15+leader for red/blue Luffy, 37 with
+no leader for Sugar, and 28+leader for Elbaf Luffy.
+
+The first photo has four face-down cards; the other two have extensive
+overlap and reflections. No independently corroborated complete list was
+located. The manifest contains **visible lower bounds** for manually
+identified groups, keeping all auto predictions in a separate field. Do not
+score exact-deck success, extras, hidden counts or per-code overcounts from
+partial labels. In particular, never infer what the four face-down cards are
+from the 50-card rule.
+
+Run a local replay with the same frozen catalog and recognition flags:
+
+```sh
+PYTHONPATH=. python tools/qa-cases/partial_replay.py \
+  tools/qa-cases/hanpen17-partial.json cache/qa/hanpen17-results.jsonl
+```
+
+The runner fetches missing original bytes, verifies both SHA-256 hashes and
+compares only visible known copies. Use `--prepare-only` to materialize the
+three images without scanning. The stored SHA-256 values were checked against
+the public production cache. No photos are committed or used for training.
