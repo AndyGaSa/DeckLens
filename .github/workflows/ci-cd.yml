@@ -38,11 +38,13 @@ jobs:
 
   deploy:
     needs: [test, bicep]
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # main deploys to production on push. Any other branch can only deploy
+    # manually (workflow_dispatch) to the separate staging environment.
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    environment: production
+    environment: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
     env:
-      RG: ${{ vars.AZURE_RESOURCE_GROUP }}
+      RG: ${{ github.ref == 'refs/heads/main' && vars.AZURE_RESOURCE_GROUP || vars.AZURE_TEST_RESOURCE_GROUP }}
     steps:
       - uses: actions/checkout@v4
       - uses: azure/login@v2
