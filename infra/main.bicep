@@ -8,7 +8,7 @@ param location string = resourceGroup().location
 @description('Container image tag deployed to the Web App. The CI/CD pipeline overrides this after pushing the image.')
 param imageTag string = ''
 
-param planSku string = 'B2'
+param planSku string = 'P0v3'
 
 var suffix = uniqueString(resourceGroup().id)
 var acrName = toLower('${namePrefix}${suffix}')
