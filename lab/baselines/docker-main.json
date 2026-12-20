@@ -1,0 +1,588 @@
+{
+  "schema": 1,
+  "name": "baseline",
+  "hypothesis": "",
+  "created": "2026-12-20T16:45:06+00:00",
+  "config": {
+    "variants": [
+      "full",
+      "1280:72"
+    ],
+    "repeats": 2,
+    "seed": 0,
+    "cpu_usd_per_hour": null
+  },
+  "fingerprint": {
+    "git": {
+      "sha": "",
+      "branch": "",
+      "dirty": false,
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "data_sha256": {
+      "cache/2129893698787782803.json": "7848730c318c514d5362c009d4f878c241146c506f2bad87086092f003da3d66",
+      "cache/2131140144006938760.json": "22dd9524e18f331230fe4fde5599aa9dd9a5d40296ae62fa29c58b5103810b6b",
+      "cache/2131921987781963918.json": "0fe628161c8e583817aa34595986a1b1de6e4e62f59a9d664a48647e3a0ac872",
+      "cache/2131926476916236532.json": "835941b3df5dedf8ca8317214c4e9eae6bc4e9f705a94443e8e4be10885581c3",
+      "cache/2132033706021781812.json": "2bc0ede16601419d524347308fa622973ee8c2f2c5eaede047ee5f135f7a1add",
+      "cache/2132197313728897033.json": "5c4c688be9425c74873e3d1ad239e3fd22da4ac247deb3bcba430c1f23579d0f",
+      "cache/2132275806915502155.json": "ce3916895447b3d83823e4dea3729a2c231cb1a9f523cb8938ec931816fe4df6",
+      "cache/2132490803960504468.json": "d56be9342bea3392242d97728fe02d15c137808efa433352e2996c52b5f665e9",
+      "cache/2132503403301405050-1.json": "d565d8ed3bc1159ee90a6c241516b99260b280c8eed0df2c5e2d251c403a8807",
+      "cache/2132503403301405050.json": "f8f40f4540962dbfa2f182e1c7d8d9311134de29d54d7368e93621678e5425c7",
+      "cache/2132538771132301440.json": "a5c8b6357ec1e60ddcbb12a39f2068be682355ff17217fa2137a7123a64793db",
+      "cache/catalog.json": "cce7fb8e70533faafe19c42438dca81fa4851c66cc781eff8dbd9a335eb2ed21",
+      "cache/meta.json": "aec68c5796239f65a5bbd218dd2609db7aa67e39ee67ac830b37900585c02ec8",
+      "cache/local.ivf": "4d1e74d69cbfb6dde0ebbebca93c7a96e8dd935fc05a37ba116854910f16c081",
+      "cache/model.onnx": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f",
+      "cache/index.npz": "fe1ef55ebb98ed295ad1c92652be8e5c5c2178fa312fd2eb2c25edcd96ff712a",
+      "cache/points.npz": "d1f56c2727ee8feff74898f37e5385c8e69c06c54ecde18f928aec1a3794a59d",
+      "consensus.npz": "68a0b843fbf09a08f94b144a14e66dc2c5f2c3fde40e1aa42b675b448d8e30a5",
+      "leaders21.npz": "68ed7fd180cc87fa89722e02361aa83cc3dedb48d6a2e6bf52e6d5e4698fe75c",
+      "piles.npz": "fdddca1145db1676810f8a317ee4201ffe300a2a0ff3efced64ca6add09bae0b",
+      "piles26.npz": "9daa96abb41b779e71fb73f09a2c8fd4e18d1a202a172d2d7b107d9a1cd36beb",
+      "pose27.npz": "4d0210fa0a7ed2a34dbc837c17acee3d0c78d3431d39a87fed5c2699a1a3c8cf",
+      "print_index.npz": "ce65aab5fa4b4e75be340463404ec19fa40763dc874011424618967bdd6ca507",
+      "promo_vectors.npz": "51b5e161cdbcc03acb739de2966f7cf26bf7fc38d4380111f73a5baefca64437",
+      "st38.npz": "ca2e786dbba2b2cb11acb49f2b6b8d27d1c4900d9a180f37c77f02f3eed3a354",
+      "stack_cnn.npz": "f4b3072d1cb332b708dc742c307e3064198c5739c371354268f5aec3d8e40af8",
+      "supplemental.npz": "7e9799483bf0735888d82d953025dba8f0a1ab45b202fd4357617c39186088a2",
+      "title_bands.npz": "f0e355af0d02acc7c06f0bc91b2606a080ecaa337dd5843546e98a19f4d8bd78"
+    },
+    "fixtures_sha256": "12de61298dca8b7035a9e6d70e975da281b34df771bfba899b482b04b4b9b879",
+    "env": {
+      "python": "3.12.16",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+      "machine": "x86_64",
+      "cpu_count": 16,
+      "in_docker": true,
+      "image": "decklens",
+      "threads": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": null,
+        "OMP_THREAD_LIMIT": "2"
+      },
+      "tesseract": "tesseract 5.5.0",
+      "gpu": {
+        "nvidia_gpus": [],
+        "opencv_cuda_devices": 0
+      },
+      "packages": {
+        "numpy": "2.2.6",
+        "opencv-python-headless": "4.12.0.88",
+        "faiss-cpu": "1.13.2",
+        "Pillow": "13.0.0",
+        "zxing-cpp": "3.2.2"
+      }
+    }
+  },
+  "cold_start_s": 5.72,
+  "variants": {
+    "full": {
+      "accuracy": {
+        "fixtures": 11,
+        "exact_lists": 9,
+        "codes_found": 176,
+        "codes_expected": 177,
+        "wrong_codes": 0,
+        "missing_codes": 1,
+        "count_errors": 1,
+        "nondeterministic_fixtures": 0
+      },
+      "perf": {
+        "wall_p50_s": 4.8841,
+        "wall_p95_s": 11.4618,
+        "cpu_mean_s": 10.5137,
+        "est_cost_usd_per_1000_scans": null
+      },
+      "fixtures": [
+        {
+          "author": "silveroptcg",
+          "photo": 1,
+          "identified": 17,
+          "expected": 17,
+          "wrong_codes": 0,
+          "missing_codes": 0,
+          "wrong_counts": 0,
+          "exact": true,
+          "deterministic": true,
+          "wall_s": [
+            5.212757888999931,
+            6.206306605999998
+          ],
+          "cpu_s": [
+            7.474893451,
+            8.94913829
+          ],
+          "differences": {}
+        },
+        {
+          "author": "dogxwisdom",
+          "photo": 0,
+          "identified": 16,
+          "expected": 16,
+          "wrong_codes": 0,
+          "missing_codes": 0,
+          "wrong_counts": 0,
+          "exact": true,
+          "deterministic": true,
+          "wall_s": [
+            3.0802569980000953,
+            2.9543816430000334
+          ],
+          "cpu_s": [
+            5.0887662670000005,
+            4.826956503000002
+          ],
+          "differences": {}
+        },
+        {
+          "author": "mint_wnw",
+          "photo": 2,
+          "identified": 17,
+          "expected": 17,
+          "wrong_codes": 0,
+          "missing_codes": 0,
+          "wrong_counts": 0,
+          "exact": true,
+          "deterministic": true,
+          "wall_s": [
+            12.963966199999959,
+            11.46182385899965
+          ],
+          "cpu_s": [
+            19.675698615,
+            18.925585915000006
+          ],
+          "differences": {}
+        },
+        {
+          "author": "speedroop99",
+          "photo": 1,
+          "identified": 17,
+          "expected": 17,
+          "wrong_codes": 0,
+          "missing_codes": 0,
+          "wrong_counts": 0,
+          "exact": true,
+          "deterministic": true,
+          "wall_s": [
+            3.42601094299971,
+            3.816334780000034
+          ],
+          "cpu_s": [
+            6.229831125000004,
+            6.972832041999993
+          ],
+          "differences": {}
+        },
+        {
+          "author": "bangla__boi",
+          "photo": 0,
+          "identified": 15,
+          "expected": 15,
+          "wrong_codes": 0,
+          "missing_codes": 0,
+          "wrong_counts": 0,
+          "exact": true,
+          "deterministic": true,
+          "wall_s": [
+            4.808537988000353,
+            4.9596255359997485
+          ],
+          "cpu_s": [
+            7.3580802019999965,
+            7.754642950999994
+          ],
+          "differences": {}
+        },
+        {
+          "author": "giorgioking98",
+          "photo": 0,
+          "identified": 17,
+          "expected": 17,
+          "wrong_codes": 0,
+          "missing_codes": 0,
+          "wrong_counts": 0,
+          "exact": true,
+          "deterministic": true,
+          "wall_s": [
+            4.6518737729998065,
+            4.249701812999774
+          ],
+          "cpu_s": [
+            7.526278169999998,
+            6.804689647000004
+          ],
+          "differences": {}
+        },
+        {
+          "author": "davidmelee98",
+          "photo": 0,
+          "identified": 14,
+          "expected": 15,
+          "wrong_codes": 0,
+          "missing_codes": 1,
+          "wrong_counts": 0,
+          "exact": false,
+          "deterministic": true,
+          "wall_s": [
+            9.565645225000026,
+            9.322845999000037
+          ],
+          "cpu_s": [
+            16.550165301000007,
+            16.069213476000016
+          ],
+          "differences": {
+            "EB05-033": [
+              0,
+              4
+            ]
+          }
+        },
+        {
+          "author": "jinbeenjoyernr1",
+          "photo": 2,
+          "identified": 17,
+          "expected": 17,
+          "wrong_codes": 0,
+          "missing_codes": 0,
+          "wrong_counts": 1,
+          "exact": false,
+          "deterministic": true,
+          "wall_s": [
+            10.746460455000033,
+            10.562890479000089
+          ],
+          "cpu_s": [
+            16.96783008,
+            17.726619986000003
+          ],
+          "differences": {
+            "P-048": [
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "author": "sstorm_tcg",
+          "photo": 0,
+          "identified": 15,
+          "expected": 15,
+          "wrong_codes": 0,
+          "missing_codes": 0,
+          "wrong_counts": 0,
+          "exact": true,
+          "deterministic": true,
+          "wall_s": [
+            4.7907586299998,
+            3.9101088030001847
+          ],
+          "cpu_s": [
+            8.14113754600001,
+            6.47374283100001
+          ],
+          "differences": {}
+        },
+        {
+          "author": "sstorm_tcg",
+          "photo": 1,
+          "identified": 16,
+          "expected": 16,
+          "wrong_codes": 0,
+          "missing_codes": 0,
+          "wrong_counts": 0,
+          "exact": true,
+          "deterministic": true,
+          "wall_s": [
+            9.531320864999998,
+            7.97318026100038
+          ],
+          "cpu_s": [
+            14.93501084799999,
+            13.455528845000003
+          ],
+          "differences": {}
+        },
+        {
+          "author": "ittyan_onepiece",
+          "photo": 0,
+          "identified": 15,
+          "expected": 15,
+          "wrong_codes": 0,
+          "missing_codes": 0,
+          "wrong_counts": 0,
+          "exact": true,
+          "deterministic": true,
+          "wall_s": [
+            3.9317878829997426,
+            4.020970792999833
+          ],
+          "cpu_s": [
+            6.627041832999993,
+            6.767543090000004
+          ],
+          "differences": {}
+        }
+      ]
+    },
+    "1280:72": {
+      "accuracy": {
+        "fixtures": 11,
+        "exact_lists": 9,
+        "codes_found": 175,
+        "codes_expected": 177,
+        "wrong_codes": 1,
+        "missing_codes": 2,
+        "count_errors": 0,
+        "nondeterministic_fixtures": 0
+      },
+      "perf": {
+        "wall_p50_s": 6.3135,
+        "wall_p95_s": 15.3161,
+        "cpu_mean_s": 14.0453,
+        "est_cost_usd_per_1000_scans": null
+      },
+      "fixtures": [
+        {
+          "author": "silveroptcg",
+          "photo": 1,
+          "identified": 16,
+          "expected": 17,
+          "wrong_codes": 1,
+          "missing_codes": 1,
+          "wrong_counts": 0,
+          "exact": false,
+          "deterministic": true,
+          "wall_s": [
+            3.2716468769999665,
+            3.122043875000145
+          ],
+          "cpu_s": [
+            4.503182009,
+            4.288024152999981
+          ],
+          "differences": {
+            "OP13-113": [
+              0,
+              4
+            ],
+            "OP15-113": [
+              4,
+              0
+            ]
+          }
+        },
+        {
+          "author": "dogxwisdom",
+          "photo": 0,
+          "identified": 16,
+          "expected": 16,
+          "wrong_codes": 0,
+          "missing_codes": 0,
+          "wrong_counts": 0,
+          "exact": true,
+          "deterministic": true,
+          "wall_s": [
+            1.9745425189998969,
+            2.0527344469996933
+          ],
+          "cpu_s": [
+            3.2448138940000035,
+            3.3474110010000118
+          ],
+          "differences": {}
+        },
+        {
+          "author": "mint_wnw",
+          "photo": 2,
+          "identified": 17,
+          "expected": 17,
+          "wrong_codes": 0,
+          "missing_codes": 0,
+          "wrong_counts": 0,
+          "exact": true,
+          "deterministic": true,
+          "wall_s": [
+            14.35633276999988,
+            13.805541176999668
+          ],
+          "cpu_s": [
+            25.224434438999992,
+            24.305259237999962
+          ],
+          "differences": {}
+        },
+        {
+          "author": "speedroop99",
+          "photo": 1,
+          "identified": 16,
+          "expected": 17,
+          "wrong_codes": 0,
+          "missing_codes": 1,
+          "wrong_counts": 0,
+          "exact": false,
+          "deterministic": true,
+          "wall_s": [
+            5.993497424999987,
+            6.287924029000351
+          ],
+          "cpu_s": [
+            11.092753202999972,
+            11.611909546999982
+          ],
+          "differences": {
+            "OP18-088": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "author": "bangla__boi",
+          "photo": 0,
+          "identified": 15,
+          "expected": 15,
+          "wrong_codes": 0,
+          "missing_codes": 0,
+          "wrong_counts": 0,
+          "exact": true,
+          "deterministic": true,
+          "wall_s": [
+            7.709357720000298,
+            6.349042848999943
+          ],
+          "cpu_s": [
+            11.731456056000013,
+            9.638267644000052
+          ],
+          "differences": {}
+        },
+        {
+          "author": "giorgioking98",
+          "photo": 0,
+          "identified": 17,
+          "expected": 17,
+          "wrong_codes": 0,
+          "missing_codes": 0,
+          "wrong_counts": 0,
+          "exact": true,
+          "deterministic": true,
+          "wall_s": [
+            5.312376618999679,
+            5.225508880000234
+          ],
+          "cpu_s": [
+            9.158201639000026,
+            8.955570452000018
+          ],
+          "differences": {}
+        },
+        {
+          "author": "davidmelee98",
+          "photo": 0,
+          "identified": 15,
+          "expected": 15,
+          "wrong_codes": 0,
+          "missing_codes": 0,
+          "wrong_counts": 0,
+          "exact": true,
+          "deterministic": true,
+          "wall_s": [
+            15.914613328000087,
+            15.316105120999964
+          ],
+          "cpu_s": [
+            28.197493998000027,
+            27.11416964900002
+          ],
+          "differences": {}
+        },
+        {
+          "author": "jinbeenjoyernr1",
+          "photo": 2,
+          "identified": 17,
+          "expected": 17,
+          "wrong_codes": 0,
+          "missing_codes": 0,
+          "wrong_counts": 0,
+          "exact": true,
+          "deterministic": true,
+          "wall_s": [
+            14.103687783999703,
+            15.109420101000069
+          ],
+          "cpu_s": [
+            24.688269031999994,
+            26.06919602800002
+          ],
+          "differences": {}
+        },
+        {
+          "author": "sstorm_tcg",
+          "photo": 0,
+          "identified": 15,
+          "expected": 15,
+          "wrong_codes": 0,
+          "missing_codes": 0,
+          "wrong_counts": 0,
+          "exact": true,
+          "deterministic": true,
+          "wall_s": [
+            2.7072444890000043,
+            2.432072421000157
+          ],
+          "cpu_s": [
+            4.913300401000015,
+            4.389212161999978
+          ],
+          "differences": {}
+        },
+        {
+          "author": "sstorm_tcg",
+          "photo": 1,
+          "identified": 16,
+          "expected": 16,
+          "wrong_codes": 0,
+          "missing_codes": 0,
+          "wrong_counts": 0,
+          "exact": true,
+          "deterministic": true,
+          "wall_s": [
+            12.90919532099997,
+            14.535849524000241
+          ],
+          "cpu_s": [
+            20.920443772,
+            23.931114185999945
+          ],
+          "differences": {}
+        },
+        {
+          "author": "ittyan_onepiece",
+          "photo": 0,
+          "identified": 15,
+          "expected": 15,
+          "wrong_codes": 0,
+          "missing_codes": 0,
+          "wrong_counts": 0,
+          "exact": true,
+          "deterministic": true,
+          "wall_s": [
+            6.33899962400028,
+            6.1624639269998625
+          ],
+          "cpu_s": [
+            10.967259062999915,
+            10.705453117000047
+          ],
+          "differences": {}
+        }
+      ]
+    }
+  },
+  "peak_rss_mb": 2128.5,
+  "total_runtime_s": 331.3
+}
