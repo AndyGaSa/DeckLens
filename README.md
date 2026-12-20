@@ -225,7 +225,7 @@ In a local paired replay against c90e04f of the 17 labeled launch images from th
 
 ## CI/CD
 
-GitHub Actions (.github/workflows/ci-cd.yml) runs the unit tests on every PR and push to main. Pushes to main then build the Docker image in Azure Container Registry and deploy it to an Azure Web App for Containers.
+GitHub Actions (.github/workflows/ci-cd.yml) runs the unit tests and validates the Bicep on every PR and push to main. Pushes to main then deploy infra/main.bicep (Container Registry, Linux App Service plan and a Web App for Containers with a managed identity that can pull from the registry), build the Docker image with `az acr build`, and roll the Web App to that image tag.
 
-Setup: create an ACR and a Linux Web App (container, port 3000, WEBSITES_PORT=3000), and an Entra app registration with a federated credential for the repo's production environment and AcrPush/Contributor roles. Add repository secrets AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID and variables AZURE_ACR_NAME, AZURE_WEBAPP_NAME.
+Setup: create a resource group and an Entra app registration with a federated credential for the repo's `production` environment, with Contributor and User Access Administrator (or Owner) on that resource group. Add repository secrets AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID and the variable AZURE_RESOURCE_GROUP. The cache volume is not yet on Azure Files, so cached data is lost when the container is replaced.
 

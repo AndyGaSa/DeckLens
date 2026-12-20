@@ -29,15 +29,20 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m unittest discover tests -v
 
+  bicep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Bicep
+        run: az bicep build --file infra/main.bicep --stdout > /dev/null
+
   deploy:
-    needs: test
+    needs: [test, bicep]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production
     env:
-      ACR_NAME: ${{ vars.AZURE_ACR_NAME }}
-      WEBAPP_NAME: ${{ vars.AZURE_WEBAPP_NAME }}
-      IMAGE: decklens
+      RG: ${{ vars.AZURE_RESOURCE_GROUP }}
     steps:
       - uses: actions/checkout@v4
       - uses: azure/login@v2
@@ -45,10 +50,13 @@ jobs:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Provision infrastructure (Bicep)
+        id: infra
+        run: |
+          out=$(az deployment group create -g "$RG" -f infra/main.bicep \
+            --query 'properties.outputs' -o json)
+          echo "acr=$(echo "$out" | jq -r .acrName.value)" >> "$GITHUB_OUTPUT"
       - name: Build and push image to ACR
-        run: az acr build --registry "$ACR_NAME" --image "$IMAGE:${{ github.sha }}" --image "$IMAGE:latest" .
-      - name: Deploy to Azure Web App
-        uses: azure/webapps-deploy@v3
-        with:
-          app-name: ${{ env.WEBAPP_NAME }}
-          images: ${{ env.ACR_NAME }}.azurecr.io/${{ env.IMAGE }}:${{ github.sha }}
+        run: az acr build --registry "${{ steps.infra.outputs.acr }}" --image "decklens:${{ github.sha }}" .
+      - name: Point Web App at the new image
+        run: az deployment group create -g "$RG" -f infra/main.bicep -p imageTag="${{ github.sha }}" -o none
