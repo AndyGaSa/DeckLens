@@ -1,9 +1,11 @@
 """Public deck links: read existing snapshots and cached X context, never scan."""
 
 import json
+import os
 import re
 from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import community
 import sources as src
@@ -76,6 +78,32 @@ def public_entry(slug):
         scan = read_json(Path("cache") / (entry["scan_key"] + ".json"), None)
         return context({**entry, "post": post, "file": filename, "scan": scan})
     return None
+
+
+def public_origin(request):
+    """Use a deployment-owned public origin behind host-rewriting proxies.
+
+    A proxy that rewrites Host to decklens:3000 cannot supply a usable external
+    URL through request.base_url. Never take a URL from a query parameter or
+    caller-supplied forwarding header here; configure the canonical origin
+    through the deployment environment instead.
+    """
+    configured = os.environ.get("DECKLENS_PUBLIC_ORIGIN", "").strip()
+    if not configured:
+        return str(request.base_url).rstrip("/")
+    try:
+        parts = urlsplit(configured)
+        # Only an origin, never userinfo, paths, query strings or fragments.
+        valid = (parts.scheme in ("https", "http") and bool(parts.hostname)
+                 and parts.username is None and parts.password is None
+                 and parts.path in ("", "/") and not parts.query and not parts.fragment
+                 and not any(c.isspace() or c in '<>"\\' for c in configured))
+        _ = parts.port
+    except ValueError:
+        valid = False
+    if not valid:
+        raise RuntimeError("DECKLENS_PUBLIC_ORIGIN must be an HTTP(S) origin")
+    return configured.rstrip("/")
 
 
 def metadata(entry, slug, origin, catalog):

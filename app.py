@@ -79,7 +79,7 @@ def shared_deck_page(slug: str, request: Request):
     if entry is None:
         raise HTTPException(404, "Este mazo público ya no está disponible.")
     page = Path("static/index.html").read_text(encoding="utf-8")
-    origin = str(request.base_url).rstrip("/")
+    origin = sharing.public_origin(request)
     page = page.replace("<title>DeckLens · One Piece TCG</title>",
                         sharing.metadata(entry, slug, origin, v.catalog()), 1)
     return HTMLResponse(page.replace("<!--BUILD-->", " · " + build_id()),
