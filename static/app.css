@@ -633,7 +633,7 @@ dialog form .primary {
   border-top: 1px solid #eef0f3;
   padding: 8px 0;
 }
-.line > [data-edit],
+.cardInfo > [data-edit],
 #results button {
   padding: 0;
   justify-content: start;
@@ -645,7 +645,7 @@ dialog form .primary {
   white-space: normal;
   overflow-wrap: anywhere;
 }
-.line > [data-edit]:hover {
+.cardInfo > [data-edit]:hover {
   color: #bd4a14;
 }
 .line img,
@@ -1081,7 +1081,7 @@ dialog:has(.zoom) {
     padding: 9px 5px;
     font-size: 12px;
   }
-  .line > [data-edit] {
+  .cardInfo > [data-edit] {
     font-size: 13px;
   }
   .line small {
@@ -1420,16 +1420,20 @@ dialog:has(#pickFront) {width:min(94vw,1000px)}
 .post-media a { flex: 1 1 180px; max-width: 360px; }
 .post-media img { display: block; width: 100%; max-height: 360px; object-fit: contain; border-radius: 8px; }
 
-#prices:not(:empty) {
-  margin-top: 12px;
-  padding: 12px;
-  background: var(--paper);
-  border-radius: 12px;
-  font-size: 13px;
+.cardInfo { flex: 1; min-width: 0; }
+.cardInfo > [data-edit] { display: flex; width: 100%; }
+.priceTag:not(:empty) {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #e2f6eb;
+  color: #11623e;
+  font: 600 11px/1.35 Inter, sans-serif;
   font-variant-numeric: tabular-nums;
+  text-decoration: none;
 }
-#prices strong { font-size: 19px; }
-.priceGroups { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0; }
-#prices small { color: var(--gray); }
-.line [data-price] { color: #176455; font-variant-numeric: tabular-nums; }
-.line .highest { color: #a63e0b; font-weight: 700; }
+.cardInfo a.priceTag { margin-top: 4px; }
+.cardInfo a.priceTag::after { content: "↗"; }
+.cardInfo a.priceTag:hover, .cardInfo a.priceTag:focus-visible { background: #bdebd2; }
