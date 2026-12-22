@@ -54,13 +54,13 @@ def _templates():
     return masks
 
 
-def _rank(mask):
+def _rank(mask, extra=()):
     value = _normalize(mask)
     if value is None:
         return []
     glyph, ratio = value
     best = {}
-    for char, template, aspect in _templates():
+    for char, template, aspect in itertools.chain(_templates(), extra):
         label = "x" if char in "xX×" else char
         loss = np.mean(np.abs(glyph - template)) + 0.12 * abs(np.log(ratio / aspect))
         best[label] = min(best.get(label, float("inf")), float(loss))
@@ -83,8 +83,8 @@ def _open_three(mask):
             and .15 < np.min(edge[round(.43*h):round(.56*h)]) < .48)
 
 
-def _match(mask, allowed, maximum=0.29, margin=0.025):
-    ranked = _rank(mask)
+def _match(mask, allowed, maximum=0.29, margin=0.025, extra=()):
+    ranked = _rank(mask, extra)
     if len(ranked) < 2:
         return None
     err, char = ranked[0]
@@ -263,6 +263,39 @@ def upper_badge(tile):
     return votes[0] if len(votes)>=2 and len(set(votes))==1 else None
 
 
+@lru_cache(maxsize=1)
+def _pill_templates():
+    # Tiny bold glyphs from MetaHub pills. Keep them local to this layout:
+    # the production container only includes DejaVu, unlike many desktops.
+    patterns = {
+        "x": (
+            ".##...###", "#########", ".########", "..######.",
+            "..#####..", ".#######.", "#########", "####..###",
+            "..#....#.",
+        ),
+        "2": (
+            "....###...", "..#######.", ".#########", ".###..####",
+            "####...###", "......####", "......####", ".....####.",
+            "....####..", "...####...", "..####....", ".#########",
+            "##########", "##########",
+        ),
+        "3": (
+            "....#....", ".#######.", "#########", "#########",
+            "###...###", "......###", "...#####.", "...#####.",
+            "...######", "......###", "###...###", "###..####",
+            "#########", ".#######.", "....#....",
+        ),
+        "4": (
+            "........#..", ".....#####.", "....######.", "....######.",
+            "...#######.", "..########.", ".####..###.", ".###..####.",
+            "####..####.", "###########", "###########", ".#....####.",
+            "......####.", "......####.",
+        ),
+    }
+    return [(label, *_normalize(np.array([list(row) for row in rows]) == "#"))
+            for label, rows in patterns.items()]
+
+
 def metahub_badge(frame, q):
     """Read the white ×N pill extending outside the top left of the card."""
     x, y = q[0]
@@ -283,8 +316,8 @@ def metahub_badge(frame, q):
             continue
         pad = round(h * .19)
         ink = gray[v + pad:v + h - pad, u:u + w] < 130
-        if _match(ink[:, round(.12 * w):w // 2], "x"):
-            digit = _match(ink[:, w // 2:w - round(.14 * w)], "1234")
+        if _match(ink[:, round(.12 * w):w // 2], "x", extra=_pill_templates()):
+            digit = _match(ink[:, w // 2:w - round(.14 * w)], "1234", extra=_pill_templates())
             if digit:
                 return int(digit)
     return None
