@@ -1,4 +1,4 @@
-import { showPrices, marketLink } from "./prices.js?v=2";
+import { showPrices, marketLink } from "./prices.js?v=3";
 import {selection,rectify} from "./quad.js?v=22";
 import { tr, locale, initLanguage } from "./language.js?v=25";
 const $ = (s) => document.querySelector(s),
