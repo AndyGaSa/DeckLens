@@ -2,43 +2,23 @@ import { locale } from "./language.js?v=25";
 
 let pending, expires = 0;
 const labels = {
-  es: ["Calculando precios…", "Precios no disponibles", "Coste estimado", "Parcial",
-    "Sin precio", "Más cara", "Líder", "Personajes", "Eventos", "Escenarios", "Otras",
-    "Menor precio de mercado por código · Sin envío"],
-  en: ["Loading prices…", "Prices unavailable", "Estimated cost", "Partial",
-    "Unpriced", "Most expensive", "Leader", "Characters", "Events", "Stages", "Other",
-    "Lowest market price per code · Shipping excluded"],
-  ja: ["価格を取得中…", "価格情報なし", "概算合計", "一部のみ",
-    "価格不明", "最高単価", "リーダー", "キャラクター", "イベント", "ステージ", "その他",
-    "カード番号別の最低市場価格 · 送料別"],
+  es: ["Coste estimado", "Parcial", "Sin precio", "Precio unitario", "Buscar en Cardmarket"],
+  en: ["Estimated cost", "Partial", "Unpriced", "Unit price", "Find on Cardmarket"],
+  ja: ["概算合計", "一部のみ", "価格不明", "単価", "Cardmarketで検索"],
 };
 
-export function summarize(counts, cents, kind) {
-  const groups = new Map();
-  let total = 0, missing = 0, highest = 0;
-  for (const [id, qty] of Object.entries(counts)) {
-    const type = kind(id);
-    if (!groups.has(type)) groups.set(type, { amount: 0, missing: 0 });
-    const group = groups.get(type);
-    const unit = cents[id];
-    if (!Number.isInteger(unit)) {
-      missing += qty;
-      group.missing += qty;
-      continue;
-    }
-    highest = Math.max(highest, unit);
-    total += qty * unit;
-    group.amount += qty * unit;
-  }
-  return { groups, total, missing, highest };
+export function marketLink(id) {
+  if (!/^[A-Z0-9]+-\d{3}$/.test(id)) return "";
+  const lang = locale().slice(0, 2);
+  const url = `https://www.cardmarket.com/${lang === "es" ? "es" : "en"}/OnePiece/Products/Search?searchString=${id}`;
+  return `<a class="priceTag" data-price="${id}" href="${url}" target="_blank" rel="noopener noreferrer" title="${labels[lang][4]} · ${id}">Cardmarket</a>`;
 }
 
-export async function showPrices(counts, kind, api) {
+export async function showPrices(counts, api) {
   const panel = document.querySelector("#prices");
   if (!Object.keys(counts).length) return;
   const lang = locale();
-  const [loading, unavailable, title, partial, unknown, top, ...names] = labels[lang.slice(0, 2)];
-  panel.textContent = loading;
+  const [estimate, partial, unavailable, unit, search] = labels[lang.slice(0, 2)];
   if (!pending || Date.now() >= expires) {
     expires = Infinity;
     pending = api("prices").catch(() => null).then(result => {
@@ -48,30 +28,24 @@ export async function showPrices(counts, kind, api) {
   }
   const data = await pending;
   if (!panel.isConnected) return;
-  if (!data || !Object.keys(data.cents).length) {
-    panel.textContent = unavailable;
-    return;
+  const cents = data?.cents || {};
+  const format = new Intl.NumberFormat(lang, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol" });
+  const money = n => format.format(n / 100);
+  let total = 0, missing = 0;
+  for (const [id, qty] of Object.entries(counts)) {
+    if (cents[id]) total += cents[id] * qty;
+    else missing += qty;
   }
-  const { groups, total, missing, highest } = summarize(counts, data.cents, kind);
-  const format = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const money = n => n ? "$" + format.format(n / 100) : "—";
-  const types = ["Leader", "Character", "Event", "Stage", "Other"];
-  const details = types.map((type, i) => {
-    const group = groups.get(type);
-    if (!group) return "";
-    return `<span>${names[i]} <b>${money(group.amount)}</b>${group.missing ? " *" : ""}</span>`;
-  }).join("");
-  panel.innerHTML = `<div class="between"><b>${title} · USD</b><strong>${money(total)}</strong></div>
-    ${missing || data.partial ? `<b>${partial}${missing ? " · * " + unknown + " × " + missing : ""}</b>` : ""}
-    <div class="priceGroups">${details}</div><small>OPTCG API · ${names[5]}</small>`;
-  const distinct = new Set(Object.keys(counts).map(id => data.cents[id]).filter(Number.isInteger));
-  for (const row of document.querySelectorAll("#list [data-price]")) {
-    const unit = data.cents[row.dataset.price];
-    const qty = Number(row.dataset.qty);
-    row.textContent = unit ? `${money(unit)} × ${qty} = ${money(unit * qty)}` : unknown;
-    if (unit === highest && distinct.size > 1) {
-      row.classList.add("highest");
-      row.textContent += " · " + top;
-    }
+  const incomplete = missing || data?.partial;
+  panel.textContent = total ? money(total) + (incomplete ? " · " + partial : "") : unavailable;
+  panel.title = [estimate, panel.textContent, "OPTCG API · USD", missing ? unavailable + " × " + missing : ""].filter(Boolean).join(" · ");
+  panel.setAttribute("aria-label", panel.title);
+
+  for (const link of document.querySelectorAll("#list [data-price]")) {
+    const id = link.dataset.price;
+    const price = cents[id];
+    if (price) link.textContent = money(price);
+    link.title = [price ? unit + " " + money(price) + " · OPTCG API · USD" : unavailable, search, id].join(" · ");
+    link.setAttribute("aria-label", link.title);
   }
 }

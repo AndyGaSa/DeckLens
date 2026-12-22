@@ -1,4 +1,4 @@
-import { showPrices } from "./prices.js?v=1";
+import { showPrices, marketLink } from "./prices.js?v=2";
 import {selection,rectify} from "./quad.js?v=22";
 import { tr, locale, initLanguage } from "./language.js?v=25";
 const $ = (s) => document.querySelector(s),
@@ -1171,15 +1171,14 @@ function update() {
     (k) => !leader(k) && obj[k] > copyLimit(k),
   );
   $("#status").innerHTML =
-    `<div class="row"><span class="tag ${main === 50 ? "ok" : "warn"}">${main}${tr("/50 cartas")}</span><span class="tag ${leads.length === 1 && obj[id] === 1 ? "ok" : "warn"}">${leads.reduce((n, k) => n + obj[k], 0)}${tr(" líder")}</span>${review ? '<span class="tag warn">' + review + ` ${tr("por revisar")}</span>` : ""}</div>
+    `<div class="row"><span class="tag ${main === 50 ? "ok" : "warn"}">${main}${tr("/50 cartas")}</span>${leads.length === 1 && obj[id] === 1 ? "" : `<span class="tag warn">${leads.reduce((n, k) => n + obj[k], 0)}${tr(" líder")}</span>`}<span class="priceTag" id="prices" aria-live="polite"></span>${review ? '<span class="tag warn">' + review + ` ${tr("por revisar")}</span>` : ""}</div>
  ${over.length ? `<p>${tr("Revisa las copias de")} ` + over.join(", ") + "</p>" : ""}
  ${deck.raw ? `<p>${tr("Comprueba las cantidades, los premios y las cartas tapadas. Pulsa la imagen para ampliar o el nombre para editar.")}</p>` : main !== 50 ? `<p>${tr("Lista parcial. Confirma las cantidades antes de importarla.")}</p>` : ""}`;
-  $("#status").insertAdjacentHTML("beforeend", '<div id="prices" aria-live="polite"></div>');
   const quick = quickCounts(items,obj,main,leads);
   const line = (
     { id, qty, excluded, review, key, reason, die, unknownCatalog },
     i,
-  ) => `<div class="line ${excluded ? "excluded" : ""}"><button class="cardThumb" data-preview="${i}" aria-label="${tr("Ver carta")} · ${esc(card(id).name)}">${unknownCatalog && !Object.hasOwn(cards,id) ? `<canvas data-crop-thumb="${i}" width="78" height="110" aria-label="${esc(id)}"></canvas>` : `<img alt="" src="/card/${esc(key || card(id).key)}">`}</button><button data-edit="${i}"><span>${esc(card(id).name)}<small>${dots(id)} ${esc(id)} ${leader(id) ? tr("· Líder") : ""} ${review ? tr("· Revisar") : ""} ${die ? tr("· Dado") : ""} ${esc(tr(reason || ""))}</small>${excluded ? "" : `<small data-price="${esc(id)}" data-qty="${esc(qty)}"></small>`}${hint(items[i]) ? `<small class="learnHint">${hint(items[i])}</small>` : ""}</span></button>
+  ) => `<div class="line ${excluded ? "excluded" : ""}"><button class="cardThumb" data-preview="${i}" aria-label="${tr("Ver carta")} · ${esc(card(id).name)}">${unknownCatalog && !Object.hasOwn(cards,id) ? `<canvas data-crop-thumb="${i}" width="78" height="110" aria-label="${esc(id)}"></canvas>` : `<img alt="" src="/card/${esc(key || card(id).key)}">`}</button><div class="cardInfo"><button data-edit="${i}"><span>${esc(card(id).name)}<small>${dots(id)} ${esc(id)} ${review ? tr("· Revisar") : ""} ${die ? tr("· Dado") : ""} ${esc(tr(reason || ""))}</small>${hint(items[i]) ? `<small class="learnHint">${hint(items[i])}</small>` : ""}</span></button>${excluded ? "" : marketLink(id)}</div>
  ${excluded ? '<button data-restore="' + i + `" class="smallbtn">${tr("Incluir")}</button>` : `<div class="step"><button aria-label="${tr("Restar")}" data-delta="-1" data-index="${i}">−</button>${leader(id) ? `<b>${qty}</b>` : `<button data-quantity="${i}" aria-label="${tr("Corregir cantidad")}">${qty}</button>`}<button aria-label="${tr("Sumar")}" data-delta="1" data-index="${i}">+</button></div>`}${btn("exclude", "close", tr("Quitar")).replace("data-a", 'data-index="' + i + '" data-a')}</div>`;
   const indexed = items.map((c, i) => [c, i]);
   $("#list").innerHTML =
@@ -1197,7 +1196,7 @@ function update() {
           .map((pair) => line(...pair))
           .join("")
       : "");
-  showPrices(obj, id => card(id).kind || "Other", api);
+  showPrices(obj, api);
   if ($("#fanview"))
     $("#fanview").innerHTML = items
       .map(
