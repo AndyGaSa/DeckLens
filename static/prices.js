@@ -2,16 +2,16 @@ import { locale } from "./language.js?v=25";
 
 let pending, expires = 0;
 const labels = {
-  es: ["Coste estimado", "Parcial", "Sin precio", "Precio unitario", "Buscar en Cardmarket"],
-  en: ["Estimated cost", "Partial", "Unpriced", "Unit price", "Find on Cardmarket"],
-  ja: ["概算合計", "一部のみ", "価格不明", "単価", "Cardmarketで検索"],
+  es: ["Coste estimado", "Parcial", "Sin precio", "Precio unitario", "Ver precios y enlaces a Cardmarket en Limitless"],
+  en: ["Estimated cost", "Partial", "Unpriced", "Unit price", "View prices and Cardmarket links on Limitless"],
+  ja: ["概算合計", "一部のみ", "価格不明", "単価", "Limitlessで価格とCardmarketへのリンクを表示"],
 };
 
 export function marketLink(id) {
   if (!/^[A-Z0-9]+-\d{3}$/.test(id)) return "";
   const lang = locale().slice(0, 2);
-  const url = `https://www.cardmarket.com/${lang === "es" ? "es" : "en"}/OnePiece/Products/Search?searchString=${id}`;
-  return `<a class="priceTag" data-price="${id}" href="${url}" target="_blank" rel="noopener noreferrer" title="${labels[lang][4]} · ${id}">Cardmarket</a>`;
+  const url = `https://onepiece.limitlesstcg.com/cards/${id}`;
+  return `<a class="priceTag" data-price="${id}" href="${url}" target="_blank" rel="noopener noreferrer" title="${labels[lang][4]} · ${id}">Limitless</a>`;
 }
 
 export async function showPrices(counts, api) {
