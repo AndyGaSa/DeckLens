@@ -233,3 +233,7 @@ Environments: a push to `main` deploys to `production`. A manual run (workflow_d
 
 The cache volume is not yet on Azure Files, so cached data is lost when the container is replaced.
 
+
+### Share public deck links
+
+For an already published X deck, **Share deck** opens the phone's share menu (or copies the link on browsers without native sharing). The link `/mazo/<post-id>-<photo-index>` has a server-rendered Open Graph preview with the original caption, leader and deck photo; the recipient opens the existing deck with TXT copy/download without rescanning. Additional cached photos, including matchups, open separately. Preview appearance depends on the messaging app. The link refers to the current **public** version, not local or pending edits. Scan-only uploads and unpublished drafts are not published by this feature. Links follow the existing public gallery's retention and capacity limits; expired or removed entries return 404. No additional photos, credentials or user identifiers are stored.

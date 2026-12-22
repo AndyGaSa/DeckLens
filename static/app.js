@@ -1,5 +1,5 @@
 import {selection,rectify} from "./quad.js?v=22";
-import { tr, locale, initLanguage } from "./language.js?v=24";
+import { tr, locale, initLanguage } from "./language.js?v=25";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -20,6 +20,7 @@ const paths = {
   image: "M3 4h18v16H3zM3 17l5-5 4 4 4-5 5 5M15 8a1 1 0 1 0 2 0a1 1 0 1 0-2 0",
   grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   external: "M13 4h7v7m0-7L10 14m-1-9H4v15h15v-5",
+  share: "M12 16V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2",
   check: "M4 12l5 5L20 6",
   rotate: "M4 10a8 8 0 1 1 1 7M4 4v6h6",
   eye: "M2 12q10-16 20 0Q12 28 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
@@ -450,12 +451,26 @@ function route() {
   if (h.startsWith("#mazo/")) {
     const entry = feed.posts.find((x) => x.file === h.slice(6) + ".jpg");
     if (entry) {
-      history.replaceState(null, "", "#torneos");
+      history.replaceState(null, "", "/#torneos");
       tournaments();
       return openDeck(entry);
     }
-    toast(tr("Este ejemplo no está en la galería local."));
-    return tournaments();
+    const current = seq;
+    const slug = h.slice(6);
+    if (!/^\d{10,22}-[0-3]$/.test(slug)) return tournaments();
+    root.innerHTML = '<div class="loading"><span class="spinner"></span></div>';
+    api("shared/" + slug).then((entry) => {
+      if (seq !== current) return;
+      if (!feed.posts.some(x => x.file === entry.file)) feed.posts.push(entry);
+      history.replaceState(null, "", "/#torneos");
+      tournaments();
+      openDeck(entry);
+    }).catch(() => {
+      if (seq !== current) return;
+      toast(tr("Este mazo público ya no está disponible."));
+      tournaments();
+    });
+    return;
   }
   if (h === "#estadisticas") activityView();
   else if (h === "#torneos") tournaments();
@@ -688,6 +703,49 @@ function makeBuild(data, p, file, i, n) {
   }
   return d;
 }
+function shareable(d) {
+  return /^\d{10,22}-[0-3]\.jpg$/.test(d.file || "") &&
+    Boolean((d.community && (d.leader || d.manual)) ||
+      feed.posts.some(p => p.file === d.file && p.leader));
+}
+async function shareDeck(d) {
+  if (!shareable(d)) return;
+  if (ownsPublicReview(d) && reviewQueues.get(d.file)?.pending) {
+    return toast(tr("Espera a que se guarde la revisión pública."));
+  }
+  const link = new URL("/mazo/" + d.file.slice(0, -4), location.origin).href;
+  const title = card(d.manual?.leader || d.leader).name + " · DeckLens";
+  // A share URL represents the public snapshot, not any private local edits.
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, text: tr("Mazo y lista TXT en DeckLens"), url: link });
+      return;
+    } catch (e) {
+      if (e.name === "AbortError") return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(link);
+    toast(tr("Enlace del mazo copiado."));
+  } catch {
+    dialog(tr("Compartir mazo"), '<input readonly value="' + esc(link) + '">');
+    modal.querySelector("input").select();
+  }
+}
+function postContext(d) {
+  if (!d.post) return "";
+  const media = (d.post.media || (d.post.photos || []).map(p => p.file)).filter(name =>
+    name !== d.file && /^\d{10,22}-[0-3]\.jpg$/.test(name));
+  if (!d.post.text && !media.length) return "";
+  return `<details class="panel post-context" ${d.community ? "open" : ""}>
+    <summary>${tr("Publicación de @")}${esc(d.author)}</summary>
+    ${d.post.text ? `<p style="white-space:pre-line">${esc(d.post.text)}</p>` : ""}
+    ${media.length ? `<div class="post-media">${media.map((name, i) =>
+      `<a href="/photo/${esc(name)}" target="_blank" rel="noopener noreferrer"
+        aria-label="${tr("Ver foto del post")} ${i+1}"><img loading="lazy"
+        src="/photo/${esc(name)}?small=true" alt="${tr("Ver foto del post")} ${i+1}"></a>`).join("")}</div>` : ""}
+  </details>`;
+}
 function editor() {
   const d = deck,
     src = d.file
@@ -707,12 +765,12 @@ function editor() {
  ${d.upload ? `<div class="row"><select id="mode" aria-label="${tr("Tipo de imagen")}"><option value="auto">${tr("Automático")}</option><option value="photo">${tr("Foto de mesa")}</option><option value="digital">${tr("Captura digital")}</option><option value="corner">${tr("Captura ×N")}</option></select><button data-a="rescan">${tr("Reanalizar")}</button></div>` : ""}</div>`
      : '<div class="panel fanview" id="fanview"></div>'
  }
- ${d.post?.text ? `<details class="panel"><summary>${tr("Publicación de @")}${esc(d.author)}</summary><p style="white-space:pre-line">${esc(d.post.text)}</p></details>` : ""}
+  ${postContext(d)}
  <div id="compare"></div></section>
  <section class="panel deck">
  ${ref ? `<div class="tabs"><button class="${!d.raw ? "on" : ""}" data-a="transcribed">${tr("Revisión manual")}</button><button class="${d.raw ? "on" : ""}" data-a="raw">${tr("Lectura automática")}</button></div>` : ""}
  <div class="between"><h2>${tr("Lista del mazo")}</h2><button class="smallbtn" data-a="add">${icon("plus")}${tr("Añadir")}</button></div>
- <div id="status"></div><div class="tools"><button class="primary" data-a="copy">${icon("copy")}${tr("Copiar")}</button><button data-a="download">${icon("download")}TXT</button><button data-a="save">${icon("bookmark")}${tr("Guardar")}</button>${d.savedId ? btn("delete", "trash", tr("Eliminar lista")) : ""}</div>
+ <div id="status"></div><div class="tools"><button class="primary" data-a="copy">${icon("copy")}${tr("Copiar")}</button><button data-a="download">${icon("download")}TXT</button><button data-a="save">${icon("bookmark")}${tr("Guardar")}</button>${shareable(d) ? `<button data-a="share" title="${tr("Compartir versión pública")}">${icon("share")}${tr("Compartir mazo")}</button>` : ""}${d.savedId ? btn("delete", "trash", tr("Eliminar lista")) : ""}</div>
  <div id="publicReview"></div><div id="list"></div></section></div>`;
   if (src) {
     const image = new Image();
@@ -1767,6 +1825,7 @@ root.onclick = async (e) => {
     location.hash = "guardados";
     return;
   }
+  if (a === "share") return shareDeck(deck);
   if (a === "copy") return clip(obj, deck);
   if (a === "download") {
     if (!validLimits(obj)) return copyLimitNotice();
@@ -1847,9 +1906,26 @@ setInterval(syncCatalog,300000);
 document.addEventListener("visibilitychange",syncCatalog);
 if (location.hash !== "#estadisticas") visitStage("opens");
 try {
-  [cards, feed] = await Promise.all([api("catalog"), api("feed")]);
-  window.onhashchange = route;
-  route();
+  const sharedPath = location.pathname.match(/^\/mazo\/(\d{10,22}-[0-3])$/);
+  if (sharedPath) {
+    // The preview link is independent of the gallery's size or availability.
+    // Fetch the published snapshot directly, even if it is outside the feed.
+    let entry;
+    [cards, entry] = await Promise.all([api("catalog"), api("shared/" + sharedPath[1])]);
+    feed = { posts: [entry], meta: [], prints: 0 };
+    window.onhashchange = route;
+    history.replaceState(null, "", "/#torneos");
+    openDeck(entry);
+    api("feed").then(data => {
+      if (!data.posts.some(p => p.file === entry.file)) data.posts.push(entry);
+      feed = data;
+      if (location.hash === "#torneos" || location.hash === "#inicio") route();
+    }).catch(() => {});
+  } else {
+    [cards, feed] = await Promise.all([api("catalog"), api("feed")]);
+    window.onhashchange = route;
+    route();
+  }
 } catch (e) {
   if (visitEvents.has("opens")) visitStage("error_other");
   if (location.hash === "#estadisticas") activityView();
