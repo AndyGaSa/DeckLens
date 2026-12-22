@@ -263,6 +263,33 @@ def upper_badge(tile):
     return votes[0] if len(votes)>=2 and len(set(votes))==1 else None
 
 
+def metahub_badge(frame, q):
+    """Read the white ×N pill extending outside the top left of the card."""
+    x, y = q[0]
+    width = q[1, 0] - x
+    if width < 55 or abs(q[1, 1] - y) > .05 * width:
+        return None
+    left, top = max(0, round(x - .16 * width)), max(0, round(y - .18 * width))
+    crop = frame[top:round(y + .36 * width), left:round(x + .5 * width)]
+    if not crop.size:
+        return None
+    gray = cv.cvtColor(crop, cv.COLOR_BGR2GRAY)
+    _, stats, _ = _components(gray > 195)
+    for u, v, w, h, area in stats:
+        if not (.38 * width < w < .52 * width and 1.25 < w / h < 1.55
+                and .58 < area / (w * h) < .84
+                and abs(left + u - x + .05 * width) < .06 * width
+                and abs(top + v - y + .075 * width) < .06 * width):
+            continue
+        pad = round(h * .19)
+        ink = gray[v + pad:v + h - pad, u:u + w] < 130
+        if _match(ink[:, round(.12 * w):w // 2], "x"):
+            digit = _match(ink[:, w // 2:w - round(.14 * w)], "1234")
+            if digit:
+                return int(digit)
+    return None
+
+
 def apply_upper(frame, items, cards):
     dims = np.float32(frame.shape[1::-1])
     readings = []
@@ -275,7 +302,7 @@ def apply_upper(frame, items, cards):
         if q.shape!=(4,2) or not np.isfinite(q).all() or q[1,0]-q[0,0]<55:
             continue
         matrix = cv.getPerspectiveTransform(q,np.float32([[0,0],[210,0],[210,294],[0,294]]))
-        qty = upper_badge(cv.warpPerspective(frame,matrix,(210,60)))
+        qty = metahub_badge(frame, q) or upper_badge(cv.warpPerspective(frame,matrix,(210,60)))
         if qty and qty <= allowed_copies(row["id"]):
             readings.append((row,qty))
     if len(readings) < max(5,.65*len(candidates)):

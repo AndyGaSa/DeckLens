@@ -40,6 +40,25 @@ class Corner(unittest.TestCase):
         ):
             dc.apply(self.frame, self.scan, self.cards)
 
+    def test_metahub_white_pills(self):
+        from PIL import Image, ImageDraw, ImageFont
+
+        image = Image.fromarray(self.frame)
+        draw = ImageDraw.Draw(image)
+        font = ImageFont.truetype("DejaVuSans-Bold.ttf", 17)
+        for qty, quad in self.badges:
+            x, y = map(int, quad[0])
+            draw.rounded_rectangle((x-5, y-7, x+38, y+24), 15, fill="white")
+            draw.text((x+9, y+9), "×", font=font, fill="black", anchor="mm")
+            draw.text((x+24, y+9), str(qty), font=font, fill="black", anchor="mm")
+        self.frame = np.asarray(image)
+        self.apply()
+        self.assertEqual([item["qty"] for item in self.items], [1, 2, 3, 4] * 2 + [1])
+
+    def test_metahub_ignores_plain_white_corner(self):
+        self.frame[3:35, 10:54] = 255
+        self.assertIsNone(dc.metahub_badge(self.frame, self.badges[0][1]))
+
     def test_blank_and_photos(self):
         self.assertFalse(dc.cells(self.frame, self.items, self.cards))
         self.scan["mode"] = "photo"
