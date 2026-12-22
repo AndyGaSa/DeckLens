@@ -26,6 +26,7 @@ import catalog_sync
 import idle_training
 import learning
 import sharing
+import prices
 import sources as src
 import vision as v
 from examples import examples
@@ -91,6 +92,11 @@ def shared_deck(slug: str):
     if entry is None:
         raise HTTPException(404, "Este mazo público ya no está disponible.")
     return entry
+
+
+@app.get("/api/prices")
+def deck_prices():
+    return prices.market()
 
 
 @app.get("/api/catalog/status")
