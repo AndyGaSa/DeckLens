@@ -59,6 +59,21 @@ class Corner(unittest.TestCase):
         self.frame[3:35, 10:54] = 255
         self.assertIsNone(dc.metahub_badge(self.frame, self.badges[0][1]))
 
+    def test_small_metahub_three_without_optional_fonts(self):
+        # Thresholded 32 × 44 badge on the 8-cost card, Young_TDB 2134948646349381723.
+        bits = bytes.fromhex(
+            "0001c8f0000003fffffc0000fffffff0003fffffff8007fffffffc00ffffffff"
+            "f01fffffffff01fffffffff83fffffffffc7fffffc7ffc7fffff01ffe7ffffe0"
+            "0ffefff18c007feffe004387feffe007f0ffefff00fc0ffffff81fc1ffffff00"
+            "fc0fffffe007f87feffe004387fe7ff18c007fe7ffffe00ffe7fffff00ffc3ff"
+            "fff83ffc3fffffffff81fffffffff80fffffffff007fffffffe003fffffffc00"
+            "1fffffff00007fffffc00000fffff000"
+        )
+        badge = np.unpackbits(np.frombuffer(bits, dtype=np.uint8)).reshape(32, 44)
+        self.frame[3:35, 10:54] = badge[:, :, None] * 255
+        with patch.object(dc, "_templates", return_value=dc._templates()[:26]):
+            self.assertEqual(dc.metahub_badge(self.frame, self.badges[0][1]), 3)
+
     def test_blank_and_photos(self):
         self.assertFalse(dc.cells(self.frame, self.items, self.cards))
         self.scan["mode"] = "photo"
