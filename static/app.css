@@ -577,6 +577,14 @@ dialog label {
   display: block;
   margin: 16px 0 7px;
 }
+.scan-options {
+  display: grid;
+  gap: 10px;
+}
+.scan-options button {
+  min-height: 48px;
+  white-space: normal;
+}
 dialog form .primary {
   width: 100%;
   margin: 16px 0 10px;

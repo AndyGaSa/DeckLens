@@ -58,9 +58,22 @@ with tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
             page.set_viewport_size({"width":375,"height":812})
             page.click('[data-a="new-scan"]')
             assert page.locator("#newImage").is_visible()
-            page.click("#newLink")
+            link = page.locator("#newLink")
+            assert link.evaluate("""button => {
+                const style = getComputedStyle(button);
+                const dialog = button.closest("dialog");
+                return style.color === getComputedStyle(dialog).color &&
+                    dialog.scrollWidth <= dialog.clientWidth;
+            }""")
+            link.click()
             assert page.locator("#url").is_visible()
-            page.keyboard.press("Escape")
+            second = "https://twitter.com/Fixture/status/2134948646349381723"
+            page.fill("#url", second)
+            page.uncheck("#sharePublic")
+            with page.expect_response(BASE + "/api/read") as response:
+                page.click("#analyzePost")
+            assert response.value.request.post_data_json == {"url": second, "share_public": False}
+            page.wait_for_selector("#list .line")
             assert not page.request.get(BASE+"/api/feed").json()["posts"]
             with page.expect_download():
                 page.click('[data-a="download"]')
@@ -69,7 +82,7 @@ with tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
             page.get_by_role("heading",name="Dónde se atascan").wait_for()
             day = page.request.get(BASE+"/api/activity").json()["days"][-1]
             assert all(day[k] >= 1 for k in ("opens","attempts","results","exports","partial"))
-            assert day["scans"] == 2 and day["shared"] == 0
+            assert day["scans"] == 3 and day["shared"] == 0
             other = browser.new_page()
             other.goto(BASE)
             other.click('[data-a="link"]')

@@ -198,7 +198,7 @@ function dialog(title, body) {
     btn("close", "close", tr("Cerrar")) +
     "</div>" +
     body;
-  modal.showModal();
+  if (!modal.open) modal.showModal();
 }
 modal.onclick = (e) => {
   if (
@@ -1704,11 +1704,11 @@ root.onclick = async (e) => {
     return;
   }
   if (a === "new-scan" || a === "new-scan-options") {
-    dialog(tr("Nuevo escaneo"), `<div class="actions">
+    dialog(tr("Nuevo escaneo"), `<div class="scan-options">
       <button class="primary" id="newImage">${icon("upload")}${tr("Subir imagen")}</button>
-      <button class="ghost" id="newLink">${icon("x")}${tr("Pegar enlace de X")}</button></div>`);
+      <button id="newLink">${icon("x")}${tr("Pegar enlace de X")}</button></div>`);
     $("#newImage").onclick = () => { modal.close(); $("#image").click(); };
-    $("#newLink").onclick = () => { modal.close(); linkDialog(); };
+    $("#newLink").onclick = () => linkDialog();
     return;
   }
   if (a === "link") return linkDialog();
