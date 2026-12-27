@@ -5,3 +5,5 @@ cache
 .ruff_cache
 __pycache__
 *.zip
+
+.env*

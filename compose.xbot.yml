@@ -1,0 +1,12 @@
+services:
+  decklens:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file: .env.xbot
+    volumes:
+      - data:/app/cache
+volumes:
+  data:
+    name: decklens-data

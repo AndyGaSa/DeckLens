@@ -39,6 +39,8 @@ async def lifespan(_app):
     regional.start()
     stop, runner = idle_training.start()
     catalog_sync.start(stop)
+    import xbot
+    xbot.start(stop)
     try:
         yield
     finally:
