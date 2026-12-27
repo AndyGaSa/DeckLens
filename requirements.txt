@@ -6,3 +6,4 @@ fastapi>=0.121,<1
 uvicorn>=0.35,<1
 python-multipart>=0.0.22,<1
 zxing-cpp==3.2.2
+requests-oauthlib==2.0.0
