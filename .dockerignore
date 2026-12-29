@@ -5,3 +5,6 @@ cache
 .ruff_cache
 __pycache__
 *.zip
+
+node_modules/
+dist/

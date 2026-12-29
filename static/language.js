@@ -7,42 +7,52 @@ const english = {
   "Espera a que se guarde la revisión pública.": "Wait for the public review to save.",
   "Este mazo público ya no está disponible.": "This public deck is no longer available.",
   "Ver foto del post": "View post photo",
-  "Habitual": "Common", "Total": "Total",
+  Habitual: "Common",
+  Total: "Total",
   "Copia localizada por ilustración": "Copy located by artwork",
-  "Arrastra las cuatro esquinas. El punto naranja marca la superior izquierda. Mueve el centro para desplazar el marco.": "Drag the four corners. Orange marks the top left. Drag the middle to move the frame.",
-  "Usamos estadísticas anónimas para mejorar el escáner.": "We use anonymous statistics to improve the scanner.",
-  "Sumamos los cambios por tipo de imagen durante 90 días sin enviar códigos, fotos ni identificadores en estos informes. Las revisiones compartidas en Torneos son públicas. Puedes borrar aportaciones visuales anteriores desde este navegador.": "We aggregate edits by image type for 90 days. Reports contain no card IDs, photos or identifiers. Tournament reviews are public. You can delete past visual contributions from this browser.",
-  "Correcciones contabilizadas automáticamente. Pueden incluir ajustes de mazo.": "Automatically counted edits may include deck changes.",
+  "Arrastra las cuatro esquinas. El punto naranja marca la superior izquierda. Mueve el centro para desplazar el marco.":
+    "Drag the four corners. Orange marks the top left. Drag the middle to move the frame.",
+  "Usamos estadísticas anónimas para mejorar el escáner.":
+    "We use anonymous statistics to improve the scanner.",
+  "Sumamos los cambios por tipo de imagen durante 90 días sin enviar códigos, fotos ni identificadores en estos informes. Las revisiones compartidas en Torneos son públicas. Puedes borrar aportaciones visuales anteriores desde este navegador.":
+    "We aggregate edits by image type for 90 days. Reports contain no card IDs, photos or identifiers. Tournament reviews are public. You can delete past visual contributions from this browser.",
+  "Correcciones contabilizadas automáticamente. Pueden incluir ajustes de mazo.":
+    "Automatically counted edits may include deck changes.",
   "Catálogo oficial": "Official catalog",
   "Última comprobación completa": "Last complete check",
   "Imágenes nuevas indexadas": "New images indexed",
-  "Pendientes": "Pending",
-  "Errores": "Errors",
+  Pendientes: "Pending",
+  Errores: "Errors",
   "Multiplicador superior": "Top multiplier",
   "Revisión actualizada desde Torneos.": "Updated from Tournaments.",
   "Añadir líder": "Add leader",
-  "Falta el líder. Añádelo para publicar el mazo completo.": "Add the missing leader to publish the complete deck.",
-  "Solo quien compartió este mazo puede cambiarlo en Torneos.": "Only the person who shared this deck can update it in Tournaments.",
+  "Falta el líder. Añádelo para publicar el mazo completo.":
+    "Add the missing leader to publish the complete deck.",
+  "Solo quien compartió este mazo puede cambiarlo en Torneos.":
+    "Only the person who shared this deck can update it in Tournaments.",
   "Lectura automática ×N aplicada": "Automatic ×N counts applied",
   "Lectura ×N deshecha": "×N counts undone",
   "Volver a aplicar ×N": "Reapply ×N",
   "Código impreso": "Printed card ID",
   "Fotos de desarrollo de X": "Development photos from X",
-  "Evaluadas": "Evaluated",
+  Evaluadas: "Evaluated",
   "Con regiones utilizables": "With usable regions",
   "Pendientes de reintento": "Awaiting retry",
-  "Se comprueban enlaces directos aunque falle la consulta de perfiles.": "Direct links are checked even if profile discovery fails.",
+  "Se comprueban enlaces directos aunque falle la consulta de perfiles.":
+    "Direct links are checked even if profile discovery fails.",
   "Conteo de pilas físicas": "Physical stack counting",
   "Fuentes independientes": "Independent sources",
   "Fotos de entrenamiento": "Training photos",
   "Fotos de validación": "Validation photos",
   "Mejoras verificadas": "Verified improvements",
   "Faltan fuentes independientes.": "More independent sources needed.",
-  "Faltan fotos independientes o variedad de cantidades.": "More independent photos or a wider range of counts needed.",
+  "Faltan fotos independientes o variedad de cantidades.":
+    "More independent photos or a wider range of counts needed.",
   "Faltan mejoras verificadas.": "More verified improvements needed.",
   "Se descartó el ajuste por una predicción incorrecta.": "An incorrect prediction blocked this update.",
   "Sugerencias activas. Tú decides si aplicarlas.": "Suggestions enabled. You decide whether to apply them.",
-  "Los mínimos se aplican tras separar fuentes y cartas. Los cambios anónimos no entrenan el modelo.": "Minimums apply after splitting sources and cards. Anonymous edits are excluded from training.",
+  "Los mínimos se aplican tras separar fuentes y cartas. Los cambios anónimos no entrenan el modelo.":
+    "Minimums apply after splitting sources and cards. Anonymous edits are excluded from training.",
   "Detectadas → finales": "Detected → final counts",
   "Aumentos con copias separadas": "Increases with separate copies",
   "Aplicar cambios": "Apply changes",
@@ -56,27 +66,34 @@ const english = {
   "Código bajo la carta": "Code below the card",
   "Cartas actualizadas por ×N": "Cards updated from ×N",
   "Revisa las cantidades antes de exportar.": "Check quantities before exporting.",
-  "No se confirmaron cambios por ×N. Puedes corregir la lista manualmente.": "No ×N changes confirmed. You can edit the list manually.",
+  "No se confirmaron cambios por ×N. Puedes corregir la lista manualmente.":
+    "No ×N changes confirmed. You can edit the list manually.",
   "Ayuda a la comunidad": "Help the community",
-  "Al exportar contamos los cambios de forma anónima. Compartir huellas visuales es opcional.": "We count edits anonymously on export. Sharing visual fingerprints is optional.",
-  "Al guardar, copiar o descargar un mazo editado, sumamos los cambios por tipo de imagen durante 90 días. Estos totales no incluyen cartas, fotos ni identificadores.": "When you save, copy or download an edited deck, we count changes by image type for 90 days. These totals contain no cards, photos or identifiers.",
+  "Al exportar contamos los cambios de forma anónima. Compartir huellas visuales es opcional.":
+    "We count edits anonymously on export. Sharing visual fingerprints is optional.",
+  "Al guardar, copiar o descargar un mazo editado, sumamos los cambios por tipo de imagen durante 90 días. Estos totales no incluyen cartas, fotos ni identificadores.":
+    "When you save, copy or download an edited deck, we count changes by image type for 90 days. These totals contain no cards, photos or identifiers.",
   "Listas editadas": "Edited lists",
   "Códigos añadidos": "Codes added",
   "Códigos retirados": "Codes removed",
   "Cantidades aumentadas": "Quantities increased",
   "Cantidades reducidas": "Quantities decreased",
   "Cambios de la comunidad · 7 días": "Community edits · 7 days",
-  "Cambios al guardar o exportar. Pueden incluir ajustes de mazo.": "Edits on save or export. These may include deck adjustments.",
+  "Cambios al guardar o exportar. Pueden incluir ajustes de mazo.":
+    "Edits on save or export. These may include deck adjustments.",
 
-  "He contado todas las copias visibles en esta pila. Podré compartir el recuento después.": "I counted all visible copies in this stack. I can share this count later.",
-  "¿Falta esta carta? Comprueba la imagen y elige las copias.": "Missing a card? Check the image and choose the number of copies.",
-  "Descartar": "Dismiss",
-  "Revisar": "Review",
+  "He contado todas las copias visibles en esta pila. Podré compartir el recuento después.":
+    "I counted all visible copies in this stack. I can share this count later.",
+  "¿Falta esta carta? Comprueba la imagen y elige las copias.":
+    "Missing a card? Check the image and choose the number of copies.",
+  Descartar: "Dismiss",
+  Revisar: "Review",
   "Buscar en la foto": "Find in photo",
-  "Reiniciar": "Reset",
+  Reiniciar: "Reset",
   "Toca una esquina de la carta que falta.": "Tap one corner of the missing card.",
   "Toca la esquina opuesta de la misma carta.": "Tap the opposite corner of the same card.",
-  "Ajusta la segunda esquina para incluir una carta vertical.": "Adjust the second corner to frame one upright card.",
+  "Ajusta la segunda esquina para incluir una carta vertical.":
+    "Adjust the second corner to frame one upright card.",
   "Solo se enviará el recorte para buscar coincidencias.": "Only the crop will be sent to find matches.",
   "Buscando coincidencias…": "Finding matches…",
   "No se pudo buscar. Vuelve a intentarlo.": "Search failed. Please try again.",
@@ -90,7 +107,7 @@ const english = {
   "Cantidades erróneas": "Wrong quantities",
   "Son fotos conocidas, no una prueba con mazos nuevos.": "These are known photos, not a test on new decks.",
   "Activado en ratos libres": "Enabled while idle",
-  "Desactivado": "Disabled",
+  Desactivado: "Disabled",
   "Último ciclo": "Last run",
   "X no respondió en la última comprobación": "X was unavailable on the last check",
   "Empezaron un escaneo": "Started a scan",
@@ -106,8 +123,8 @@ const english = {
   "Servidor ocupado": "Server busy",
   "Otro error": "Other error",
   "Directo o sin origen": "Direct or no referrer",
-  "Otros": "Other",
-  "Estadísticas": "Stats",
+  Otros: "Other",
+  Estadísticas: "Stats",
   "Uso de DeckLens por día. Las aperturas no son personas únicas.":
     "DeckLens usage by day. Openings are not unique people.",
   "Cargando estadísticas…": "Loading stats…",
@@ -117,12 +134,12 @@ const english = {
   "Nuevos mazos compartidos": "Newly shared decks",
   "Correcciones aportadas": "Contributed corrections",
   "Últimos 7 días": "Last 7 days",
-  "Hoy": "Today",
+  Hoy: "Today",
   "Datos desde": "Data since",
   "El registro empieza ahora.": "Tracking has just started.",
   "El trabajo automático no cuenta como uso.": "Background work does not count as usage.",
   "Actividad de los últimos 14 días": "Activity in the last 14 days",
-  "Día": "Day",
+  Día: "Day",
   "Aprendizaje en segundo plano": "Background learning",
   "Fuentes verificadas": "Verified sources",
   "Enlaces pendientes": "Pending links",
@@ -170,16 +187,14 @@ const english = {
   "Carta identificada": "Identified card",
   "Cargando carta…": "Loading card…",
   "Pulsa la carta para ampliar.": "Tap the card to zoom in.",
-  "Solo está disponible la miniatura local.":
-    "Only the local thumbnail is available.",
+  "Solo está disponible la miniatura local.": "Only the local thumbnail is available.",
   "Solo carta": "Card only",
   "Comparar con foto": "Compare with photo",
   "¿Quieres contribuir?": "Want to contribute?",
   "Solo si compartes correcciones, guardamos huellas visuales, medidas de bordes, recuento y un identificador seudónimo. No guardamos tu foto para entrenar. Las aportaciones se usan durante 90 días. Puedes borrarlas en Datos y privacidad mientras conserves los datos de este navegador.":
     "Only when you share corrections do we store visual fingerprints, edge measurements, counts and a pseudonymous ID. We do not store your photo for training. Contributions are used for 90 days. You can delete them in Data and privacy while you keep this browser's data.",
   "Borrar mis aportaciones": "Delete my contributions",
-  "¿Borrar todas las aportaciones de este navegador?":
-    "Delete all contributions from this browser?",
+  "¿Borrar todas las aportaciones de este navegador?": "Delete all contributions from this browser?",
   "Aportaciones borradas": "Contributions deleted",
   "Tu corrección": "Your correction",
   Comunidad: "Community",
@@ -189,18 +204,14 @@ const english = {
   "Acepto y comparto": "I agree and share",
   "Gracias por enseñar a DeckLens": "Thanks for teaching DeckLens",
   "Usar sugerencia": "Use suggestion",
-  "Confirma el envío desde este navegador.":
-    "Confirm submission from this browser.",
-  "El escaneo ha caducado. Vuelve a analizar la imagen.":
-    "Scan expired. Scan the image again.",
+  "Confirma el envío desde este navegador.": "Confirm submission from this browser.",
+  "El escaneo ha caducado. Vuelve a analizar la imagen.": "Scan expired. Scan the image again.",
   "Revisa los códigos y las cantidades.": "Check codes and quantities.",
-  "Límite de aportaciones alcanzado. Inténtalo más tarde.":
-    "Contribution limit reached. Try again later.",
+  "Límite de aportaciones alcanzado. Inténtalo más tarde.": "Contribution limit reached. Try again later.",
   "No se pudieron guardar las correcciones.": "Could not save corrections.",
   "Falta la clave del navegador.": "Browser key missing.",
   "No se pudieron borrar las correcciones.": "Could not delete corrections.",
-  "1. Sube una imagen o pega un enlace de X.":
-    "1. Upload an image or paste an X link.",
+  "1. Sube una imagen o pega un enlace de X.": "1. Upload an image or paste an X link.",
   "El escáner busca las cartas en la foto, incluso con el mazo girado. En capturas digitales intenta leer también los códigos y las cantidades.":
     "DeckLens looks for cards even when the deck is sideways. For screenshots, it also tries to read card codes and quantities.",
   "2. Revisa las copias.": "2. Check the counts.",
@@ -220,8 +231,7 @@ const english = {
     "Turn a photo or screenshot of your deck into a list you can import into the simulator.",
   "Subir imagen": "Upload image",
   "Pegar enlace de X": "Paste X link",
-  "O arrastra aquí una imagen · JPG, PNG o WebP":
-    "Or drop an image here · JPG, PNG or WebP",
+  "O arrastra aquí una imagen · JPG, PNG o WebP": "Or drop an image here · JPG, PNG or WebP",
   "Mazo de": "Deck by",
   "No hay mazos para esta búsqueda.": "No decks match your search.",
   "Mazos de torneo": "Tournament decks",
@@ -239,8 +249,7 @@ const english = {
   Ganador: "Winner",
   Construcción: "Deck build",
   Guardados: "Saved",
-  "Tus listas se guardan en este navegador.":
-    "Your decks are saved in this browser.",
+  "Tus listas se guardan en este navegador.": "Your decks are saved in this browser.",
   "Aún no hay mazos guardados": "No saved decks yet",
   "Escanear un mazo": "Scan a deck",
   "Usa un post público. Se analizarán todas las imágenes. Si hay varios mazos, podrás elegir cada uno por separado.":
@@ -255,8 +264,7 @@ const english = {
   Cancelar: "Cancel",
   Mazo: "Deck",
   "Mazos de la publicación": "Decks in this post",
-  "Pulsa otra foto para analizarla por separado.":
-    "Tap another photo to scan it separately.",
+  "Pulsa otra foto para analizarla por separado.": "Tap another photo to scan it separately.",
   "Tipo de imagen": "Image type",
   Automático: "Auto",
   "Foto de mesa": "Tabletop photo",
@@ -288,8 +296,7 @@ const english = {
   "No se han localizado cartas. Prueba otro encuadre o añade cartas del catálogo.":
     "No cards found. Try a different crop or add cards from the catalog.",
   Apartadas: "Set aside",
-  "Frecuentes en esas listas y ausentes aquí":
-    "Common in those lists and missing here",
+  "Frecuentes en esas listas y ausentes aquí": "Common in those lists and missing here",
   "Comparar con GumGum": "Compare with GumGum",
   "Consultar lista": "View list",
   "Nombre o código, p. ej. OP09-042": "Name or code, e.g. OP09-042",
@@ -306,8 +313,7 @@ const english = {
   Escáner: "Scan",
   "Cómo funciona": "How it works",
   "Datos y privacidad": "Data and privacy",
-  "DeckLens · Proyecto independiente de One Piece TCG":
-    "DeckLens · Independent One Piece TCG project",
+  "DeckLens · Proyecto independiente de One Piece TCG": "DeckLens · Independent One Piece TCG project",
   "Cargando catálogo…": "Loading catalog…",
   "Sin líder": "No leader",
   "No se pudo completar la operación.": "Request failed. Please try again.",
@@ -319,12 +325,10 @@ const english = {
   "Publicaciones de X": "X posts",
   "Ejemplos revisados e importaciones de este navegador.":
     "Reviewed examples and posts imported in this browser.",
-  "Listas públicas recientes de GumGum.gg.":
-    "Recent public decks from GumGum.gg.",
+  "Listas públicas recientes de GumGum.gg.": "Recent public decks from GumGum.gg.",
   "Consultar perfiles": "Check profiles",
   Actualizar: "Refresh",
-  "Este ejemplo no está en la galería local.":
-    "This example is not in the local gallery.",
+  "Este ejemplo no está en la galería local.": "This example is not in the local gallery.",
   "Leyendo las fotos de X": "Reading photos from X",
   "Buscando cartas": "Looking for cards",
   "No hay espacio en el navegador para el historial. Puedes descargar el TXT.":
@@ -334,8 +338,7 @@ const english = {
   "Foto del mazo": "Deck photo",
   "Girar imagen": "Rotate image",
   "Eliminar lista": "Delete list",
-  "Prueba el enlace de X para buscar la imagen original.":
-    "Try an X link to get the original image.",
+  "Prueba el enlace de X para buscar la imagen original.": "Try an X link to get the original image.",
   "Si tienes una foto de mayor resolución, súbela para comparar.":
     "Upload a higher-resolution photo to compare.",
   "Subir otra imagen": "Upload another image",
@@ -383,61 +386,51 @@ const english = {
   "Parcialmente tapada": "Partially covered",
   "Pila vertical": "Vertical stack",
   "Otra foto del post": "Another photo in the post",
-  "GumGum no responde. Se conserva la última copia.":
-    "GumGum is unavailable. Showing the last snapshot.",
+  "GumGum no responde. Se conserva la última copia.": "GumGum is unavailable. Showing the last snapshot.",
   "No se pudo leer X.": "Could not read X.",
   "X ha limitado el perfil. Puedes pegar enlaces de publicaciones individuales.":
     "X restricted this profile. Paste individual post links instead.",
-  "Hay otro análisis en curso.":
-    "Another scan is running. Please try again shortly.",
+  "Hay otro análisis en curso.": "Another scan is running. Please try again shortly.",
   "El archivo supera 21 MB.": "File exceeds 21 MB.",
   "Usa una imagen JPG, PNG o WebP de entre 75 px por lado y 26 megapíxeles.":
     "Choose a JPG, PNG or WebP of at least 75 px per side and up to 26 megapixels.",
-  "Usa un enlace de publicación de x.com o twitter.com.":
-    "Enter a post link from x.com or twitter.com.",
+  "Usa un enlace de publicación de x.com o twitter.com.": "Enter a post link from x.com or twitter.com.",
   "No se pudo leer el post público. Prueba subiendo la foto.":
     "Could not read the public post. Try uploading the photo.",
-  "No se pudo descargar ninguna foto de X.":
-    "Could not download any photos from X.",
+  "No se pudo descargar ninguna foto de X.": "Could not download any photos from X.",
   "Regional de París": "Paris Regional",
   "Treasure Cup de Montreal": "Montreal Treasure Cup",
   "Treasure Cup de París": "Paris Treasure Cup",
   "Luffy RP · Evento sin confirmar": "RP Luffy · Unconfirmed event",
   "Luffy con Alvida · Japón": "Luffy with Alvida · Japan",
   "Analizar imagen": "Scan image",
-  "listas del mismo líder en la muestra.":
-    "lists with the same leader in this sample.",
+  "listas del mismo líder en la muestra.": "lists with the same leader in this sample.",
 };
 let language = "es";
 try {
-  const saved=localStorage.getItem("dl.language");
-  if (["en","ja"].includes(saved)) language=saved;
+  const saved = localStorage.getItem("dl.language");
+  if (["en", "ja"].includes(saved)) language = saved;
 } catch {
   /* use the default when storage is disabled */
 }
 
-export const locale = () => language==="ja" ? "ja-JP" : (language === "en" ? "en-GB" : "es-ES");
+export const locale = () => (language === "ja" ? "ja-JP" : language === "en" ? "en-GB" : "es-ES");
 export const tr = (text) =>
-  language === "ja" && Object.hasOwn(japanese,text) ? japanese[text] :
-  language === "en" && Object.hasOwn(english, text) ? english[text] : text;
+  language === "ja" && Object.hasOwn(japanese, text)
+    ? japanese[text]
+    : language === "en" && Object.hasOwn(english, text)
+      ? english[text]
+      : text;
 
 export function initLanguage(render) {
   const picker = document.querySelector("#language");
-  const labels = Array.from(document.querySelectorAll("[data-label]"), (el) => [
-    el,
-    el.textContent.trim(),
-  ]);
+  const labels = Array.from(document.querySelectorAll("[data-label]"), (el) => [el, el.textContent.trim()]);
   function apply() {
     document.documentElement.lang = language;
     picker.value = language;
-    picker.setAttribute(
-      "aria-label",
-      language === "ja" ? "言語" : language === "en" ? "Language" : "Idioma",
-    );
+    picker.setAttribute("aria-label", language === "ja" ? "言語" : language === "en" ? "Language" : "Idioma");
     for (const [el, label] of labels) el.textContent = tr(label);
-    document
-      .querySelector("#help")
-      .setAttribute("aria-label", tr("Cómo funciona"));
+    document.querySelector("#help").setAttribute("aria-label", tr("Cómo funciona"));
   }
   apply();
   picker.onchange = () => {

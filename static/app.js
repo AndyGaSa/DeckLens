@@ -1,5 +1,5 @@
 import { showPrices, marketLink } from "./prices.js?v=3";
-import {selection,rectify} from "./quad.js?v=22";
+import { selection, rectify } from "./quad.js?v=22";
 import { tr, locale, initLanguage } from "./language.js?v=25";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
@@ -37,18 +37,13 @@ document
 const esc = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
 const get = (k) => JSON.parse(localStorage.getItem("dl." + k) || "[]");
 const put = (k, v) =>
   localStorage.setItem(
     "dl." + k,
-    JSON.stringify(v, (key, value) =>
-      ["ticket", "suggestion"].includes(key) ? undefined : value,
-    ),
+    JSON.stringify(v, (key, value) => (["ticket", "suggestion"].includes(key) ? undefined : value)),
   );
 let cards,
   feed,
@@ -58,24 +53,24 @@ let cards,
   saved = get("saved"),
   seq = 0,
   timer;
-const card = (id) =>
-  cards[id] || { name: id || tr("Sin líder"), color: "", key: id };
+const card = (id) => cards[id] || { name: id || tr("Sin líder"), color: "", key: id };
 const art = (id) => "/card/" + encodeURIComponent(card(id).key);
 const leader = (id) => card(id).kind === "Leader";
 // Backend supplies the limit from the same rule used by scanning and publishing.
 // The verified exceptions below are also available on offline/older catalogs.
-const copyLimit = (id) => card(id).copyLimit ??
+const copyLimit = (id) =>
+  card(id).copyLimit ??
   (leader(id) ? 1 : ["OP01-075", "OP08-072", "OP16-042", "OP18-093"].includes(id) ? 50 : 4);
-const validLimits = (obj) =>
-  Object.entries(obj).every(([id, n]) => n <= copyLimit(id));
-const remainingCopies = (id, except) => copyLimit(id) - deck.items
-  .filter(c => c !== except && !c.excluded && c.id === id)
-  .reduce((n, c) => n + c.qty, 0);
+const validLimits = (obj) => Object.entries(obj).every(([id, n]) => n <= copyLimit(id));
+const remainingCopies = (id, except) =>
+  copyLimit(id) -
+  deck.items.filter((c) => c !== except && !c.excluded && c.id === id).reduce((n, c) => n + c.qty, 0);
 function limitLoadedItems(items) {
   // Old saved scans may predate the rule; preserve excess groups for review.
   const used = {};
-  for (const c of [...items].sort((a,b) => Number(Boolean(a.review)) - Number(Boolean(b.review)) ||
-      (b.matches || 0) - (a.matches || 0))) {
+  for (const c of [...items].sort(
+    (a, b) => Number(Boolean(a.review)) - Number(Boolean(b.review)) || (b.matches || 0) - (a.matches || 0),
+  )) {
     if (c.excluded) continue;
     const available = copyLimit(c.id) - (used[c.id] || 0);
     if (c.qty > available) {
@@ -125,29 +120,19 @@ const counts = (items) =>
       a[c.id] = (a[c.id] || 0) + c.qty;
       return a;
     }, {});
-const rows = (obj) =>
-  Object.entries(obj).sort(([a], [b]) => Number(leader(b)) - Number(leader(a)));
+const rows = (obj) => Object.entries(obj).sort(([a], [b]) => Number(leader(b)) - Number(leader(a)));
 const txt = (obj) =>
   rows(obj)
     .map(([id, q]) => q + "x" + id)
     .join("\n");
-const total = (obj) =>
-  rows(obj).reduce((n, [id, q]) => n + (leader(id) ? 0 : q), 0);
+const total = (obj) => rows(obj).reduce((n, [id, q]) => n + (leader(id) ? 0 : q), 0);
 const complete = (obj) => {
   const leaders = Object.keys(obj).filter(leader);
   return total(obj) === 50 && leaders.length === 1 && obj[leaders[0]] === 1 && validLimits(obj);
 };
 const fromList = (obj) => rows(obj).map(([id, qty]) => ({ id, qty }));
 const btn = (a, k, t) =>
-  '<button class="icon" data-a="' +
-  a +
-  '" title="' +
-  t +
-  '" aria-label="' +
-  t +
-  '">' +
-  icon(k) +
-  "</button>";
+  '<button class="icon" data-a="' + a + '" title="' + t + '" aria-label="' + t + '">' + icon(k) + "</button>";
 function toast(s) {
   clearTimeout(timer);
   $("#toast").textContent = s;
@@ -155,9 +140,7 @@ function toast(s) {
   timer = setTimeout(() => ($("#toast").style.display = "none"), 4200);
 }
 async function api(url, body) {
-  const secret = /^(scan\?|read$|learning(?:\/forget)?$)/.test(url)
-    ? learningKey()
-    : null;
+  const secret = /^(scan\?|read$|learning(?:\/forget)?$)/.test(url) ? learningKey() : null;
   const auth = secret ? { "X-DeckLens-Key": secret } : {};
   if (url === "read" || url === "community/review") {
     const key = publicKey(url === "read" && body?.share_public);
@@ -181,9 +164,7 @@ async function api(url, body) {
   if (!res.ok) {
     const msg = await res.json().catch(() => ({}));
     const error = Error(
-      typeof msg.detail === "string"
-        ? tr(msg.detail)
-        : tr("No se pudo completar la operación."),
+      typeof msg.detail === "string" ? tr(msg.detail) : tr("No se pudo completar la operación."),
     );
     error.status = res.status;
     throw error;
@@ -219,14 +200,17 @@ $("#about").onclick = () => {
   );
   if ($("#forget"))
     $("#forget").onclick = async (e) => {
-      if (!confirm(tr("¿Borrar todas las aportaciones de este navegador?")))
-        return;
+      if (!confirm(tr("¿Borrar todas las aportaciones de este navegador?"))) return;
       e.target.disabled = true;
       try {
         await api("learning/forget", {});
         localStorage.removeItem("dl.learnKey");
         for (const b of [deck, ...builds])
-          for (const item of [...(b?.items || []), ...(b?.scan?.items || []), ...(b?.scan?.missingFronts || [])])
+          for (const item of [
+            ...(b?.items || []),
+            ...(b?.scan?.items || []),
+            ...(b?.scan?.missingFronts || []),
+          ])
             delete item.suggestion;
         modal.close();
         if ($("#list")) update();
@@ -238,9 +222,7 @@ $("#about").onclick = () => {
     };
 };
 function demo() {
-  const examples = feed.posts.filter(
-    (d) => d.scan?.items?.some((c) => c.quad) && d.file && d.scan_key,
-  );
+  const examples = feed.posts.filter((d) => d.scan?.items?.some((c) => c.quad) && d.file && d.scan_key);
   return examples.find((d) => d.scan.mode === "photo") || examples[0];
 }
 function hero() {
@@ -284,11 +266,7 @@ function home() {
     hero() +
     '<div id="community"></div>' +
     `<div class="between title"><h2 class="row">${icon("cup")}${tr("Mazos de torneo")}</h2><a class="more" href="#torneos">${tr("Ver todos")} ${icon("arrow")}</a></div>` +
-    gallery(
-      [...feed.posts]
-        .sort((a, b) => (b.place === "Ganador") - (a.place === "Ganador"))
-        .slice(0, 3),
-    );
+    gallery([...feed.posts].sort((a, b) => (b.place === "Ganador") - (a.place === "Ganador")).slice(0, 3));
   const target = $("#community");
   api("stats")
     .then((data) => {
@@ -316,12 +294,8 @@ function tournaments() {
     let list =
         tab === "X"
           ? [...feed.posts, ...get("imported")]
-              .filter(
-                (d, i, all) => all.findIndex((r) => r.file === d.file) === i,
-              )
-              .sort(
-                (a, b) => Date.parse(b.post?.date) - Date.parse(a.post?.date),
-              )
+              .filter((d, i, all) => all.findIndex((r) => r.file === d.file) === i)
+              .sort((a, b) => Date.parse(b.post?.date) - Date.parse(a.post?.date))
           : metaDecks(),
       q = $("#query").value.toLowerCase(),
       r = $("#rank").selectedIndex,
@@ -331,7 +305,13 @@ function tournaments() {
         (d) =>
           (!r || d.place === $("#rank").value) &&
           (!f || d.scan?.mode === (f === 1 ? "photo" : "digital")) &&
-          [d.author, d.event, tr(d.event), d.manual?.leader || d.leader, card(d.manual?.leader || d.leader).name]
+          [
+            d.author,
+            d.event,
+            tr(d.event),
+            d.manual?.leader || d.leader,
+            card(d.manual?.leader || d.leader).name,
+          ]
             .join(" ")
             .toLowerCase()
             .includes(q),
@@ -350,12 +330,25 @@ function visitStage(event) {
   if (event === "opens") {
     try {
       const host = new URL(document.referrer).hostname;
-      source = ["x.com", "www.x.com", "twitter.com", "www.twitter.com", "t.co"].includes(host) ? "x"
-        : host === "github.com" ? "github" : host === location.hostname ? "direct" : "other";
-    } catch { source = "direct"; }
+      source = ["x.com", "www.x.com", "twitter.com", "www.twitter.com", "t.co"].includes(host)
+        ? "x"
+        : host === "github.com"
+          ? "github"
+          : host === location.hostname
+            ? "direct"
+            : "other";
+    } catch {
+      source = "direct";
+    }
   }
-  fetch("/api/activity/event", { method:"POST", keepalive:true, credentials:"omit", referrerPolicy:"no-referrer",
-    headers:{"Content-Type":"application/json"}, body:JSON.stringify({event,source}) }).catch(() => {});
+  fetch("/api/activity/event", {
+    method: "POST",
+    keepalive: true,
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ event, source }),
+  }).catch(() => {});
 }
 function activityView() {
   root.innerHTML = `<div class="title"><h1>${tr("Estadísticas")}</h1>
@@ -363,92 +356,147 @@ function activityView() {
     <div id="activityReport" class="panel" role="status">${tr("Cargando estadísticas…")}</div>`;
   const panel = $("#activityReport");
   const fields = [
-    ["opens", "Aperturas de la web"], ["attempts", "Empezaron un escaneo"],
-    ["results", "Obtuvieron un resultado"], ["exports", "Copiaron o descargaron TXT"],
+    ["opens", "Aperturas de la web"],
+    ["attempts", "Empezaron un escaneo"],
+    ["results", "Obtuvieron un resultado"],
+    ["exports", "Copiaron o descargaron TXT"],
   ];
-  api("activity").then((data) => {
-    if (!panel.isConnected) return;
-    const available = data.days.filter((d) => !data.started || d.day >= data.started);
-    const total = (key, n) => available.slice(-n).reduce((sum, d) => sum + (d[key] || 0), 0);
-    const num = (n) => n.toLocaleString(locale());
-    const date = (d) => new Date(d + "T12:00:00Z").toLocaleDateString(locale(), { weekday:"short", month:"short", day:"numeric", timeZone:"UTC" });
-    const percentage = (n, denominator) => denominator ? `${Math.round(n * 100 / denominator)}%` : "—";
-    const signals = [["partial","Resultado incompleto"],["empty","Sin cartas detectadas"],
-      ["error_import","Problema al importar X"],["error_file","Archivo no válido"],
-      ["error_busy","Servidor ocupado"],["error_other","Otro error"]];
-    const sources = [["from_x","X"],["from_github","GitHub"],["from_direct","Directo o sin origen"],["from_other","Otros"]];
-    panel.innerHTML = `
-      <div class="activity-grid">${fields.map(([key,label],i) => `<section><b>${num(total(key,7))}</b><span>${tr(label)}</span><small>${i ? percentage(total(key,7),total(fields[i-1][0],7)) + " · " + tr("del paso anterior") : tr("Últimos 7 días")} · ${tr("Hoy")}: ${num(total(key,1))}</small></section>`).join("")}</div>
+  api("activity")
+    .then((data) => {
+      if (!panel.isConnected) return;
+      const available = data.days.filter((d) => !data.started || d.day >= data.started);
+      const total = (key, n) => available.slice(-n).reduce((sum, d) => sum + (d[key] || 0), 0);
+      const num = (n) => n.toLocaleString(locale());
+      const date = (d) =>
+        new Date(d + "T12:00:00Z").toLocaleDateString(locale(), {
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+          timeZone: "UTC",
+        });
+      const percentage = (n, denominator) => (denominator ? `${Math.round((n * 100) / denominator)}%` : "—");
+      const signals = [
+        ["partial", "Resultado incompleto"],
+        ["empty", "Sin cartas detectadas"],
+        ["error_import", "Problema al importar X"],
+        ["error_file", "Archivo no válido"],
+        ["error_busy", "Servidor ocupado"],
+        ["error_other", "Otro error"],
+      ];
+      const sources = [
+        ["from_x", "X"],
+        ["from_github", "GitHub"],
+        ["from_direct", "Directo o sin origen"],
+        ["from_other", "Otros"],
+      ];
+      panel.innerHTML = `
+      <div class="activity-grid">${fields.map(([key, label], i) => `<section><b>${num(total(key, 7))}</b><span>${tr(label)}</span><small>${i ? percentage(total(key, 7), total(fields[i - 1][0], 7)) + " · " + tr("del paso anterior") : tr("Últimos 7 días")} · ${tr("Hoy")}: ${num(total(key, 1))}</small></section>`).join("")}</div>
       <p class="small">${data.started ? tr("Datos desde") + " " + esc(date(data.started)) : tr("El registro empieza ahora.")} · UTC. ${tr("El trabajo automático no cuenta como uso.")}</p>
       <div class="activity-grid activity-breakdown">
-        <section><h2>${tr("Dónde se atascan")}</h2><ul>${signals.map(([k,label]) => `<li>${tr(label)}: <strong>${num(total(k,7))}</strong></li>`).join("")}</ul></section>
-        <section><h2>${tr("De dónde llegan")}</h2><ul>${sources.map(([k,label]) => `<li>${tr(label)}: <strong>${num(total(k,7))}</strong></li>`).join("")}</ul><p class="small">${tr("Nuevos mazos compartidos")}: ${num(total("shared",7))} · ${tr("Correcciones aportadas")}: ${num(total("labels",7))}</p></section>
+        <section><h2>${tr("Dónde se atascan")}</h2><ul>${signals.map(([k, label]) => `<li>${tr(label)}: <strong>${num(total(k, 7))}</strong></li>`).join("")}</ul></section>
+        <section><h2>${tr("De dónde llegan")}</h2><ul>${sources.map(([k, label]) => `<li>${tr(label)}: <strong>${num(total(k, 7))}</strong></li>`).join("")}</ul><p class="small">${tr("Nuevos mazos compartidos")}: ${num(total("shared", 7))} · ${tr("Correcciones aportadas")}: ${num(total("labels", 7))}</p></section>
       </div>
-      <div class="activity-table"><table><caption>${tr("Actividad de los últimos 14 días")}</caption><thead><tr><th scope="col">${tr("Día")}</th>${fields.map(([,label]) => `<th scope="col">${tr(label)}</th>`).join("")}</tr></thead><tbody>${available.slice().reverse().map(d => `<tr><th scope="row">${esc(date(d.day))}</th>${fields.map(([k]) => `<td>${num(d[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-    const edits = [["lists","Listas editadas"],["added","Códigos añadidos"],["removed","Códigos retirados"],["raised","Cantidades aumentadas"],["lowered","Cantidades reducidas"]];
-    function transitions(mode) {
-      const pairs = [];
-      for (let a=1;a<=4;a++) for (let b=1;b<=4;b++) {
-        const n = total(`edit_${mode}_${a}_${b}`,7);
-        if (a !== b && n) pairs.push({a,b,n});
-      }
-      const separate = total("edit_"+mode+"_separate",7);
-      if (!pairs.length && !separate) return "";
-      return `<h3>${tr("Detectadas → finales")}</h3><ul>${pairs.sort((x,y)=>y.n-x.n)
-        .map(({a,b,n})=>`<li>${a} → ${b} · <strong>${num(n)}</strong></li>`).join("")}</ul>
+      <div class="activity-table"><table><caption>${tr("Actividad de los últimos 14 días")}</caption><thead><tr><th scope="col">${tr("Día")}</th>${fields.map(([, label]) => `<th scope="col">${tr(label)}</th>`).join("")}</tr></thead><tbody>${available
+        .slice()
+        .reverse()
+        .map(
+          (d) =>
+            `<tr><th scope="row">${esc(date(d.day))}</th>${fields.map(([k]) => `<td>${num(d[k])}</td>`).join("")}</tr>`,
+        )
+        .join("")}</tbody></table></div>`;
+      const edits = [
+        ["lists", "Listas editadas"],
+        ["added", "Códigos añadidos"],
+        ["removed", "Códigos retirados"],
+        ["raised", "Cantidades aumentadas"],
+        ["lowered", "Cantidades reducidas"],
+      ];
+      function transitions(mode) {
+        const pairs = [];
+        for (let a = 1; a <= 4; a++)
+          for (let b = 1; b <= 4; b++) {
+            const n = total(`edit_${mode}_${a}_${b}`, 7);
+            if (a !== b && n) pairs.push({ a, b, n });
+          }
+        const separate = total("edit_" + mode + "_separate", 7);
+        if (!pairs.length && !separate) return "";
+        return `<h3>${tr("Detectadas → finales")}</h3><ul>${pairs
+          .sort((x, y) => y.n - x.n)
+          .map(({ a, b, n }) => `<li>${a} → ${b} · <strong>${num(n)}</strong></li>`)
+          .join("")}</ul>
         ${separate ? `<p>${tr("Aumentos con copias separadas")} · ${num(separate)}</p>` : ""}`;
-    }
-    panel.insertAdjacentHTML("beforeend", `<h2>${tr("Cambios de la comunidad · 7 días")}</h2>
+      }
+      panel.insertAdjacentHTML(
+        "beforeend",
+        `<h2>${tr("Cambios de la comunidad · 7 días")}</h2>
       <p class="small">${tr("Correcciones contabilizadas automáticamente. Pueden incluir ajustes de mazo.")}</p>
-      <div class="activity-grid activity-breakdown">${["photo","digital"].map(mode =>
-        `<section><h2>${tr(mode==="photo"?"Foto del mazo":"Captura digital")}</h2>
-        <ul>${edits.map(([key,label])=>`<li>${tr(label)} · <strong>${num(total("edit_"+mode+"_"+key,7)||0)}</strong></li>`).join("")}</ul>${transitions(mode)}</section>`
-      ).join("")}</div>`);
-    if (data.quantity) {
-      const q = data.quantity;
-      const reasons = {
-        sources: "Faltan fuentes independientes.",
-        split: "Faltan fotos independientes o variedad de cantidades.",
-        evidence: "Faltan mejoras verificadas.",
-        regression: "Se descartó el ajuste por una predicción incorrecta.",
-        ready: "Sugerencias activas. Tú decides si aplicarlas.",
-      };
-      panel.insertAdjacentHTML("beforeend", `<section class="panel activity-worker">
+      <div class="activity-grid activity-breakdown">${["photo", "digital"]
+        .map(
+          (mode) =>
+            `<section><h2>${tr(mode === "photo" ? "Foto del mazo" : "Captura digital")}</h2>
+        <ul>${edits.map(([key, label]) => `<li>${tr(label)} · <strong>${num(total("edit_" + mode + "_" + key, 7) || 0)}</strong></li>`).join("")}</ul>${transitions(mode)}</section>`,
+        )
+        .join("")}</div>`,
+      );
+      if (data.quantity) {
+        const q = data.quantity;
+        const reasons = {
+          sources: "Faltan fuentes independientes.",
+          split: "Faltan fotos independientes o variedad de cantidades.",
+          evidence: "Faltan mejoras verificadas.",
+          regression: "Se descartó el ajuste por una predicción incorrecta.",
+          ready: "Sugerencias activas. Tú decides si aplicarlas.",
+        };
+        panel.insertAdjacentHTML(
+          "beforeend",
+          `<section class="panel activity-worker">
         <h2>${tr("Conteo de pilas físicas")}</h2><p>${tr(reasons[q.status])}</p>
         <p>${tr("Fuentes independientes")} · ${num(q.authors)}/${num(q.minAuthors)}
         <br>${tr("Fotos de entrenamiento")} · ${num(q.training)}/${num(q.minTraining)}
         <br>${tr("Fotos de validación")} · ${num(q.validation)}/${num(q.minValidation)}
         <br>${tr("Mejoras verificadas")} · ${num(q.improvements)}/${num(q.minImprovements)}</p>
-        <p class="small">${tr("Los mínimos se aplican tras separar fuentes y cartas. Los cambios anónimos no entrenan el modelo.")}</p></section>`);
-    }
-    if (data.catalogSync) {
-      const c = data.catalogSync;
-      panel.insertAdjacentHTML("beforeend",`<section class="panel activity-worker">
+        <p class="small">${tr("Los mínimos se aplican tras separar fuentes y cartas. Los cambios anónimos no entrenan el modelo.")}</p></section>`,
+        );
+      }
+      if (data.catalogSync) {
+        const c = data.catalogSync;
+        panel.insertAdjacentHTML(
+          "beforeend",
+          `<section class="panel activity-worker">
         <h2>${tr("Catálogo oficial")}</h2>
-        <p>${tr("Última comprobación completa")} · ${c.lastDiscovery ? esc(new Date(c.lastDiscovery*1000).toLocaleString(locale())) : "—"}</p>
-        <p>${tr("Imágenes nuevas indexadas")} · ${num(c.images||0)} · ${tr("Pendientes")} · ${num(c.pending||0)} · ${tr("Errores")} · ${num(c.errors||0)}</p>
-      </section>`);
-    }
-    if (data.worker) {
-      const w = data.worker;
-      const d = w.development;
-      if (d) panel.insertAdjacentHTML("beforeend", `<section class="panel activity-worker">
+        <p>${tr("Última comprobación completa")} · ${c.lastDiscovery ? esc(new Date(c.lastDiscovery * 1000).toLocaleString(locale())) : "—"}</p>
+        <p>${tr("Imágenes nuevas indexadas")} · ${num(c.images || 0)} · ${tr("Pendientes")} · ${num(c.pending || 0)} · ${tr("Errores")} · ${num(c.errors || 0)}</p>
+      </section>`,
+        );
+      }
+      if (data.worker) {
+        const w = data.worker;
+        const d = w.development;
+        if (d)
+          panel.insertAdjacentHTML(
+            "beforeend",
+            `<section class="panel activity-worker">
         <h2>${tr("Fotos de desarrollo de X")}</h2>
-        <p>${tr("Evaluadas")} · ${num(d.checked+d.verified)}/${num(d.total)}
+        <p>${tr("Evaluadas")} · ${num(d.checked + d.verified)}/${num(d.total)}
         <br>${tr("Con regiones utilizables")} · ${num(d.verified)}
         <br>${tr("Pendientes de reintento")} · ${num(d.retry)}</p>
-        <p class="small">${tr("Se comprueban enlaces directos aunque falle la consulta de perfiles.")}</p></section>`);
-      panel.insertAdjacentHTML("beforeend", `<section class="panel activity-worker"><h2>${tr("Aprendizaje en segundo plano")}</h2><p>${tr("Fuentes verificadas")}: ${num(w.verified)} · ${tr("Enlaces pendientes")}: ${num(w.pending)}</p><p>${tr("Ejemplos utilizables")}: ${num(w.samples)} · ${tr("Ajuste validado")}: ${tr((data.quantity ? data.quantity.status === "ready" : w.promoted) ? "Sí" : "Todavía no")}</p><p class="small">${w.enabled ? tr("Activado en ratos libres") : tr("Desactivado")}${w.last_run ? " · " + tr("Último ciclo") + ": " + esc(new Date(w.last_run * 1000).toLocaleString(locale())) : ""}${w.source_available === false ? " · " + tr("X no respondió en la última comprobación") : ""}</p>${w.quality?.photos ? `<h3>${tr("Pruebas con fotos de referencia")}</h3><p>${num(w.quality.exact)}/${num(w.quality.photos)} ${tr("listas exactas")}. ${tr("Códigos omitidos")}: ${num(w.quality.missing_codes)} · ${tr("Códigos de más")}: ${num(w.quality.extra_codes)} · ${tr("Cantidades erróneas")}: ${num(w.quality.wrong_counts)}.</p><p class="small">${tr("Son fotos conocidas, no una prueba con mazos nuevos.")}</p>` : ""}</section>`);
-    }
-  }).catch((e) => { if (panel.isConnected) panel.textContent = e.message; });
+        <p class="small">${tr("Se comprueban enlaces directos aunque falle la consulta de perfiles.")}</p></section>`,
+          );
+        panel.insertAdjacentHTML(
+          "beforeend",
+          `<section class="panel activity-worker"><h2>${tr("Aprendizaje en segundo plano")}</h2><p>${tr("Fuentes verificadas")}: ${num(w.verified)} · ${tr("Enlaces pendientes")}: ${num(w.pending)}</p><p>${tr("Ejemplos utilizables")}: ${num(w.samples)} · ${tr("Ajuste validado")}: ${tr((data.quantity ? data.quantity.status === "ready" : w.promoted) ? "Sí" : "Todavía no")}</p><p class="small">${w.enabled ? tr("Activado en ratos libres") : tr("Desactivado")}${w.last_run ? " · " + tr("Último ciclo") + ": " + esc(new Date(w.last_run * 1000).toLocaleString(locale())) : ""}${w.source_available === false ? " · " + tr("X no respondió en la última comprobación") : ""}</p>${w.quality?.photos ? `<h3>${tr("Pruebas con fotos de referencia")}</h3><p>${num(w.quality.exact)}/${num(w.quality.photos)} ${tr("listas exactas")}. ${tr("Códigos omitidos")}: ${num(w.quality.missing_codes)} · ${tr("Códigos de más")}: ${num(w.quality.extra_codes)} · ${tr("Cantidades erróneas")}: ${num(w.quality.wrong_counts)}.</p><p class="small">${tr("Son fotos conocidas, no una prueba con mazos nuevos.")}</p>` : ""}</section>`,
+        );
+      }
+    })
+    .catch((e) => {
+      if (panel.isConnected) panel.textContent = e.message;
+    });
 }
 function route() {
   seq++;
   window.scrollTo(0, 0);
   const h = location.hash || "#inicio";
-  document
-    .querySelectorAll("#navlinks a")
-    .forEach((a) => a.classList.toggle("active", a.hash === h));
+  document.querySelectorAll("#navlinks a").forEach((a) => a.classList.toggle("active", a.hash === h));
   if (h.startsWith("#mazo/")) {
     const entry = feed.posts.find((x) => x.file === h.slice(6) + ".jpg");
     if (entry) {
@@ -460,17 +508,19 @@ function route() {
     const slug = h.slice(6);
     if (!/^\d{10,22}-[0-3]$/.test(slug)) return tournaments();
     root.innerHTML = '<div class="loading"><span class="spinner"></span></div>';
-    api("shared/" + slug).then((entry) => {
-      if (seq !== current) return;
-      if (!feed.posts.some(x => x.file === entry.file)) feed.posts.push(entry);
-      history.replaceState(null, "", "/#torneos");
-      tournaments();
-      openDeck(entry);
-    }).catch(() => {
-      if (seq !== current) return;
-      toast(tr("Este mazo público ya no está disponible."));
-      tournaments();
-    });
+    api("shared/" + slug)
+      .then((entry) => {
+        if (seq !== current) return;
+        if (!feed.posts.some((x) => x.file === entry.file)) feed.posts.push(entry);
+        history.replaceState(null, "", "/#torneos");
+        tournaments();
+        openDeck(entry);
+      })
+      .catch(() => {
+        if (seq !== current) return;
+        toast(tr("Este mazo público ya no está disponible."));
+        tournaments();
+      });
     return;
   }
   if (h === "#estadisticas") activityView();
@@ -488,8 +538,9 @@ function publicKey(create = false) {
   try {
     let key = localStorage.getItem("dl.publisherKey");
     if (!key && create) {
-      key = Array.from(crypto.getRandomValues(new Uint8Array(32)),
-        (v) => v.toString(16).padStart(2, "0")).join("");
+      key = Array.from(crypto.getRandomValues(new Uint8Array(32)), (v) =>
+        v.toString(16).padStart(2, "0"),
+      ).join("");
       localStorage.setItem("dl.publisherKey", key);
     }
     return key;
@@ -505,7 +556,11 @@ function mergePublic(data) {
   }
   for (const entry of data.entries) {
     if (!entry.leader && !entry.manual) continue;
-    if (entry.manual && feed.posts.some(e=>e.file===entry.file && e.manual?.version>entry.manual.version)) continue;
+    if (
+      entry.manual &&
+      feed.posts.some((e) => e.file === entry.file && e.manual?.version > entry.manual.version)
+    )
+      continue;
     const i = feed.posts.findIndex((other) => other.file === entry.file);
     if (i < 0) feed.posts.push(entry);
     else if (feed.posts[i].community) feed.posts[i] = entry;
@@ -514,41 +569,55 @@ function mergePublic(data) {
 function publicDeck(entry, live, publicEdit = true) {
   if (!entry.community || entry.publicView) return entry;
   const original = entry.items.map((c, publicIndex) => {
-    const current = live?.items.find((l) => c.id === l.id && c.qty === l.qty
-      && c.quad && JSON.stringify(c.quad) === JSON.stringify(l.quad));
+    const current = live?.items.find(
+      (l) => c.id === l.id && c.qty === l.qty && c.quad && JSON.stringify(c.quad) === JSON.stringify(l.quad),
+    );
     return { ...current, ...c, publicIndex };
   });
   const corrected = entry.manual?.groups.map((g) => {
     const group = original[g.index];
-    return { ...group, publicIndex: g.index, id: g.code, qty: g.qty,
-      key: card(g.code).key, excluded: false, review: false, suggestion: undefined };
+    return {
+      ...group,
+      publicIndex: g.index,
+      id: g.code,
+      qty: g.qty,
+      key: card(g.code).key,
+      excluded: false,
+      review: false,
+      suggestion: undefined,
+    };
   });
-  return { ...entry, publicView: true, publicEdit,
+  return {
+    ...entry,
+    publicView: true,
+    publicEdit,
     event: entry.manual ? "Revisión manual de la comunidad" : entry.event,
     leader: entry.manual?.leader || entry.leader,
-    raw: !corrected, items: structuredClone(corrected || original),
+    raw: !corrected,
+    items: structuredClone(corrected || original),
     scan: { ...entry.scan, items: original },
-    deck: entry.manual?.deck || entry.deck, reference: entry.manual?.deck,
-    reviewedItems: corrected };
+    deck: entry.manual?.deck || entry.deck,
+    reference: entry.manual?.deck,
+    reviewedItems: corrected,
+  };
 }
 let builds = [];
 function openDeck(d, group) {
   d = publicDeck(d);
-  builds =
-    (group ||
+  builds = (
+    group ||
     (d.post
       ? [...feed.posts, ...get("imported")]
           .filter((x) => x.post?.id === d.post.id)
-          .filter(
-            (x, i, entries) =>
-              entries.findIndex((y) => y.file === x.file) === i,
-          )
-      : [])).map((b) => publicDeck(b));
+          .filter((x, i, entries) => entries.findIndex((y) => y.file === x.file) === i)
+      : [])
+  ).map((b) => publicDeck(b));
   deck = structuredClone(d);
   deck.items = deck.items || fromList(deck.deck);
   if (ownsPublicReview(deck)) {
-    const draft = get("pendingReviews").find(r=>r.file===deck.file &&
-      r.version===(deck.manual?.version || 0));
+    const draft = get("pendingReviews").find(
+      (r) => r.file === deck.file && r.version === (deck.manual?.version || 0),
+    );
     if (draft) {
       deck.items = draft.items;
       deck.rotation = draft.rotation;
@@ -605,9 +674,13 @@ async function analyze(file, url, mode = "auto", sharePublic = false) {
     if (seq !== id) return;
     const { post: p, alternatives = [], shared, ...primary } = data;
     const readings = [primary, ...alternatives];
-    if (readings.some(scan=>scan.items.some(item=>!cards[item.id]))) {
-      try { cards = await api("catalog"); } catch { /* Keep the last catalog. */ }
-      if (seq!==id) return;
+    if (readings.some((scan) => scan.items.some((item) => !cards[item.id]))) {
+      try {
+        cards = await api("catalog");
+      } catch {
+        /* Keep the last catalog. */
+      }
+      if (seq !== id) return;
     }
     if (readings.some((r) => r.items.some((c) => !c.excluded))) {
       visitStage("results");
@@ -617,9 +690,7 @@ async function analyze(file, url, mode = "auto", sharePublic = false) {
     if (shared?.status === "added") toast(tr("Enlace añadido a Torneos."));
     if (shared?.status === "ineligible" || shared?.status === "unavailable")
       toast(tr("Escaneo disponible. El enlace no se añadió a Torneos."));
-    const scans = [primary, ...alternatives].sort((a, b) =>
-      (a.file || "").localeCompare(b.file || ""),
-    );
+    const scans = [primary, ...alternatives].sort((a, b) => (a.file || "").localeCompare(b.file || ""));
     const builds = scans.map((scan, i) => {
       const build = makeBuild(scan, p, file, i, scans.length);
       const entry = shared?.entries.find((d) => d.file === scan.file);
@@ -631,36 +702,29 @@ async function analyze(file, url, mode = "auto", sharePublic = false) {
     const imports = builds.filter((x) => x.post && !x.reference);
     if (imports.length) {
       try {
-        put(
-          "imported",
-          [
-            ...imports,
-            ...get("imported").filter((x) => x.post?.id !== p.id),
-          ].slice(0, 35),
-        );
+        put("imported", [...imports, ...get("imported").filter((x) => x.post?.id !== p.id)].slice(0, 35));
       } catch {
-        toast(
-          tr(
-            "No hay espacio en el navegador para el historial. Puedes descargar el TXT.",
-          ),
-        );
+        toast(tr("No hay espacio en el navegador para el historial. Puedes descargar el TXT."));
       }
     }
     const selected = url?.match(/\/photo\/([1-4])/);
     openDeck(
-      builds.find(
-        (x) =>
-          selected &&
-          x.file === p.id + "-" + (Number(selected[1]) - 1) + ".jpg",
-      ) ||
+      builds.find((x) => selected && x.file === p.id + "-" + (Number(selected[1]) - 1) + ".jpg") ||
         builds.find((x) => x.file === primary.file) ||
         builds[0],
       builds,
     );
   } catch (e) {
     if (id === seq) {
-      visitStage(e.status === 429 ? "error_busy" : url ? "error_import"
-        : [413, 422].includes(e.status) ? "error_file" : "error_other");
+      visitStage(
+        e.status === 429
+          ? "error_busy"
+          : url
+            ? "error_import"
+            : [413, 422].includes(e.status)
+              ? "error_file"
+              : "error_other",
+      );
       route();
       toast(e.message);
     }
@@ -677,9 +741,7 @@ function makeBuild(data, p, file, i, n) {
     post: p,
     raw: true,
     upload: file,
-    place: p?.text.match(
-      /\b(?:won|winner|champion|1st|ganador|victoria|win report)\b/i,
-    )
+    place: p?.text.match(/\b(?:won|winner|champion|1st|ganador|victoria|win report)\b/i)
       ? "Ganador"
       : p?.text.match(/\btop\s*(\d{1,3})\b/i)?.[1]
         ? "Top " + p.text.match(/\btop\s*(\d{1,3})\b/i)[1]
@@ -689,9 +751,7 @@ function makeBuild(data, p, file, i, n) {
     url: p ? "https://x.com/" + p.author + "/status/" + p.id : null,
   };
   if (p) {
-    const ref = feed.posts.find(
-      (x) => x.post?.id === p.id && x.file === data.file,
-    );
+    const ref = feed.posts.find((x) => x.post?.id === p.id && x.file === data.file);
     if (ref?.id && ref.scan_key) {
       d.reference = ref.deck;
       d.event = ref.event;
@@ -705,9 +765,10 @@ function makeBuild(data, p, file, i, n) {
   return d;
 }
 function shareable(d) {
-  return /^\d{10,22}-[0-3]\.jpg$/.test(d.file || "") &&
-    Boolean((d.community && (d.leader || d.manual)) ||
-      feed.posts.some(p => p.file === d.file && p.leader));
+  return (
+    /^\d{10,22}-[0-3]\.jpg$/.test(d.file || "") &&
+    Boolean((d.community && (d.leader || d.manual)) || feed.posts.some((p) => p.file === d.file && p.leader))
+  );
 }
 async function shareDeck(d) {
   if (!shareable(d)) return;
@@ -735,25 +796,30 @@ async function shareDeck(d) {
 }
 function postContext(d) {
   if (!d.post) return "";
-  const media = (d.post.media || (d.post.photos || []).map(p => p.file)).filter(name =>
-    name !== d.file && /^\d{10,22}-[0-3]\.jpg$/.test(name));
+  const media = (d.post.media || (d.post.photos || []).map((p) => p.file)).filter(
+    (name) => name !== d.file && /^\d{10,22}-[0-3]\.jpg$/.test(name),
+  );
   if (!d.post.text && !media.length) return "";
   return `<details class="panel post-context" ${d.community ? "open" : ""}>
     <summary>${tr("Publicación de @")}${esc(d.author)}</summary>
     ${d.post.text ? `<p style="white-space:pre-line">${esc(d.post.text)}</p>` : ""}
-    ${media.length ? `<div class="post-media">${media.map((name, i) =>
-      `<a href="/photo/${esc(name)}" target="_blank" rel="noopener noreferrer"
-        aria-label="${tr("Ver foto del post")} ${i+1}"><img loading="lazy"
-        src="/photo/${esc(name)}?small=true" alt="${tr("Ver foto del post")} ${i+1}"></a>`).join("")}</div>` : ""}
+    ${
+      media.length
+        ? `<div class="post-media">${media
+            .map(
+              (name, i) =>
+                `<a href="/photo/${esc(name)}" target="_blank" rel="noopener noreferrer"
+        aria-label="${tr("Ver foto del post")} ${i + 1}"><img loading="lazy"
+        src="/photo/${esc(name)}?small=true" alt="${tr("Ver foto del post")} ${i + 1}"></a>`,
+            )
+            .join("")}</div>`
+        : ""
+    }
   </details>`;
 }
 function editor() {
   const d = deck,
-    src = d.file
-      ? "/photo/" + d.file
-      : d.upload
-        ? URL.createObjectURL(d.upload)
-        : "";
+    src = d.file ? "/photo/" + d.file : d.upload ? URL.createObjectURL(d.upload) : "";
   const ref = d.reference || (!d.upload && d.scan && d.id ? d.deck : null);
   root.innerHTML = `<div class="between"><button class="subtle" data-a="back">${icon("back")}${tr("Volver")}</button><div class="scan-sources"><button class="smallbtn" data-a="upload">${icon("upload")}${tr("Subir otra imagen")}</button><button class="smallbtn" data-a="link">${icon("x")}${tr("Pegar enlace de X")}</button></div><button class="smallbtn" data-a="new-scan">${icon("plus")}${tr("Nuevo escaneo")}</button></div>
  <div class="title editTitle"><h1 id="name"></h1><p class="gray">${esc(tr(d.event))} ${d.url ? `· <a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${d.post ? "@" + esc(d.author) : "GumGum"} ${icon("external")}</a>` : ""}</p></div>
@@ -783,9 +849,12 @@ function editor() {
       res.innerHTML = `<small>${image.naturalWidth} × ${image.naturalHeight} px</small>`;
       if (d.upload && Number.isInteger(d.scan?.cornerReview)) {
         $("#mode").value = "corner";
-        res.insertAdjacentHTML("beforeend", d.scan.cornerReview
-          ? `<p>${tr("Cartas actualizadas por ×N")}: ${d.scan.cornerReview}. ${tr("Revisa las cantidades antes de exportar.")}</p>`
-          : `<p>${tr("No se confirmaron cambios por ×N. Puedes corregir la lista manualmente.")}</p>`);
+        res.insertAdjacentHTML(
+          "beforeend",
+          d.scan.cornerReview
+            ? `<p>${tr("Cartas actualizadas por ×N")}: ${d.scan.cornerReview}. ${tr("Revisa las cantidades antes de exportar.")}</p>`
+            : `<p>${tr("No se confirmaron cambios por ×N. Puedes corregir la lista manualmente.")}</p>`,
+        );
       } else if (small && d.raw) {
         res.classList.add("low");
         res.insertAdjacentHTML(
@@ -807,26 +876,33 @@ function showMissing(source) {
   panel.replaceChildren();
   const suggestions = deck.scan?.missingFronts || [];
   suggestions.forEach((s, index) => {
-    if (!Object.hasOwn(cards,s.id) || deck.items.some(c => c.id === s.id) ||
-        deck.dismissedFronts?.includes(index)) return;
+    if (
+      !Object.hasOwn(cards, s.id) ||
+      deck.items.some((c) => c.id === s.id) ||
+      deck.dismissedFronts?.includes(index)
+    )
+      return;
     let quad = s.quad;
-    for (let n=(deck.rotation-(deck.scan.rotation||0)+4)%4; n>0; n--)
-      quad = quad.map(([x,y]) => [1-y,x]);
+    for (let n = (deck.rotation - (deck.scan.rotation || 0) + 4) % 4; n > 0; n--)
+      quad = quad.map(([x, y]) => [1 - y, x]);
     const row = document.createElement("div");
     row.className = "row";
     const crop = document.createElement("canvas");
-    const xs = quad.map(p=>p[0]*source.width), ys = quad.map(p=>p[1]*source.height);
-    const left = Math.min(...xs), top = Math.min(...ys);
+    const xs = quad.map((p) => p[0] * source.width),
+      ys = quad.map((p) => p[1] * source.height);
+    const left = Math.min(...xs),
+      top = Math.min(...ys);
     crop.width = 120;
     crop.height = 168;
     const context = crop.getContext("2d");
-    context.translate(60,84);
-    const turns = (deck.rotation-(deck.scan.rotation||0)+4)%4;
-    context.rotate(-turns*Math.PI/2);
-    const w=turns%2?168:120, h=turns%2?120:168;
-    context.drawImage(source,left,top,Math.max(...xs)-left,Math.max(...ys)-top,-w/2,-h/2,w,h);
+    context.translate(60, 84);
+    const turns = (deck.rotation - (deck.scan.rotation || 0) + 4) % 4;
+    context.rotate((-turns * Math.PI) / 2);
+    const w = turns % 2 ? 168 : 120,
+      h = turns % 2 ? 120 : 168;
+    context.drawImage(source, left, top, Math.max(...xs) - left, Math.max(...ys) - top, -w / 2, -h / 2, w, h);
     crop.style.width = "60px";
-    crop.setAttribute("aria-label",tr("Tu imagen"));
+    crop.setAttribute("aria-label", tr("Tu imagen"));
     const review = document.createElement("button");
     review.className = "smallbtn";
     review.textContent = tr("Revisar") + " · " + card(s.id).name + " " + s.id;
@@ -835,7 +911,7 @@ function showMissing(source) {
       edit(-1, undefined, [s.id], { ...s, quad });
       $("#find").before(crop);
       crop.style.width = "96px";
-      modal.addEventListener("close",draw,{once:true});
+      modal.addEventListener("close", draw, { once: true });
     };
     const skip = document.createElement("button");
     skip.className = "subtle";
@@ -850,7 +926,7 @@ function showMissing(source) {
       title.textContent = tr("¿Falta esta carta? Comprueba la imagen y elige las copias.");
       panel.append(title);
     }
-    row.append(crop,review,skip);
+    row.append(crop, review, skip);
     panel.append(row);
   });
 }
@@ -866,15 +942,12 @@ function draw() {
   const ctx = canvas.getContext("2d");
   ctx.translate(canvas.width / 2, canvas.height / 2);
   ctx.rotate((r * Math.PI) / 2);
-  ctx.drawImage(
-    im,
-    (-im.width * s) / 2,
-    (-im.height * s) / 2,
-    im.width * s,
-    im.height * s,
-  );
+  ctx.drawImage(im, (-im.width * s) / 2, (-im.height * s) / 2, im.width * s, im.height * s);
   $("#canvas").replaceChildren(canvas);
-  canvas.onclick = () => { markedCard=null; $("#canvas .marked")?.classList.remove("marked"); };
+  canvas.onclick = () => {
+    markedCard = null;
+    $("#canvas .marked")?.classList.remove("marked");
+  };
   showMissing(canvas);
   items.forEach((c, i) => {
     if (!c.quad) return;
@@ -888,18 +961,18 @@ function draw() {
     pin.textContent = c.excluded ? "×" : c.qty;
     const label = document.createElement("span");
     label.className = "pinLabel";
-    label.textContent = c.qty+"× "+card(c.id).name+" · "+c.id;
-    pin.setAttribute("aria-label",label.textContent);
-    label.style.left = Math.max(32, Math.min(68, x*100))+"%";
-    label.style.top = Math.min(94,Math.max(0,y*100))+"%";
-    if(y<.15) label.classList.add("belowPin");
+    label.textContent = c.qty + "× " + card(c.id).name + " · " + c.id;
+    pin.setAttribute("aria-label", label.textContent);
+    label.style.left = Math.max(32, Math.min(68, x * 100)) + "%";
+    label.style.top = Math.min(94, Math.max(0, y * 100)) + "%";
+    if (y < 0.15) label.classList.add("belowPin");
     pin.onpointerenter = pin.onfocus = () => {
       $("#canvas .marked")?.classList.remove("marked");
       pin.classList.add("marked");
     };
-    if(c===markedCard)pin.classList.add("marked");
+    if (c === markedCard) pin.classList.add("marked");
     pin.onclick = () => previewCard(i, true);
-    $("#canvas").append(pin,label);
+    $("#canvas").append(pin, label);
   });
 }
 
@@ -911,17 +984,18 @@ function learningKey() {
   }
 }
 function privacy() {
-  return tr("Usamos estadísticas anónimas para mejorar el escáner.") + " " +
-    tr("Sumamos los cambios por tipo de imagen durante 90 días sin enviar códigos, fotos ni identificadores en estos informes. Las revisiones compartidas en Torneos son públicas. Puedes borrar aportaciones visuales anteriores desde este navegador.");
+  return (
+    tr("Usamos estadísticas anónimas para mejorar el escáner.") +
+    " " +
+    tr(
+      "Sumamos los cambios por tipo de imagen durante 90 días sin enviar códigos, fotos ni identificadores en estos informes. Las revisiones compartidas en Torneos son públicas. Puedes borrar aportaciones visuales anteriores desde este navegador.",
+    )
+  );
 }
 function hint(c) {
   const h = c?.suggestion;
   if (!h) return "";
-  return (
-    tr(h.scope === "personal" ? "Tu corrección" : "Comunidad") +
-    " · " +
-    esc(h.code || h.qty + "×")
-  );
+  return tr(h.scope === "personal" ? "Tu corrección" : "Comunidad") + " · " + esc(h.code || h.qty + "×");
 }
 const reviewQueues = new Map();
 function ownsPublicReview(d) {
@@ -938,11 +1012,17 @@ function updatePublicReview() {
   }
   const message = reviewQueues.get(deck.file)?.message;
   const missing = !Object.keys(counts(deck.items)).some(leader);
-  panel.innerHTML = `<p class="small" role="status">${esc(tr(missing ?
-    "Falta el líder. Añádelo para publicar el mazo completo." :
-    message || "Compartido en Torneos: tus correcciones se guardan automáticamente."))}</p>
+  panel.innerHTML = `<p class="small" role="status">${esc(
+    tr(
+      missing
+        ? "Falta el líder. Añádelo para publicar el mazo completo."
+        : message || "Compartido en Torneos: tus correcciones se guardan automáticamente.",
+    ),
+  )}</p>
     ${missing ? `<button id="addLeader" class="smallbtn">${tr("Añadir líder")}</button>` : ""}`;
-  if (missing) $("#addLeader").onclick = () => edit(-1, undefined, Object.keys(cards).filter(leader).slice(0,12), null, true);
+  if (missing)
+    $("#addLeader").onclick = () =>
+      edit(-1, undefined, Object.keys(cards).filter(leader).slice(0, 12), null, true);
 }
 function queuePublicReview() {
   const current = deck;
@@ -950,22 +1030,41 @@ function queuePublicReview() {
   scheduleEdits(current);
   if (!ownsPublicReview(current)) return;
   try {
-    put("pendingReviews", [{ file:current.file, items:current.items, rotation:current.rotation,
-      version:current.manual?.version || 0 },
-      ...get("pendingReviews").filter(r=>r.file!==current.file)].slice(0,12));
-  } catch { /* A local storage failure must not block a public save. */ }
+    put(
+      "pendingReviews",
+      [
+        {
+          file: current.file,
+          items: current.items,
+          rotation: current.rotation,
+          version: current.manual?.version || 0,
+        },
+        ...get("pendingReviews").filter((r) => r.file !== current.file),
+      ].slice(0, 12),
+    );
+  } catch {
+    /* A local storage failure must not block a public save. */
+  }
   const obj = counts(current.items);
   const legal = complete(obj);
   const state = reviewQueues.get(current.file) || {};
   reviewQueues.set(current.file, state);
   clearTimeout(state.timer);
-  state.draft = legal ? {
-    deck: current,
-    groups: current.items.filter((c) => !c.excluded).map((c) => ({
-      code: c.id, qty: c.qty, index: c.publicIndex ?? null,
-    })),
-  } : null;
-  state.message = legal ? "Guardando cambios en Torneos…" : "Los cambios se publicarán al tener un líder y 50 cartas con cantidades válidas.";
+  state.draft = legal
+    ? {
+        deck: current,
+        groups: current.items
+          .filter((c) => !c.excluded)
+          .map((c) => ({
+            code: c.id,
+            qty: c.qty,
+            index: c.publicIndex ?? null,
+          })),
+      }
+    : null;
+  state.message = legal
+    ? "Guardando cambios en Torneos…"
+    : "Los cambios se publicarán al tener un líder y 50 cartas con cantidades válidas.";
   if (legal) flushPublicReview(state);
   updatePublicReview();
 }
@@ -978,7 +1077,8 @@ async function flushPublicReview(state) {
   let retry = false;
   try {
     const data = await api("community/review", {
-      post_id: current.post.id, file: current.file,
+      post_id: current.post.id,
+      file: current.file,
       version: Math.max(current.manual?.version ?? 0, state.version ?? 0),
       groups: work.groups,
     });
@@ -989,17 +1089,22 @@ async function flushPublicReview(state) {
       current.manual = updated.manual;
       try {
         const drafts = get("pendingReviews");
-        const mine = drafts.find(r=>r.file===current.file);
+        const mine = drafts.find((r) => r.file === current.file);
         if (mine && mine.version < updated.manual.version) {
           if (!state.draft && state.message === "Guardando cambios en Torneos…") {
             current.localEdits = false;
-            put("pendingReviews",drafts.filter(r=>r!==mine));
+            put(
+              "pendingReviews",
+              drafts.filter((r) => r !== mine),
+            );
           } else {
             mine.version = updated.manual.version;
-            put("pendingReviews",drafts);
+            put("pendingReviews", drafts);
           }
         }
-      } catch { /* Server already acknowledged the revision. */ }
+      } catch {
+        /* Server already acknowledged the revision. */
+      }
       current.reviewedItems = publicDeck(updated).reviewedItems;
       current.reference = updated.manual.deck;
       current.leader = updated.manual.leader;
@@ -1007,8 +1112,12 @@ async function flushPublicReview(state) {
     if (!state.draft && state.message === "Guardando cambios en Torneos…")
       state.message = "Revisión guardada para todos en Torneos.";
   } catch (error) {
-    if (!state.draft && state.message === "Guardando cambios en Torneos…" &&
-        (!error.status || error.status >= 500) && (work.retries || 0) < 2) {
+    if (
+      !state.draft &&
+      state.message === "Guardando cambios en Torneos…" &&
+      (!error.status || error.status >= 500) &&
+      (work.retries || 0) < 2
+    ) {
       retry = true;
       state.draft = { ...work, retries: (work.retries || 0) + 1 };
       state.timer = setTimeout(() => flushPublicReview(state), 1800);
@@ -1024,28 +1133,46 @@ async function flushPublicReview(state) {
 let checkingRevision = false;
 async function syncRevision() {
   const d = deck;
-  if (checkingRevision || document.hidden || !d?.community || location.hash !== "#lista" ||
-      d.localEdits || modal.open || reviewQueues.get(d.file)?.pending) return;
+  if (
+    checkingRevision ||
+    document.hidden ||
+    !d?.community ||
+    location.hash !== "#lista" ||
+    d.localEdits ||
+    modal.open ||
+    reviewQueues.get(d.file)?.pending
+  )
+    return;
   checkingRevision = true;
   try {
-    const data = await api("community/latest/"+d.post.id+"?file="+encodeURIComponent(d.file)+
-      "&version="+(d.manual?.version || 0));
-    if (!data.entries.length || deck!==d || d.localEdits || modal.open || location.hash!=="#lista") return;
+    const data = await api(
+      "community/latest/" +
+        d.post.id +
+        "?file=" +
+        encodeURIComponent(d.file) +
+        "&version=" +
+        (d.manual?.version || 0),
+    );
+    if (!data.entries.length || deck !== d || d.localEdits || modal.open || location.hash !== "#lista")
+      return;
     mergePublic(data);
-    const fresh = publicDeck(data.entries[0],undefined,d.publicEdit);
+    const fresh = publicDeck(data.entries[0], undefined, d.publicEdit);
     const scroll = window.scrollY;
     deck = fresh;
     deck.rotation = fresh.scan.rotation || 0;
-    builds = builds.map(b=>b.file===fresh.file ? fresh : b);
+    builds = builds.map((b) => (b.file === fresh.file ? fresh : b));
     editor();
-    window.scrollTo(0,scroll);
+    window.scrollTo(0, scroll);
     toast(tr("Revisión actualizada desde Torneos."));
-  } catch { /* Offline viewers retain their previous list. */ }
-  finally { checkingRevision = false; }
+  } catch {
+    /* Offline viewers retain their previous list. */
+  } finally {
+    checkingRevision = false;
+  }
 }
-setInterval(syncRevision,5000);
-document.addEventListener("visibilitychange",syncRevision);
-window.addEventListener("hashchange",()=>setTimeout(syncRevision,0));
+setInterval(syncRevision, 5000);
+document.addEventListener("visibilitychange", syncRevision);
+window.addEventListener("hashchange", () => setTimeout(syncRevision, 0));
 // Only pristine local uploads can accept a batch. Edits always take precedence.
 function cornerPreview() {
   const panel = $("#cornerPreview");
@@ -1054,19 +1181,19 @@ function cornerPreview() {
   if (!owner.raw || !owner.scan || owner.cornerDismissed) return;
   function orient(item) {
     const copy = structuredClone(item);
-    const turns = (owner.rotation-(owner.scan.rotation||0)+4)%4;
-    for (let k=0; copy.quad && k<turns; k++)
-      copy.quad = copy.quad.map(([x,y])=>[1-y,x]);
+    const turns = (owner.rotation - (owner.scan.rotation || 0) + 4) % 4;
+    for (let k = 0; copy.quad && k < turns; k++) copy.quad = copy.quad.map(([x, y]) => [1 - y, x]);
     return copy;
   }
-  const signature = items => JSON.stringify(items.map(c=>[c.id,c.qty,!!c.excluded,!!c.quantityVerified]));
+  const signature = (items) =>
+    JSON.stringify(items.map((c) => [c.id, c.qty, !!c.excluded, !!c.quantityVerified]));
   if (owner.scan.cornerAuto) {
     const active = !owner.cornerUndone;
     const baseline = active ? owner.scan.items : owner.scan.cornerOriginal;
     if (signature(owner.items) !== signature(baseline)) return;
     panel.innerHTML = `<div class="corner-note"><strong>${tr(active ? "Lectura automática ×N aplicada" : "Lectura ×N deshecha")} · ${owner.scan.cornerAuto}</strong>
       <button class="smallbtn" id="undoCorner">${tr(active ? "Deshacer lectura ×N" : "Volver a aplicar ×N")}</button></div>`;
-    $("#undoCorner").onclick = e => {
+    $("#undoCorner").onclick = (e) => {
       e.stopPropagation();
       if (deck !== owner || signature(owner.items) !== signature(baseline)) return;
       owner.cornerUndone = active;
@@ -1076,12 +1203,12 @@ function cornerPreview() {
     return;
   }
   if (!owner.upload || !owner.scan.cornerChanges?.length) return;
-  const pristine = () => deck === owner && signature(owner.items) ===
-    signature(owner.cornerApplied || owner.scan.items);
+  const pristine = () =>
+    deck === owner && signature(owner.items) === signature(owner.cornerApplied || owner.scan.items);
   if (!pristine()) return;
   if (owner.cornerApplied) {
     panel.innerHTML = `<button class="smallbtn" id="undoCorner">${tr("Deshacer lectura ×N")}</button>`;
-    $("#undoCorner").onclick = e => {
+    $("#undoCorner").onclick = (e) => {
       e.stopPropagation();
       if (!pristine()) return;
       owner.items = owner.scan.items.map(orient);
@@ -1092,7 +1219,7 @@ function cornerPreview() {
   }
   const next = structuredClone(owner.items);
   const changes = owner.scan.cornerChanges;
-  for (const {index, item} of changes) {
+  for (const { index, item } of changes) {
     if (index > next.length || (index < next.length && next[index].id !== item.id)) return;
     next[index] = orient(item);
   }
@@ -1103,23 +1230,30 @@ function cornerPreview() {
     <p>${tr("Cartas del mazo")}: ${total(counts(owner.items))} → ${total(nextCounts)}</p>
     <button class="primary" id="previewCorner">${tr("Revisar cambios")} (${changes.length})</button>
     <button class="subtle" id="ignoreCorner">${tr("Descartar")}</button></div>`;
-  $("#ignoreCorner").onclick = e => {
+  $("#ignoreCorner").onclick = (e) => {
     e.stopPropagation();
     owner.cornerDismissed = true;
     panel.replaceChildren();
   };
-  $("#previewCorner").onclick = e => {
+  $("#previewCorner").onclick = (e) => {
     e.stopPropagation();
-    dialog(tr("Revisar cambios"),`
+    dialog(
+      tr("Revisar cambios"),
+      `
       <p>${tr("Comprueba las cantidades antes de aplicarlas.")}</p>
-      <div class="corner-changes">${changes.map(({index,item}) =>
-        `<div><span>${esc(card(item.id).name)} <small>${esc(item.id)}</small></span>
-           <b>${owner.items[index]?.qty ?? 0} → ${item.qty}</b></div>`).join("")}</div>
-      <button class="primary" id="applyCorner">${tr("Aplicar cambios")}</button>`);
+      <div class="corner-changes">${changes
+        .map(
+          ({ index, item }) =>
+            `<div><span>${esc(card(item.id).name)} <small>${esc(item.id)}</small></span>
+           <b>${owner.items[index]?.qty ?? 0} → ${item.qty}</b></div>`,
+        )
+        .join("")}</div>
+      <button class="primary" id="applyCorner">${tr("Aplicar cambios")}</button>`,
+    );
     $("#applyCorner").onclick = () => {
       if (!pristine()) return modal.close();
       owner.items = next;
-      owner.cornerApplied = next.map(({id,qty,excluded}) => ({id,qty,excluded}));
+      owner.cornerApplied = next.map(({ id, qty, excluded }) => ({ id, qty, excluded }));
       modal.close();
       update();
     };
@@ -1133,26 +1267,30 @@ function quickCounts(items, obj, main, leads) {
   const references = new Map();
   if (leads.length === 1) {
     for (const m of metaDecks()) {
-      if (m.id && m.leader === leads[0] && m.deck && total(m.deck) === 50)
-        references.set(m.id, m);
+      if (m.id && m.leader === leads[0] && m.deck && total(m.deck) === 50) references.set(m.id, m);
     }
   }
   const refs = [...references.values()];
   const seen = new Set();
-  items.forEach(({id,excluded},i) => {
+  items.forEach(({ id, excluded }, i) => {
     if (excluded || leader(id) || seen.has(id) || copyLimit(id) !== 4) return;
     seen.add(id);
-    const current = obj[id], limit = Math.min(4, current + 50 - main);
+    const current = obj[id],
+      limit = Math.min(4, current + 50 - main);
     if (current >= limit) return;
     const buttons = [];
-    for (let target=current+1;target<=limit;target++) {
-      const votes = refs.filter(m => m.deck[id] === target).length;
-      const common = votes >= 3 && votes >= .6 * refs.length;
-      const sample = common ? ' · '+votes+'/'+refs.length+' '+tr("listas del mismo líder en la muestra.") : '';
-      const label = esc(card(id).name+' · '+tr("Copias en toda la lista")+' '+target+sample);
-      buttons.push(`<button data-index="${i}" data-set-total="${target}" class="${common?'commonCount':''}" title="${label}" aria-label="${label}">${target}×${common?' · '+tr("Habitual"):''}</button>`);
+    for (let target = current + 1; target <= limit; target++) {
+      const votes = refs.filter((m) => m.deck[id] === target).length;
+      const common = votes >= 3 && votes >= 0.6 * refs.length;
+      const sample = common
+        ? " · " + votes + "/" + refs.length + " " + tr("listas del mismo líder en la muestra.")
+        : "";
+      const label = esc(card(id).name + " · " + tr("Copias en toda la lista") + " " + target + sample);
+      buttons.push(
+        `<button data-index="${i}" data-set-total="${target}" class="${common ? "commonCount" : ""}" title="${label}" aria-label="${label}">${target}×${common ? " · " + tr("Habitual") : ""}</button>`,
+      );
     }
-    hints.set(i,`<div class="quickCounts"><span>＋ ${tr("Total")}</span>${buttons.join("")}</div>`);
+    hints.set(i, `<div class="quickCounts"><span>＋ ${tr("Total")}</span>${buttons.join("")}</div>`);
   });
   return hints;
 }
@@ -1167,18 +1305,16 @@ function update() {
     id = leads[0],
     review = items.filter((c) => c.review && !c.excluded).length;
   $("#name").textContent = card(id).name || tr("Revisar mazo");
-  const over = Object.keys(obj).filter(
-    (k) => !leader(k) && obj[k] > copyLimit(k),
-  );
+  const over = Object.keys(obj).filter((k) => !leader(k) && obj[k] > copyLimit(k));
   $("#status").innerHTML =
     `<div class="row"><span class="tag ${main === 50 ? "ok" : "warn"}">${main}${tr("/50 cartas")}</span>${leads.length === 1 && obj[id] === 1 ? "" : `<span class="tag warn">${leads.reduce((n, k) => n + obj[k], 0)}${tr(" líder")}</span>`}<span class="priceTag" id="prices" aria-live="polite"></span>${review ? '<span class="tag warn">' + review + ` ${tr("por revisar")}</span>` : ""}</div>
  ${over.length ? `<p>${tr("Revisa las copias de")} ` + over.join(", ") + "</p>" : ""}
  ${deck.raw ? `<p>${tr("Comprueba las cantidades, los premios y las cartas tapadas. Pulsa la imagen para ampliar o el nombre para editar.")}</p>` : main !== 50 ? `<p>${tr("Lista parcial. Confirma las cantidades antes de importarla.")}</p>` : ""}`;
-  const quick = quickCounts(items,obj,main,leads);
+  const quick = quickCounts(items, obj, main, leads);
   const line = (
     { id, qty, excluded, review, key, reason, die, unknownCatalog },
     i,
-  ) => `<div class="line ${excluded ? "excluded" : ""}"><button class="cardThumb" data-preview="${i}" aria-label="${tr("Ver carta")} · ${esc(card(id).name)}">${unknownCatalog && !Object.hasOwn(cards,id) ? `<canvas data-crop-thumb="${i}" width="78" height="110" aria-label="${esc(id)}"></canvas>` : `<img alt="" src="/card/${esc(key || card(id).key)}">`}</button><div class="cardInfo"><button data-edit="${i}"><span>${esc(card(id).name)}<small>${dots(id)} ${esc(id)} ${review ? tr("· Revisar") : ""} ${die ? tr("· Dado") : ""} ${esc(tr(reason || ""))}</small>${hint(items[i]) ? `<small class="learnHint">${hint(items[i])}</small>` : ""}</span></button>${excluded ? "" : marketLink(id)}</div>
+  ) => `<div class="line ${excluded ? "excluded" : ""}"><button class="cardThumb" data-preview="${i}" aria-label="${tr("Ver carta")} · ${esc(card(id).name)}">${unknownCatalog && !Object.hasOwn(cards, id) ? `<canvas data-crop-thumb="${i}" width="78" height="110" aria-label="${esc(id)}"></canvas>` : `<img alt="" src="/card/${esc(key || card(id).key)}">`}</button><div class="cardInfo"><button data-edit="${i}"><span>${esc(card(id).name)}<small>${dots(id)} ${esc(id)} ${review ? tr("· Revisar") : ""} ${die ? tr("· Dado") : ""} ${esc(tr(reason || ""))}</small>${hint(items[i]) ? `<small class="learnHint">${hint(items[i])}</small>` : ""}</span></button>${excluded ? "" : marketLink(id)}</div>
  ${excluded ? '<button data-restore="' + i + `" class="smallbtn">${tr("Incluir")}</button>` : `<div class="step"><button aria-label="${tr("Restar")}" data-delta="-1" data-index="${i}">−</button>${leader(id) ? `<b>${qty}</b>` : `<button data-quantity="${i}" aria-label="${tr("Corregir cantidad")}">${qty}</button>`}<button aria-label="${tr("Sumar")}" data-delta="1" data-index="${i}">+</button></div>`}${btn("exclude", "close", tr("Quitar")).replace("data-a", 'data-index="' + i + '" data-a')}</div>`;
   const indexed = items.map((c, i) => [c, i]);
   $("#list").innerHTML =
@@ -1214,18 +1350,10 @@ function update() {
       .join("");
   const matches = metaDecks().filter((m) => m.leader === id);
   const diff = (m) =>
-    Object.keys({ ...obj, ...m.deck }).reduce(
-      (n, k) => n + Math.abs((obj[k] || 0) - (m.deck[k] || 0)),
-      0,
-    );
+    Object.keys({ ...obj, ...m.deck }).reduce((n, k) => n + Math.abs((obj[k] || 0) - (m.deck[k] || 0)), 0);
   matches.sort((a, b) => diff(a) - diff(b));
-  const core = Object.keys(
-    Object.assign({}, ...matches.map((m) => m.deck)),
-  ).filter(
-    (k) =>
-      k !== id &&
-      !obj[k] &&
-      matches.filter((m) => m.deck[k]).length >= 0.6 * matches.length,
+  const core = Object.keys(Object.assign({}, ...matches.map((m) => m.deck))).filter(
+    (k) => k !== id && !obj[k] && matches.filter((m) => m.deck[k]).length >= 0.6 * matches.length,
   );
   $("#compare").innerHTML = matches.length
     ? `<section class="panel"><h3>${tr("Comparar con GumGum")}</h3><p>${matches.length} ${tr("listas del mismo líder en la muestra.")} ${
@@ -1243,14 +1371,7 @@ function update() {
      ? `<p>${tr("Frecuentes en esas listas y ausentes aquí")}</p>` +
        core
          .slice(0, 6)
-         .map(
-           (k) =>
-             '<button class="smallbtn" data-suggest="' +
-             k +
-             '">' +
-             esc(card(k).name) +
-             " +</button>",
-         )
+         .map((k) => '<button class="smallbtn" data-suggest="' + k + '">' + esc(card(k).name) + " +</button>")
          .join("")
      : ""
  }</section>`
@@ -1258,13 +1379,14 @@ function update() {
   draw();
 }
 function drawCardCrop(source, quad, target) {
-  const xs = quad.map(p => p[0] * source.width);
-  const ys = quad.map(p => p[1] * source.height);
+  const xs = quad.map((p) => p[0] * source.width);
+  const ys = quad.map((p) => p[1] * source.height);
   const w = Math.max(...xs) - Math.min(...xs);
   const h = Math.max(...ys) - Math.min(...ys);
   if (!(w > 0 && h > 0)) return;
-  target.getContext("2d").drawImage(source, Math.min(...xs), Math.min(...ys), w, h,
-    0, 0, target.width, target.height);
+  target
+    .getContext("2d")
+    .drawImage(source, Math.min(...xs), Math.min(...ys), w, h, 0, 0, target.width, target.height);
 }
 function previewCard(i, compare = false) {
   const c = deck.items[i],
@@ -1272,11 +1394,20 @@ function previewCard(i, compare = false) {
     name = info.name + " · " + c.id;
   const source = $("#canvas canvas");
   const canCompare = source && c.quad;
-  if (c.unknownCatalog && !Object.hasOwn(cards,c.id) && canCompare) {
-    dialog(name, `<div class="cardViewer"><div class="pair"><canvas width="360" height="504"></canvas></div><p>${tr("Tu imagen")} · ${esc(c.id)}</p><div class="viewerActions"><button id="fixCard">${tr("Corregir carta")}</button><button id="fixQuantity">${tr("Corregir cantidad")}</button></div></div>`);
+  if (c.unknownCatalog && !Object.hasOwn(cards, c.id) && canCompare) {
+    dialog(
+      name,
+      `<div class="cardViewer"><div class="pair"><canvas width="360" height="504"></canvas></div><p>${tr("Tu imagen")} · ${esc(c.id)}</p><div class="viewerActions"><button id="fixCard">${tr("Corregir carta")}</button><button id="fixQuantity">${tr("Corregir cantidad")}</button></div></div>`,
+    );
     drawCardCrop(source, c.quad, $(".cardViewer canvas"));
-    $("#fixCard").onclick = () => { modal.close(); edit(i); };
-    $("#fixQuantity").onclick = () => { modal.close(); editQuantity(i); };
+    $("#fixCard").onclick = () => {
+      modal.close();
+      edit(i);
+    };
+    $("#fixQuantity").onclick = () => {
+      modal.close();
+      editQuantity(i);
+    };
     return;
   }
   dialog(
@@ -1336,10 +1467,11 @@ function previewCard(i, compare = false) {
     };
     showPair();
   }
-  if ($("#fixQuantity")) $("#fixQuantity").onclick = () => {
-    modal.close();
-    editQuantity(i);
-  };
+  if ($("#fixQuantity"))
+    $("#fixQuantity").onclick = () => {
+      modal.close();
+      editQuantity(i);
+    };
   $("#fixCard").onclick = () => {
     modal.close();
     edit(i);
@@ -1350,23 +1482,26 @@ function previewCard(i, compare = false) {
 function quantityContext(c) {
   const source = $("#canvas canvas");
   if (!source || !c.quad?.length) return;
-  const xs = c.quad.map(([x])=>x*source.width);
-  const ys = c.quad.map(([,y])=>y*source.height);
-  const w = Math.max(...xs)-Math.min(...xs), h = Math.max(...ys)-Math.min(...ys);
-  if (!(w>0 && h>0)) return;
-  const margin = deck.scan?.mode === "photo" ? .62 : .06;
-  const dx = w*(w<h ? margin : .06), dy = h*(h<w ? margin : .06);
-  const left = Math.max(0, Math.min(...xs)-dx), top = Math.max(0, Math.min(...ys)-dy);
-  const width = Math.min(source.width, Math.max(...xs)+dx)-left;
-  const height = Math.min(source.height, Math.max(...ys)+dy)-top;
-  if (!(width>0 && height>0)) return;
+  const xs = c.quad.map(([x]) => x * source.width);
+  const ys = c.quad.map(([, y]) => y * source.height);
+  const w = Math.max(...xs) - Math.min(...xs),
+    h = Math.max(...ys) - Math.min(...ys);
+  if (!(w > 0 && h > 0)) return;
+  const margin = deck.scan?.mode === "photo" ? 0.62 : 0.06;
+  const dx = w * (w < h ? margin : 0.06),
+    dy = h * (h < w ? margin : 0.06);
+  const left = Math.max(0, Math.min(...xs) - dx),
+    top = Math.max(0, Math.min(...ys) - dy);
+  const width = Math.min(source.width, Math.max(...xs) + dx) - left;
+  const height = Math.min(source.height, Math.max(...ys) + dy) - top;
+  if (!(width > 0 && height > 0)) return;
   const crop = document.createElement("canvas");
-  const scale = Math.min(1, 960/Math.max(width,height));
-  crop.width = Math.ceil(width*scale);
-  crop.height = Math.ceil(height*scale);
+  const scale = Math.min(1, 960 / Math.max(width, height));
+  crop.width = Math.ceil(width * scale);
+  crop.height = Math.ceil(height * scale);
   crop.style.cssText = "display:block;width:100%;height:clamp(115px,23dvh,230px);object-fit:contain";
-  crop.setAttribute("aria-label",tr("Tu imagen"));
-  crop.getContext("2d").drawImage(source,left,top,width,height,0,0,crop.width,crop.height);
+  crop.setAttribute("aria-label", tr("Tu imagen"));
+  crop.getContext("2d").drawImage(source, left, top, width, height, 0, 0, crop.width, crop.height);
   $("#quantityContext").append(crop);
 }
 function editQuantity(i) {
@@ -1376,7 +1511,9 @@ function editQuantity(i) {
     .filter((other) => other.id === c.id && !other.excluded)
     .reduce((n, other) => n + other.qty, 0);
   const maxHere = remainingCopies(c.id, c);
-  dialog(tr("Corregir cantidad"), `
+  dialog(
+    tr("Corregir cantidad"),
+    `
     <p>${esc(card(c.id).name)} · ${esc(c.id)}</p>
     <div id="quantityContext"></div>
     <p>${tr("Copias de este grupo")}: ${c.qty} · ${tr("Copias en toda la lista")}: <output id="groupTotal">${totalHere}</output></p>
@@ -1387,11 +1524,13 @@ function editQuantity(i) {
       <button type="button" id="qtyDown" aria-label="${tr("Restar")}">↓</button>
       <input type="number" aria-label="${tr("Copias de este grupo")}" min="1" max="${maxHere}" inputmode="numeric" value="${c.qty}" id="groupQty">
       <button type="button" id="qtyUp" aria-label="${tr("Sumar")}">↑</button>
-    </div><button class="primary" id="confirmQty">${tr("Confirmar")}</button></div>`);
+    </div><button class="primary" id="confirmQty">${tr("Confirmar")}</button></div>`,
+  );
   quantityContext(c);
   const input = $("#groupQty");
   input.oninput = () => {
-    $("#groupTotal").value = input.checkValidity() && input.value ? totalHere - c.qty + Number(input.value) : "—";
+    $("#groupTotal").value =
+      input.checkValidity() && input.value ? totalHere - c.qty + Number(input.value) : "—";
     $("#confirmQty").disabled = !input.checkValidity() || !input.value;
     $("#qtyDown").disabled = input.value !== "" && Number(input.value) <= 1;
     $("#qtyUp").disabled = input.value !== "" && Number(input.value) >= maxHere;
@@ -1405,16 +1544,17 @@ function editQuantity(i) {
   $("#qtyDown").onclick = () => step(-1);
   $("#qtyUp").onclick = () => step(1);
   input.oninput();
-  if ($("#useCount")) $("#useCount").onclick = () => {
-    input.value = c.suggestion.qty;
-    input.oninput();
-  };
+  if ($("#useCount"))
+    $("#useCount").onclick = () => {
+      input.value = c.suggestion.qty;
+      input.oninput();
+    };
   $("#confirmQty").onclick = () => {
     if (!input.checkValidity() || !input.value) return;
     const qty = Number(input.value);
     if (!Number.isInteger(qty) || qty < 1 || qty > remainingCopies(c.id, c)) return;
     c.qty = qty;
-    if(c.quad) markedCard=c;
+    if (c.quad) markedCard = c;
     c.separateCopy = Boolean($("#separateCopy")?.checked);
     c.quantityVerified = Boolean(c.verifyQuantity && qty <= 4 && !$("#separateCopy")?.checked);
     delete c.suggestion;
@@ -1425,36 +1565,48 @@ function editQuantity(i) {
   };
 }
 function pickFront() {
-  const source = $("#canvas canvas"), owner = deck;
+  const source = $("#canvas canvas"),
+    owner = deck;
   if (!source) return;
-  dialog(tr("Buscar en la foto"), `
+  dialog(
+    tr("Buscar en la foto"),
+    `
     <p id="pickStep" role="status">${tr("Arrastra las cuatro esquinas. El punto naranja marca la superior izquierda. Mueve el centro para desplazar el marco.")}</p>
     <canvas id="pickFront"></canvas>
     <div class="between pickButtons"><button class="ghost" id="pickReset">${tr("Reiniciar")}</button>
     <button class="smallbtn" id="pickRotate" aria-label="${tr("Girar imagen")}">${icon("rotate")} 90°</button>
-    <button class="primary" id="pickGo">${tr("Buscar carta")}</button></div>`);
-  const view = $("#pickFront"), step = $("#pickStep"), go = $("#pickGo");
-  const picker = selection(view,source);
+    <button class="primary" id="pickGo">${tr("Buscar carta")}</button></div>`,
+  );
+  const view = $("#pickFront"),
+    step = $("#pickStep"),
+    go = $("#pickGo");
+  const picker = selection(view, source);
   $("#pickReset").onclick = picker.reset;
   $("#pickRotate").onclick = picker.rotate;
   go.onclick = async () => {
-    if(go.disabled)return;
+    if (go.disabled) return;
     view.inert = go.disabled = $("#pickReset").disabled = $("#pickRotate").disabled = true;
     step.textContent = tr("Buscando coincidencias…");
-    const points=picker.points();
-    const quad=points.map(([x,y])=>[x/source.width,y/source.height]);
-    const crop=rectify(source,points);
+    const points = picker.points();
+    const quad = points.map(([x, y]) => [x / source.width, y / source.height]);
+    const crop = rectify(source, points);
     const active = () => modal.open && deck === owner && view.isConnected;
     try {
-      const file = await new Promise(resolve => crop.toBlob(resolve, "image/jpeg", .95));
+      const file = await new Promise((resolve) => crop.toBlob(resolve, "image/jpeg", 0.95));
       if (!active()) return;
       const body = new FormData();
       body.append("file", file, "front.jpg");
       const result = await api("card-crop", body);
       if (!active()) return;
       modal.close();
-      edit(-1, undefined, result.choices.filter(id => Object.hasOwn(cards,id)), {quad,manual:true});
-      crop.className="selectedFace"; $("#find").before(crop);
+      edit(
+        -1,
+        undefined,
+        result.choices.filter((id) => Object.hasOwn(cards, id)),
+        { quad, manual: true },
+      );
+      crop.className = "selectedFace";
+      $("#find").before(crop);
     } catch {
       if (!active()) return;
       view.inert = go.disabled = $("#pickReset").disabled = $("#pickRotate").disabled = false;
@@ -1473,7 +1625,6 @@ function edit(i, initial, ranked = [], proposal, leaderOnly = false) {
   if (proposal && !proposal.manual) {
     $("#qty").value = "";
     $("#qty").placeholder = tr("Copias");
-
   }
   function search() {
     const q = $("#find").value.toLowerCase().trim();
@@ -1531,10 +1682,11 @@ function edit(i, initial, ranked = [], proposal, leaderOnly = false) {
   search();
   $("#confirm").onclick = () => {
     const qty = Number($("#qty").value);
-    if (!selected || !Number.isInteger(qty) || qty < 1 || qty > remainingCopies(selected, c)) return copyLimitNotice();
+    if (!selected || !Number.isInteger(qty) || qty < 1 || qty > remainingCopies(selected, c))
+      return copyLimitNotice();
     const item = {
       ...c,
-      ...(proposal ? {quad: proposal.quad} : {}),
+      ...(proposal ? { quad: proposal.quad } : {}),
       id: selected,
       qty,
       key: card(selected).key,
@@ -1547,7 +1699,7 @@ function edit(i, initial, ranked = [], proposal, leaderOnly = false) {
     delete item.separateCopy;
     if (c) deck.items[i] = item;
     else deck.items.push(item);
-    if (item.quad) markedCard=item;
+    if (item.quad) markedCard = item;
     modal.close();
     queuePublicReview();
     update();
@@ -1560,42 +1712,55 @@ function scheduleEdits(source) {
   clearTimeout(pendingEdits.get(source));
   const send = () => {
     pendingEdits.delete(source);
-    countEdits(source,counts(source.items));
+    countEdits(source, counts(source.items));
   };
-  pendingEdits.set(source,setTimeout(send,complete(counts(source.items)) ? 1000 : 5000));
+  pendingEdits.set(source, setTimeout(send, complete(counts(source.items)) ? 1000 : 5000));
 }
 function flushEdits() {
   for (const [source, timer] of pendingEdits) {
     clearTimeout(timer);
-    countEdits(source,counts(source.items));
+    countEdits(source, counts(source.items));
   }
   pendingEdits.clear();
 }
-window.addEventListener("pagehide",flushEdits);
-document.addEventListener("visibilitychange",()=>{ if (document.hidden) flushEdits(); });
+window.addEventListener("pagehide", flushEdits);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) flushEdits();
+});
 
 function countEdits(source, finalCounts) {
-  if (!source?.raw || source.editsCounted || !source.scan?.items ||
-      !["photo","digital"].includes(source.scan.mode)) return;
-  const before = counts(source.cornerUndone ? source.scan.cornerOriginal : source.cornerApplied || source.scan.items);
-  const changes = {added:0, removed:0, raised:0, lowered:0};
+  if (
+    !source?.raw ||
+    source.editsCounted ||
+    !source.scan?.items ||
+    !["photo", "digital"].includes(source.scan.mode)
+  )
+    return;
+  const before = counts(
+    source.cornerUndone ? source.scan.cornerOriginal : source.cornerApplied || source.scan.items,
+  );
+  const changes = { added: 0, removed: 0, raised: 0, lowered: 0 };
   const transitions = {};
   let separate = 0;
-  for (const id of new Set([...Object.keys(before),...Object.keys(finalCounts)])) {
-    const a = before[id] || 0, b = finalCounts[id] || 0;
+  for (const id of new Set([...Object.keys(before), ...Object.keys(finalCounts)])) {
+    const a = before[id] || 0,
+      b = finalCounts[id] || 0;
     if (a !== b && a >= 1 && a <= 4 && b >= 1 && b <= 4) {
-      const key = a+"_"+b;
-      transitions[key] = (transitions[key] || 0)+1;
+      const key = a + "_" + b;
+      transitions[key] = (transitions[key] || 0) + 1;
     }
-    if (a && b > a && source.items.some(c=>c.id===id && !c.excluded && c.separateCopy)) separate++;
+    if (a && b > a && source.items.some((c) => c.id === id && !c.excluded && c.separateCopy)) separate++;
     if (a !== b) changes[!a ? "added" : !b ? "removed" : b > a ? "raised" : "lowered"]++;
   }
   if (!Object.values(changes).some(Boolean)) return;
   source.editsCounted = true;
   fetch("/api/activity/edits", {
-    method:"POST", keepalive:true, credentials:"omit", referrerPolicy:"no-referrer",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({mode:source.scan.mode,...changes,transitions,separate}),
+    method: "POST",
+    keepalive: true,
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ mode: source.scan.mode, ...changes, transitions, separate }),
   }).catch(() => {});
 }
 
@@ -1640,9 +1805,7 @@ function save() {
   toast(tr("Guardado en este navegador"));
 }
 function profiles() {
-  const handles = [
-    ...new Set([...feed.posts.map((d) => d.author), ...get("profiles")]),
-  ];
+  const handles = [...new Set([...feed.posts.map((d) => d.author), ...get("profiles")])];
   dialog(
     tr("Perfiles de X"),
     `<p>${tr("Consulta las publicaciones de un perfil público. X puede limitar el acceso al historial. Los enlaces individuales funcionan por separado.")}</p><form><label for="handle">${tr("Usuario de X")}</label><input id="handle" placeholder="${tr("@usuario")}" required><button class="primary">${tr("Consultar perfil")}</button></form><div class="row" style="flex-wrap:wrap">${handles.map((h) => '<button class="smallbtn" data-h="' + esc(h) + '">@' + esc(h) + "</button>").join("")}</div><div id="links"></div>`,
@@ -1662,17 +1825,11 @@ function profiles() {
     const box = $("#links");
     box.textContent = tr("Consultando…");
     let links = [
-      ...new Set(
-        feed.posts
-          .filter((d) => d.author.toLowerCase() === h.toLowerCase())
-          .map((d) => d.url),
-      ),
+      ...new Set(feed.posts.filter((d) => d.author.toLowerCase() === h.toLowerCase()).map((d) => d.url)),
     ];
     try {
       links = [...new Set([...(await api("profile/" + h)), ...links])];
-      box.textContent = links.length
-        ? tr("Publicaciones disponibles")
-        : tr("No hay resultados públicos.");
+      box.textContent = links.length ? tr("Publicaciones disponibles") : tr("No hay resultados públicos.");
     } catch (e) {
       box.textContent = e.message + (links.length ? tr(" En caché…") : "");
     }
@@ -1704,10 +1861,16 @@ root.onclick = async (e) => {
     return;
   }
   if (a === "new-scan" || a === "new-scan-options") {
-    dialog(tr("Nuevo escaneo"), `<div class="scan-options">
+    dialog(
+      tr("Nuevo escaneo"),
+      `<div class="scan-options">
       <button class="primary" id="newImage">${icon("upload")}${tr("Subir imagen")}</button>
-      <button id="newLink">${icon("x")}${tr("Pegar enlace de X")}</button></div>`);
-    $("#newImage").onclick = () => { modal.close(); $("#image").click(); };
+      <button id="newLink">${icon("x")}${tr("Pegar enlace de X")}</button></div>`,
+    );
+    $("#newImage").onclick = () => {
+      modal.close();
+      $("#image").click();
+    };
     $("#newLink").onclick = () => linkDialog();
     return;
   }
@@ -1747,15 +1910,18 @@ root.onclick = async (e) => {
   if (a === "add") return edit(-1);
   if (ds.delta || ds.setTotal) {
     const delta = ds.setTotal ? Number(ds.setTotal) - obj[c.id] : Number(ds.delta);
-    if (ds.setTotal && (c.excluded || leader(c.id) || !Number.isInteger(delta) ||
-        delta < 1 || total(obj) + delta > 50)) return;
+    if (
+      ds.setTotal &&
+      (c.excluded || leader(c.id) || !Number.isInteger(delta) || delta < 1 || total(obj) + delta > 50)
+    )
+      return;
     const next = Math.max(1, c.qty + delta);
     if (next > remainingCopies(c.id, c)) return copyLimitNotice();
     delete c.suggestion;
     delete c.quantityVerified;
     delete c.separateCopy;
     c.qty = next;
-    if (c.quad) markedCard=c;
+    if (c.quad) markedCard = c;
     c.review = false;
   }
   if (a === "exclude") {
@@ -1773,7 +1939,9 @@ root.onclick = async (e) => {
     delete deck.cornerUndone;
     deck.items = deck.raw
       ? structuredClone(deck.scan.items)
-      : deck.reviewedItems ? structuredClone(deck.reviewedItems) : fromList(deck.reference || deck.deck);
+      : deck.reviewedItems
+        ? structuredClone(deck.reviewedItems)
+        : fromList(deck.reference || deck.deck);
     limitLoadedItems(deck.items);
     deck.rotation = deck.scan.rotation;
     editor();
@@ -1787,15 +1955,10 @@ root.onclick = async (e) => {
         : builds.find((b) => b.file === deck.post.photos[ds.photo].file);
     if (target) {
       if (target.file === deck.file) return;
-      const { image, ...current } = deck;
-      builds = builds.map((b) =>
-        b.file === current.file ? structuredClone(current) : b,
-      );
+      const { image: _image, ...current } = deck;
+      builds = builds.map((b) => (b.file === current.file ? structuredClone(current) : b));
       if (current.raw && !target.items && target.scan) {
-        return openDeck(
-          { ...target, items: structuredClone(target.scan.items), raw: true },
-          builds,
-        );
+        return openDeck({ ...target, items: structuredClone(target.scan.items), raw: true }, builds);
       }
       return openDeck(target, builds);
     }
@@ -1807,8 +1970,7 @@ root.onclick = async (e) => {
   }
   if (a === "rotate") {
     deck.rotation = (deck.rotation + 1) % 4;
-    for (const c of deck.items)
-      if (c.quad) c.quad = c.quad.map(([x, y]) => [1 - y, x]);
+    for (const c of deck.items) if (c.quad) c.quad = c.quad.map(([x, y]) => [1 - y, x]);
   }
   if (a === "zoom" && $("#canvas canvas")) {
     dialog(
@@ -1831,8 +1993,7 @@ root.onclick = async (e) => {
   if (a === "copy") return clip(obj, deck);
   if (a === "download") {
     if (!validLimits(obj)) return copyLimitNotice();
-    if (!complete(obj))
-      toast(tr("TXT parcial. Comprueba que haya un líder y 50 cartas."));
+    if (!complete(obj)) toast(tr("TXT parcial. Comprueba que haya un líder y 50 cartas."));
     const link = document.createElement("a");
     link.download =
       "DeckLens-" +
@@ -1840,9 +2001,7 @@ root.onclick = async (e) => {
       (deck.variant ? "-" + deck.variant : "") +
       (complete(obj) ? "" : "-parcial") +
       ".txt";
-    link.href = URL.createObjectURL(
-      new Blob([txt(obj) + "\n"], { type: "text/plain" }),
-    );
+    link.href = URL.createObjectURL(new Blob([txt(obj) + "\n"], { type: "text/plain" }));
     link.click();
     countEdits(deck, obj);
     if (visitEvents.has("results")) visitStage("exports");
@@ -1869,8 +2028,7 @@ window.ondrop = (e) => {
   if (e.dataTransfer.files[0]) analyze(e.dataTransfer.files[0]);
 };
 window.onpaste = (e) => {
-  if (!modal.open && e.clipboardData.files[0])
-    analyze(e.clipboardData.files[0]);
+  if (!modal.open && e.clipboardData.files[0]) analyze(e.clipboardData.files[0]);
 };
 initLanguage(() => {
   if (!feed) return;
@@ -1885,16 +2043,16 @@ initLanguage(() => {
   if ($("#query")) {
     ["query", "rank", "kind"].forEach((id, i) => {
       const el = $("#" + id);
-      if (el && filters[i] != null)
-        el[id === "query" ? "value" : "selectedIndex"] = filters[i];
+      if (el && filters[i] != null) el[id === "query" ? "value" : "selectedIndex"] = filters[i];
     });
     $("#query").dispatchEvent(new Event("input", { bubbles: true }));
   }
   window.scrollTo(0, scroll);
 });
-let lastCatalogCheck = 0, catalogVersion;
+let lastCatalogCheck = 0,
+  catalogVersion;
 async function syncCatalog() {
-  if (!cards || document.hidden || Date.now()-lastCatalogCheck < 300000) return;
+  if (!cards || document.hidden || Date.now() - lastCatalogCheck < 300000) return;
   lastCatalogCheck = Date.now();
   try {
     const status = await api("catalog/status");
@@ -1902,10 +2060,12 @@ async function syncCatalog() {
       cards = await api("catalog");
     }
     catalogVersion = status.revision;
-  } catch { /* The previous catalog remains usable. */ }
+  } catch {
+    /* The previous catalog remains usable. */
+  }
 }
-setInterval(syncCatalog,300000);
-document.addEventListener("visibilitychange",syncCatalog);
+setInterval(syncCatalog, 300000);
+document.addEventListener("visibilitychange", syncCatalog);
 if (location.hash !== "#estadisticas") visitStage("opens");
 try {
   const sharedPath = location.pathname.match(/^\/mazo\/(\d{10,22}-[0-3])$/);
@@ -1918,11 +2078,13 @@ try {
     window.onhashchange = route;
     history.replaceState(null, "", "/#torneos");
     openDeck(entry);
-    api("feed").then(data => {
-      if (!data.posts.some(p => p.file === entry.file)) data.posts.push(entry);
-      feed = data;
-      if (location.hash === "#torneos" || location.hash === "#inicio") route();
-    }).catch(() => {});
+    api("feed")
+      .then((data) => {
+        if (!data.posts.some((p) => p.file === entry.file)) data.posts.push(entry);
+        feed = data;
+        if (location.hash === "#torneos" || location.hash === "#inicio") route();
+      })
+      .catch(() => {});
   } else {
     [cards, feed] = await Promise.all([api("catalog"), api("feed")]);
     window.onhashchange = route;
