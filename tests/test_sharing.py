@@ -45,6 +45,7 @@ class SharingTests(unittest.TestCase):
         self.assertIn('property="og:url" content="https://example.test/mazo/'+self.slug+'"', html)
         self.assertIn('&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;', html)
         self.assertIn("summary_large_image", html)
+        self.assertNotIn('href="/api/feed"', html)
         self.assertNotIn(self.caption, html)
         self.assertNotIn("DO_NOT_STORE", json.dumps(entry))
         self.assertEqual(community.lookup(PID)["entries"][0]["post"]["text"], "")

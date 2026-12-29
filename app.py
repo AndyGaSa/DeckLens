@@ -78,9 +78,18 @@ def build_id():
     return digest.hexdigest()[:8]
 
 
+def catalog_version():
+    return f"{build_id()}-{catalog_sync.revision()}"
+
+
+def frontend_page():
+    html = Path("static/index.html").read_text(encoding="utf-8")
+    return html.replace('href="/api/catalog"', f'href="/api/catalog?rev={catalog_version()}"', 1)
+
+
 @app.get("/")
 def home():
-    page = Path("static/index.html").read_text(encoding="utf-8")
+    page = frontend_page()
     return HTMLResponse(page.replace("<!--BUILD-->", " · " + build_id()),
                         headers={"Cache-Control": "no-cache"})
 
@@ -90,7 +99,8 @@ def shared_deck_page(slug: str, request: Request):
     entry = sharing.public_entry(slug)
     if entry is None:
         raise HTTPException(404, "Este mazo público ya no está disponible.")
-    page = Path("static/index.html").read_text(encoding="utf-8")
+    # Loading a shared deck must not wait on or preload the gallery.
+    page = re.sub(r'<link [^>]*href="/api/feed"[^>]*>', '', frontend_page())
     origin = sharing.public_origin(request)
     page = page.replace("<title>DeckLens · One Piece TCG</title>",
                         sharing.metadata(entry, slug, origin, v.catalog()), 1)
@@ -119,12 +129,18 @@ def catalog_status():
 
 
 @app.get("/api/catalog")
-def catalog():
-    return {
+def catalog(response: Response, rev: str | None = None):
+    current = catalog_version()
+    cards = {
         k: {**{field: c[field] for field in ("name", "kind", "color", "key", "cost")},
             "copyLimit": 1 if c["kind"] == "Leader" else allowed_copies(k)}
         for k, c in v.catalog().items()
     }
+    # A rolling deployment or a sync during serialization can invalidate the URL.
+    response.headers["Cache-Control"] = (
+        "public, max-age=86400, immutable" if rev == current == catalog_version() else "no-store"
+    )
+    return cards
 
 
 art_slots = Semaphore(3)
