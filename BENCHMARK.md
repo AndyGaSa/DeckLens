@@ -48,3 +48,45 @@ Rows give pair number (0 is warmup), variant (0 is original) and two triples of 
 median [675, 6, 57417, 177, 6, 57417]
 median [493, 2, 44813, 183, 2, 44813]
 ```
+
+## Public catalog caching after Vite
+
+An 11-pair repeat of the original empty-catalog test measured 468 ms before Vite and 460 ms with Vite on a busier host. The direction of the 6 ms difference above did not reproduce. Do not compare absolute timings across machines or runs.
+
+A separate test compared the Vite build at e3fb8aa with the new preload and catalog cache. Seven pairs, the same Chromium setup, and 3,000 synthetic cards. The server fixture uses a stable version for the catalog. Only the matching version is cacheable. The feed is requested on every visit. The benchmark models cache reuse, not Azure latency or recognition speed.
+
+| Median | Vite | Vite + catalog cache |
+|---|---:|---:|
+| First visit | 2,168 ms | 1,702 ms |
+| Return visit | 889 ms | 521 ms |
+| Catalog requests across the two visits | 2 | 1 |
+
+To reproduce, build e3fb8aa in a separate checkout and pass its dist directory to the updated script after building this branch.
+
+```sh
+CATALOG_SIZE=3000 SAMPLES=7 python tools/benchmark_ui.py /path/to/previous/dist
+```
+
+The last value counts actual catalog requests across both navigations. Timings vary with CPU load. Page code sizes exclude the catalog and feed.
+
+```
+156.0.8078.79
+0 0 [2227, 2, 44813, 703, 2, 44813, 2]
+0 1 [1750, 2, 44890, 799, 2, 44890, 1]
+1 1 [2244, 2, 44890, 1030, 2, 44890, 1]
+1 0 [2168, 2, 44813, 889, 2, 44813, 2]
+2 0 [1705, 2, 44813, 684, 2, 44813, 2]
+2 1 [1795, 2, 44890, 1107, 2, 44890, 1]
+3 1 [1702, 2, 44890, 521, 2, 44890, 1]
+3 0 [2522, 2, 44813, 1070, 2, 44813, 2]
+4 0 [3207, 2, 44813, 1037, 2, 44813, 2]
+4 1 [1322, 2, 44890, 609, 2, 44890, 1]
+5 1 [1897, 2, 44890, 455, 2, 44890, 1]
+5 0 [1747, 2, 44813, 766, 2, 44813, 2]
+6 0 [2784, 2, 44813, 1139, 2, 44813, 2]
+6 1 [1407, 2, 44890, 413, 2, 44890, 1]
+7 1 [1163, 2, 44890, 495, 2, 44890, 1]
+7 0 [2105, 2, 44813, 559, 2, 44813, 2]
+median [2168, 2, 44813, 889, 2, 44813, 2]
+median [1702, 2, 44890, 521, 2, 44890, 1]
+```

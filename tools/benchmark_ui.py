@@ -17,6 +17,15 @@ AFTER = Path('dist')
 SELECTOR = '#community'
 API = {'catalog': {}, 'feed': {'posts': [], 'prints': 0, 'meta': []},
        'stats': {'scans': 0, 'corrections': 0}}
+CATALOG_SIZE = int(os.getenv("CATALOG_SIZE","0"))
+if CATALOG_SIZE:
+    API['catalog'] = {
+        f"OP{i//100:02d}-{i%100:03d}": dict(name=f"Sample {i}", kind="Character", color="Blue",
+                                              cost=i%10, copyLimit=4, key=f"OP{i//100:02d}-{i%100:03d}")
+        for i in range(CATALOG_SIZE)
+    }
+
+
 def serve(root):
     # Serve both revisions with the same network and compression policy.
     files = {}
@@ -27,15 +36,20 @@ def serve(root):
         if any(part.startswith('.') or part == 'node_modules' for part in path.relative_to(root).parts):
             continue
         data = path.read_bytes()
+        if path.name == "index.html":
+            data = data.replace(b'href="/api/catalog"', b'href="/api/catalog?rev=fixture"')
         mime = mimetypes.guess_type(path.name)[0]
         files['/'+path.relative_to(root).as_posix()] = (mime, gzip.compress(data, 6))
     files['/'] = files['/static/index.html']
+    catalog_requests = []
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
             pass
 
         def do_GET(self):
             path = urlsplit(self.path).path
+            if path == '/api/catalog':
+                catalog_requests.append(self.path)
             if path.startswith('/api/'):
                 mime = 'application/json'
                 body = gzip.compress(json.dumps(API.get(path[5:], {})).encode())
@@ -48,7 +62,9 @@ def serve(root):
             self.send_header('Content-Type', mime)
             self.send_header('Content-Encoding', 'gzip')
             self.send_header('Content-Length', str(len(body)))
-            self.send_header('Cache-Control', 'no-store' if path=='/' or path.startswith('/api/') else 'max-age=3600')
+            dynamic = path == '/' or path.startswith('/api/')
+            cacheable = self.path == '/api/catalog?rev=fixture' or not dynamic
+            self.send_header('Cache-Control', 'max-age=3600' if cacheable else 'no-store')
             self.end_headers()
             self.wfile.write(body)
 
@@ -58,7 +74,7 @@ def serve(root):
 
     server = ThreadingHTTPServer(('127.0.0.1',0),Handler)
     threading.Thread(target=server.serve_forever,daemon=True).start()
-    return 'http://127.0.0.1:%s/' % server.server_port
+    return 'http://127.0.0.1:%s/' % server.server_port, catalog_requests
 
 
 def run(browser, url):
@@ -99,7 +115,10 @@ with sync_playwright() as pw:
     samples=[[],[]]
     for i in range(int(os.getenv('SAMPLES','7'))+1):
         for j in ([1,0] if i%2 else [0,1]):
-            row=run(browser,urls[j])
+            url,requests=urls[j]
+            requests.clear()
+            row=run(browser,url)
+            row.append(len(requests))
             print(i,j,row,flush=True)
             if i:
                 samples[j].append(row)

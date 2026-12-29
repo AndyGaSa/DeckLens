@@ -2068,12 +2068,14 @@ setInterval(syncCatalog, 300000);
 document.addEventListener("visibilitychange", syncCatalog);
 if (location.hash !== "#estadisticas") visitStage("opens");
 try {
+  // Use the same versioned URL the server preloaded. Later syncs always request fresh data.
+  const initialCatalog = "catalog" + new URL($("#catalog-request").href).search;
   const sharedPath = location.pathname.match(/^\/mazo\/(\d{10,22}-[0-3])$/);
   if (sharedPath) {
     // The preview link is independent of the gallery's size or availability.
     // Fetch the published snapshot directly, even if it is outside the feed.
     let entry;
-    [cards, entry] = await Promise.all([api("catalog"), api("shared/" + sharedPath[1])]);
+    [cards, entry] = await Promise.all([api(initialCatalog), api("shared/" + sharedPath[1])]);
     feed = { posts: [entry], meta: [], prints: 0 };
     window.onhashchange = route;
     history.replaceState(null, "", "/#torneos");
@@ -2086,7 +2088,7 @@ try {
       })
       .catch(() => {});
   } else {
-    [cards, feed] = await Promise.all([api("catalog"), api("feed")]);
+    [cards, feed] = await Promise.all([api(initialCatalog), api("feed")]);
     window.onhashchange = route;
     route();
   }
