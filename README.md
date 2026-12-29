@@ -2,6 +2,10 @@
 
 A local One Piece TCG photo-to-decklist scanner. Upload a tabletop photo or a deck-builder screenshot, or paste a public X post. Review suggested cards against the original, edit quantities and export a plain-text list with the leader first. Use the ES / EN selector to switch between Spanish (default) and English. Your choice is saved in this browser. Switching languages keeps edits and filters intact. Card codes, original posts and simulator TXT content stay unchanged.
 
+## Frontend
+
+With Bun 1.5.0 and Node 24, run `bun install --frozen-lockfile` and `bun run check`. This checks lint and formatting, runs UI unit tests and builds the Vite frontend. Use `bun run fmt` to format JS and CSS. Docker serves the compiled page under the same FastAPI routes. Local Python runs still serve source files. For hot reload, run `bun run dev` alongside the Python API on port 3000. See [frontend measurements](BENCHMARK.md). The recognition benchmark remains separate.
+
 ## Run locally
 
 Use Python 3.12 on Linux, curl, Tesseract with English data and the DejaVu Sans fonts. Allow several GB of RAM and at least 2 GB of free disk space. The initial download and CPU index build can take several minutes. No GPU or paid inference key is required.

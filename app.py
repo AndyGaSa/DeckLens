@@ -17,6 +17,7 @@ import numpy as np
 from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.gzip import GZipMiddleware
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, Field
 
@@ -50,7 +51,18 @@ async def lifespan(_app):
 app = FastAPI(title="DeckLens", lifespan=lifespan)
 workers = Semaphore(1)
 capacity = Semaphore(3)
-app.mount("/static", StaticFiles(directory="static"), name="static")
+
+
+class FrontendFiles(StaticFiles):
+    async def get_response(self, path, scope):
+        response = await super().get_response(path, scope)
+        if re.fullmatch(r"[\w.-]+-[\w-]{8}\.(?:js|css|svg|woff2)", path):
+            response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        return response
+
+
+# Compress static files only. Scans, shared HTML and private APIs stay separate.
+app.mount("/static", GZipMiddleware(FrontendFiles(directory="static")), name="static")
 
 
 @lru_cache(maxsize=1)
