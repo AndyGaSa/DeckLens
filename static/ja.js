@@ -320,6 +320,11 @@ export default {
   Actualizar: "更新",
   "Este ejemplo no está en la galería local.": "ローカルに例がありません。",
   "Leyendo las fotos de X": "Xの写真を読み込み中",
+  Catálogo: "カタログ",
+  "imágenes de referencia": "枚の参照画像",
+  "Progreso estimado": "進捗の目安",
+  "Actualizando el catálogo": "カタログを更新中",
+  "Análisis completado": "解析完了",
   "Buscando cartas": "カードを検索中",
   "No hay espacio en el navegador para el historial. Puedes descargar el TXT.":
     "ブラウザの空き容量が不足しています。TXTはダウンロードできます。",

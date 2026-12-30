@@ -1,4 +1,4 @@
-import { locale } from "./language.js?v=25";
+import { locale } from "./language.js?v=26";
 
 let pending,
   expires = 0;
