@@ -1,6 +1,6 @@
-import { showPrices, marketLink } from "./prices.js?v=3";
+import { showPrices, marketLink } from "./prices.js?v=4";
 import { selection, rectify } from "./quad.js?v=22";
-import { tr, locale, initLanguage } from "./language.js?v=25";
+import { tr, locale, initLanguage } from "./language.js?v=26";
 const $ = (s) => document.querySelector(s),
   root = $("#root"),
   modal = $("#dialog");
@@ -648,20 +648,41 @@ function linkDialog(value = "") {
     analyze(null, url, "auto", sharePublic);
   };
 }
-let loadingLink;
-function showProgress(url) {
-  loadingLink = Boolean(url);
-  root.innerHTML =
-    '<div class="loading"><span class="spinner"></span><h2>' +
-    (url ? tr("Leyendo las fotos de X") : tr("Buscando cartas")) +
-    `</h2><p style="margin:15px">${tr("Comparando con")} ` +
-    feed.prints +
-    ` ${tr("imágenes de referencia…")}</p><button data-a="cancel">${tr("Cancelar")}</button></div>`;
+let scanProgress;
+function showProgress(scan) {
+  const title = tr(scan.stage);
+  root.innerHTML = `<div class="loading scan-progress">
+    <div class="shuffle" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2 role="status">${title}</h2>
+    ${feed.prints ? `<p>${tr("Catálogo")} · ${feed.prints.toLocaleString(locale())} ${tr("imágenes de referencia")}</p>` : ""}
+    <div class="scan-track" role="progressbar" aria-label="${tr("Progreso estimado")}"><span></span></div>
+    <div class="scan-stats"><span></span><time></time></div>
+    <button data-a="cancel">${tr("Cancelar")}</button></div>`;
+  updateProgress(scan);
+}
+function updateProgress(scan) {
+  const seconds = (performance.now() - scan.start) / 1000;
+  // The scan endpoint only reports completion. Slow down as the wait grows.
+  const value = scan.done ? 100 : Math.floor(6 + (91 * seconds) / (seconds + scan.pace));
+  const track = $(".scan-track");
+  track.setAttribute("aria-valuenow", value);
+  track.firstElementChild.style.width = value + "%";
+  $(".scan-stats span").textContent = (scan.done ? "" : tr("Progreso estimado") + " · ") + value + "%";
+  $(".scan-stats time").textContent = Math.floor(seconds) + " s";
 }
 async function analyze(file, url, mode = "auto", sharePublic = false) {
   const id = ++seq;
   visitStage("attempts");
-  showProgress(url);
+  const scan = (scanProgress = {
+    start: performance.now(),
+    pace: (url ? 5 : 3) + Math.random(),
+    stage: url ? "Leyendo las fotos de X" : "Buscando cartas",
+  });
+  showProgress(scan);
+  const timer = setInterval(() => {
+    if (seq !== id || !$(".scan-track")) clearInterval(timer);
+    else updateProgress(scan);
+  }, 250);
   window.scrollTo(0, 0);
   try {
     let data;
@@ -676,6 +697,8 @@ async function analyze(file, url, mode = "auto", sharePublic = false) {
     const readings = [primary, ...alternatives];
     if (readings.some((scan) => scan.items.some((item) => !cards[item.id]))) {
       try {
+        scan.stage = "Actualizando el catálogo";
+        $(".scan-progress h2").textContent = tr(scan.stage);
         cards = await api("catalog");
       } catch {
         /* Keep the last catalog. */
@@ -708,6 +731,12 @@ async function analyze(file, url, mode = "auto", sharePublic = false) {
       }
     }
     const selected = url?.match(/\/photo\/([1-4])/);
+    scan.done = true;
+    scan.stage = "Análisis completado";
+    $(".scan-progress h2").textContent = tr(scan.stage);
+    updateProgress(scan);
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    if (seq !== id) return;
     openDeck(
       builds.find((x) => selected && x.file === p.id + "-" + (Number(selected[1]) - 1) + ".jpg") ||
         builds.find((x) => x.file === primary.file) ||
@@ -728,6 +757,8 @@ async function analyze(file, url, mode = "auto", sharePublic = false) {
       route();
       toast(e.message);
     }
+  } finally {
+    clearInterval(timer);
   }
 }
 function makeBuild(data, p, file, i, n) {
@@ -2032,7 +2063,8 @@ window.onpaste = (e) => {
 };
 initLanguage(() => {
   if (!feed) return;
-  if ($("#root .loading")) return showProgress(loadingLink);
+  if ($(".scan-progress")) return showProgress(scanProgress);
+  if ($("#root .loading")) return;
   const scroll = window.scrollY;
   const mode = $("#mode")?.value;
   const filters = ["query", "rank", "kind"].map(

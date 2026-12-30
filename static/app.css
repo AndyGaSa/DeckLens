@@ -1584,3 +1584,87 @@ dialog:has(#pickFront) {
 .cardInfo a.priceTag:focus-visible {
   background: #bdebd2;
 }
+.scan-progress {
+  max-width: 430px;
+  margin: auto;
+}
+.scan-progress h2 {
+  color: var(--ink);
+}
+.scan-progress p {
+  margin: 9px 0 24px;
+  font-size: 14px;
+}
+.scan-track {
+  background: #dce1e7;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.scan-track span {
+  display: block;
+  height: 10px;
+  background: linear-gradient(90deg, #ff6935, #ffad58);
+  border-radius: inherit;
+  transition: width 0.23s linear;
+}
+.scan-stats {
+  display: flex;
+  justify-content: space-between;
+  margin: 9px 0 26px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.shuffle {
+  position: relative;
+  width: 58px;
+  height: 81px;
+  margin: 0 auto 34px;
+}
+.shuffle i {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--ink);
+  box-shadow:
+    inset 0 0 0 4px white,
+    0 5px 10px #131d2b24;
+  transform-origin: 50% 95%;
+  transform: rotate(var(--angle));
+  animation: deal 2s ease-in-out infinite;
+  --angle: -21deg;
+}
+.shuffle i:nth-child(2) {
+  --angle: 21deg;
+  animation-delay: -1s;
+}
+.shuffle i:last-child {
+  --angle: 0deg;
+  background: var(--orange);
+  animation-delay: -0.5s;
+}
+.shuffle i::after {
+  content: "";
+  position: absolute;
+  inset: 25% 16%;
+  background: white;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+@keyframes deal {
+  25% {
+    transform: rotate(calc(var(--angle) * 1.65)) translateY(-12px);
+  }
+  55%,
+  70% {
+    transform: rotate(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shuffle i {
+    animation: none;
+  }
+  .scan-track span {
+    transition: none;
+  }
+}

@@ -1,4 +1,4 @@
-import japanese from "./ja.js?v=25";
+import japanese from "./ja.js?v=26";
 const english = {
   "Compartir mazo": "Share deck",
   "Compartir versión pública": "Share public version",
@@ -330,6 +330,11 @@ const english = {
   Actualizar: "Refresh",
   "Este ejemplo no está en la galería local.": "This example is not in the local gallery.",
   "Leyendo las fotos de X": "Reading photos from X",
+  Catálogo: "Catalog",
+  "imágenes de referencia": "reference images",
+  "Progreso estimado": "Estimated progress",
+  "Actualizando el catálogo": "Updating the catalog",
+  "Análisis completado": "Analysis complete",
   "Buscando cartas": "Looking for cards",
   "No hay espacio en el navegador para el historial. Puedes descargar el TXT.":
     "Browser storage is full. You can still download the TXT file.",
